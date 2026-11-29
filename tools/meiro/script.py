@@ -58,20 +58,31 @@ MEETS = [
          "mihon": "ゴールの たからものを みに いくんだ。どしんくんも いく？",
          "chunks": ["ゴールの たからものを", "みに いくんだ。", "どしんくんも いく？"],
          "keys": [["たからもの", "宝物"], ["みに", "見に"], ["どしん", "くんも"]]},
-    ], "bye": ("いく いく！ みんなで いこう！", "行く行く！ みんなで行こう！")},
+    ], "bye": ("いく いく！ みんなで いこう！", "いくいく！ みんなで行こう！")},
 ]
 
 
+# ぽにーの アクセントの 手直し（2026-11-29 イントネーション点検）。カナ全体で 指定する
+KANA = {
+    "p_good1": "イエタネ'",
+    "p_join_pyon": "ピョ'ンガ、ナカ'マニ、ナ'ッタヨ", "p_join_chu": "チュ'ウガ、ナカ'マニ、ナ'ッタヨ", "p_join_doshin": "ドシ'ンガ、ナカ'マニ、ナ'ッタヨ",
+    "pyon0": "コンニチワ'、モリノ'、オ'クマデ、イクヨ'、ピョ'ンチャンワ？", "pyon0_1": "モリノ'、オ'クマデ、イクヨ'",
+    "chu0": "ダイジョ'オブ？、イッショニ'、サガソ'オカ？", "chu0_1": "イッショニ'、サガソ'オカ？",
+    "chu1": "ア'ルヨ、コオエンデ'、タ_クサン'、ヒロッタ'ンダ", "chu1_2": "ヒロッタ'ンダ",
+    "doshin1": "ゴ'オルノ、タカラモノオ'、ミ'ニ、イク'ンダ、ドシ'ンクンモ、イク'？", "doshin1_1": "ミ'ニ、イク'ンダ", "doshin1_2": "ドシ'ンクンモ、イク'？",
+}
+
+
 def main():
-    pony = [[k, t, {}, None] for k, t in PONY.items()]
+    pony = [[k, t, {}, KANA.get(k)] for k, t in PONY.items()]
     lines, yomi = [], {}
     for m in MEETS:
         for i, t in enumerate(m["turns"]):
             base = f"{m['id']}{i}"
-            pony.append([f"m_{base}", t["mihon"], {}, None])
-            pony.append([f"s_{base}", t["mihon"], {"speed": .72}, None])
+            pony.append([f"m_{base}", t["mihon"], {}, KANA.get(base)])
+            pony.append([f"s_{base}", t["mihon"], {"speed": .72}, KANA.get(base)])
             for j, c in enumerate(t["chunks"]):
-                pony.append([f"c_{base}_{j}", c, {"speed": .8}, None])
+                pony.append([f"c_{base}_{j}", c, {"speed": .8}, KANA.get(f"{base}_{j}")])
             lines.append({"key": f"a_{base}", "who": m["id"], "text": t["ask"][0]}); yomi[f"a_{base}"] = t["ask"][1]
         lines.append({"key": f"b_{m['id']}", "who": m["id"], "text": m["bye"][0]}); yomi[f"b_{m['id']}"] = m["bye"][1]
     vd = ROOT / "meiro/voice"; (vd / "mz1").mkdir(parents=True, exist_ok=True)
