@@ -31,9 +31,15 @@ jobs:
           npm ci --no-audit --no-fund 2>&1 | tail -2 && npm run pack-web
           mkdir -p /tmp/out
       - name: build (local)
+        # Maven が「混んでいる（429）」で 落ちることがあるので 3回まで やりなおす。.aab が できなければ 失敗にする（2026-12-01）
         run: |
-          npx eas-cli build -p android --profile production --local --non-interactive --output /tmp/out/marushima-reversi.aab 2>&1 | tee /tmp/out/log.txt | tail -60
+          for n in 1 2 3; do
+            npx eas-cli build -p android --profile production --local --non-interactive --output /tmp/out/marushima-reversi.aab 2>&1 | tee /tmp/out/log.txt | tail -60
+            [ -s /tmp/out/marushima-reversi.aab ] && break
+            echo "build failed (try $n)"; sleep 90
+          done
           ls -la /tmp/out
+          test -s /tmp/out/marushima-reversi.aab
       - name: publish
         if: always()
         run: |
