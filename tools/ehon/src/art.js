@@ -21,7 +21,7 @@ class Puppet {
   constructor() {
     this.root = el("g"); this.flipG = el("g", {}, this.root); this.body = el("g", {}, this.flipG);
     const S = (v, k = 160, d = 14) => new Spring(v, k, d);
-    this.sp = { lean: S(0, 90, 10), head: S(0, 120, 11), headY: S(0, 160, 13), armL: S(0, 130, 11), armR: S(0, 130, 11), legL: S(0), legR: S(0), sq: S(1, 260, 12), jump: S(0, 200, 16) };
+    this.sp = { lean: S(0, 90, 10), head: S(0, 120, 11), headY: S(0, 160, 13), armL: S(0, 130, 11), armR: S(0, 130, 11), legL: S(0), legR: S(0), sq: S(1, 260, 12), jump: S(0, 200, 16), eye: S(1, 260, 12) };
     this.x = 0; this.y = 0; this.s = 1; this.face = 1; this.t = Math.random() * 9; this.walking = 0; this.walkSpd = 8;
     this.blink = 1; this.nextBlink = 1 + Math.random() * 3; this.happy = 0; this.talk = 0; this.swing = 1; this.extra = [];
     TICK.add(dt => { this.update(dt); });
@@ -33,7 +33,7 @@ class Puppet {
     this.nextBlink -= dt; if (this.nextBlink < 0) { this.blink = 0; this.nextBlink = 2.2 + Math.random() * 3; }
     this.blink = Math.min(1, this.blink + dt * 8);
     const bk = this.happy ? 1 : (this.blink < .5 ? 1 - this.blink * 1.9 : .05 + (this.blink - .5) * 1.9);
-    (this.eyes || []).forEach(e => e.g.setAttribute("transform", `translate(${e.cx} ${e.cy}) scale(1 ${Math.max(.08, bk).toFixed(3)}) translate(${-e.cx} ${-e.cy})`));
+    const es = sp.eye.v; (this.eyes || []).forEach(e => e.g.setAttribute("transform", `translate(${e.cx} ${e.cy}) scale(${es.toFixed(3)} ${(Math.max(.08, bk) * es).toFixed(3)}) translate(${-e.cx} ${-e.cy})`));
     if (this.happyG) { this.happyG.setAttribute("opacity", this.happy ? 1 : 0); (this.eyes || []).forEach(e => e.g.setAttribute("opacity", this.happy ? 0 : 1)); }
     // あるく
     const w = this.walking ? Math.sin(this.t * this.walkSpd) : 0;
@@ -53,6 +53,15 @@ class Puppet {
   async walkTo(x, dur) { this.face = x < this.x ? -1 : 1; this.walking = 1; await tw(this, "x", x, dur, ease.lin); this.walking = 0; }
   hop(p = 1) { this.sp.jump.vel -= 700 * p; this.sp.sq.vel += 1.2 * p; }
   joy(ms = 1400) { this.happy = 1; this.sp.armL.t = 150; this.sp.armR.t = -150; this.hop(.8); setTimeout(() => { this.happy = 0; this.sp.armL.t = 0; this.sp.armR.t = 0; }, ms); }
+  bigSurprise(fxG, wx, wy) { // おおきく びっくり：とびあがって め を まるく、あたまの うえに「！」
+    this.happy = 0; this.blink = 1; this.nextBlink = 3; this.sp.eye.t = 2.1; this.hop(1.7); this.sp.sq.vel -= 3.5; this.sp.armL.t = 165; this.sp.armR.t = -165; this.sp.headY.vel -= 500;
+    if (fxG) { const o = -this.face; popWord(fxG, wx + o * 95, wy + 40, "！", "#E5404F", 110); setTimeout(() => popWord(fxG, wx + o * 140, wy + 10, "！", "#E5404F", 90), 120); sweat(fxG, wx - o * 70, wy + 80); } // そとがわに だす
+    setTimeout(() => { this.sp.eye.t = 1; }, 1600);
+  }
+  async shirimochi(ms = 1400) { // しりもち
+    this.sp.lean.t = -22; this.sp.jump.t = 34; this.sp.armL.t = 60; this.sp.armR.t = -100; this.sp.legL.t = -30; this.sp.legR.t = -50;
+    await wait(ms / 1000); this.sp.lean.t = 0; this.sp.jump.t = 0; this.sp.armL.t = 0; this.sp.armR.t = 0; this.sp.legL.t = 0; this.sp.legR.t = 0; this.hop(.5);
+  }
   surprise() { this.sp.sq.vel -= 2.2; this.sp.headY.vel -= 300; this.sp.armL.t = 70; this.sp.armR.t = -70; setTimeout(() => { this.sp.armL.t = 0; this.sp.armR.t = 0; }, 1100); }
 }
 
@@ -321,3 +330,19 @@ function popWord(g, x, y, txt, col = "#E5655A", size = 120) { // 「ぱかっ！
   let k = 0; TICK.add(dt => { k += dt; const s = k < .25 ? ease.back(k / .25) : 1; t.setAttribute("transform", `translate(${x} ${y}) scale(${s.toFixed(3)}) translate(${-x} ${-y})`); t.setAttribute("opacity", k > 1.6 ? Math.max(0, 1 - (k - 1.6) * 3).toFixed(2) : 1); if (k > 2) { t.remove(); return false; } });
 }
 let _now = 0; const now = () => _now;
+function sweat(g, x, y) { // あせ の しずく
+  [0, 1].forEach(i => { const d = el("path", { d: "M0 -16 Q12 4 0 10 Q-12 4 0 -16 Z", fill: "#9AD3E6", ...SK(3) }, g); let t = -i * .15;
+    TICK.add(dt => { t += dt; if (t < 0) { d.setAttribute("opacity", 0); return; } d.setAttribute("opacity", Math.max(0, 1 - t).toFixed(2)); d.setAttribute("transform", `translate(${x + i * 26 + t * 40} ${y + t * 70 - i * 20})`); if (t > 1) { d.remove(); return false; } }); });
+}
+function camera(g) { // ズーム と ゆれ：cam.z（ばいりつ）・cam.cx/cy（ちゅうしん）・cam.shake
+  const cam = { z: 1, cx: 800, cy: 800, shake: 0 };
+  TICK.add(dt => { cam.shake = Math.max(0, cam.shake - dt * 2.2); const s = cam.shake * 26, ox = (Math.random() * 2 - 1) * s, oy = (Math.random() * 2 - 1) * s;
+    g.setAttribute("transform", `translate(${(cam.cx + ox).toFixed(1)} ${(cam.cy + oy).toFixed(1)}) scale(${cam.z.toFixed(4)}) translate(${-cam.cx} ${-cam.cy})`); });
+  return cam;
+}
+function rays(g, x, y, n = 18, col = "#FFF1A8") { // ひかりの すじ（まわる）
+  const r = el("g", { opacity: 0 }, g); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = a + Math.PI / n * .7; el("path", { d: `M0 0 L${Math.cos(a) * 1400} ${Math.sin(a) * 1400} L${Math.cos(b) * 1400} ${Math.sin(b) * 1400} Z`, fill: col }, r); }
+  const o = { op: 0, rot: 0 }; TICK.add(dt => { o.rot += dt * 14; r.setAttribute("opacity", o.op.toFixed(3)); r.setAttribute("transform", `translate(${x} ${y}) rotate(${o.rot.toFixed(2)})`); });
+  return o;
+}
+function flash(g, a = .9) { const f = el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: "#FFFFFF", opacity: a }, g); let t = 0; TICK.add(dt => { t += dt; f.setAttribute("opacity", Math.max(0, a - t * 2.2).toFixed(3)); if (t > .5) { f.remove(); return false; } }); }

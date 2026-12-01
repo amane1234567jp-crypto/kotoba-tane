@@ -51,7 +51,7 @@ const SCENES = {
     TICK.add(() => { peach.update(now()); foam.setAttribute("transform", `translate(${peach.x.toFixed(1)} 742) scale(${(1 + Math.sin(now() * 3) * .06).toFixed(3)} 1)`); });
     const tub = tarai(el("g", {}, front)); tub.parentNode.setAttribute("transform", "translate(985 885)");
     const baa = makeBaa(); front.appendChild(baa.root); place2(baa, 1820, 900, 1.3, -1);
-    return { baa, peach, water, front };
+    return { baa, peach, water, front, fx: el("g", {}, g), cam: camera(g) };
   },
   michi(g) {
     sky(g, "skyD", "#F7D9B0", "#FBEFD6"); // ゆうがた
@@ -86,6 +86,7 @@ const SCENES = {
     [[-100, 870, 1700, 870], [500, 730, 420, 1100], [1100, 730, 1180, 1100]].forEach(([a, b, c, d]) => el("path", { d: `M${a} ${b} L${c} ${d}`, stroke: "#5C6B3A", "stroke-width": 10, opacity: .55 }, g));
     // ひかり
     el("path", { d: "M600 630 L1000 630 L1180 1000 L420 1000 Z", fill: "#FFF7D6", opacity: .35 }, g);
+    const rayG = el("g", {}, g);
     const glow = el("circle", { cx: 800, cy: 760, r: 260, fill: gradR("glowG", [[0, "#FFF6C2", .95], [1, "#FFF6C2", 0]]), opacity: 0 }, g);
     const mid = el("g", {}, g);
     const peach = makePeach(); mid.appendChild(peach.root); peach.x = 800; peach.y = 880; peach.s = 1.0; TICK.add(() => peach.update(now()));
@@ -93,7 +94,8 @@ const SCENES = {
     const jii = makeJii(), baa = makeBaa(); mid.appendChild(jii.root); mid.appendChild(baa.root);
     place2(jii, 470, 920, 1.25, 1); place2(baa, 1140, 930, 1.25, -1);
     const kn = el("g", { transform: `translate(${jii.armR.hx} ${jii.armR.hy}) rotate(150)`, opacity: 0 }, jii.armR.hand); knife(kn);
-    return { jii, baa, peach, baby, glow, kn, fx: el("g", {}, g) };
+    const cam = camera(g), ray = rays(rayG, 800, 780);
+    return { jii, baa, peach, baby, glow, kn, cam, ray, fx: el("g", {}, g), top: el("g", {}, g) };
   },
 };
 
@@ -115,7 +117,8 @@ const ACT = [
     const P = st.peach; let bt = 0; st.bobOn = true;
     TICK.add(dt => { if (!st.bobOn) return; bt += dt; P.bob = Math.sin(bt * 2.2) * 10; P.rot = Math.sin(bt * 1.6) * 5; });
     await tw(P, "x", 520, 3.2, ease.out);
-    st.scrub = false; st.baa.sp.armL.t = 0; st.baa.sp.armR.t = 0; st.baa.sp.lean.t = 0; st.baa.surprise(); st.baa.sp.head.t = -6;
+    st.scrub = false; st.baa.sp.lean.t = 0; st.baa.bigSurprise(st.fx, st.baa.x, 580); blip(500, 1100, .2, "triangle", .07); st.baa.sp.head.t = -6;
+    await wait(.9); st.baa.sp.armL.t = 0; st.baa.sp.armR.t = 0;
   },
   async st => {
     const P = st.peach; st.bobOn = false; let bt = 0; st.big = true;
@@ -129,16 +132,27 @@ const ACT = [
   async st => { await st.baa.walkTo(1180, 5.2); st.baa.joy(1200); },
   async st => {
     await st.jii.walkTo(530, 1); st.kn.setAttribute("opacity", 1); st.jii.sp.armR.t = -125; st.jii.sp.lean.t = -4; await wait(.6);
-    st.peach.wob = 1; await wait(.9); st.peach.wob = 0; // きる まえに ひとりでに われる
-    popWord(st.fx, 800, 520, "ぱかっ！"); blip(1200, 300, .18, "square", .08); sparkleBurst(st.fx, 800, 700, 14);
-    tw(st.peach, "open", 1, .5, ease.back); st.glow.setAttribute("opacity", .9);
-    st.jii.surprise(); st.baa.surprise(); st.jii.sp.lean.t = -10; await wait(.7); st.jii.sp.armR.t = 0; st.jii.sp.lean.t = 0; st.kn.setAttribute("opacity", 0);
+    // ためる：もも が だんだん つよく ふるえて、カメラが よる
+    const C = st.cam; C.cx = 800; C.cy = 800; tw(C, "z", 1.18, 1.4, ease.io);
+    st.peach.wob = .4; await wait(.5); st.peach.wob = .8; await wait(.5); st.peach.wob = 1.6; blip(300, 500, .4, "sawtooth", .03); await wait(.45); st.peach.wob = 0; // きる まえに ひとりでに われる
+    // どかん
+    flash(st.top, .95); C.shake = 1; popWord(st.top, 800, 560, "ぱかっ！", "#E5404F", 170); boom(); blip(1200, 300, .18, "square", .08);
+    sparkleBurst(st.top, 800, 720, 22); tw(st.peach, "open", 1, .45, ease.back); st.glow.setAttribute("opacity", 1); st.ray.op = .55;
+    st.jii.bigSurprise(st.top, st.jii.x, 560); st.baa.bigSurprise(st.top, st.baa.x, 560); st.kn.setAttribute("opacity", 0); st.jii.sp.armR.t = -165;
+    await wait(.35); st.jii.shirimochi(1600); // おじいさんは しりもち
+    await tw(C, "z", 1, .9, ease.io); tw(st.ray, "op", .25, 1);
   },
   async st => {
-    const B = st.baby; tw(B, "s", 1.1, .7, ease.back); await wait(.5); B.joy(2000); chime();
+    const B = st.baby, C = st.cam; C.cx = 800; C.cy = 760;
+    tw(st.ray, "op", .9, .4); tw(C, "z", 1.4, .5, ease.out); await wait(.35);
+    flash(st.top, .55); C.shake = .7; tw(B, "s", 1.3, .55, ease.back); chime(); sparkleBurst(st.top, 800, 640, 26, ["#FFE27A", "#FFFFFF", "#FFB3C1", "#9AD3E6"]);
+    await wait(.3); popWord(st.top, 800, 540, "おぎゃあ！", "#E5655A", 150);
     let cry = 0; st.cry = true; B.extra.push(dt => { if (!st.cry) { B.talk = 0; return; } cry += dt; B.talk = .5 + .5 * Math.sin(cry * 12); });
-    sparkleBurst(st.fx, 800, 640, 16); await wait(.4); st.jii.joy(1600); st.baa.joy(1600);
-    B.sp.armL.t = 120; B.sp.armR.t = -120; await wait(1.6); st.cry = false;
+    B.sp.armL.t = 130; B.sp.armR.t = -130; B.hop(1.2);
+    await wait(.5); st.jii.bigSurprise(st.top, st.jii.x, 560); await wait(.15); st.baa.bigSurprise(st.top, st.baa.x, 560); C.shake = .5;
+    await tw(C, "z", 1, 1.1, ease.io); tw(B, "s", 1.1, .6);
+    await wait(.4); st.jii.joy(1800); st.baa.joy(1800); sparkleBurst(st.top, 800, 600, 14); tw(st.ray, "op", .3, 1.2);
+    await wait(1.4); st.cry = false; B.sp.armL.t = 60; B.sp.armR.t = -60;
   },
   async st => {
     const B = st.baby; B.happy = 1; st.jii.walkTo(540, 1); await st.baa.walkTo(1060, 1); st.baa.face = -1; st.jii.face = 1;
