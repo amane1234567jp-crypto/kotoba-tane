@@ -51,9 +51,19 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 .cover button { font-family: var(--display); font-size: clamp(26px, 6.5vw, 54px); padding: .45em 1.3em; border-radius: 999px; border: 6px solid var(--ink); background: #FFD25E; color: var(--ink); box-shadow: 0 8px 0 var(--ink); }
 .cover button:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink); }
 #title { font-family: var(--display); color: #fff; font-size: clamp(40px, 10vw, 110px); text-shadow: 0 6px 0 var(--ink), 0 0 30px #E26A3C; margin-bottom: .2em; text-align: center; }
-#again { display: none; }
+#again { display: none; z-index: 25; }
 #credit { position: fixed; right: 8px; bottom: 2px; font: 10px system-ui, sans-serif; color: #2B2A3399; pointer-events: none; }
 #hidden { position: absolute; width: 0; height: 0; }
+#starPill { position: absolute; left: 12px; top: 10px; display: flex; align-items: center; gap: .2em; padding: .15em .7em .15em .3em; border-radius: 99px; background: #2B3C77; border: 4px solid var(--ink); color: #FFF1A8; font: 900 clamp(18px, 3vw, 30px) var(--read); }
+#starPill svg { width: 1.5em; height: 1.5em; }
+#starPill.pop { animation: pop .45s ease-out; }
+@keyframes pop { 40% { transform: scale(1.3); } }
+.flyStar { position: fixed; z-index: 30; pointer-events: none; transition: transform .9s cubic-bezier(.5, -0.3, .6, 1); }
+#sky { position: fixed; inset: 0; z-index: 20; background: #141B3D; display: none; }
+#sky.on { display: block; }
+#skySvg { width: 100%; height: 100%; display: block; }
+#skyClose { display: none; position: absolute; right: 16px; bottom: 16px; font-family: var(--display); font-size: clamp(20px, 4vw, 34px); padding: .3em 1em; border-radius: 99px; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); }
+.cover button.sub { margin-top: .6em; font-size: clamp(18px, 4.4vw, 34px); background: #2B3C77; color: #FFF1A8; }
 @media (orientation: portrait) { #ponyBox { width: 26vw; } #text { font-size: clamp(20px, 6.4vw, 44px); } #track { height: 9dvh; } }
 </style>
 </head>
@@ -61,7 +71,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 <svg id="hidden" aria-hidden="true"><defs id="defs"></defs><g id="charLayer"></g></svg>
 <div id="book">
   <div id="picWrap"><svg id="pic" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"><g id="world"></g></svg>
-    <div id="paper"></div><div id="vign"></div><div id="fade"></div><div id="pageNo"></div></div>
+    <div id="paper"></div><div id="vign"></div><div id="fade"></div><div id="pageNo"></div>
+    <div id="starPill"><svg viewBox="-60 -60 120 120"><path d="M0 -50 L14 -16 L50 -12 L22 12 L31 48 L0 28 L-31 48 L-22 12 L-50 -12 L-14 -16 Z" fill="#FFD25E" stroke="#3B2E2A" stroke-width="8" stroke-linejoin="round"/></svg><span id="starNum">0</span></div></div>
   <div id="band"><div id="ponyBox"><svg id="ponySvg" viewBox="0 0 400 420"></svg></div>
     <div id="text"></div>
     <div id="mic"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="12" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
@@ -70,7 +81,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas>
-<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ よみはじめる</button></div></div>
+<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ よみはじめる</button><br><button id="skyBtn" class="sub">★ ほしぞらを みる</button></div></div>
+<div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
 <div class="cover" id="again"><button id="againBtn">もういちど</button></div>
 <div id="credit">VOICEVOX:四国めたん</div>
 <script>
@@ -1523,7 +1535,7 @@ function hearts(g) { // さくらの はなびら が まう
   }
 }
 
-const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。"}, "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]};
+const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_seiza": "ももたろう ざが できたよ！", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。"}, "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]};
 
 /* ================= おんどく えほん（しさく）：すすめかた =================
    ページを ひらく → 場面の うごき → ぽにーが 読む（もじが こえに あわせて 色が かわる）
@@ -1747,7 +1759,7 @@ async function readPage(i) {
     }
   }
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
-  await praise(kind); runTo(i + 1); await sleep(900);
+  await praise(kind); giveStar(kind); runTo(i + 1); await sleep(1100);
 }
 async function begin() {
   document.getElementById("start").style.display = "none"; audio();
@@ -1758,10 +1770,13 @@ async function begin() {
   // ゴール！
   RUN.walkT = 2; jump(RUN, .9); PONY.happyOn = true; fireworks(8); chime();
   await speak("p_goal", SCRIPT.pony.p_goal);
-  await sleep(2500); document.getElementById("again").style.display = "grid";
+  await sleep(1800); await openSky(); // ほしぞらで ごほうびを 見る
+  document.getElementById("again").style.display = "grid";
 }
 document.getElementById("go").addEventListener("click", begin);
 document.getElementById("againBtn").addEventListener("click", () => location.reload());
+document.getElementById("skyBtn").addEventListener("click", () => { audio(); document.getElementById("start").style.display = "none"; viewSky(); });
+document.getElementById("skyClose").addEventListener("click", () => location.reload());
 
 /* ---------- しらべ用（?still=ページ&t=秒）：その ページまでの うごきを はやおくりして 絵を 止める ---------- */
 async function still(n, tSec) {
@@ -1778,6 +1793,123 @@ async function still(n, tSec) {
 }
 if (STILL != null) { still(STILL, +(Q.get("t") || 3)); last = performance.now(); requestAnimationFrame(t => { last = t; (function loop(t2) { lipSync(); stepFw(.016); [PONY, RUN].forEach(c => { try { drawChar(c, .016, false); } catch (e) { } }); requestAnimationFrame(loop); })(t); }); }
 else requestAnimationFrame(frame);
+
+/* ================= ほしぞら（ごほうび） =================
+   1ページ よむごとに ほしが 1つ。はなまる＝おおきな きんいろ・◎＝きいろ・○＝ちいさな しろ。
+   はじめて 1さつ よみおえると、その おはなしの せいざ が できる（ももたろう ざ＝もも の かたち）。
+   おなじ おはなしを なんど よんでも ほしは ふえる → よぞらが にぎやかに なる。
+   おつきさまは ほし 10こごとに みちていく（80こで まんげつ）。100こで あまのがわ、150こで ながれぼし。
+   セーブ：localStorage「ondoku-ehon-sky」 */
+const SKY_KEY = "ondoku-ehon-sky";
+const SEIZA = { // せいざ（おはなし ごとに 10この ほしの いち と つなぎかた）
+  momotaro: { name: "ももたろう ざ", pts: [[570, 130], [625, 180], [642, 255], [612, 328], [545, 372], [478, 352], [438, 285], [450, 212], [502, 160], [625, 105]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0], [0, 9]] },
+};
+const STORY = "momotaro";
+function loadSky() { try { const v = JSON.parse(localStorage.getItem(SKY_KEY)); if (v && v.stars) return v; } catch (e) { } return { total: 0, stars: [], seiza: {}, reads: {} }; }
+function saveSky(v) { try { localStorage.setItem(SKY_KEY, JSON.stringify(v)); } catch (e) { } }
+let SKY = loadSky();
+const earned = []; // この かいで もらった ほし（kind）
+
+/* ---------- よみながら：ほしが とんで いく ---------- */
+const starPill = document.getElementById("starPill"), starNum = document.getElementById("starNum");
+function showCount(n) { starNum.textContent = n; }
+showCount(SKY.total);
+const STAR_D = "M0 -50 L14 -16 L50 -12 L22 12 L31 48 L0 28 L-31 48 L-22 12 L-50 -12 L-14 -16 Z";
+const STAR_COL = { 1: "#FFD25E", 2: "#FFE89A", 3: "#FFFFFF" };
+function giveStar(kind) {
+  earned.push(kind); SKY.total++; SKY.stars.push(newStarPos(kind)); saveSky(SKY);
+  const from = stamp.getBoundingClientRect(), to = starPill.getBoundingClientRect();
+  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "-60 -60 120 120"); s.classList.add("flyStar");
+  el("path", { d: STAR_D, fill: STAR_COL[kind], stroke: "#3B2E2A", "stroke-width": 7, "stroke-linejoin": "round" }, s);
+  const sz = kind === 1 ? 90 : kind === 2 ? 72 : 56;
+  Object.assign(s.style, { left: (from.left + from.width / 2 - sz / 2) + "px", top: (from.top + from.height / 2 - sz / 2) + "px", width: sz + "px", height: sz + "px" });
+  document.body.appendChild(s); blip(900, 1500, .25, "triangle", .06);
+  requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = `translate(${to.left + to.width * .22 - from.left - from.width / 2 + sz / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(.35) rotate(360deg)`; }));
+  setTimeout(() => { s.remove(); showCount(SKY.total); starPill.classList.remove("pop"); void starPill.offsetWidth; starPill.classList.add("pop"); blip(1200, 1800, .12, "sine", .07); }, 950);
+}
+function newStarPos(kind) { // あいて いる ところに ほしを おく（せいざの ところと かさならない）
+  let best = null;
+  for (let k = 0; k < 24; k++) {
+    const x = 80 + Math.random() * 1440, y = 60 + Math.random() * 560;
+    if (x > 380 && x < 680 && y < 430) continue; // せいざの ばしょ
+    if (x > 1150 && y < 330) continue;           // おつきさまの ばしょ
+    const d = Math.min(9999, ...SKY.stars.map(s => Math.hypot(s.x - x, s.y - y)));
+    if (!best || d > best.d) best = { x, y, d };
+  }
+  return { x: Math.round(best.x), y: Math.round(best.y), k: kind };
+}
+
+/* ---------- ゴールの あと：よぞらを 見る ---------- */
+const skyEl = document.getElementById("sky"), sv = document.getElementById("skySvg");
+function drawMoon(g, total) {
+  const ph = Math.min(8, Math.floor(total / 10)), R = 70 + Math.min(30, total / 5); // みちる ほど すこし おおきく
+  const m = el("g", { transform: "translate(1330 170)" }, g);
+  el("circle", { r: R + 40, fill: gradR("moonGlow", [[0, "#FFF6C8", .5], [1, "#FFF6C8", 0]]) }, m);
+  el("circle", { r: R, fill: "#2A3560" }, m); // まだ ひかって いない ところ
+  const cp = el("clipPath", { id: "moonClip" }, defs); el("circle", { r: R }, cp);
+  const lit = el("g", { "clip-path": "url(#moonClip)" }, m);
+  if (ph >= 8) el("circle", { r: R, fill: "#FFF3B8" }, lit);
+  else { // みかづき → はんげつ → まんげつ（ひかる ぶぶんを えがく）
+    const k = ph / 8; // 0〜1
+    el("circle", { r: R, fill: "#FFF3B8" }, lit);
+    el("ellipse", { cx: -R * (k * 2.2), cy: 0, rx: R * (1.02 + k * .2), ry: R * 1.05, fill: "#2A3560" }, lit);
+    if (ph === 0) el("path", { d: `M${R * .55} ${-R * .8} Q${R * 1.05} 0 ${R * .55} ${R * .8} Q${R * .8} 0 ${R * .55} ${-R * .8} Z`, fill: "#FFF3B8" }, m);
+  }
+  [[-20, -14, 12], [18, 22, 9], [-8, 30, 6]].forEach(([x, y, r]) => el("circle", { cx: x * R / 70, cy: y * R / 70, r: r * R / 70, fill: "#000", opacity: .06 }, lit));
+  el("circle", { r: R, fill: "none", stroke: "#F2E3A0", "stroke-width": 3, opacity: .8 }, m);
+  return m;
+}
+function starShape(g, x, y, kind, big = 1) {
+  const s = el("g", { transform: `translate(${x} ${y})` }, g), sc = (kind === 1 ? .34 : kind === 2 ? .26 : .18) * big;
+  el("circle", { r: 60 * sc * 1.6, fill: gradR("starGlow" + kind, [[0, STAR_COL[kind], .55], [1, STAR_COL[kind], 0]]) }, s);
+  const p = el("path", { d: STAR_D, fill: STAR_COL[kind], transform: `scale(${sc})` }, s);
+  const ph = Math.random() * 6; TICK.add(dt => { const tw = 1 + Math.sin(now() * 2.4 + ph) * .14; p.setAttribute("transform", `scale(${(sc * tw).toFixed(3)})`); });
+  return s;
+}
+async function openSky(viewOnly = false) {
+  // この かいで よんだ ほしの ばしょ：はじめて なら せいざ、2かいめ から は あいて いる ところ
+  const first = !viewOnly && !SKY.seiza[STORY] && earned.length >= SEIZA[STORY].pts.length;
+  if (!viewOnly) SKY.reads[STORY] = (SKY.reads[STORY] || 0) + 1;
+  const newIdx = SKY.stars.length - earned.length;
+  if (first) { SEIZA[STORY].pts.forEach(([x, y], i) => { if (SKY.stars[newIdx + i]) { SKY.stars[newIdx + i].x = x; SKY.stars[newIdx + i].y = y; SKY.stars[newIdx + i].z = STORY; } }); SKY.seiza[STORY] = true; }
+  saveSky(SKY);
+  TICK = new Set(); sv.innerHTML = ""; skyEl.classList.add("on"); speaker = null;
+  const g = el("g", {}, sv);
+  el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: gradL("nightG", [[0, "#141B3D"], [.7, "#2B3C77"], [1, "#5A5A8E"]]) }, g);
+  if (SKY.total >= 100) { const mw = el("path", { d: "M-100 700 Q400 300 900 260 Q1300 230 1700 -60 L1700 120 Q1300 380 900 420 Q400 460 -100 900 Z", fill: "#BFC8FF", opacity: .13 }, g); }
+  // むかしの ほし（もう ある ぶん）
+  const old = el("g", {}, g), fresh = el("g", {}, g), lines = el("g", {}, g);
+  for (let i = 0; i < newIdx; i++) { const s = SKY.stars[i]; starShape(old, s.x, s.y, s.k); }
+  // できて いる せいざの せん（まえの かい まで）
+  Object.keys(SKY.seiza).forEach(id => { if (id === STORY && first) return; const z = SEIZA[id]; z.lines.forEach(([a, b]) => el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#CFE0FF", "stroke-width": 3, opacity: .35, "stroke-dasharray": "2 10", "stroke-linecap": "round" }, lines)); });
+  const moon = drawMoon(g, newIdx);
+  el("path", { d: "M-100 1000 L-100 760 Q200 700 420 760 Q640 690 900 750 Q1150 700 1400 760 Q1550 730 1700 760 L1700 1100 Z", fill: "#141A33" }, g); // やまの かげ
+  house(el("g", { opacity: .9 }, g), 1150, 800, .32); el("rect", { x: 1135, y: 735, width: 30, height: 30, fill: "#FFD98A" }, g); // あかりの ついた いえ
+  if (SKY.total >= 150) { const sh = el("path", { d: "M0 0 L-160 60", stroke: "#FFFFFF", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, g); let t = 0; TICK.add(dt => { t += dt; const k = (t % 5) / 1.2; sh.setAttribute("opacity", k < 1 ? (1 - k).toFixed(2) : 0); sh.setAttribute("transform", `translate(${1300 - k * 500} ${120 + k * 180})`); }); }
+  const pony = makeChar("pony"); const pg = el("g", {}, sv); pg.appendChild(pony.root); place(pony, 230, 980, .62); pony.face = 1;
+  TICK.add(dt => { if (speaker === PONY) pony.speakingLevel = PONY.speakingLevel; try { drawChar(pony, dt, false); } catch (e) { } });
+  await sleep(700);
+  // この かいの ほしが ひとつずつ とんで くる
+  for (let i = 0; i < earned.length; i++) {
+    const s = SKY.stars[newIdx + i]; const st2 = starShape(fresh, s.x, s.y, s.k, 1.3);
+    let t = 0; const sx = 230, sy = 820;
+    TICK.add(dt => { t += dt; const k = Math.min(1, t / .6), e = ease.out(k); st2.setAttribute("transform", `translate(${(sx + (s.x - sx) * e).toFixed(1)} ${(sy + (s.y - sy) * e - Math.sin(k * Math.PI) * 120).toFixed(1)})`); if (k >= 1) return false; });
+    blip(700 + i * 90, 1200 + i * 90, .18, "triangle", .05); await sleep(260);
+  }
+  await sleep(500);
+  if (first) { // せいざが できる
+    const z = SEIZA[STORY];
+    for (const [a, b] of z.lines) { const p = el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#FFF1A8", "stroke-width": 5, "stroke-linecap": "round", opacity: .85 }, lines); drawIn(p, .22); await sleep(150); }
+    const lab = el("text", { x: 520, y: 470, "text-anchor": "middle", "font-size": 54, "font-family": "Mochiy Pop One, sans-serif", fill: "#FFF1A8" }, g); lab.textContent = z.name;
+    chime(); await speak("p_seiza", SCRIPT.pony.p_seiza);
+  } else if (earned.length) await speak("p_hoshi", SCRIPT.pony.p_hoshi);
+  // おつきさまが みちる
+  const before = Math.min(8, Math.floor(newIdx / 10)), after = Math.min(8, Math.floor(SKY.total / 10));
+  if (after > before) { await sleep(300); moon.remove(); const m2 = drawMoon(g, SKY.total); g.insertBefore(m2, g.children[3]); let t = 0; TICK.add(dt => { t += dt; const s = ease.back(Math.min(1, t / .6)); m2.setAttribute("transform", `translate(1330 170) scale(${(.6 + .4 * s).toFixed(3)})`); if (t > .6) return false; }); chime(); await speak("p_tsuki", SCRIPT.pony.p_tsuki); }
+  await sleep(800);
+}
+function viewSky() { earned.length = 0; return openSky(true).then(() => { document.getElementById("skyClose").style.display = "block"; }); }
 
 </script>
 </body>
