@@ -1,0 +1,116 @@
+/* ================= ほしぞら（ごほうび） =================
+   1ページ よむごとに ほしが 1つ。はなまる＝おおきな きんいろ・◎＝きいろ・○＝ちいさな しろ。
+   はじめて 1さつ よみおえると、その おはなしの せいざ が できる（ももたろう ざ＝もも の かたち）。
+   おなじ おはなしを なんど よんでも ほしは ふえる → よぞらが にぎやかに なる。
+   おつきさまは ほし 10こごとに みちていく（80こで まんげつ）。100こで あまのがわ、150こで ながれぼし。
+   セーブ：localStorage「ondoku-ehon-sky」 */
+const SKY_KEY = "ondoku-ehon-sky";
+const SEIZA = { // せいざ（おはなし ごとに 10この ほしの いち と つなぎかた）
+  momotaro: { name: "ももたろう ざ", pts: [[570, 130], [625, 180], [642, 255], [612, 328], [545, 372], [478, 352], [438, 285], [450, 212], [502, 160], [625, 105]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0], [0, 9]] },
+};
+const STORY = "momotaro";
+function loadSky() { try { const v = JSON.parse(localStorage.getItem(SKY_KEY)); if (v && v.stars) return v; } catch (e) { } return { total: 0, stars: [], seiza: {}, reads: {} }; }
+function saveSky(v) { try { localStorage.setItem(SKY_KEY, JSON.stringify(v)); } catch (e) { } }
+let SKY = loadSky();
+const earned = []; // この かいで もらった ほし（kind）
+
+/* ---------- よみながら：ほしが とんで いく ---------- */
+const starPill = document.getElementById("starPill"), starNum = document.getElementById("starNum");
+function showCount(n) { starNum.textContent = n; }
+showCount(SKY.total);
+const STAR_D = "M0 -50 L14 -16 L50 -12 L22 12 L31 48 L0 28 L-31 48 L-22 12 L-50 -12 L-14 -16 Z";
+const STAR_COL = { 1: "#FFD25E", 2: "#FFE89A", 3: "#FFFFFF" };
+function giveStar(kind) {
+  earned.push(kind); SKY.total++; SKY.stars.push(newStarPos(kind)); saveSky(SKY);
+  const from = stamp.getBoundingClientRect(), to = starPill.getBoundingClientRect();
+  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "-60 -60 120 120"); s.classList.add("flyStar");
+  el("path", { d: STAR_D, fill: STAR_COL[kind], stroke: "#3B2E2A", "stroke-width": 7, "stroke-linejoin": "round" }, s);
+  const sz = kind === 1 ? 90 : kind === 2 ? 72 : 56;
+  Object.assign(s.style, { left: (from.left + from.width / 2 - sz / 2) + "px", top: (from.top + from.height / 2 - sz / 2) + "px", width: sz + "px", height: sz + "px" });
+  document.body.appendChild(s); blip(900, 1500, .25, "triangle", .06);
+  requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = `translate(${to.left + to.width * .22 - from.left - from.width / 2 + sz / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(.35) rotate(360deg)`; }));
+  setTimeout(() => { s.remove(); showCount(SKY.total); starPill.classList.remove("pop"); void starPill.offsetWidth; starPill.classList.add("pop"); blip(1200, 1800, .12, "sine", .07); }, 950);
+}
+function newStarPos(kind) { // あいて いる ところに ほしを おく（せいざの ところと かさならない）
+  let best = null;
+  for (let k = 0; k < 24; k++) {
+    const x = 80 + Math.random() * 1440, y = 60 + Math.random() * 560;
+    if (x > 380 && x < 680 && y < 430) continue; // せいざの ばしょ
+    if (x > 1150 && y < 330) continue;           // おつきさまの ばしょ
+    const d = Math.min(9999, ...SKY.stars.map(s => Math.hypot(s.x - x, s.y - y)));
+    if (!best || d > best.d) best = { x, y, d };
+  }
+  return { x: Math.round(best.x), y: Math.round(best.y), k: kind };
+}
+
+/* ---------- ゴールの あと：よぞらを 見る ---------- */
+const skyEl = document.getElementById("sky"), sv = document.getElementById("skySvg");
+function drawMoon(g, total) {
+  const ph = Math.min(8, Math.floor(total / 10)), R = 70 + Math.min(30, total / 5); // みちる ほど すこし おおきく
+  const m = el("g", { transform: "translate(1330 170)" }, g);
+  el("circle", { r: R + 40, fill: gradR("moonGlow", [[0, "#FFF6C8", .5], [1, "#FFF6C8", 0]]) }, m);
+  el("circle", { r: R, fill: "#2A3560" }, m); // まだ ひかって いない ところ
+  const cp = el("clipPath", { id: "moonClip" }, defs); el("circle", { r: R }, cp);
+  const lit = el("g", { "clip-path": "url(#moonClip)" }, m);
+  if (ph >= 8) el("circle", { r: R, fill: "#FFF3B8" }, lit);
+  else { // みかづき → はんげつ → まんげつ（ひかる ぶぶんを えがく）
+    const k = ph / 8; // 0〜1
+    el("circle", { r: R, fill: "#FFF3B8" }, lit);
+    el("ellipse", { cx: -R * (k * 2.2), cy: 0, rx: R * (1.02 + k * .2), ry: R * 1.05, fill: "#2A3560" }, lit);
+    if (ph === 0) el("path", { d: `M${R * .55} ${-R * .8} Q${R * 1.05} 0 ${R * .55} ${R * .8} Q${R * .8} 0 ${R * .55} ${-R * .8} Z`, fill: "#FFF3B8" }, m);
+  }
+  [[-20, -14, 12], [18, 22, 9], [-8, 30, 6]].forEach(([x, y, r]) => el("circle", { cx: x * R / 70, cy: y * R / 70, r: r * R / 70, fill: "#000", opacity: .06 }, lit));
+  el("circle", { r: R, fill: "none", stroke: "#F2E3A0", "stroke-width": 3, opacity: .8 }, m);
+  return m;
+}
+function starShape(g, x, y, kind, big = 1) {
+  const s = el("g", { transform: `translate(${x} ${y})` }, g), sc = (kind === 1 ? .34 : kind === 2 ? .26 : .18) * big;
+  el("circle", { r: 60 * sc * 1.6, fill: gradR("starGlow" + kind, [[0, STAR_COL[kind], .55], [1, STAR_COL[kind], 0]]) }, s);
+  const p = el("path", { d: STAR_D, fill: STAR_COL[kind], transform: `scale(${sc})` }, s);
+  const ph = Math.random() * 6; TICK.add(dt => { const tw = 1 + Math.sin(now() * 2.4 + ph) * .14; p.setAttribute("transform", `scale(${(sc * tw).toFixed(3)})`); });
+  return s;
+}
+async function openSky(viewOnly = false) {
+  // この かいで よんだ ほしの ばしょ：はじめて なら せいざ、2かいめ から は あいて いる ところ
+  const first = !viewOnly && !SKY.seiza[STORY] && earned.length >= SEIZA[STORY].pts.length;
+  if (!viewOnly) SKY.reads[STORY] = (SKY.reads[STORY] || 0) + 1;
+  const newIdx = SKY.stars.length - earned.length;
+  if (first) { SEIZA[STORY].pts.forEach(([x, y], i) => { if (SKY.stars[newIdx + i]) { SKY.stars[newIdx + i].x = x; SKY.stars[newIdx + i].y = y; SKY.stars[newIdx + i].z = STORY; } }); SKY.seiza[STORY] = true; }
+  saveSky(SKY);
+  TICK = new Set(); sv.innerHTML = ""; skyEl.classList.add("on"); speaker = null;
+  const g = el("g", {}, sv);
+  el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: gradL("nightG", [[0, "#141B3D"], [.7, "#2B3C77"], [1, "#5A5A8E"]]) }, g);
+  if (SKY.total >= 100) { const mw = el("path", { d: "M-100 700 Q400 300 900 260 Q1300 230 1700 -60 L1700 120 Q1300 380 900 420 Q400 460 -100 900 Z", fill: "#BFC8FF", opacity: .13 }, g); }
+  // むかしの ほし（もう ある ぶん）
+  const old = el("g", {}, g), fresh = el("g", {}, g), lines = el("g", {}, g);
+  for (let i = 0; i < newIdx; i++) { const s = SKY.stars[i]; starShape(old, s.x, s.y, s.k); }
+  // できて いる せいざの せん（まえの かい まで）
+  Object.keys(SKY.seiza).forEach(id => { if (id === STORY && first) return; const z = SEIZA[id]; z.lines.forEach(([a, b]) => el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#CFE0FF", "stroke-width": 3, opacity: .35, "stroke-dasharray": "2 10", "stroke-linecap": "round" }, lines)); });
+  const moon = drawMoon(g, newIdx);
+  el("path", { d: "M-100 1000 L-100 760 Q200 700 420 760 Q640 690 900 750 Q1150 700 1400 760 Q1550 730 1700 760 L1700 1100 Z", fill: "#141A33" }, g); // やまの かげ
+  house(el("g", { opacity: .9 }, g), 1150, 800, .32); el("rect", { x: 1135, y: 735, width: 30, height: 30, fill: "#FFD98A" }, g); // あかりの ついた いえ
+  if (SKY.total >= 150) { const sh = el("path", { d: "M0 0 L-160 60", stroke: "#FFFFFF", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, g); let t = 0; TICK.add(dt => { t += dt; const k = (t % 5) / 1.2; sh.setAttribute("opacity", k < 1 ? (1 - k).toFixed(2) : 0); sh.setAttribute("transform", `translate(${1300 - k * 500} ${120 + k * 180})`); }); }
+  const pony = makeChar("pony"); const pg = el("g", {}, sv); pg.appendChild(pony.root); place(pony, 230, 980, .62); pony.face = 1;
+  TICK.add(dt => { if (speaker === PONY) pony.speakingLevel = PONY.speakingLevel; try { drawChar(pony, dt, false); } catch (e) { } });
+  await sleep(700);
+  // この かいの ほしが ひとつずつ とんで くる
+  for (let i = 0; i < earned.length; i++) {
+    const s = SKY.stars[newIdx + i]; const st2 = starShape(fresh, s.x, s.y, s.k, 1.3);
+    let t = 0; const sx = 230, sy = 820;
+    TICK.add(dt => { t += dt; const k = Math.min(1, t / .6), e = ease.out(k); st2.setAttribute("transform", `translate(${(sx + (s.x - sx) * e).toFixed(1)} ${(sy + (s.y - sy) * e - Math.sin(k * Math.PI) * 120).toFixed(1)})`); if (k >= 1) return false; });
+    blip(700 + i * 90, 1200 + i * 90, .18, "triangle", .05); await sleep(260);
+  }
+  await sleep(500);
+  if (first) { // せいざが できる
+    const z = SEIZA[STORY];
+    for (const [a, b] of z.lines) { const p = el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#FFF1A8", "stroke-width": 5, "stroke-linecap": "round", opacity: .85 }, lines); drawIn(p, .22); await sleep(150); }
+    const lab = el("text", { x: 520, y: 470, "text-anchor": "middle", "font-size": 54, "font-family": "Mochiy Pop One, sans-serif", fill: "#FFF1A8" }, g); lab.textContent = z.name;
+    chime(); await speak("p_seiza", SCRIPT.pony.p_seiza);
+  } else if (earned.length) await speak("p_hoshi", SCRIPT.pony.p_hoshi);
+  // おつきさまが みちる
+  const before = Math.min(8, Math.floor(newIdx / 10)), after = Math.min(8, Math.floor(SKY.total / 10));
+  if (after > before) { await sleep(300); moon.remove(); const m2 = drawMoon(g, SKY.total); g.insertBefore(m2, g.children[3]); let t = 0; TICK.add(dt => { t += dt; const s = ease.back(Math.min(1, t / .6)); m2.setAttribute("transform", `translate(1330 170) scale(${(.6 + .4 * s).toFixed(3)})`); if (t > .6) return false; }); chime(); await speak("p_tsuki", SCRIPT.pony.p_tsuki); }
+  await sleep(800);
+}
+function viewSky() { earned.length = 0; return openSky(true).then(() => { document.getElementById("skyClose").style.display = "block"; }); }

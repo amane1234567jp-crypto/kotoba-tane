@@ -220,7 +220,7 @@ async function readPage(i) {
     }
   }
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
-  await praise(kind); runTo(i + 1); await sleep(900);
+  await praise(kind); giveStar(kind); runTo(i + 1); await sleep(1100);
 }
 async function begin() {
   document.getElementById("start").style.display = "none"; audio();
@@ -231,10 +231,13 @@ async function begin() {
   // ゴール！
   RUN.walkT = 2; jump(RUN, .9); PONY.happyOn = true; fireworks(8); chime();
   await speak("p_goal", SCRIPT.pony.p_goal);
-  await sleep(2500); document.getElementById("again").style.display = "grid";
+  await sleep(1800); await openSky(); // ほしぞらで ごほうびを 見る
+  document.getElementById("again").style.display = "grid";
 }
 document.getElementById("go").addEventListener("click", begin);
 document.getElementById("againBtn").addEventListener("click", () => location.reload());
+document.getElementById("skyBtn").addEventListener("click", () => { audio(); document.getElementById("start").style.display = "none"; viewSky(); });
+document.getElementById("skyClose").addEventListener("click", () => location.reload());
 
 /* ---------- しらべ用（?still=ページ&t=秒）：その ページまでの うごきを はやおくりして 絵を 止める ---------- */
 async function still(n, tSec) {
