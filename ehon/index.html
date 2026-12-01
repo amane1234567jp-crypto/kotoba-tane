@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>おんどく えほん ももたろう（しさく）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<style>
+:root { --ink: #3B2E2A; --paper: #FBF5E6; --display: "Mochiy Pop One", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif; --read: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; color: var(--ink); overscroll-behavior: none; }
+#book { position: fixed; inset: env(safe-area-inset-top) 0 0 0; display: flex; flex-direction: column; }
+/* え */
+#picWrap { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #FBF3DD; }
+@media (orientation: portrait) { #picWrap { flex: 0 0 auto; height: min(86vw, 50dvh); } }
+#pic { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#paper { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
+#vign { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgba(90, 60, 30, .28); }
+#fade { position: absolute; inset: 0; background: #FBF5E6; opacity: 0; pointer-events: none; transition: opacity .45s; }
+#fade.on { opacity: 1; }
+#pageNo { position: absolute; right: 14px; bottom: 10px; font: 700 clamp(13px, 2.2vw, 20px) var(--read); color: #5A463A; background: #FBF5E6cc; border-radius: 99px; padding: .1em .7em; }
+/* もじ */
+#band { position: relative; flex: 0 0 auto; min-height: 19dvh; display: flex; align-items: center; gap: 1.5vw; padding: 1.2dvh 3vw 1dvh 1vw; background: var(--paper); border-top: 5px solid var(--ink); }
+@media (orientation: portrait) { #band { flex: 1 1 auto; } }
+#ponyBox { flex: 0 0 auto; width: min(18vw, 18dvh); aspect-ratio: 1 / 1.05; position: relative; }
+#ponySvg { width: 100%; height: 100%; display: block; }
+#text { flex: 1 1 auto; min-width: 0; position: relative; font-family: var(--read); font-weight: 900; font-size: clamp(22px, min(4.3vw, 5.4dvh), 54px); line-height: 1.6; letter-spacing: .04em; word-break: keep-all; overflow-wrap: anywhere; }
+#text .w { display: inline-block; white-space: nowrap; }
+#text .c { transition: color .12s; color: #3B2E2A; }
+#text .c.on { color: #E26A3C; }
+#text.dim .c { color: #3B2E2A99; }
+#text.dim .c.on { color: #E26A3C; }
+#text.listen { background: #FFF1C9; border-radius: 18px; box-shadow: 0 0 0 6px #FFD25E; }
+#mic { position: absolute; right: -6px; top: -14px; width: 54px; height: 54px; border-radius: 50%; background: #FF6F91; border: 4px solid var(--ink); display: none; place-items: center; }
+#mic.on { display: grid; animation: pulse 1s ease-in-out infinite; }
+#mic svg { width: 60%; height: 60%; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+#stamp { position: absolute; right: 2%; top: 50%; width: clamp(80px, 14vw, 150px); transform: translateY(-50%) rotate(-12deg); pointer-events: none; }
+/* すすみぐあい */
+#track { position: relative; flex: 0 0 auto; height: max(64px, 10dvh); background: #8FC46E; border-top: 4px solid var(--ink); overflow: hidden; }
+#road { position: absolute; left: 5%; right: 9%; top: 58%; height: 14px; margin-top: -7px; background: #EAD2A3; border-radius: 99px; border: 3px solid var(--ink); }
+.dot { position: absolute; top: 58%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+.dot.done { background: #FFD25E; }
+#runner { position: absolute; top: 0; height: 100%; aspect-ratio: 1 / 1; transform: translateX(-50%); transition: left 1.4s cubic-bezier(.3, .8, .3, 1); }
+#runner svg, #flag svg { width: 100%; height: 100%; display: block; }
+#flag { position: absolute; right: 2%; top: 4%; height: 92%; aspect-ratio: .8 / 1; }
+#fw { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-events: none; }
+/* はじめ・おわり */
+.cover { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(43, 32, 26, .45); }
+.cover button { font-family: var(--display); font-size: clamp(26px, 6.5vw, 54px); padding: .45em 1.3em; border-radius: 999px; border: 6px solid var(--ink); background: #FFD25E; color: var(--ink); box-shadow: 0 8px 0 var(--ink); }
+.cover button:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink); }
+#title { font-family: var(--display); color: #fff; font-size: clamp(40px, 10vw, 110px); text-shadow: 0 6px 0 var(--ink), 0 0 30px #E26A3C; margin-bottom: .2em; text-align: center; }
+#again { display: none; }
+#credit { position: fixed; right: 8px; bottom: 2px; font: 10px system-ui, sans-serif; color: #2B2A3399; pointer-events: none; }
+#hidden { position: absolute; width: 0; height: 0; }
+@media (orientation: portrait) { #ponyBox { width: 26vw; } #text { font-size: clamp(20px, 6.4vw, 44px); } #track { height: 9dvh; } }
+</style>
+</head>
+<body>
+<svg id="hidden" aria-hidden="true"><defs id="defs"></defs><g id="charLayer"></g></svg>
+<div id="book">
+  <div id="picWrap"><svg id="pic" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"><g id="world"></g></svg>
+    <div id="paper"></div><div id="vign"></div><div id="fade"></div><div id="pageNo"></div></div>
+  <div id="band"><div id="ponyBox"><svg id="ponySvg" viewBox="0 0 400 420"></svg></div>
+    <div id="text"></div>
+    <div id="mic"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="12" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+    <svg id="stamp" viewBox="-60 -60 120 120" style="display:none"></svg></div>
+  <div id="track"><div id="road"></div><div id="runner"><svg id="runSvg" viewBox="0 0 400 420"></svg></div>
+    <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
+</div>
+<canvas id="fw"></canvas>
+<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ よみはじめる</button></div></div>
+<div class="cover" id="again"><button id="againBtn">もういちど</button></div>
+<div id="credit">VOICEVOX:四国めたん</div>
+<script>
+/* ---------- キャラの 部品（tools/game/rig/part_chars.js）が つかう 共通の 道具 ---------- */
+const NS = "http://www.w3.org/2000/svg", INK = "#2B2A33";
+let motion = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ? 0.35 : 1;
+class Spring {
+  constructor(v = 0, k = 170, d = 13) { this.v = v; this.t = v; this.vel = 0; this.k = k; this.d = d; }
+  step(dt) { const f = -this.k * (this.v - this.t) - this.d * this.vel; this.vel += f * dt; this.v += this.vel * dt; return this.v; }
+}
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const lerp = (a, b, t) => a + (b - a) * t;
+const mixHex = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return "#" + A.map((v, i) => Math.round(lerp(v, B[i], t)).toString(16).padStart(2, "0")).join(""); };
+const rot = (deg, x, y) => `rotate(${deg.toFixed(2)} ${x} ${y})`;
+const defs = document.getElementById("defs");
+const charLayer = document.getElementById("charLayer");
+const showEar = () => { };
+
+/* ---------- 音 ---------- */
+let ctx = null, analyser = null, abuf = null;
+function audio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.connect(ctx.destination); abuf = new Float32Array(analyser.fftSize);
+  }
+  if (ctx.state !== "running" && ctx.state !== "closed") { try { ctx.resume(); } catch (e) { } }
+  return ctx;
+}
+function blip(f0, f1, dur, type = "sine", vol = .12) {
+  if (!ctx || motion === 0) return;
+  const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + .02);
+}
+function chime() {
+  if (!ctx) return;
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+    const t = ctx.currentTime + i * .09, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.14, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .5);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .55);
+  });
+}
+
+/* ---------- キャラクター 10体（共通の骨組み） ----------
+   どのキャラも同じ形の「部品表」を返す。動かし方は共通のコードが受け持つ。
+   座標は原画（キャラクター原画案）のものをそのまま使う。 */
+const ST = (sw = 6) => ({ stroke: INK, "stroke-width": sw, "stroke-linejoin": "round", "stroke-linecap": "round" });
+function leg(root, x, top, w, len, fill, hoof, sw = 6) {
+  const g = el("g", {}, root);
+  el("rect", { x: x - w / 2, y: top, width: w, height: hoof ? len - 12 : len, rx: w * 0.44, fill, ...ST(sw) }, g);
+  if (hoof) el("rect", { x: x - w / 2, y: top + len - 26, width: w, height: 26, rx: 11, fill: hoof, ...ST(sw) }, g);
+  return { g, px: x, py: top + 2 };
+}
+function arm(root, px, py, rx, ry, fill, paw, rest, sw = 6) {
+  const g = el("g", {}, root);
+  el("ellipse", { cx: px, cy: py + ry * 0.9, rx, ry, fill, ...ST(sw) }, g);
+  if (paw) el("ellipse", { cx: px, cy: py + ry * 1.6, rx: rx * 0.74, ry: ry * 0.25, fill: paw }, g);
+  return { g, px, py, rest };
+}
+function eyesAt(head, list, sw = 0) {
+  return list.map(([cx, cy, rx, ry]) => {
+    const g = el("g", {}, head);
+    el("ellipse", { cx, cy, rx, ry, fill: INK }, g);
+    el("circle", { cx: cx - rx * 0.33, cy: cy - ry * 0.37, r: rx * 0.4, fill: "#FFFFFF" }, g);
+    el("circle", { cx: cx + rx * 0.33, cy: cy + ry * 0.37, r: rx * 0.2, fill: "#FFFFFF" }, g);
+    return { g, cx, cy };
+  });
+}
+function happyAt(head, xs, y, half = 16, sw = 7) {
+  const g = el("g", { opacity: 0, fill: "none", stroke: INK, "stroke-width": sw, "stroke-linecap": "round" }, head);
+  xs.forEach(x => el("path", { d: `M${x - half} ${y + 6} Q${x} ${y - half} ${x + half} ${y + 6}` }, g));
+  return g;
+}
+function mouthAt(head, x, top, w, sw = 5, closed) {
+  const path = el("path", { fill: "#FF6F91", ...ST(sw) }, head);
+  const tongue = el("ellipse", { cx: x, fill: "#FFB3C1" }, head);
+  return { type: "smile", path, tongue, x, top, w, sw, closed };
+}
+function clipEllipse(id, cx, cy, rx, ry) { const cp = el("clipPath", { id }, defs); el("ellipse", { cx, cy, rx, ry }, cp); return `url(#${id})`; }
+function ring(g, cx, cy, R, r, fill, sw = 6) {
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; el("circle", { cx: cx + Math.cos(a) * R, cy: cy + Math.sin(a) * R, r, fill, ...ST(sw) }, g); }
+  el("circle", { cx, cy, r: R + 2, fill }, g);
+}
+
+function recolor(root, map) { root.querySelectorAll("*").forEach(e => { ["fill", "stroke"].forEach(a => { const v = e.getAttribute(a); if (v && map[v]) e.setAttribute(a, map[v]); }); }); }
+function hideFill(root, colors) { root.querySelectorAll("*").forEach(e => { if (colors.includes(e.getAttribute("fill"))) e.setAttribute("display", "none"); }); }
+// たてがみの ない がお型（くま・とら）は、あたまと からだの あいだが あいて 見えるので、くびを うめる
+// くび（たてがみを けした キャラ用）：からだの うしろに おく。からだの ふちどりを かくさない（2026-10-18 ぼやけ なおし）
+function neckFill(root, p, col) { const n = el("g", {}); root.insertBefore(n, root.firstChild); el("path", { d: "M156 300 Q156 236 200 232 Q244 236 244 300 Z", fill: col, stroke: INK, "stroke-width": 6, "stroke-linejoin": "round" }, n); }
+// ママに する：エプロン・まつげ・リボン
+function momize(root, p, col, rib, at = [262, 70]) { const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g);
+  el("path", { d: "M150 288 Q200 276 250 288 L268 380 Q200 396 132 380 Z", fill: col, ...ST(5) }, bd); el("path", { d: "M160 330 Q200 344 240 330", fill: "none", ...ST(4) }, bd); el("circle", { cx: 200, cy: 356, r: 9, fill: "#FFFFFF", ...ST(3) }, bd);
+  (p.eyes || []).forEach(e => { const sx = e.cx < 200 ? -1 : 1; el("path", { d: `M${e.cx + sx * 16} ${e.cy - 14} l${sx * 9} -8 M${e.cx + sx * 4} ${e.cy - 20} l${sx * 4} -10`, fill: "none", ...ST(4) }, p.head.g); });
+  const rb = el("g", { transform: `translate(${at[0]} ${at[1]}) rotate(20)` }, p.head.g); el("path", { d: "M0 0 L-30 -16 L-30 16 Z M0 0 L30 -16 L30 16 Z", fill: rib, ...ST(4) }, rb); el("circle", { r: 8, fill: rib, ...ST(4) }, rb); }
+// はくい（おいしゃさん・はいしゃさん）
+function coatOn(root, p, col) { const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g);
+  el("path", { d: "M134 286 Q200 270 266 286 L280 392 Q200 408 120 392 Z", fill: col, ...ST(5) }, bd); el("path", { d: "M176 282 L200 330 L224 282 M200 330 V404", fill: "none", ...ST(4) }, bd);
+  el("rect", { x: 222, y: 340, width: 32, height: 26, rx: 4, fill: "none", ...ST(3) }, bd); }
+// こぶた（3びきの こぶた）：がおの からだを もとに、ももいろ・ぶたの はな・たれみみ・くるんと した しっぽ
+// のっぺらぼうの コース（2026-11-26）の ひとたち：がおの からだを はだいろに して、かみ・きものを かく。
+// data-nb="blank"＝めも はなも くちも ない かお、data-nb="back"＝うしろむきの あたま（noppera.js の nbFace で きりかえる）
+function nbHuman(root, o) {
+  const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); p.tail.g.setAttribute("display", "none"); if (p.brows) p.brows.innerHTML = ""; p.ears.forEach(e => e.g.setAttribute("display", "none"));
+  const SK = "#FFE3CF", HA = "#2B2A33"; recolor(root, { "#FFC94D": SK, "#FFF1D6": "#FFF0E4", "#FFB3C1": "#FFB8C8" }); neckFill(root, p, SK);
+  const hd = p.head.g;
+  if (o.long) { const hg = el("g", {}); root.insertBefore(hg, root.firstChild); el("path", { d: "M104 150 Q88 270 122 340 L278 340 Q312 270 296 150 Z", fill: HA, ...ST(5) }, hg); }
+  const bl = el("g", { "data-nb": "blank", display: "none" }, hd); el("ellipse", { cx: 200, cy: 178, rx: 86, ry: 78, fill: SK }, bl);
+  if (o.hair === "long") el("path", { d: "M106 170 Q100 76 200 70 Q300 76 294 170 Q276 118 200 108 Q124 118 106 170 Z", fill: HA, ...ST(5) }, hd);
+  else if (o.hair === "mage") { el("ellipse", { cx: 200, cy: 62, rx: 40, ry: 26, fill: HA, ...ST(5) }, hd); el("path", { d: "M106 158 Q104 76 200 72 Q296 76 294 158 Q270 112 200 108 Q130 112 106 158 Z", fill: HA, ...ST(5) }, hd);
+    el("path", { d: "M236 56 L286 34", stroke: "#FFD25E", "stroke-width": 6, "stroke-linecap": "round" }, hd); el("circle", { cx: 288, cy: 33, r: 8, fill: "#E8473C", ...ST(3) }, hd); }
+  else { el("path", { d: "M108 152 Q108 74 200 68 Q292 74 292 152 Q262 112 200 110 Q138 112 108 152 Z", fill: HA, ...ST(5) }, hd);
+    el("path", { d: "M108 124 Q200 96 292 124 L292 142 Q200 114 108 142 Z", fill: "#FFFFFF", ...ST(4) }, hd); el("path", { d: "M286 128 l26 -14 l-4 22 l22 4 l-30 8 Z", fill: "#FFFFFF", ...ST(4) }, hd); } // はちまき
+  const bk = el("g", { "data-nb": "back", display: "none" }, hd); el("ellipse", { cx: 200, cy: 172, rx: 92, ry: 86, fill: HA, ...ST(5) }, bk);
+  if (o.hair === "mage") { el("ellipse", { cx: 200, cy: 62, rx: 40, ry: 26, fill: HA, ...ST(5) }, bk); el("path", { d: "M164 56 L114 34", stroke: "#FFD25E", "stroke-width": 6, "stroke-linecap": "round" }, bk); }
+  else if (o.hair === "hachi") { el("path", { d: "M108 124 Q200 150 292 124 L292 142 Q200 168 108 142 Z", fill: "#FFFFFF", ...ST(4) }, bk); el("path", { d: "M190 150 l-16 40 l14 -6 l6 14 l10 -46 Z", fill: "#FFFFFF", ...ST(4) }, bk); }
+  else el("path", { d: "M150 110 Q170 190 160 250 M200 100 Q206 190 200 256 M250 110 Q232 190 240 250", fill: "none", stroke: "#4A4856", "stroke-width": 5, "stroke-linecap": "round" }, bk);
+  const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M136 292 Q200 276 264 292 L286 398 Q200 410 114 398 Z", fill: o.kimono, ...ST(5) }, bd);
+  el("path", { d: "M174 290 L200 332 L226 290", fill: "none", stroke: "#FFFFFF", "stroke-width": 9, "stroke-linejoin": "round" }, bd); el("path", { d: "M174 290 L200 332 L226 290", fill: "none", ...ST(4) }, bd);
+  if (o.apron) el("path", { d: "M150 340 H250 L258 400 Q200 408 142 400 Z", fill: "#FFFFFF", ...ST(5) }, bd);
+  el("path", { d: "M134 334 H266 L268 354 H132 Z", fill: o.obi, ...ST(5) }, bd);
+  recolor(p.arms[0].g, { [SK]: o.kimono }); recolor(p.arms[1].g, { [SK]: o.kimono });
+  p.tempo = o.tempo || .95; return p; }
+function butaBuild(root, o) {
+  const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); p.tail.g.setAttribute("display", "none"); if (p.brows) p.brows.innerHTML = ""; p.ears.forEach(e => e.g.setAttribute("display", "none"));
+  recolor(root, { "#FFC94D": "#FFC2CF", "#FFF1D6": "#FFE3EA", "#FFB3C1": "#FF9FB5" }); neckFill(root, p, "#FFC2CF");
+  const tl = el("g", {}); root.insertBefore(tl, root.firstChild); el("path", { d: "M262 356 q34 -6 30 -30 q-4 -18 -20 -10 q-10 8 2 18", fill: "none", stroke: INK, "stroke-width": 13, "stroke-linecap": "round" }, tl); el("path", { d: "M262 356 q34 -6 30 -30 q-4 -18 -20 -10 q-10 8 2 18", fill: "none", stroke: "#FF9FB5", "stroke-width": 6, "stroke-linecap": "round" }, tl);
+  const hd = p.head.g, eg = el("g", {}); hd.insertBefore(eg, hd.firstChild);
+  [[128, -1], [272, 1]].forEach(([x, s]) => el("path", { d: `M${x - s * 26} 118 Q${x + s * 10} 60 ${x + s * 44} 104 Q${x + s * 30} 130 ${x} 136 Z`, fill: "#FF9FB5", ...ST(6) }, eg));
+  hd.querySelectorAll("path").forEach(e => { if ((e.getAttribute("d") || "").startsWith("M186 194")) e.setAttribute("display", "none"); });
+  el("ellipse", { cx: 200, cy: 198, rx: 32, ry: 20, fill: "#FF9FB5", ...ST(5) }, hd); [189, 211].forEach(x => el("ellipse", { cx: x, cy: 198, rx: 5, ry: 8, fill: "#C45A78" }, hd));
+  const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g);
+  el("path", { d: "M140 322 Q200 308 260 322 L268 390 Q200 402 132 390 Z", fill: o.ov, ...ST(5) }, bd); el("path", { d: "M160 322 L168 286 M240 322 L232 286", stroke: o.ov, "stroke-width": 12, "stroke-linecap": "round" }, bd); [168, 232].forEach(x => el("circle", { cx: x, cy: 326, r: 6, fill: "#FFD25E", ...ST(2) }, bd));
+  if (o.apron) { el("path", { d: "M160 312 H240 L250 388 Q200 398 150 388 Z", fill: "#FFFFFF", ...ST(4) }, bd); el("path", { d: "M186 350 q14 -14 28 0 q-14 16 -28 0", fill: "#FF9FB5" }, bd); }
+  if (o.hat === "wara") { el("ellipse", { cx: 200, cy: 100, rx: 104, ry: 20, fill: "#E9C46A", ...ST(5) }, hd); el("path", { d: "M146 100 Q150 44 200 42 Q250 44 254 100 Z", fill: "#E9C46A", ...ST(5) }, hd); el("path", { d: "M148 88 Q200 74 252 88", fill: "none", stroke: "#E8473C", "stroke-width": 9 }, hd); }
+  else if (o.hat === "cap") { el("path", { d: "M126 108 Q130 46 200 44 Q270 46 274 108 Z", fill: "#3E8E6E", ...ST(5) }, hd); el("path", { d: "M200 108 Q270 100 306 118 L300 130 Q256 116 196 122 Z", fill: "#2E6B52", ...ST(5) }, hd); el("circle", { cx: 200, cy: 46, r: 8, fill: "#2E6B52", ...ST(3) }, hd); }
+  else if (o.hat === "met") { el("path", { d: "M120 110 Q122 40 200 38 Q278 40 280 110 Z", fill: "#FFD25E", ...ST(5) }, hd); el("path", { d: "M108 108 H292 L288 122 H112 Z", fill: "#FFD25E", ...ST(5) }, hd); el("path", { d: "M200 40 V108", stroke: INK, "stroke-width": 4 }, hd); }
+  else if (o.hat === "scarf") { el("path", { d: "M110 122 Q120 50 200 46 Q280 50 290 122 Q200 92 110 122 Z", fill: "#FF8FA3", ...ST(5) }, hd); [[150, 84], [200, 70], [250, 84]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 6, fill: "#FFFFFF" }, hd)); }
+  p.tempo = 1.05; return p; }
+const BUILD = {
+  pony(root) {
+    const s = ST(), B = "#D98A4E", H = "#6B4A36", T = "#FFD36E";
+    const tail = el("g", {}, root); el("path", { d: "M262 338 Q322 318 324 372 Q302 394 286 368 Q292 352 262 356 Z", fill: T, ...s }, tail);
+    const legs = [168, 232].map(x => leg(root, x, 360, 36, 54, "#FFF6E9", H));
+    el("ellipse", { cx: 200, cy: 325, rx: 72, ry: 62, fill: B, ...s }, root);
+    el("ellipse", { cx: 200, cy: 338, rx: 40, ry: 38, fill: "#FFE9CF" }, root);
+    const arms = [arm(root, 132, 290, 19, 40, B, H, 20), arm(root, 268, 290, 19, 40, B, H, -20)];
+    const head = el("g", {}, root);
+    el("path", { d: "M92 118 Q58 170 76 242 Q100 266 114 238 Q96 180 122 118 Z", fill: T, ...s }, head);
+    const ears = [[-1, 122, 124], [1, 278, 276]].map(([d, ex, px]) => { const g = el("g", {}, head); const e = el("g", { transform: `translate(${ex} 72) rotate(${d * 24})` }, g);
+      el("path", { d: "M-24 34 Q-22 -30 0 -42 Q22 -30 24 34 Z", fill: B, ...s }, e); el("path", { d: "M-11 26 Q-10 -12 0 -22 Q10 -12 11 26 Z", fill: "#FFB3C1" }, e); return { g, px, py: 112 }; });
+    el("ellipse", { cx: 200, cy: 172, rx: 112, ry: 108, fill: B, ...s }, head);
+    el("path", { d: "M184 60 Q200 52 216 60 Q226 140 214 196 L186 196 Q174 140 184 60 Z", fill: "#FFF6E9", "clip-path": clipEllipse("c-pony", 200, 172, 112, 108) }, head);
+    el("ellipse", { cx: 200, cy: 172, rx: 112, ry: 108, fill: "none", ...s }, head);
+    el("ellipse", { cx: 200, cy: 236, rx: 78, ry: 52, fill: "#FFE9CF", ...s }, head);
+    [172, 228].forEach(x => el("ellipse", { cx: x, cy: 214, rx: 7, ry: 5, fill: INK }, head));
+    const mouth = mouthAt(head, 200, 238, 22);
+    const eyes = eyesAt(head, [[156, 162, 15, 19], [244, 162, 15, 19]]);
+    const happy = happyAt(head, [156, 244], 162);
+    [116, 284].forEach(x => el("ellipse", { cx: x, cy: 210, rx: 14, ry: 9, fill: "#FF9FB0" }, head));
+    el("path", { d: "M150 74 Q170 30 214 34 Q250 40 250 72 Q232 62 226 96 Q206 70 196 112 Q182 80 168 104 Q164 84 150 74 Z", fill: T, ...s }, head);
+    return { base: 414, top: 30, tail: { g: tail, px: 262, py: 345 }, legs, arms, head: { g: head, px: 200, py: 262 }, ears, eyes, happy, mouth };
+  },
+  shima(root) {
+    const s = ST(), H = "#4A4754";
+    const tail = el("g", {}, root); el("path", { d: "M262 345 Q310 340 312 300", fill: "none", ...s, "stroke-width": 8 }, tail); el("ellipse", { cx: 314, cy: 292, rx: 14, ry: 20, fill: INK, ...s }, tail);
+    const legs = [168, 232].map(x => leg(root, x, 360, 36, 54, "#FFFFFF", H));
+    el("ellipse", { cx: 200, cy: 325, rx: 72, ry: 62, fill: "#FFFFFF", ...s }, root);
+    const st = el("g", { "clip-path": clipEllipse("c-shima-b", 200, 325, 72, 62), fill: "none", stroke: INK, "stroke-width": 11, "stroke-linecap": "round" }, root);
+    ["M120 300 q30 10 50 0", "M122 328 q30 10 48 0", "M130 356 q26 8 40 0", "M280 300 q-30 10 -50 0", "M278 328 q-30 10 -48 0", "M270 356 q-26 8 -40 0"].forEach(d => el("path", { d }, st));
+    el("ellipse", { cx: 200, cy: 325, rx: 72, ry: 62, fill: "none", ...s }, root);
+    const arms = [arm(root, 132, 290, 19, 40, "#FFFFFF", H, 20), arm(root, 268, 290, 19, 40, "#FFFFFF", H, -20)];
+    const head = el("g", {}, root);
+    const ears = [[-1, 108, 124], [1, 292, 276]].map(([d, ex, px]) => { const g = el("g", {}, head); const e = el("g", { transform: `translate(${ex} 78) rotate(${d * 28})` }, g);
+      el("ellipse", { rx: 26, ry: 44, fill: "#FFFFFF", ...s }, e); el("ellipse", { cy: 4, rx: 13, ry: 28, fill: "#FFB3C1" }, e); return { g, px, py: 112 }; });
+    el("path", { d: "M168 78 Q174 28 200 26 Q226 28 232 78 Z", fill: INK, ...s }, head);
+    el("ellipse", { cx: 200, cy: 170, rx: 122, ry: 104, fill: "#FFFFFF", ...s }, head);
+    const hs = el("g", { "clip-path": clipEllipse("c-shima-h", 200, 170, 122, 104), fill: INK }, head);
+    ["M60 118 Q104 122 130 138 Q100 142 62 150 Z", "M64 176 Q98 172 122 184 Q98 192 70 204 Z", "M96 80 Q130 96 150 118 Q122 112 84 104 Z", "M340 118 Q296 122 270 138 Q300 142 338 150 Z", "M336 176 Q302 172 278 184 Q302 192 330 204 Z", "M304 80 Q270 96 250 118 Q278 112 316 104 Z"].forEach(d => el("path", { d }, hs));
+    el("ellipse", { cx: 200, cy: 170, rx: 122, ry: 104, fill: "none", ...s }, head);
+    el("ellipse", { cx: 200, cy: 232, rx: 80, ry: 50, fill: H, ...s }, head);
+    [172, 228].forEach(x => el("ellipse", { cx: x, cy: 212, rx: 7, ry: 5, fill: INK }, head));
+    const mouth = mouthAt(head, 200, 236, 22);
+    const eyes = eyesAt(head, [[158, 165, 15, 19], [242, 165, 15, 19]]);
+    const happy = happyAt(head, [158, 242], 165);
+    [112, 288].forEach(x => el("ellipse", { cx: x, cy: 224, rx: 13, ry: 8, fill: "#FFB3C1" }, head));
+    el("path", { d: "M178 72 Q200 52 222 72 Q216 100 200 110 Q184 100 178 72 Z", fill: INK, ...s }, head);
+    return { base: 414, top: 26, tail: { g: tail, px: 262, py: 345 }, legs, arms, head: { g: head, px: 200, py: 262 }, ears, eyes, happy, mouth };
+  },
+  doshin(root) {
+    const s = ST(), B = "#A9BEDD";
+    const legs = [159, 241].map(x => leg(root, x, 352, 50, 62, B, null));
+    el("ellipse", { cx: 200, cy: 328, rx: 92, ry: 66, fill: B, ...s }, root);
+    el("ellipse", { cx: 200, cy: 342, rx: 52, ry: 40, fill: "#D3DEF0" }, root);
+    const arms = [arm(root, 106, 290, 21, 42, B, null, 18), arm(root, 294, 290, 21, 42, B, null, -18)];
+    const head = el("g", {}, root);
+    const ears = [[66, 72, 132], [334, 328, 268]].map(([ex, ix, px]) => { const g = el("g", {}, head);
+      el("ellipse", { cx: ex, cy: 168, rx: 82, ry: 102, fill: B, ...s }, g); el("ellipse", { cx: ix, cy: 172, rx: 52, ry: 72, fill: "#FFB3C1" }, g); return { g, px, py: 150 }; });
+    el("ellipse", { cx: 200, cy: 170, rx: 120, ry: 108, fill: B, ...s }, head);
+    const eyes = eyesAt(head, [[150, 160, 15, 19], [250, 160, 15, 19]]);
+    [[132, 168], [232, 268]].forEach(([a, b]) => el("path", { d: `M${a} 160 A18 22 0 0 1 ${b} 160 Z`, fill: "#8FA6C9", ...ST(4) }, head));
+    el("path", { d: "M138 184 q12 6 24 0 M238 184 q12 6 24 0", fill: "none", ...ST(3) }, head);
+    [112, 288].forEach(x => el("ellipse", { cx: x, cy: 204, rx: 14, ry: 9, fill: "#FF9FB0" }, head));
+    [[158, 24], [242, -24]].forEach(([x, r]) => el("ellipse", { rx: 10, ry: 22, fill: "#FFFFFF", ...ST(5), transform: `translate(${x} 240) rotate(${r})` }, head));
+    const trunk = el("g", {}, head);
+    el("path", { d: "M200 196 Q200 292 238 302 Q266 306 266 274", fill: "none", ...s, "stroke-width": 48 }, trunk);
+    el("path", { d: "M200 196 Q200 292 238 302 Q266 306 266 274", fill: "none", stroke: B, "stroke-width": 36, "stroke-linecap": "round" }, trunk);
+    el("path", { d: "M186 226 h28 M187 250 h27 M192 274 h26", fill: "none", ...ST(4) }, trunk);
+    return { base: 414, top: 62, tail: null, legs, arms, head: { g: head, px: 200, py: 270 }, ears, eyes, happy: null,
+      mouth: { type: "trunk", g: trunk, px: 200, py: 205 }, tempo: 0.7 };
+  },
+  nobbo(root) {
+    const s = ST(), Y = "#FFD25E", Br = "#B9713A";
+    const tail = el("g", {}, root); el("path", { d: "M262 490 Q306 486 308 452", fill: "none", ...s, "stroke-width": 8 }, tail); el("ellipse", { cx: 310, cy: 442, rx: 12, ry: 18, fill: Br, ...s }, tail);
+    const legs = [170, 230].map(x => leg(root, x, 510, 36, 72, Y, "#6B4A36"));
+    el("ellipse", { cx: 200, cy: 470, rx: 72, ry: 60, fill: Y, ...s }, root);
+    [[156, 456, 14, 11], [246, 462, 13, 12], [200, 500, 15, 11], [164, 496, 9, 8]].forEach(([cx, cy, rx, ry]) => el("ellipse", { cx, cy, rx, ry, fill: Br }, root));
+    const neck = el("g", {}, root);
+    el("rect", { x: 170, y: 140, width: 60, height: 300, rx: 26, fill: Y, ...s }, neck);
+    [[190, 212, 11, 13], [212, 252, 10, 12], [188, 292, 11, 12], [212, 334, 10, 13], [190, 376, 11, 12], [212, 412, 9, 10]].forEach(([cx, cy, rx, ry]) => el("ellipse", { cx, cy, rx, ry, fill: Br }, neck));
+    const arms = [arm(root, 128, 436, 18, 38, Y, "#6B4A36", 18), arm(root, 272, 436, 18, 38, Y, "#6B4A36", -18)];
+    const head = el("g", {}, root);
+    const ears = [[118, -62, 140], [282, 62, 260]].map(([ex, r, px]) => { const g = el("g", {}, head); const e = el("g", { transform: `translate(${ex} 92) rotate(${r})` }, g);
+      el("ellipse", { rx: 15, ry: 30, fill: Y, ...s }, e); el("ellipse", { cy: 2, rx: 7, ry: 18, fill: "#FFB3C1" }, e); return { g, px, py: 100 }; });
+    el("path", { d: "M176 60 L172 28 M224 60 L228 28", fill: "none", ...s, "stroke-width": 12 }, head);
+    [172, 228].forEach(x => el("circle", { cx: x, cy: 24, r: 11, fill: Br, ...s }, head));
+    el("ellipse", { cx: 200, cy: 112, rx: 74, ry: 64, fill: Y, ...s }, head);
+    el("ellipse", { cx: 200, cy: 146, rx: 50, ry: 34, fill: "#FFF1D6", ...s }, head);
+    [184, 216].forEach(x => el("ellipse", { cx: x, cy: 134, rx: 5, ry: 4, fill: INK }, head));
+    const mouth = mouthAt(head, 200, 150, 16, 4);
+    const eyes = eyesAt(head, [[170, 98, 12, 16], [230, 98, 12, 16]]);
+    const happy = happyAt(head, [170, 230], 98, 12, 6);
+    [140, 260].forEach(x => el("ellipse", { cx: x, cy: 124, rx: 10, ry: 7, fill: "#FF9FB0" }, head));
+    const glasses = el("g", {}, head);
+    [170, 230].forEach(x => el("circle", { cx: x, cy: 98, r: 25, fill: "#FFFFFF", "fill-opacity": 0.35, ...ST(5) }, glasses));
+    el("path", { d: "M195 96 Q200 92 205 96 M145 96 L128 90 M255 96 L272 90", fill: "none", ...ST(5) }, glasses);
+    const glint = el("path", { d: "M156 84 L164 76 M216 84 L224 76", stroke: "#FFFFFF", "stroke-width": 5, "stroke-linecap": "round", opacity: 0 }, glasses);
+    return { base: 582, top: 14, tail: { g: tail, px: 262, py: 490 }, legs, arms, head: { g: head, px: 200, py: 160 }, ears, eyes, happy, mouth,
+      neck: { g: neck, bottom: 440, len: 300 }, glint };
+  },
+  gao(root) {
+    const s = ST(), Y = "#FFC94D", M = "#C8662B";
+    const tail = el("g", {}, root); el("path", { d: "M262 350 Q312 346 314 308", fill: "none", ...s, "stroke-width": 8 }, tail); el("ellipse", { cx: 316, cy: 298, rx: 14, ry: 20, fill: M, ...s }, tail);
+    const legs = [168, 232].map(x => leg(root, x, 360, 36, 48, Y, null));
+    el("ellipse", { cx: 200, cy: 330, rx: 72, ry: 60, fill: Y, ...s }, root);
+    el("ellipse", { cx: 200, cy: 344, rx: 40, ry: 36, fill: "#FFF1D6" }, root);
+    const arms = [arm(root, 118, 300, 19, 38, Y, null, 18), arm(root, 282, 300, 19, 38, Y, null, -18)];
+    const head = el("g", {}, root);
+    ring(head, 200, 170, 112, 34, M);
+    const ears = [132, 268].map(x => { const g = el("g", {}, head); el("circle", { cx: x, cy: 102, r: 22, fill: Y, ...s }, g); el("circle", { cx: x, cy: 102, r: 10, fill: "#FFB3C1" }, g); return { g, px: x, py: 120 }; });
+    el("ellipse", { cx: 200, cy: 172, rx: 92, ry: 86, fill: Y, ...s }, head);
+    el("ellipse", { cx: 200, cy: 214, rx: 50, ry: 38, fill: "#FFF1D6", ...s }, head);
+    el("path", { d: "M186 194 Q200 188 214 194 Q200 212 186 194 Z", fill: INK, ...s }, head);
+    const mouth = mouthAt(head, 200, 218, 20, 4);
+    const eyes = [[160, 165], [240, 235]].map(([cx, px]) => { const g = el("g", {}, head);
+      el("ellipse", { cx, cy: 162, rx: 17, ry: 14, fill: "#FFFFFF", ...ST(4) }, g); el("circle", { cx: px === 165 ? 165 : px, cy: 165, r: 6, fill: INK }, g); return { g, cx, cy: 162 }; });
+    eyes[0].g.lastChild.setAttribute("cx", 165);
+    const brows = el("g", {}, head);
+    el("path", { d: "M138 146 L184 161 L184 142 L138 130 Z M262 146 L216 161 L216 142 L262 130 Z", fill: Y }, brows);
+    el("path", { d: "M138 146 L184 161 M262 146 L216 161", fill: "none", ...s, "stroke-width": 9 }, brows);
+    const happy = happyAt(head, [160, 240], 164, 15, 7);
+    [132, 268].forEach(x => el("ellipse", { cx: x, cy: 198, rx: 12, ry: 8, fill: "#FF9FB0" }, head));
+    const blush = el("g", { opacity: 0 }, head);
+    [128, 272].forEach(x => el("ellipse", { cx: x, cy: 196, rx: 26, ry: 14, fill: "#FF6F91", "fill-opacity": .55 }, blush));
+    return { base: 408, top: 30, tail: { g: tail, px: 262, py: 350 }, legs, arms, head: { g: head, px: 200, py: 270 }, ears, eyes, happy, mouth, brows, blush };
+  },
+  chu(root) {
+    const sw = 12, s = ST(sw), G = "#C9C5D6";
+    const tail = el("g", {}, root);
+    el("path", { d: "M256 356 Q340 376 372 320 Q396 276 430 300", fill: "none", ...s, "stroke-width": 26 }, tail);
+    el("path", { d: "M256 356 Q340 376 372 320 Q396 276 430 300", fill: "none", stroke: "#FFB3C1", "stroke-width": 10, "stroke-linecap": "round" }, tail);
+    const legs = [170, 230].map(x => { const g = el("g", {}, root); el("ellipse", { cx: x, cy: 400, rx: 26, ry: 16, fill: "#FFB3C1", ...s }, g); return { g, px: x, py: 392 }; });
+    el("ellipse", { cx: 200, cy: 336, rx: 64, ry: 58, fill: G, ...s }, root);
+    el("ellipse", { cx: 200, cy: 346, rx: 34, ry: 32, fill: "#F1EFF6" }, root);
+    const arms = [arm(root, 146, 300, 14, 28, G, null, 30, sw), arm(root, 254, 300, 14, 28, G, null, -30, sw)];
+    const head = el("g", {}, root);
+    const ears = [98, 302].map(x => { const g = el("g", {}, head); el("circle", { cx: x, cy: 92, r: 62, fill: G, ...s }, g); el("circle", { cx: x, cy: 92, r: 36, fill: "#FFB3C1" }, g); return { g, px: x < 200 ? 130 : 270, py: 132 }; });
+    el("ellipse", { cx: 200, cy: 184, rx: 112, ry: 98, fill: G, ...s }, head);
+    el("path", { d: "M118 214 L70 204 M120 232 L74 240 M282 214 L330 204 M280 232 L326 240", fill: "none", ...s, "stroke-width": 7 }, head);
+    el("ellipse", { cx: 200, cy: 212, rx: 14, ry: 10, fill: "#FF6F91" }, head);
+    const mouth = mouthAt(head, 200, 234, 18, 8);
+    const eyes = [[154, 158], [246, 242]].map(([cx, px]) => { const g = el("g", {}, head);
+      el("circle", { cx, cy: 174, r: 25, fill: "#FFFFFF", ...ST(8) }, g); el("circle", { cx: px, cy: 178, r: 8, fill: INK }, g); return { g, cx, cy: 174 }; });
+    el("path", { d: "M126 140 L166 126 M274 140 L234 126", fill: "none", ...s, "stroke-width": 9 }, head);
+    const happy = happyAt(head, [154, 246], 174, 20, 9);
+    return { base: 416, top: 30, tail: { g: tail, px: 256, py: 356 }, legs, arms, head: { g: head, px: 200, py: 282 }, ears, eyes, happy, mouth, sw };
+  },
+  pyon(root) {
+    const s = ST(), P = "#FFE3EA";
+    const legs = [171, 229].map(x => leg(root, x, 362, 34, 44, P, null));
+    el("path", { d: "M152 286 Q200 268 248 286 L278 370 Q200 392 122 370 Z", fill: "#FF7FA0", ...s }, root);
+    el("path", { d: "M176 284 Q200 304 224 284", fill: "#FFFFFF", ...ST(5) }, root);
+    const arms = [arm(root, 134, 292, 18, 38, P, null, 22), arm(root, 266, 292, 18, 38, P, null, -22)];
+    const head = el("g", {}, root);
+    const ears = [[156, -8, 160], [244, 8, 240]].map(([ex, r, px]) => { const g = el("g", {}, head); const e = el("g", { transform: `translate(${ex} 44) rotate(${r})` }, g);
+      el("ellipse", { rx: 24, ry: 66, fill: P, ...s }, e); el("ellipse", { cy: 4, rx: 11, ry: 46, fill: "#FFB3C1" }, e); return { g, px, py: 104 }; });
+    el("ellipse", { cx: 200, cy: 182, rx: 110, ry: 96, fill: P, ...s }, head);
+    const eyes = eyesAt(head, [[156, 172, 15, 19], [244, 172, 15, 19]]);
+    el("path", { d: "M142 158 L128 148 M146 152 L136 138 M258 158 L272 148 M254 152 L264 138", fill: "none", ...ST(4) }, head);
+    el("path", { d: "M190 202 Q200 196 210 202 Q200 214 190 202 Z", fill: "#FF6F91", ...ST(4) }, head);
+    const mouth = mouthAt(head, 200, 222, 22, 4);
+    const happy = happyAt(head, [156, 244], 172);
+    [118, 282].forEach(x => el("ellipse", { cx: x, cy: 212, rx: 15, ry: 10, fill: "#FF9FB0" }, head));
+    el("path", { d: "M262 96 L226 76 L230 118 Z M262 96 L298 76 L294 118 Z", fill: "#FF4F7B", ...s }, head);
+    el("circle", { cx: 262, cy: 96, r: 10, fill: "#FFD36E", ...s }, head);
+    return { base: 406, top: -24, tail: null, legs, arms, head: { g: head, px: 200, py: 270 }, ears, eyes, happy, mouth };
+  },
+  mii(root) {
+    const s = ST(), L = "#B9A8D9";
+    const tail = el("g", {}, root);
+    el("path", { d: "M264 356 Q330 352 326 296 Q324 270 304 276", fill: "none", ...s, "stroke-width": 26 }, tail);
+    el("path", { d: "M264 356 Q330 352 326 296 Q324 270 304 276", fill: "none", stroke: L, "stroke-width": 14, "stroke-linecap": "round" }, tail);
+    const legs = [170, 230].map(x => leg(root, x, 362, 36, 44, L, null));
+    el("ellipse", { cx: 200, cy: 328, rx: 70, ry: 60, fill: L, ...s }, root);
+    el("ellipse", { cx: 200, cy: 342, rx: 38, ry: 36, fill: "#EDE6F8" }, root);
+    const arms = [arm(root, 128, 296, 18, 38, L, null, 16), arm(root, 272, 296, 18, 38, L, null, -16)];
+    el("path", { d: "M150 276 Q200 296 250 276 L250 290 Q200 310 150 290 Z", fill: "#FF4F7B", ...ST(5) }, root);
+    el("circle", { cx: 200, cy: 304, r: 11, fill: "#FFD36E", ...ST(5) }, root);
+    const head = el("g", {}, root);
+    const ears = [["M92 132 L104 44 L176 86 Z", "M112 112 L116 68 L152 90 Z", 130], ["M308 132 L296 44 L224 86 Z", "M288 112 L284 68 L248 90 Z", 270]].map(([a, b, px]) => {
+      const g = el("g", {}, head); el("path", { d: a, fill: L, ...s }, g); el("path", { d: b, fill: "#FFB3C1" }, g); return { g, px, py: 112 }; });
+    el("ellipse", { cx: 200, cy: 176, rx: 116, ry: 98, fill: L, ...s }, head);
+    const eyes = [[157, "M134 172 Q156 150 180 172 Q156 190 134 172 Z", 168], [243, "M220 172 Q244 150 266 172 Q244 190 220 172 Z", 254]].map(([cx, d, px]) => {
+      const g = el("g", {}, head); el("path", { d, fill: "#FFFFFF", ...ST(4) }, g); const p = el("ellipse", { cx: px, cy: 173, rx: 8, ry: 10, fill: INK }, g); return { g, cx, cy: 172, pupil: p, px }; });
+    el("path", { d: "M132 164 L182 164 M218 164 L268 164 M132 164 L118 154 M268 164 L282 154", fill: "none", ...s, "stroke-width": 6 }, head);
+    el("path", { d: "M192 204 Q200 200 208 204 Q200 214 192 204 Z", fill: "#FF6F91", ...ST(4) }, head);
+    const mouth = mouthAt(head, 200, 222, 18, 5, "M180 222 Q190 232 200 222 Q210 232 220 222");
+    el("path", { d: "M112 206 L72 198 M112 220 L74 226 M288 206 L328 198 M288 220 L326 226", fill: "none", ...ST(4) }, head);
+    el("path", { d: "M130 92 L137 108 L154 110 L141 121 L145 138 L130 129 L115 138 L119 121 L106 110 L123 108 Z", fill: "#FFD36E", ...ST(5) }, head);
+    const happy = happyAt(head, [157, 243], 172, 18, 7);
+    return { base: 406, top: 44, tail: { g: tail, px: 264, py: 356 }, legs, arms, head: { g: head, px: 200, py: 272 }, ears, eyes, happy, mouth };
+  },
+  kamejii(root) {
+    const s = ST(), G = "#8CC27A";
+    el("path", { d: "M306 250 Q306 230 322 230 Q338 230 338 250 M306 250 L306 410", fill: "none", ...s, "stroke-width": 16 }, root);
+    el("path", { d: "M306 250 Q306 230 322 230 Q338 230 338 250 M306 250 L306 410", fill: "none", stroke: "#B9824A", "stroke-width": 7, "stroke-linecap": "round" }, root);
+    const legs = [169, 231].map(x => leg(root, x, 366, 38, 40, G, null));
+    el("ellipse", { cx: 200, cy: 326, rx: 90, ry: 70, fill: "#8A6A3C", ...s }, root);
+    el("ellipse", { cx: 200, cy: 330, rx: 64, ry: 54, fill: "#F3E3B3", ...s }, root);
+    el("path", { d: "M200 278 V382 M140 318 H260 M148 350 H252", fill: "none", ...ST(4) }, root);
+    const arms = [arm(root, 116, 292, 18, 36, G, null, 18), arm(root, 288, 290, 18, 36, G, null, -14)];
+    const head = el("g", {}, root);
+    el("ellipse", { cx: 200, cy: 168, rx: 100, ry: 92, fill: G, ...s }, head);
+    el("path", { d: "M172 104 Q200 96 228 104 M180 120 Q200 114 220 120", fill: "none", ...ST(4) }, head);
+    const eyes = [160, 240].map(cx => { const g = el("g", {}, head); el("circle", { cx, cy: 170, r: 7, fill: INK }, g); return { g, cx, cy: 170 }; });
+    const brows = el("g", {}, head);
+    el("path", { d: "M184 150 Q160 132 130 150 Q116 162 124 178 Q150 160 186 164 Z M216 150 Q240 132 270 150 Q284 162 276 178 Q250 160 214 164 Z", fill: "#FFFFFF", ...ST(5) }, brows);
+    el("path", { d: "M158 222 Q200 206 242 222 Q238 292 200 322 Q162 292 158 222 Z", fill: "#FFFFFF", ...s }, head);
+    const jaw = el("ellipse", { cx: 200, cy: 238, rx: 16, ry: 2, fill: "#5A3D2A" }, head);
+    el("path", { d: "M200 214 Q170 198 140 214 Q150 236 178 232 Q192 230 200 220 Q208 230 222 232 Q250 236 260 214 Q230 198 200 214 Z", fill: "#FFFFFF", ...ST(5) }, head);
+    [192, 208].forEach(x => el("ellipse", { cx: x, cy: 198, rx: 4, ry: 3, fill: INK }, head));
+    el("path", { d: "M186 262 Q200 270 214 262 M190 286 Q200 292 210 286", fill: "none", ...ST(3) }, head);
+    return { base: 406, top: 76, tail: null, legs, arms, head: { g: head, px: 200, py: 262 }, ears: [], eyes, happy: null,
+      mouth: { type: "jaw", el: jaw }, brows, tempo: 0.65 };
+  },
+  // かめせんせい（びょういんの おいしゃさん、2026-10-20）：かめじい とは べつの ひと。はくい・めがね・ちょうしんき。つえは もたない
+  kamedr(root) { const p = BUILD.kamejii(root); root.querySelectorAll("path").forEach(e => { if ((e.getAttribute("d") || "").startsWith("M306 250")) e.setAttribute("display", "none"); });
+    coatOn(root, p, "#FFFFFF"); const st = el("g", {}); root.insertBefore(st, p.arms[0].g);
+    el("path", { d: "M172 290 Q160 334 190 350 M228 290 Q240 334 210 350", fill: "none", stroke: "#4A4A58", "stroke-width": 7, "stroke-linecap": "round" }, st); el("circle", { cx: 200, cy: 356, r: 13, fill: "#C9D3DE", ...ST(4) }, st);
+    const gl = el("g", {}, p.head.g); [160, 240].forEach(cx => el("circle", { cx, cy: 170, r: 30, fill: "#FFFFFF", "fill-opacity": .3, ...ST(6) }, gl));
+    el("path", { d: "M190 168 Q200 160 210 168 M130 166 L104 158 M270 166 L296 158", fill: "none", ...ST(5) }, gl);
+    p.tempo = .8; return p; },
+  meebaa(root) {
+    const s = ST(), W = "#FFF6E9", F = "#F2D2B6";
+    const legs = [172, 228].map(x => leg(root, x, 366, 28, 42, "#6B4A36", null));
+    el("ellipse", { cx: 200, cy: 330, rx: 76, ry: 60, fill: W, ...s }, root);
+    const arms = [arm(root, 124, 306, 17, 34, F, null, 16), arm(root, 276, 306, 17, 34, F, null, -16)];
+    el("path", { d: "M118 304 Q200 262 282 304 L270 356 Q200 326 130 356 Z", fill: "#9B7FD1", ...s }, root);
+    el("circle", { cx: 200, cy: 306, r: 11, fill: "#FFD36E", ...ST(5) }, root);
+    const head = el("g", {}, root);
+    el("circle", { cx: 200, cy: 40, r: 30, fill: W, ...s }, head);
+    ring(head, 200, 170, 112, 34, W);
+    const ears = [[104, 62, 124], [296, -62, 276]].map(([ex, r, px]) => { const g = el("g", {}, head);
+      el("ellipse", { rx: 14, ry: 30, fill: F, ...s, transform: `translate(${ex} 178) rotate(${r})` }, g); return { g, px, py: 176 }; });
+    el("ellipse", { cx: 200, cy: 184, rx: 74, ry: 72, fill: F, ...s }, head);
+    const closedEyes = el("path", { d: "M148 172 Q163 154 178 172 M222 172 Q237 154 252 172", fill: "none", ...s }, head);
+    const eyes = [163, 237].map(cx => { const g = el("g", { opacity: 0 }, head); el("circle", { cx, cy: 168, r: 8, fill: INK }, g); return { g, cx, cy: 168 }; });
+    el("path", { d: "M140 180 L132 186 M260 180 L268 186", fill: "none", ...ST(3) }, head);
+    el("path", { d: "M192 196 Q200 192 208 196 Q200 206 192 196 Z", fill: INK, ...ST(3) }, head);
+    const mouth = mouthAt(head, 200, 218, 16, 4);
+    [152, 248].forEach(x => el("ellipse", { cx: x, cy: 204, rx: 13, ry: 9, fill: "#FF9FB0" }, head));
+    return { base: 408, top: 10, tail: null, legs, arms, head: { g: head, px: 200, py: 272 }, ears, eyes, happy: null, mouth, closedEyes, noBlink: true };
+  },  // ---------- おみせの 店員さん（学校の友だちの 家族）と、てんこうせい こん ----------
+  pyonmama(root) { // ぴょんの おかあさん（パンや）：エプロンと 三角きん
+    const p = BUILD.pyon(root); recolor(root, { "#FFE3EA": "#FFF2E8", "#FF7FA0": "#8FB8E8" }); hideFill(p.head.g, ["#FF4F7B", "#FFD36E"]);
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M160 300 Q200 290 240 300 L262 372 Q200 388 138 372 Z", fill: "#FFFFFF", ...ST(5) }, bd); el("path", { d: "M176 330 h48", fill: "none", ...ST(4) }, bd);
+    el("path", { d: "M104 128 Q200 52 296 128 Q250 112 200 112 Q150 112 104 128 Z", fill: "#FFFFFF", ...ST(6) }, p.head.g);
+    el("path", { d: "M138 160 l-10 -8 M262 160 l10 -8", fill: "none", ...ST(4) }, p.head.g);
+    return p; },
+  gaojii(root) { // がおの おじいちゃん（やおや）：白い たてがみ・めがね・ひげ・はちまき・前かけ
+    const p = BUILD.gao(root); recolor(root, { "#C8662B": "#C9C1B6", "#FFC94D": "#F0C978" }); p.brows.innerHTML = ""; el("path", { d: "M134 136 Q160 122 186 138 M214 138 Q240 122 266 136", fill: "none", stroke: "#FFFFFF", "stroke-width": 12, "stroke-linecap": "round" }, p.brows); el("path", { d: "M134 136 Q160 122 186 138 M214 138 Q240 122 266 136", fill: "none", ...ST(3) }, p.brows);
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M138 330 Q200 316 262 330 L268 394 Q200 408 132 394 Z", fill: "#5BA34D", ...ST(5) }, bd); el("text", { x: 200, y: 376, "text-anchor": "middle", "font-family": "Zen Maru Gothic, sans-serif", "font-weight": 700, "font-size": 30, fill: "#FFFFFF" }, bd).textContent = "やおや";
+    el("path", { d: "M120 118 Q200 92 280 118 L276 136 Q200 112 124 136 Z", fill: "#FFFFFF", ...ST(5) }, p.head.g); el("path", { d: "M276 124 l22 -12 l4 20 Z", fill: "#FFFFFF", ...ST(4) }, p.head.g);
+    [160, 240].forEach(x => el("circle", { cx: x, cy: 163, r: 26, fill: "#FFFFFF", "fill-opacity": .3, ...ST(5) }, p.head.g)); el("path", { d: "M186 160 Q200 154 214 160", fill: "none", ...ST(5) }, p.head.g);
+    el("path", { d: "M200 208 Q182 212 170 226 Q186 224 200 216 Q214 224 230 226 Q218 212 200 208 Z", fill: "#FFFFFF", ...ST(4) }, p.head.g);
+    p.tempo = .8; return p; },
+  miibaa(root) { // みいの おばあちゃん（おかしや）：めがね・ショール
+    const p = BUILD.mii(root); recolor(root, { "#B9A8D9": "#CFC6D8", "#EDE6F8": "#F4F0F8", "#FF4F7B": "#E89BB8" }); hideFill(p.head.g, ["#FFD36E"]);
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M126 286 Q200 318 274 286 L282 318 Q200 352 118 318 Z", fill: "#F7A8C4", ...ST(5) }, bd); el("path", { d: "M150 300 l6 12 M176 308 l4 12 M224 308 l-4 12 M250 300 l-6 12", fill: "none", ...ST(3) }, bd);
+    [157, 243].forEach(x => el("circle", { cx: x, cy: 172, r: 30, fill: "#FFFFFF", "fill-opacity": .3, ...ST(5) }, p.head.g)); el("path", { d: "M187 170 Q200 162 213 170", fill: "none", ...ST(5) }, p.head.g);
+    el("circle", { cx: 200, cy: 72, r: 26, fill: "#CFC6D8", ...ST(5) }, p.head.g);
+    p.tempo = .8; return p; },
+  doshinpapa(root) { // どしんの おとうさん（レジ）：ぼうしと 前かけ
+    const p = BUILD.doshin(root); recolor(root, { "#A9BEDD": "#93A8C8", "#D3DEF0": "#C4D1E6" });
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M126 300 Q200 280 274 300 L280 380 Q200 400 120 380 Z", fill: "#3E9BD6", ...ST(5) }, bd); el("rect", { x: 216, y: 318, width: 48, height: 26, rx: 5, fill: "#FFFFFF", ...ST(4) }, bd);
+    el("path", { d: "M110 96 Q200 30 290 96 L290 108 L110 108 Z", fill: "#3E9BD6", ...ST(6) }, p.head.g); el("path", { d: "M180 108 Q230 104 300 122 L296 132 Q232 118 176 120 Z", fill: "#2E7DB5", ...ST(5) }, p.head.g);
+    return p; },
+  kon(root) { // きつねの こん（がっこう2の てんこうせい）
+    const s = ST(), O = "#F29F4C", W = "#FFF6E9";
+    const tail = el("g", {}, root);
+    el("path", { d: "M258 360 Q340 380 352 300 Q358 250 322 238 Q300 280 300 312 Q290 340 258 344 Z", fill: O, ...s }, tail);
+    el("path", { d: "M322 238 Q358 250 352 300 Q336 288 318 272 Q314 254 322 238 Z", fill: W, ...ST(4) }, tail);
+    const legs = [170, 230].map(x => leg(root, x, 362, 34, 44, "#7A4A2A", null));
+    el("ellipse", { cx: 200, cy: 328, rx: 68, ry: 58, fill: O, ...s }, root);
+    el("ellipse", { cx: 200, cy: 342, rx: 36, ry: 34, fill: W }, root);
+    const arms = [arm(root, 130, 296, 18, 36, O, "#7A4A2A", 16), arm(root, 270, 296, 18, 36, O, "#7A4A2A", -16)];
+    el("path", { d: "M150 278 Q200 300 250 278 L240 300 Q200 318 160 300 Z", fill: "#7CC36A", ...ST(5) }, root); el("path", { d: "M214 300 l16 30 l-26 -8 Z", fill: "#7CC36A", ...ST(4) }, root);
+    const head = el("g", {}, root);
+    const ears = [["M98 150 L112 40 L182 104 Z", "M112 128 L118 70 L160 106 Z", 132], ["M302 150 L288 40 L218 104 Z", "M288 128 L282 70 L240 106 Z", 268]].map(([a, b, px]) => {
+      const g = el("g", {}, head); el("path", { d: a, fill: O, ...s }, g); el("path", { d: b, fill: "#5A3A2A" }, g); return { g, px, py: 118 }; });
+    el("ellipse", { cx: 200, cy: 178, rx: 114, ry: 96, fill: O, ...s }, head);
+    el("path", { d: "M92 190 Q140 196 168 176 Q200 196 232 176 Q260 196 308 190 Q290 266 200 274 Q110 266 92 190 Z", fill: W, "clip-path": clipEllipse("c-kon", 200, 178, 114, 96) }, head);
+    el("ellipse", { cx: 200, cy: 178, rx: 114, ry: 96, fill: "none", ...s }, head);
+    const eyes = eyesAt(head, [[156, 166, 13, 18], [244, 166, 13, 18]]);
+    el("path", { d: "M188 204 Q200 196 212 204 Q200 216 188 204 Z", fill: INK, ...ST(4) }, head);
+    const mouth = mouthAt(head, 200, 224, 18, 4, "M182 222 Q191 232 200 222 Q209 232 218 222");
+    const happy = happyAt(head, [156, 244], 166);
+    [122, 278].forEach(x => el("ellipse", { cx: x, cy: 206, rx: 13, ry: 8, fill: "#FF9FB0" }, head));
+    el("path", { d: "M176 96 Q190 80 200 96 Q210 80 224 96", fill: "none", ...ST(5) }, head);
+    return { base: 406, top: 40, tail: { g: tail, px: 258, py: 350 }, legs, arms, head: { g: head, px: 200, py: 272 }, ears, eyes, happy, mouth };
+  },
+  mama(root) { // しまの ママ（とうこう）：エプロン・リボン・まつげ
+    const p = BUILD.shima(root);
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M150 288 Q200 276 250 288 L268 380 Q200 396 132 380 Z", fill: "#FF9FB8", ...ST(5) }, bd);
+    el("path", { d: "M160 330 Q200 344 240 330", fill: "none", ...ST(4) }, bd); el("circle", { cx: 200, cy: 356, r: 9, fill: "#FFFFFF", ...ST(3) }, bd);
+    const rb = el("g", { transform: "translate(250 64) rotate(20)" }, p.head.g); el("path", { d: "M0 0 L-34 -18 L-34 18 Z M0 0 L34 -18 L34 18 Z", fill: "#FF6F91", ...ST(4) }, rb); el("circle", { r: 9, fill: "#FF6F91", ...ST(4) }, rb);
+    [[140, 150], [126, 156], [260, 150], [274, 156]].forEach(([x, y]) => el("path", { d: `M${x} ${y} l${x < 200 ? -8 : 8} -8`, fill: "none", ...ST(4) }, p.head.g));
+    return p; },
+  // みんなで あそぶ ときの 「じぶんの ママ」（2026-10-18）：がお・みい・ちゅうの おかあさん
+  gaomama(root) { // がおの ママ（らいおん）：たてがみ なし・オレンジの エプロン・まつげ
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; neckFill(root, p, "#FFC94D"); momize(root, p, "#FFB36B", "#FF6F91"); p.tempo = .95; return p; },
+  miimama(root) { // みいの ママ（ねこ）：すこし こい むらさき・みずいろの エプロン・しんじゅの くびかざり
+    const p = BUILD.mii(root); recolor(root, { "#B9A8D9": "#A897CF", "#FF4F7B": "#FFFFFF" }); hideFill(p.head.g, ["#FFD36E"]); momize(root, p, "#9FC8F0", "#B98AE0");
+    [160, 180, 200, 220, 240].forEach((x, i) => el("circle", { cx: x, cy: 286 + Math.abs(i - 2) * -4 + 8, r: 7, fill: "#FFFFFF", ...ST(3) }, root)); p.tempo = .95; return p; },
+  chumama(root) { // ちゅうの ママ（ねずみ）：きいろの エプロン・みみに リボン
+    const p = BUILD.chu(root); momize(root, p, "#FFE07A", "#FF6F91", [98, 40]); p.tempo = .95; return p; },
+  // びょういん・はいしゃさん（2026-10-18）：いぬの わんこせんせい（おいしゃさん）・ビーバーの ビバせんせい（はいしゃさん）・ひよこの ぴよこさん（かんごしさん）
+  wanko(root) { const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; recolor(root, { "#FFC94D": "#E3B47C", "#FFF1D6": "#FFF6E9" });
+    neckFill(root, p, "#E3B47C"); p.ears.forEach(e => e.g.setAttribute("display", "none"));
+    [[104, 20], [296, -20]].forEach(([x, r]) => el("ellipse", { cx: x, cy: 176, rx: 28, ry: 60, fill: "#8B5A3C", ...ST(6), transform: `rotate(${r} ${x} 150)` }, p.head.g));
+    coatOn(root, p, "#FFFFFF"); const st = el("g", {}); root.insertBefore(st, p.arms[0].g);
+    el("path", { d: "M170 288 Q158 334 188 350 M230 288 Q242 334 212 350", fill: "none", stroke: "#4A4A58", "stroke-width": 7, "stroke-linecap": "round" }, st); el("circle", { cx: 200, cy: 356, r: 13, fill: "#C9D3DE", ...ST(4) }, st);
+    p.tempo = .9; return p; },
+  biba(root) { const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; recolor(root, { "#FFC94D": "#A0693F", "#FFF1D6": "#E9C9A0", "#FFB3C1": "#D9A07A" });
+    neckFill(root, p, "#A0693F"); p.tail.g.setAttribute("display", "none");
+    const tl = el("g", {}); root.insertBefore(tl, root.firstChild); el("ellipse", { cx: 300, cy: 380, rx: 46, ry: 22, fill: "#5E3B22", ...ST(6), transform: "rotate(-20 300 380)" }, tl);
+    [0, 1].forEach(i => el("rect", { x: 189 + i * 12, y: 222, width: 11, height: 18, rx: 3, fill: "#FFFFFF", ...ST(3) }, p.head.g));
+    coatOn(root, p, "#BFE3F5");
+    el("path", { d: "M108 124 Q200 74 292 124", fill: "none", stroke: "#4A4A58", "stroke-width": 8 }, p.head.g); el("circle", { cx: 200, cy: 98, r: 22, fill: "#E8EEF4", ...ST(5) }, p.head.g); el("circle", { cx: 200, cy: 98, r: 8, fill: "#4A4A58" }, p.head.g);
+    p.tempo = .95; return p; },
+  piyo(root) { return BUILD.piyoko(root, true); }, // ようちえんの ぴよこちゃん（かんごしさんの ぼうしは なし・みずいろの ふく・2026-10-20）
+  piyoko(root, kid) { const p = BUILD.chu(root); recolor(root, { "#C9C5D6": "#FFE066", "#F1EFF6": "#FFF6C2", "#FFB3C1": "#FFA94D" });
+    p.ears.forEach(e => e.g.setAttribute("display", "none")); if (p.tail) p.tail.g.setAttribute("display", "none");
+    p.head.g.querySelectorAll("path").forEach(e => { const d = e.getAttribute("d") || ""; if (d.startsWith("M118 214") || d.startsWith("M126 140")) e.setAttribute("display", "none"); });
+    p.head.g.querySelectorAll("ellipse").forEach(e => { if (e.getAttribute("fill") === "#FF6F91") e.setAttribute("display", "none"); });
+    el("path", { d: "M182 200 L218 200 L200 226 Z", fill: "#FF9F1C", ...ST(5) }, p.head.g);
+    el("path", { d: "M194 88 Q186 60 202 66 Q214 54 210 86", fill: "#FFE066", ...ST(5) }, p.head.g);
+    if (!kid) { const cap = el("g", {}, p.head.g); el("path", { d: "M146 98 L254 98 L240 62 L160 62 Z", fill: "#FFFFFF", ...ST(6) }, cap); el("path", { d: "M200 68 V92 M188 80 H212", stroke: "#E8473C", "stroke-width": 7 }, cap); }
+    else { el("circle", { cx: 236, cy: 96, r: 16, fill: "#FF8FB1", ...ST(4) }, p.head.g); }
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M160 296 Q200 286 240 296 L252 380 Q200 394 148 380 Z", fill: kid ? "#9AD7FF" : "#FFC2D1", ...ST(5) }, bd);
+    p.tempo = 1.05; return p; },
+  ookami(root) { // あやしい おおかみ（とうこう）：サングラス・ぼうし・コート
+    const p = BUILD.kon(root); recolor(root, { "#F29F4C": "#8E8E9E", "#FFF6E9": "#E6E6EE", "#7CC36A": "#4A4A58", "#7A4A2A": "#4A4A58" });
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M134 290 Q200 270 266 290 L276 392 Q200 404 124 392 Z", fill: "#5E5A50", ...ST(5) }, bd); el("path", { d: "M200 282 V398", fill: "none", ...ST(4) }, bd);
+    [156, 244].forEach(x => el("ellipse", { cx: x, cy: 166, rx: 36, ry: 26, fill: "#2B2A33", ...ST(5) }, p.head.g)); el("path", { d: "M192 162 H208", fill: "none", ...ST(6) }, p.head.g);
+    el("path", { d: "M96 108 Q200 70 304 108 L300 122 Q200 96 100 122 Z", fill: "#3A3A46", ...ST(6) }, p.head.g); el("path", { d: "M130 106 Q140 30 200 30 Q260 30 270 106 Z", fill: "#3A3A46", ...ST(6) }, p.head.g);
+    el("path", { d: "M136 92 Q200 74 264 92", fill: "none", stroke: "#B0303A", "stroke-width": 12 }, p.head.g);
+    p.tempo = .9; return p; },
+  tenin(root) { // おみせの てんいんさん（2026-10-20）：オレンジの ねこ・あかい ぼうしと エプロン（めえばあは ほけんしつの せんせい だけに）
+    const p = BUILD.mii(root); recolor(root, { "#B9A8D9": "#F2B36B", "#EDE6F8": "#FFF4E2" }); hideFill(p.head.g, ["#FFD36E"]);
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M150 292 Q200 280 250 292 L262 384 Q200 398 138 384 Z", fill: "#E8473C", ...ST(5) }, bd); el("rect", { x: 178, y: 330, width: 44, height: 30, rx: 6, fill: "#FFFFFF", ...ST(4) }, bd);
+    el("path", { d: "M118 104 Q200 40 282 104 L282 116 L118 116 Z", fill: "#E8473C", ...ST(6) }, p.head.g); el("path", { d: "M200 116 Q258 112 300 126 L296 136 Q252 126 196 128 Z", fill: "#B8322A", ...ST(5) }, p.head.g);
+    p.tempo = 1; return p; },
+  ekiin(root) { // えきいんさん（2026-10-20）：うんてんしゅさんと おなじ かおで、こんいろの せいふく・ぼうし
+    const p = BUILD.ojisan(root); recolor(root, { "#7FA7D9": "#2F4A7A", "#5BA34D": "#2F4A7A", "#4A8A3E": "#1F3358" });
+    el("rect", { x: 186, y: 70, width: 28, height: 20, rx: 4, fill: "#FFD25E", ...ST(3) }, p.head.g); return p; },
+  ojisan(root) { // くるまの うんてんしゅさん（げこう）：ちゃいろの たてがみ・ぼうし・シャツ
+    const p = BUILD.gao(root); recolor(root, { "#C8662B": "#7A5236", "#FFC94D": "#E9C08A" }); if (p.brows) p.brows.innerHTML = "";
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M134 296 Q200 280 266 296 L272 384 Q200 400 128 384 Z", fill: "#7FA7D9", ...ST(5) }, bd); el("path", { d: "M184 290 L200 318 L216 290", fill: "none", ...ST(4) }, bd);
+    el("path", { d: "M112 112 Q200 40 288 112 L288 124 L112 124 Z", fill: "#5BA34D", ...ST(6) }, p.head.g); el("path", { d: "M200 124 Q260 120 314 136 L310 146 Q256 134 196 136 Z", fill: "#4A8A3E", ...ST(5) }, p.head.g);
+    p.tempo = .95; return p; },
+  // ゆうごはん（2026-10-19）：まるシマの パパ・がおの パパ・がおの おにいちゃん
+  papa(root) { // まるシマの パパ（しまうま）：みどりの シャツ・ネクタイ・ふとい まゆ・くちひげ
+    const p = BUILD.shima(root);
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M134 288 Q200 272 266 288 L274 386 Q200 402 126 386 Z", fill: "#7BC4A0", ...ST(5) }, bd);
+    el("path", { d: "M180 288 L200 306 L220 288", fill: "#FFFFFF", ...ST(4) }, bd); el("path", { d: "M192 306 L208 306 L214 360 L200 374 L186 360 Z", fill: "#3E6FD6", ...ST(4) }, bd);
+    [[160, 1], [240, -1]].forEach(([x, k]) => el("path", { d: `M${x - 26 * k} ${128} Q${x} ${114} ${x + 26 * k} ${130}`, fill: "none", stroke: INK, "stroke-width": 11, "stroke-linecap": "round" }, p.head.g));
+    el("path", { d: "M170 212 Q186 202 200 210 Q214 202 230 212 Q214 220 200 214 Q186 220 170 212 Z", fill: INK }, p.head.g);
+    p.tempo = .92; return p; },
+  gaopapa(root) { // がおの パパ（らいおん）：こい たてがみ・あかい シャツ・ひげ
+    const p = BUILD.gao(root); recolor(root, { "#C8662B": "#9C4A1E" });
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M134 296 Q200 280 266 296 L272 388 Q200 402 128 388 Z", fill: "#E8735A", ...ST(5) }, bd); el("path", { d: "M182 292 L200 318 L218 292", fill: "none", ...ST(4) }, bd);
+    el("path", { d: "M176 214 Q200 204 224 214 Q212 226 200 220 Q188 226 176 214 Z", fill: "#9C4A1E", ...ST(3) }, p.head.g);
+    p.tempo = .9; return p; },
+  gaonii(root) { // がおの おにいちゃん（らいおん）：みじかい たてがみ・ぼうしを うしろむき・きいろの シャツ
+    const p = BUILD.gao(root); recolor(root, { "#C8662B": "#E08A3A" });
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M138 292 Q200 276 262 292 L270 384 Q200 400 130 384 Z", fill: "#5BA34D", ...ST(5) }, bd); el("text", { x: 200, y: 360, "text-anchor": "middle", "font-family": "Zen Maru Gothic, sans-serif", "font-weight": 700, "font-size": 34, fill: "#FFFFFF" }, bd).textContent = "7";
+    el("path", { d: "M120 104 Q200 40 280 104 L280 116 L120 116 Z", fill: "#3E6FD6", ...ST(6) }, p.head.g); el("path", { d: "M120 116 Q90 110 66 124 L70 134 Q96 124 124 128 Z", fill: "#2E57AE", ...ST(5) }, p.head.g);
+    p.tempo = 1.0; return p; },
+  onii(root) { // まるシマの おにいちゃん（おうち1）：あおい シャツ・めがね。すこし せが たかい
+    const p = BUILD.shima(root);
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M138 290 Q200 274 262 290 L270 384 Q200 400 130 384 Z", fill: "#5B8DEF", ...ST(5) }, bd); el("path", { d: "M180 292 Q200 310 220 292", fill: "none", ...ST(4) }, bd);
+    const gl = el("g", {}, p.head.g); const [a, b] = p.eyes;
+    [a, b].forEach(e => el("rect", { x: e.cx - 30, y: e.cy - 24, width: 60, height: 48, rx: 14, fill: "#FFFFFF33", ...ST(6) }, gl)); el("path", { d: `M${a.cx + 30} ${a.cy - 4} Q${(a.cx + b.cx) / 2} ${a.cy - 16} ${b.cx - 30} ${b.cy - 4}`, fill: "none", ...ST(5) }, gl);
+    p.tempo = .95; return p; },
+  tora(root) { // とらの とらお（ステージの 場面で ライバルの かわりに 出る）：オレンジに くろい しま
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); const tip = p.tail.g.lastChild; tip.removeAttribute("display"); tip.setAttribute("fill", "#F7A23B");
+    recolor(root, { "#FFC94D": "#F7A23B" }); const K = { fill: "none", stroke: INK, "stroke-width": 9, "stroke-linecap": "round" };
+    const sh = el("g", {}, p.head.g); ["M184 90 L190 118", "M200 86 V120", "M216 90 L210 118", "M110 170 L134 176", "M112 192 L134 192", "M290 170 L266 176", "M288 192 L266 192"].forEach(d => el("path", { d, ...K }, sh));
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); ["M136 312 Q150 318 154 330", "M134 340 Q148 344 152 354", "M264 312 Q250 318 246 330", "M266 340 Q252 344 248 354"].forEach(d => el("path", { d, ...K, "stroke-width": 8 }, bd));
+    el("path", { d: "M306 300 L326 306", ...K, "stroke-width": 6 }, p.tail.g); neckFill(root, p, "#F7A23B");
+    return p; },
+  kuma(root) { // くまの くまた（ステージの 場面で ライバルの かわりに 出る）：ちゃいろ・まるい みみ
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); recolor(root, { "#FFC94D": "#A9744A", "#FFF1D6": "#EBCFA8", "#FFB3C1": "#E3A982" }); if (p.brows) p.brows.innerHTML = "";
+    const tip = p.tail.g; tip.setAttribute("display", "none"); neckFill(root, p, "#A9744A");
+    p.tempo = .92; return p; },
+  panna(root) { // ぱんだの ぱんな（ともだちの いえ）：しろい からだ・くろい みみと てあし・めの まわりが くろい・あかい リボン
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; p.tail.g.setAttribute("display", "none");
+    recolor(root, { "#FFC94D": "#FFFFFF", "#FFF1D6": "#FFFFFF" }); const K = "#2B2A33";
+    p.arms.forEach(a => a.g.firstChild.setAttribute("fill", K)); p.legs.forEach(l => l.g.firstChild.setAttribute("fill", K));
+    p.ears.forEach(e => { e.g.firstChild.setAttribute("fill", K); e.g.lastChild.setAttribute("display", "none"); });
+    p.eyes.forEach(e => { const pt = el("ellipse", { cx: e.cx + (e.cx < 200 ? -4 : 4), cy: 160, rx: 28, ry: 24, fill: K, transform: `rotate(${e.cx < 200 ? -18 : 18} ${e.cx} 160)` }); p.head.g.insertBefore(pt, e.g); });
+    const rb = el("g", { transform: "translate(262 96) rotate(24)" }, p.head.g); el("path", { d: "M0 0 L-30 -16 L-30 16 Z M0 0 L30 -16 L30 16 Z", fill: "#FF6F91", ...ST(4) }, rb); el("circle", { r: 8, fill: "#FF6F91", ...ST(4) }, rb);
+    neckFill(root, p, "#FFFFFF"); p.tempo = .95; return p; },
+  pannamama(root) { // ぱんなの おかあさん：みどりの エプロン
+    const p = BUILD.panna(root); const rb = p.head.g.lastChild; rb.setAttribute("display", "none");
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M146 290 Q200 276 254 290 L270 384 Q200 400 130 384 Z", fill: "#9FD68A", ...ST(5) }, bd); el("path", { d: "M160 332 Q200 346 240 332", fill: "none", ...ST(4) }, bd);
+    [[140, 150], [126, 156], [260, 150], [274, 156]].forEach(([x, y]) => el("path", { d: `M${x} ${y} l${x < 200 ? -8 : 8} -8`, fill: "none", ...ST(4) }, p.head.g));
+    p.tempo = .9; return p; },
+  omawari(root) { // おまわりさん（げこう）：こんの せいふく・ぼうし
+    const p = BUILD.doshin(root); recolor(root, { "#A9BEDD": "#B8C2CE", "#D3DEF0": "#DCE2EA" });
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M118 296 Q200 270 282 296 L288 390 Q200 410 112 390 Z", fill: "#2E4A7A", ...ST(5) }, bd);
+    el("path", { d: "M200 280 V400", fill: "none", stroke: "#FFD25E", "stroke-width": 4 }, bd); [312, 346, 380].forEach(y => el("circle", { cx: 200, cy: y, r: 6, fill: "#FFD25E", ...ST(3) }, bd));
+    el("path", { d: "M104 100 Q200 20 296 100 L296 116 L104 116 Z", fill: "#2E4A7A", ...ST(6) }, p.head.g); el("path", { d: "M100 116 Q200 104 300 116 L300 132 Q200 120 100 132 Z", fill: "#1E2E50", ...ST(5) }, p.head.g);
+    el("circle", { cx: 200, cy: 84, r: 16, fill: "#FFD25E", ...ST(4) }, p.head.g);
+    return p; },
+  inukei(root) { // イヌの おまわりさん（かいだん、2026-11-04）：ちゃいろの いぬ・ぴんと たった みみ・こんの せいふくと ぼうし・バッジ・むせんき
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; const F = "#C98B4F", D = "#A8703F", N = "#24345C", N2 = "#18244A", GD = "#F2C14E";
+    recolor(root, { "#FFC94D": F, "#FFF1D6": "#F7E6CC", "#FFB3C1": "#E9A88F" });
+    p.ears.forEach(e => e.g.setAttribute("display", "none"));
+    // しっぽ：ふさふさ
+    p.tail.g.innerHTML = ""; el("path", { d: "M258 352 Q300 350 318 318 Q334 286 322 262 Q346 282 344 318 Q338 360 262 370 Z", fill: F, ...ST(6) }, p.tail.g); el("path", { d: "M330 270 Q340 286 336 304", fill: "none", stroke: "#F7E6CC", "stroke-width": 8, "stroke-linecap": "round" }, p.tail.g);
+    // ズボンと くつ
+    p.legs.forEach(l => { l.g.firstChild.setAttribute("fill", N2); el("rect", { x: l.px - 22, y: 394, width: 44, height: 22, rx: 10, fill: "#1C1C24", ...ST(5) }, l.g); el("path", { d: `M${l.px - 12} 400 h10`, stroke: "#FFFFFF", "stroke-width": 3, "stroke-linecap": "round", opacity: .6 }, l.g); });
+    // うで：せいふくの そで＋ちゃいろの て
+    p.arms.forEach(a => { a.g.firstChild.setAttribute("fill", N); el("path", { d: `M${a.px - 18} ${a.py + 52} Q${a.px} ${a.py + 60} ${a.px + 18} ${a.py + 52}`, fill: "none", stroke: GD, "stroke-width": 4 }, a.g); el("circle", { cx: a.px, cy: a.py + 70, r: 15, fill: F, ...ST(5) }, a.g); });
+    neckFill(root, p, F);
+    // せいふく（うわぎ）
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g);
+    el("path", { d: "M120 292 Q200 266 280 292 L290 392 Q200 414 110 392 Z", fill: N, ...ST(5) }, bd);
+    el("path", { d: "M172 280 L200 320 L228 280 L214 276 L200 296 L186 276 Z", fill: "#BFD7F2", ...ST(4) }, bd); // シャツの えり
+    el("path", { d: "M196 300 L200 316 L204 300 L202 332 L200 338 L198 332 Z", fill: "#3A4F86", ...ST(2) }, bd); // ネクタイ
+    el("path", { d: "M158 284 L200 340 L242 284", fill: "none", ...ST(4) }, bd); // えりの せん
+    [348, 372].forEach(y => el("circle", { cx: 200, cy: y, r: 6, fill: GD, ...ST(3) }, bd));
+    el("rect", { x: 118, y: 372, width: 164, height: 18, rx: 6, fill: "#2B2A33", ...ST(4) }, bd); el("rect", { x: 188, y: 370, width: 24, height: 22, rx: 4, fill: GD, ...ST(3) }, bd); // ベルト
+    // むねの バッジ（ほし）・なふだ・むせんき
+    const bg = el("g", { transform: "translate(166 322)" }, bd); el("path", { d: "M0 -16 L4.7 -6 L15 -5 L7.5 2.5 L9.4 13 L0 8 L-9.4 13 L-7.5 2.5 L-15 -5 L-4.7 -6 Z", fill: GD, ...ST(3) }, bg); el("circle", { r: 4, fill: "#FFFFFF" }, bg);
+    el("rect", { x: 222, y: 316, width: 34, height: 12, rx: 3, fill: "#FFFFFF", ...ST(3) }, bd);
+    const rd = el("g", {}, bd); el("rect", { x: 232, y: 338, width: 24, height: 32, rx: 5, fill: "#3B3A44", ...ST(3) }, rd); el("path", { d: "M250 338 V318", ...ST(4) }, rd); el("circle", { cx: 244, cy: 346, r: 3, fill: "#7BD389" }, rd);
+    el("path", { d: "M150 300 Q160 330 176 346", fill: "none", stroke: "#C9D3DE", "stroke-width": 4, "stroke-dasharray": "3 4" }, bd); // ふえの くさり
+    // かおの もよう：めの まわりの こい いろ・おおきな はな
+    const H = p.head.g;
+    const ch = el("path", { d: "M112 150 Q150 108 200 112 Q250 108 288 150 Q262 132 230 140 Q200 128 170 140 Q138 132 112 150 Z", fill: D }); H.insertBefore(ch, p.eyes[0].g);
+    el("path", { d: "M138 140 Q160 132 184 140 M216 140 Q240 132 262 140", fill: "none", stroke: "#5A3A22", "stroke-width": 9, "stroke-linecap": "round" }, p.brows); // まじめな まゆ（おこって いない）
+    el("ellipse", { cx: 200, cy: 196, rx: 20, ry: 13, fill: INK, ...ST(4) }, H); el("ellipse", { cx: 193, cy: 191, rx: 6, ry: 3.5, fill: "#FFFFFF", opacity: .7 }, H);
+    // ぴんと たった みみ（ぼうしの うしろ）
+    [[128, -1], [272, 1]].forEach(([x, s]) => { const g = el("g", {}); H.insertBefore(g, H.firstChild);
+      el("path", { d: `M${x - s * 26} 120 L${x + s * 14} 30 L${x + s * 40} 112 Z`, fill: F, ...ST(6) }, g); el("path", { d: `M${x - s * 10} 110 L${x + s * 14} 52 L${x + s * 28} 106 Z`, fill: "#E9A88F" }, g);
+      el("path", { d: `M${x + s * 4} 54 L${x + s * 14} 30 L${x + s * 24} 56`, fill: D }, g); });
+    // ぼうし
+    const hat = el("g", {}, H);
+    el("path", { d: "M102 104 Q96 52 200 44 Q304 52 298 104 Z", fill: N, ...ST(6) }, hat);
+    el("rect", { x: 112, y: 92, width: 176, height: 22, rx: 6, fill: N2, ...ST(5) }, hat);
+    el("path", { d: "M116 103 H284", stroke: GD, "stroke-width": 4 }, hat);
+    el("path", { d: "M118 112 Q200 150 282 112 Q200 128 118 112 Z", fill: "#1C1C24", ...ST(5) }, hat); // つば
+    el("path", { d: "M150 120 Q200 134 250 120", fill: "none", stroke: "#FFFFFF", "stroke-width": 3, opacity: .5 }, hat);
+    const em = el("g", { transform: "translate(200 74)" }, hat); el("ellipse", { rx: 22, ry: 18, fill: "#E8C05A", ...ST(3) }, em); el("path", { d: "M0 -12 L3.5 -4 L12 -3.5 L5.5 2 L7 10 L0 6 L-7 10 L-5.5 2 L-12 -3.5 L-3.5 -4 Z", fill: "#FFF3C4", ...ST(2) }, em);
+    [-1, 1].forEach(s => el("path", { d: `M${s * 24} 6 q${s * 16} -6 ${s * 24} -22`, fill: "none", stroke: GD, "stroke-width": 4, transform: "translate(200 74)" }, hat));
+    p.tempo = .92; return p; },
+  kumadr(root) { // クマの おいしゃさん（かいだん、2026-11-04）：おおきな ちゃいろの くま・まるい めがね・ひたいの かがみ・しろい はくい・ちょうしんき
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); const F = "#8E5E3B", L2 = "#E6C79F";
+    recolor(root, { "#FFC94D": F, "#FFF1D6": L2, "#FFB3C1": "#D9A07A" }); if (p.brows) p.brows.innerHTML = ""; p.tail.g.setAttribute("display", "none");
+    p.legs.forEach(l => { l.g.firstChild.setAttribute("fill", "#7FB3D9"); el("rect", { x: l.px - 22, y: 394, width: 44, height: 20, rx: 10, fill: "#FFFFFF", ...ST(5) }, l.g); }); // ズボン（ブルー）と しろい くつ
+    p.arms.forEach(a => { a.g.firstChild.setAttribute("fill", "#FFFFFF"); el("circle", { cx: a.px, cy: a.py + 70, r: 16, fill: F, ...ST(5) }, a.g); el("path", { d: `M${a.px - 17} ${a.py + 54} H${a.px + 17}`, ...ST(4) }, a.g); });
+    neckFill(root, p, F);
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g);
+    el("path", { d: "M166 282 L200 318 L234 282 L250 300 L200 330 L150 300 Z", fill: "#7FB3D9", ...ST(4) }, bd); // なかの ブルーの ふく
+    el("path", { d: "M126 288 Q200 266 274 288 L290 404 Q200 420 110 404 Z", fill: "#FFFFFF", ...ST(5) }, bd); // はくい
+    el("path", { d: "M166 282 L200 330 L176 404 M234 282 L200 330", fill: "none", ...ST(4) }, bd);
+    el("path", { d: "M174 286 L200 328 L226 286 Z", fill: "#7FB3D9", ...ST(3) }, bd);
+    [[214, 352], [214, 382]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 5, fill: "#DCE3EA", ...ST(2) }, bd));
+    // むねポケットの ペン・なふだ
+    el("rect", { x: 140, y: 330, width: 38, height: 30, rx: 4, fill: "#FFFFFF", ...ST(3) }, bd);
+    [[148, "#E8473C"], [158, "#3E9BD6"], [168, "#2B2A33"]].forEach(([x, c]) => el("rect", { x: x - 3, y: 316, width: 7, height: 22, rx: 3, fill: c, ...ST(2) }, bd));
+    el("rect", { x: 228, y: 318, width: 40, height: 16, rx: 3, fill: "#FFE9EE", ...ST(3) }, bd); el("path", { d: "M234 326 h20", stroke: "#E8473C", "stroke-width": 3 }, bd);
+    // ちょうしんき（くびに かける）
+    const sc = el("g", {}, bd); el("path", { d: "M164 284 Q150 330 178 352 M236 284 Q252 330 222 352", fill: "none", stroke: "#4A4A58", "stroke-width": 7, "stroke-linecap": "round" }, sc);
+    el("path", { d: "M178 352 Q200 368 222 352", fill: "none", stroke: "#4A4A58", "stroke-width": 6 }, sc); el("path", { d: "M200 362 V376", stroke: "#4A4A58", "stroke-width": 6 }, sc);
+    el("circle", { cx: 200, cy: 384, r: 13, fill: "#C9D3DE", ...ST(4) }, sc); el("circle", { cx: 200, cy: 384, r: 5, fill: "#FFFFFF" }, sc);
+    // かお：まるい めがね・ひたいの かがみ・すこし しろい まゆ
+    const H = p.head.g; const [a, b] = p.eyes;
+    el("ellipse", { cx: 200, cy: 196, rx: 18, ry: 12, fill: INK, ...ST(3) }, H);
+    const gl = el("g", {}, H); [a, b].forEach(e => el("circle", { cx: e.cx, cy: e.cy + 2, r: 30, fill: "#FFFFFF2A", stroke: "#6B4A36", "stroke-width": 6 }, gl));
+    el("path", { d: `M${a.cx + 30} ${a.cy} Q200 ${a.cy - 10} ${b.cx - 30} ${b.cy}`, fill: "none", stroke: "#6B4A36", "stroke-width": 5 }, gl);
+    [a, b].forEach(e => el("path", { d: `M${e.cx - 20} ${e.cy - 40} Q${e.cx} ${e.cy - 50} ${e.cx + 20} ${e.cy - 40}`, fill: "none", stroke: "#F3EDE4", "stroke-width": 9, "stroke-linecap": "round" }, H));
+    const hm = el("g", {}, H); el("path", { d: "M114 118 Q200 84 286 118", fill: "none", stroke: "#3B3A44", "stroke-width": 10, "stroke-linecap": "round" }, hm);
+    el("circle", { cx: 200, cy: 98, r: 26, fill: "#DCE6EE", ...ST(5) }, hm); el("circle", { cx: 200, cy: 98, r: 9, fill: "#FFFFFF", ...ST(3) }, hm); el("path", { d: "M184 88 Q190 80 198 80", fill: "none", stroke: "#FFFFFF", "stroke-width": 4, "stroke-linecap": "round" }, hm);
+    p.tempo = .85; return p; },
+  piko(root) { // うちゅうじんの ピコ（うちゅう たんけん、2026-11-05）：みどりの こども。あたまに しょっかく・おおきな くろい め・みみ なし・しっぽ なし
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; p.tail.g.setAttribute("display", "none");
+    const F = "#8FE08A", L2 = "#D6F7C6"; recolor(root, { "#FFC94D": F, "#FFF1D6": L2, "#FFB3C1": "#BFF0B5", "#FF9FB0": "#7CCB78" });
+    p.ears.forEach(e => e.g.setAttribute("display", "none")); neckFill(root, p, F);
+    const H = p.head.g;
+    // しょっかく（あたまの うしろに）：2ほん、さきに ひかる たま
+    [[150, -1], [250, 1]].forEach(([x, s], i) => { const g = el("g", {}); H.insertBefore(g, H.firstChild);
+      el("path", { d: `M${x} 100 Q${x + s * 30} 40 ${x + s * 56} 14`, fill: "none", ...ST(9) }, g); el("path", { d: `M${x} 100 Q${x + s * 30} 40 ${x + s * 56} 14`, fill: "none", stroke: F, "stroke-width": 4 }, g);
+      const b = el("circle", { cx: x + s * 58, cy: 10, r: 16, fill: "#FFE27A", ...ST(5) }, g); el("circle", { cx: x + s * 54, cy: 5, r: 5, fill: "#FFFFFF" }, g);
+      el("animate", { attributeName: "fill", values: "#FFE27A;#FFF6C8;#FFE27A", dur: `${1.2 + i * .4}s`, repeatCount: "indefinite" }, b); });
+    // おおきな くろい め（もとの めの うえに）
+    p.eyes.forEach(e => { e.g.querySelectorAll("ellipse,circle").forEach(q => q.setAttribute("display", "none")); el("ellipse", { cx: e.cx, cy: 164, rx: 24, ry: 30, fill: "#1E2A3A", ...ST(4) }, e.g); el("ellipse", { cx: e.cx - 7, cy: 152, rx: 8, ry: 10, fill: "#FFFFFF" }, e.g); el("circle", { cx: e.cx + 8, cy: 176, r: 4, fill: "#FFFFFF", opacity: .7 }, e.g); });
+    el("ellipse", { cx: 200, cy: 200, rx: 7, ry: 4, fill: "#5BA34D" }, H); // ちいさな はな
+    // からだの もよう（おなかの まるい もよう）
+    [[180, 322], [222, 334], [200, 356]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 6, fill: "#5BA34D", opacity: .5 }, root));
+    p.tempo = 1.1; return p; },
+  gabo(root) { // うちゅうじんの ガボ（ピコの おとうさん）：むらさきで おおきくて まるい（おおきさは KID_S）。みっつめの め・しょっかく 1ぽん・のんびり
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; p.tail.g.setAttribute("display", "none");
+    const F = "#A98BD6", L2 = "#DDD0F2"; recolor(root, { "#FFC94D": F, "#FFF1D6": L2, "#FFB3C1": "#C9B3EA", "#FF9FB0": "#8E72C4" });
+    p.ears.forEach(e => e.g.setAttribute("display", "none")); neckFill(root, p, F);
+    const H = p.head.g; const g0 = el("g", {}); H.insertBefore(g0, H.firstChild);
+    el("path", { d: "M200 90 Q236 40 206 0", fill: "none", ...ST(10) }, g0); el("path", { d: "M200 90 Q236 40 206 0", fill: "none", stroke: F, "stroke-width": 5 }, g0);
+    const b = el("circle", { cx: 206, cy: -6, r: 20, fill: "#FF8FA3", ...ST(5) }, g0); el("animate", { attributeName: "r", values: "20;24;20", dur: "1.6s", repeatCount: "indefinite" }, b);
+    el("ellipse", { cx: 200, cy: 112, rx: 15, ry: 19, fill: "#1E2A3A", ...ST(4) }, H); el("circle", { cx: 195, cy: 105, r: 5, fill: "#FFFFFF" }, H); // みっつめの め（ひたい）
+    p.eyes.forEach(e => { e.g.querySelectorAll("ellipse,circle").forEach(q => q.setAttribute("display", "none")); el("ellipse", { cx: e.cx, cy: 164, rx: 20, ry: 24, fill: "#1E2A3A", ...ST(4) }, e.g); el("ellipse", { cx: e.cx - 6, cy: 154, rx: 7, ry: 8, fill: "#FFFFFF" }, e.g); });
+    [[176, 322], [224, 322], [200, 352]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 9, fill: "#7A5CB0", opacity: .45 }, root));
+    p.tempo = .8; return p; },
+  // ===== おにごっこ（ロング、2026-11-24）：あかおに・ももたろう・いぬ・きじ・さる =====
+  oni(root) { // あかおに：あかい からだ・きいろい つの・くろい まきげ・きばの 2ほん・とらがらの パンツ・かなぼう（みぎての うで いっしょに うごく）
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); p.ears.forEach(e => e.g.setAttribute("display", "none")); p.tail.g.setAttribute("display", "none");
+    recolor(root, { "#FFC94D": "#F0645A", "#FFF1D6": "#FFC8BC", "#FFB3C1": "#FF9F8F" }); neckFill(root, p, "#F0645A");
+    const hd = p.head.g, hair = el("g", {}); hd.insertBefore(hair, hd.firstChild);
+    [[124, 104], [150, 84], [178, 74], [222, 74], [250, 84], [276, 104], [200, 70]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 22, fill: "#3A2E2E", ...ST(5) }, hair));
+    [[150, 1], [250, -1]].forEach(([x, s]) => el("path", { d: `M${x - 18} 96 L${x + s * 8} 40 L${x + 18} 96 Z`, fill: "#FFD25E", ...ST(5) }, hd));
+    [[186, 1], [214, -1]].forEach(([x]) => el("path", { d: `M${x - 7} 224 L${x} 240 L${x + 7} 224 Z`, fill: "#FFFFFF", ...ST(3) }, hd));
+    const pt = el("g", {}); root.insertBefore(pt, p.arms[0].g); el("path", { d: "M136 336 Q200 322 264 336 L270 384 Q200 398 130 384 Z", fill: "#FFD25E", ...ST(5) }, pt);
+    ["M150 340 L160 380", "M178 334 L184 388", "M222 334 L216 388", "M250 340 L240 380"].forEach(d => el("path", { d, stroke: INK, "stroke-width": 8, "stroke-linecap": "round" }, pt));
+    const kb = el("g", {}, p.arms[1].g); el("path", { d: "M286 372 L318 300", stroke: "#5A4E48", "stroke-width": 16, "stroke-linecap": "round" }, kb);
+    el("path", { d: "M304 316 L326 324 L404 92 Q408 66 384 60 Q362 58 356 84 Z", fill: "#6E6560", ...ST(6) }, kb);
+    [[330, 270], [346, 226], [362, 182], [376, 138], [388, 96], [366, 110], [350, 156], [334, 200], [318, 246]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 6, fill: "#D9D4CF", ...ST(3) }, kb));
+    p.kanabo = kb; p.tempo = .85; return p; },
+  momotaro(root) { // ももたろう：はだいろの かお・くろい かみと まげ・ももの はちまき・あおい きもの・はかま・せなかに「にっぽんいち」の はた
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); p.tail.g.setAttribute("display", "none"); if (p.brows) p.brows.innerHTML = "";
+    recolor(root, { "#FFC94D": "#FFDCC0", "#FFF1D6": "#FFEADB", "#FFB3C1": "#FFB8A0" }); neckFill(root, p, "#FFDCC0");
+    const fl = el("g", {}); root.insertBefore(fl, root.firstChild); el("path", { d: "M268 380 L300 60", stroke: "#8B5A3C", "stroke-width": 8 }, fl);
+    el("path", { d: "M298 64 L370 72 L362 190 L290 182 Z", fill: "#FFFFFF", ...ST(5) }, fl); el("circle", { cx: 330, cy: 96, r: 16, fill: "#FF8FA3", ...ST(3) }, fl);
+    ["に", "っ", "ぽ", "ん", "い", "ち"].forEach((c, i) => { const t = el("text", { x: 316 + (i > 2 ? 0 : 26), y: 130 + (i % 3) * 22, "font-size": 20, "font-weight": 700, fill: INK }, fl); t.textContent = c; });
+    const hd = p.head.g; el("path", { d: "M108 150 Q110 70 200 66 Q290 70 292 150 Q260 112 200 110 Q140 112 108 150 Z", fill: "#2B2A33", ...ST(5) }, hd);
+    el("path", { d: "M184 70 Q200 30 216 70 Z", fill: "#2B2A33", ...ST(5) }, hd);
+    el("path", { d: "M106 128 Q200 100 294 128 L294 146 Q200 120 106 146 Z", fill: "#FFFFFF", ...ST(5) }, hd); el("path", { d: "M188 132 Q200 106 212 132 Q200 146 188 132 Z", fill: "#FF8FA3", ...ST(3) }, hd);
+    el("path", { d: "M294 132 l26 -12 l-6 22 z M294 138 l24 10 l-14 10 z", fill: "#FFFFFF", ...ST(4) }, hd);
+    [[160, "M146 150 L176 146"], [240, "M224 146 L254 150"]].forEach(([, d]) => el("path", { d, fill: "none", ...ST(7) }, hd));
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M138 292 Q200 276 262 292 L268 344 L132 344 Z", fill: "#5B8DEF", ...ST(5) }, bd);
+    el("path", { d: "M176 290 L200 330 L224 290", fill: "none", ...ST(5) }, bd); el("path", { d: "M132 340 H268 L276 392 Q200 404 124 392 Z", fill: "#E8E1D0", ...ST(5) }, bd);
+    ["M160 346 L156 392", "M200 346 V398", "M240 346 L244 392"].forEach(d => el("path", { d, stroke: "#9A8F7A", "stroke-width": 6 }, bd));
+    recolor(p.arms[0].g, { "#FFDCC0": "#5B8DEF" }); recolor(p.arms[1].g, { "#FFDCC0": "#5B8DEF" });
+    p.tempo = 1.05; return p; },
+  inu(root) { // ももたろうの いぬ：しろい いぬ・ちゃいろの たれみみ・あかい くびわ・ももの はちまき
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; recolor(root, { "#FFC94D": "#F6EEE2", "#FFF1D6": "#FFFFFF" });
+    neckFill(root, p, "#F6EEE2"); p.ears.forEach(e => e.g.setAttribute("display", "none"));
+    [[104, 20], [296, -20]].forEach(([x, r]) => el("ellipse", { cx: x, cy: 176, rx: 28, ry: 60, fill: "#C98A4B", ...ST(6), transform: `rotate(${r} ${x} 150)` }, p.head.g));
+    el("path", { d: "M108 112 Q200 84 292 112 L290 128 Q200 102 110 128 Z", fill: "#FFFFFF", ...ST(5) }, p.head.g); el("circle", { cx: 200, cy: 106, r: 10, fill: "#FF8FA3", ...ST(3) }, p.head.g);
+    const c = el("g", {}); root.insertBefore(c, p.arms[0].g); el("path", { d: "M152 290 Q200 306 248 290", fill: "none", stroke: "#E8473C", "stroke-width": 14, "stroke-linecap": "round" }, c); el("circle", { cx: 200, cy: 306, r: 10, fill: "#FFD25E", ...ST(3) }, c);
+    p.tempo = 1.1; return p; },
+  kiji(root) { // ももたろうの きじ：みどりの からだ・あかい かお・ながい しっぽの はね・きいろい くちばし
+    const p = BUILD.chu(root); recolor(root, { "#C9C5D6": "#3E8E6E", "#F1EFF6": "#BFE3B0", "#FFB3C1": "#FFD25E" });
+    p.ears.forEach(e => e.g.setAttribute("display", "none")); if (p.tail) p.tail.g.setAttribute("display", "none");
+    p.head.g.querySelectorAll("path").forEach(e => { const d = e.getAttribute("d") || ""; if (d.startsWith("M118 214") || d.startsWith("M126 140")) e.setAttribute("display", "none"); });
+    p.head.g.querySelectorAll("ellipse").forEach(e => { if (e.getAttribute("fill") === "#FF6F91") e.setAttribute("display", "none"); });
+    const tl = el("g", {}); root.insertBefore(tl, root.firstChild); [[-8, "#5B4636"], [6, "#3E8E6E"], [20, "#8B6A4B"]].forEach(([r, f]) => el("path", { d: "M250 350 Q360 330 430 250 Q440 270 420 290 Q360 360 256 372 Z", fill: f, ...ST(5), transform: `rotate(${r} 250 360)` }, tl));
+    p.eyes.forEach(e => el("ellipse", { cx: e.cx, cy: e.cy + 2, rx: 36, ry: 32, fill: "#E8473C", ...ST(4) }, p.head.g).parentNode.insertBefore(p.head.g.lastChild, e.g));
+    el("path", { d: "M180 204 L220 204 L200 232 Z", fill: "#FFB13B", ...ST(5) }, p.head.g);
+    el("path", { d: "M180 82 Q196 40 212 80", fill: "#2E6B52", ...ST(4) }, p.head.g);
+    p.tempo = 1.15; return p; },
+  saru(root) { // ももたろうの さる：ちゃいろ・はだいろの かお・おおきな みみ・くるっと した しっぽ
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); if (p.brows) p.brows.innerHTML = ""; recolor(root, { "#FFC94D": "#A9744A", "#FFF1D6": "#F5C9A6", "#FFB3C1": "#F5C9A6" });
+    neckFill(root, p, "#A9744A"); p.ears.forEach(e => e.g.setAttribute("display", "none")); p.tail.g.setAttribute("display", "none");
+    const hd = p.head.g; [92, 308].forEach(x => { const g = el("g", {}); hd.insertBefore(g, hd.firstChild); el("circle", { cx: x, cy: 170, r: 34, fill: "#F5C9A6", ...ST(6) }, g); el("circle", { cx: x, cy: 170, r: 16, fill: "#E8A98A" }, g); });
+    const face = el("path", { d: "M126 178 Q128 120 172 122 Q200 136 228 122 Q272 120 274 178 Q270 252 200 256 Q130 252 126 178 Z", fill: "#F5C9A6", ...ST(5) }, hd);
+    hd.insertBefore(face, p.eyes[0].g); [...hd.querySelectorAll("ellipse")].filter(e => e.getAttribute("cy") === "214").forEach(e => e.setAttribute("display", "none"));
+    const tl = el("g", {}); root.insertBefore(tl, root.firstChild); el("path", { d: "M262 352 Q340 350 344 290 Q346 250 314 254 Q292 260 304 284", fill: "none", stroke: "#A9744A", "stroke-width": 16, "stroke-linecap": "round" }, tl);
+    el("path", { d: "M108 108 Q200 80 292 108 L290 124 Q200 98 110 124 Z", fill: "#FFFFFF", ...ST(5) }, hd); el("circle", { cx: 200, cy: 102, r: 10, fill: "#FF8FA3", ...ST(3) }, hd);
+    p.tempo = 1.2; return p; },
+  // ===== うらしまたろう（ロング、2026-11-26）：うらしまたろう・おとひめさま・うみがめ =====
+  urashima(root) { // うらしまたろう：はだいろ・くろい かみと まげ・あおみどりの きもの・こしみの・せなかに つりざお
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); p.tail.g.setAttribute("display", "none"); if (p.brows) p.brows.innerHTML = ""; p.ears.forEach(e => e.g.setAttribute("display", "none"));
+    recolor(root, { "#FFC94D": "#FFDCC0", "#FFF1D6": "#FFEADB", "#FFB3C1": "#FFB8A0" }); neckFill(root, p, "#FFDCC0");
+    const rod = el("g", {}); root.insertBefore(rod, root.firstChild); el("path", { d: "M262 384 L332 40", stroke: "#B9824A", "stroke-width": 8, "stroke-linecap": "round" }, rod);
+    el("path", { d: "M332 40 Q372 120 352 210", fill: "none", stroke: INK, "stroke-width": 3 }, rod); el("path", { d: "M352 210 q-8 16 6 20", fill: "none", stroke: INK, "stroke-width": 4, "stroke-linecap": "round" }, rod);
+    const hd = p.head.g; el("path", { d: "M108 152 Q108 72 200 66 Q292 72 292 152 Q262 110 200 108 Q138 110 108 152 Z", fill: "#2B2A33", ...ST(5) }, hd);
+    el("path", { d: "M186 72 Q180 22 204 18 Q226 22 214 72 Z", fill: "#2B2A33", ...ST(5) }, hd); el("path", { d: "M184 64 H216", stroke: "#E8473C", "stroke-width": 8, "stroke-linecap": "round" }, hd);
+    [["M146 148 L176 144"], ["M224 144 L254 148"]].forEach(([d]) => el("path", { d, fill: "none", ...ST(7) }, hd));
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M138 292 Q200 276 262 292 L268 346 L132 346 Z", fill: "#3FA7A0", ...ST(5) }, bd);
+    el("path", { d: "M176 290 L200 330 L224 290", fill: "none", ...ST(5) }, bd);
+    el("path", { d: "M128 340 H272 L282 396 L262 384 L248 400 L232 384 L216 400 L200 384 L184 400 L168 384 L152 400 L138 384 L118 396 Z", fill: "#E9C46A", ...ST(5) }, bd);
+    ["M152 346 L148 384", "M176 346 L174 386", "M200 346 V386", "M224 346 L226 386", "M248 346 L252 384"].forEach(d => el("path", { d, stroke: "#B8946A", "stroke-width": 5, "stroke-linecap": "round" }, bd));
+    el("path", { d: "M130 338 H270", stroke: "#8B5A3C", "stroke-width": 9, "stroke-linecap": "round" }, bd);
+    recolor(p.arms[0].g, { "#FFDCC0": "#3FA7A0" }); recolor(p.arms[1].g, { "#FFDCC0": "#3FA7A0" });
+    p.tempo = 1.0; return p; },
+  otohime(root) { // おとひめさま：はだいろ・ながい くろかみと ふたつの わ・きんの かんむり・ももいろの きもの・みずいろの はごろも
+    const p = BUILD.gao(root); hideFill(root, ["#C8662B"]); p.tail.g.setAttribute("display", "none"); if (p.brows) p.brows.innerHTML = ""; p.ears.forEach(e => e.g.setAttribute("display", "none"));
+    recolor(root, { "#FFC94D": "#FFE3CF", "#FFF1D6": "#FFF0E4", "#FFB3C1": "#FFB8C8" }); neckFill(root, p, "#FFE3CF");
+    const hg = el("g", {}); root.insertBefore(hg, root.firstChild); // はごろも と うしろがみ
+    el("path", { d: "M70 300 Q20 180 110 120 Q60 220 120 320 Z M330 300 Q380 180 290 120 Q340 220 280 320 Z", fill: "#BDE9F5", ...ST(5), opacity: .9 }, hg);
+    el("path", { d: "M104 150 Q92 260 124 330 L276 330 Q308 260 296 150 Z", fill: "#2B2A33", ...ST(5) }, hg);
+    const hd = p.head.g; const bk = el("g", {}); hd.insertBefore(bk, hd.firstChild);
+    [[160, -1], [240, 1]].forEach(([x, s]) => { el("ellipse", { cx: x, cy: 50, rx: 30, ry: 38, fill: "#2B2A33", ...ST(6), transform: `rotate(${s * 14} ${x} 80)` }, bk); el("ellipse", { cx: x, cy: 52, rx: 12, ry: 18, fill: "#BFE3F2", ...ST(3), transform: `rotate(${s * 14} ${x} 80)` }, bk); });
+    el("path", { d: "M106 160 Q104 76 200 70 Q296 76 294 160 Q270 116 200 112 Q130 116 106 160 Z", fill: "#2B2A33", ...ST(5) }, hd);
+    el("path", { d: "M158 104 L170 70 L186 96 L200 60 L214 96 L230 70 L242 104 Z", fill: "#FFD25E", ...ST(4) }, hd); [[170, 70], [200, 60], [230, 70]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 7, fill: "#FF6F91", ...ST(3) }, hd));
+    p.eyes.forEach(e => el("path", { d: `M${e.cx + (e.cx < 200 ? -18 : 18)} 152 l${e.cx < 200 ? -10 : 10} -8`, fill: "none", ...ST(4) }, hd));
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M136 292 Q200 276 264 292 L286 398 Q200 410 114 398 Z", fill: "#FF9FBF", ...ST(5) }, bd);
+    el("path", { d: "M174 290 L200 332 L226 290", fill: "none", stroke: "#FFFFFF", "stroke-width": 9, "stroke-linejoin": "round" }, bd); el("path", { d: "M174 290 L200 332 L226 290", fill: "none", ...ST(4) }, bd);
+    el("path", { d: "M134 334 H266 L268 356 H132 Z", fill: "#FFD25E", ...ST(5) }, bd); el("circle", { cx: 200, cy: 345, r: 9, fill: "#E8473C", ...ST(3) }, bd);
+    [[150, 380], [200, 388], [250, 380]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 7, fill: "#FFFFFF", opacity: .8 }, bd));
+    recolor(p.arms[0].g, { "#FFE3CF": "#FF9FBF" }); recolor(p.arms[1].g, { "#FFE3CF": "#FF9FBF" });
+    p.tempo = .9; return p; },
+  kame(root) { // たすけられた うみがめ：かめじいから つえ・まゆげ・ひげを とった、わかい かめ
+    const p = BUILD.kamejii(root); root.querySelectorAll("path").forEach(e => { const d = e.getAttribute("d") || ""; if (d.startsWith("M306 250") || d.startsWith("M158 222") || d.startsWith("M200 214") || d.startsWith("M186 262") || d.startsWith("M172 104")) e.setAttribute("display", "none"); });
+    if (p.brows) p.brows.innerHTML = ""; recolor(root, { "#8CC27A": "#9ADB8A", "#8A6A3C": "#4E9A6B", "#F3E3B3": "#C9EBB5" });
+    p.eyes.forEach(e => { el("circle", { cx: e.cx, cy: 170, r: 13, fill: INK }, e.g); el("circle", { cx: e.cx - 4, cy: 165, r: 4.5, fill: "#FFFFFF" }, e.g); });
+    [138, 262].forEach(x => el("ellipse", { cx: x, cy: 206, rx: 14, ry: 9, fill: "#FF9FB0" }, p.head.g));
+    p.tempo = .95; return p; },
+  // ===== 3びきの こぶた（ロング、2026-11-26）：こぶた 3びき・おかあさんぶた・おおかみ =====
+  kobuta1(root) { return butaBuild(root, { ov: "#5B8DEF", hat: "wara" }); }, // 1ばんめ：むぎわらぼうし・あおい ふく
+  kobuta2(root) { return butaBuild(root, { ov: "#5FB35A", hat: "cap" }); },  // 2ばんめ：みどりの ぼうし・みどりの ふく
+  kobuta3(root) { return butaBuild(root, { ov: "#E8473C", hat: "met" }); },  // 3ばんめ：きいろい ヘルメット・あかい ふく
+  butamama(root) { const p = butaBuild(root, { ov: "#B9A8D9", hat: "scarf", apron: true }); p.eyes.forEach(e => el("path", { d: `M${e.cx + (e.cx < 200 ? -18 : 18)} 152 l${e.cx < 200 ? -10 : 10} -8`, fill: "none", ...ST(4) }, p.head.g)); p.tempo = .9; return p; },
+  ookamik(root) { // おはなしの おおかみ：はいいろ・きば・つぎはぎの ズボン（あやしい おおかみ とは べつ）
+    const p = BUILD.kon(root); recolor(root, { "#F29F4C": "#8E8E9E", "#FFF6E9": "#E6E6EE", "#7CC36A": "#4A4A58", "#7A4A2A": "#4A4A58" });
+    const hd = p.head.g; [[186], [214]].forEach(([x]) => el("path", { d: `M${x - 6} 226 L${x} 242 L${x + 6} 226 Z`, fill: "#FFFFFF", ...ST(3) }, hd));
+    [[150, "M132 138 L178 152"], [250, "M268 138 L222 152"]].forEach(([, d]) => el("path", { d, fill: "none", ...ST(8) }, hd));
+    const bd = el("g", {}); root.insertBefore(bd, p.arms[0].g); el("path", { d: "M134 336 Q200 324 266 336 L274 392 Q200 404 126 392 Z", fill: "#8B5A3C", ...ST(5) }, bd);
+    el("rect", { x: 216, y: 350, width: 30, height: 26, fill: "#E9C46A", ...ST(3) }, bd); el("path", { d: "M222 356 l18 14 M240 356 l-18 14", stroke: INK, "stroke-width": 2 }, bd);
+    el("path", { d: "M160 336 L170 290 M240 336 L230 290", stroke: "#8B5A3C", "stroke-width": 10, "stroke-linecap": "round" }, bd);
+    p.tempo = .95; return p; },
+  // ===== のっぺらぼう（ロング、2026-11-26）：おんなの ひと・そばやさん・おくさん（みんな のっぺらぼう） =====
+  onna(root) { return nbHuman(root, { hair: "long", long: true, kimono: "#B9A8D9", obi: "#E8473C", tempo: .9 }); },
+  sobaya(root) { return nbHuman(root, { hair: "hachi", kimono: "#3A5A8C", obi: "#2B2A33", apron: true }); },
+  okusan(root) { return nbHuman(root, { hair: "mage", kimono: "#7FB069", obi: "#FFD25E", tempo: .9 }); },
+};
+
+const NAMES = { pony: "ぽにー", shima: "まるシマ", doshin: "どしん", nobbo: "のっぽ", gao: "がお", chu: "ちゅう", pyon: "ぴょん", mii: "みい", kamejii: "かめじい", kamedr: "かめせんせい", meebaa: "めえばあ",
+  pyonmama: "ぴょんの おかあさん", gaojii: "がおの おじいちゃん", miibaa: "みいの おばあちゃん", doshinpapa: "どしんの おとうさん", papa: "パパ", gaopapa: "がおの パパ", gaonii: "がおの おにいちゃん", kon: "こん", panna: "ぱんな", pannamama: "ぱんなの おかあさん", mama: "ママ", gaomama: "がおの ママ", miimama: "みいの ママ", chumama: "ちゅうの ママ", wanko: "わんこせんせい", biba: "ビバせんせい", piyoko: "かんごしさん", ookami: "しらない ひと", ojisan: "うんてんしゅさん", omawari: "おまわりさん", tora: "とらお", kuma: "くま", piyo: "ぴよこ", ekiin: "えきいんさん", tenin: "てんいんさん", onii: "おにいちゃん", inukei: "おまわりさん", kumadr: "おいしゃさん", piko: "ピコ", gabo: "ガボ", oni: "おに", momotaro: "ももたろう", inu: "いぬ", kiji: "きじ", saru: "さる", urashima: "うらしまたろう", otohime: "おとひめさま", kame: "かめ", kobuta1: "1ばんめの こぶた", kobuta2: "2ばんめの こぶた", kobuta3: "3ばんめの こぶた", butamama: "おかあさんぶた", ookamik: "おおかみ", onna: "おんなの ひと", sobaya: "そばやさん", okusan: "おくさん" };
+const LINES = { pony: "きょねん、うみに いったね", shima: "やったー！ いえたね！", doshin: "どいて、あげるよ", nobbo: "それは、ずかんに のって いますよ", gao: "つぎは、まけないぞ",
+  chu: "こ、こわかったよう", pyon: "いっしょに あそぼう！", mii: "ふーん。まあまあ じゃない", kamejii: "よく いえましたね", kamedr: "よく いえましたね", meebaa: "いらっしゃいませ" };
+
+function makeChar(kind) {
+  const root = el("g", {}, charLayer);
+  const p = BUILD[kind](root);
+  const tempo = p.tempo || 1;
+  const sp = (v, k, d) => new Spring(v, k * tempo * tempo, d * tempo);
+  return Object.assign(p, {
+    kind, root, x: 0, y: 0, s: 1, tempo,
+    jumpY: 0, jumpV: 0, squash: sp(1, 260, 12), lean: sp(0, 90, 9), headRot: sp(0, 120, 11), earL: sp(0, 200, 10), earR: sp(0, 200, 10),
+    armL: sp(0, 140, 11), armR: sp(0, 140, 11), eyeScale: sp(1, 300, 18), mouthOpen: sp(0, 400, 24), dx: new Spring(0, 40, 9), lift: sp(0, 120, 12),
+    headY: sp(0, 160, 13), eyeX: sp(0, 220, 18), eyeY: sp(0, 220, 18),
+    blink: 1, nextBlink: 1 + Math.random() * 3, happyOn: false, roundMouth: false, listening: false, speakingLevel: 0, wave: 0,
+    tm: {}, spinDur: 0.8, idleAt: 6 + Math.random() * 6, t: Math.random() * 10,
+  });
+}
+function place(c, cx, base, s) { c.s = s; c.x = cx - 200 * s; c.y = base - c.base * s; }
+
+function drawChar(c, dt, walking) {
+  c.t += dt;
+  const m = motion, T = c.tempo, tm = c.tm;
+  for (const k in tm) { tm[k] -= dt; if (tm[k] <= 0) delete tm[k]; }
+  if (c.jumpY < 0 || c.jumpV < 0) {
+    c.jumpV += 3200 * dt; c.jumpY += c.jumpV * dt;
+    if (c.jumpY >= 0) { c.jumpY = 0; c.squash.vel -= 2.2 * Math.min(1, Math.abs(c.jumpV) / 900); c.jumpV = 0; blip(180 / Math.sqrt(c.s), 90 / Math.sqrt(c.s), .05); }
+  }
+  [c.squash, c.lean, c.headRot, c.earL, c.earR, c.armL, c.armR, c.eyeScale, c.mouthOpen, c.dx, c.lift, c.headY, c.eyeX, c.eyeY].forEach(s => s.step(dt));
+  if (!c.noBlink) {
+    c.nextBlink -= dt;
+    if (c.nextBlink < 0) { c.blink = 0; c.nextBlink = 2 + Math.random() * 3.5; if (Math.random() < .2) c.nextBlink = .18; }
+    c.blink = Math.min(1, c.blink + dt * 7 * T);
+  }
+  let blinkS = c.blink < .5 ? 1 - c.blink * 1.8 : (c.blink - .5) * 2 * .9 + .1;
+  if (tm.closed) blinkS = 0.08;
+  if (tm.squint) blinkS = Math.min(blinkS, 0.35);
+  const run = !!tm.run || walking;
+  const walkPhase = run ? Math.sin(c.t * (tm.run ? 17 : 9) * T) : 0;
+  let bob = run ? -Math.abs(walkPhase) * (tm.run ? 22 : 14) * m : 0;
+  let headX = (c.listening ? Math.sin(c.t * 3) * 3 : 0) + c.speakingLevel * 3 * Math.sin(c.t * 18);
+  let headYx = 0, leanX = 0, sqX = 0, dxX = 0, armLx = 0, armRx = 0, mouthX = 0;
+  if (tm.shake) headX += Math.sin(c.t * 16) * 15;
+  if (tm.nod) headYx += Math.abs(Math.sin(c.t * 7)) * 18;
+  if (tm.shiver) dxX += Math.sin(c.t * 70) * 5;
+  if (tm.dance) { const b = Math.sin(c.t * 7.3); leanX += b * 12; armLx += 70 + b * 50; armRx += -70 + b * 50; sqX += Math.abs(b) * 0.06; }
+  if (tm.laugh) { sqX += Math.sin(c.t * 22) * 0.05; mouthX = 0.45 + 0.3 * Math.sin(c.t * 22); }
+  if (tm.look) headX += Math.sin(c.t * 2.6) * 7;
+  if (tm.pump) armRx += Math.sin(c.t * 14) * 28;
+  if (tm.shy) leanX += Math.sin(c.t * 4) * 5;
+  if (tm.tiptoe) bob += -Math.abs(Math.sin(c.t * 6)) * 10 * m;
+  if (tm.clap) { const a = -40 + Math.sin(c.t * 7) * 18; armLx += a; armRx -= a; }
+  let spinA = 0;
+  if (tm.spin) { const p = Math.max(0, Math.min(1, 1 - tm.spin / c.spinDur)); spinA = 360 * p * p * (3 - 2 * p) * (c.spinTurns || 1); }
+  const breathe = Math.sin(c.t * 2.2 * T) * 0.014 * m;
+  const sq = 1 + (c.squash.v - 1 + sqX) * m, sx = 1 / Math.sqrt(sq), sy = sq + breathe;
+  const jy = c.jumpY * m + bob;
+  c.root.setAttribute("transform", `translate(${(c.x + (c.dx.v + dxX) * m).toFixed(1)} ${c.y}) scale(${c.s}) translate(0 ${jy.toFixed(1)}) ${rot(spinA, 200, c.base - 180)} ${rot((c.lean.v + leanX) * m, 200, c.base)} translate(200 ${c.base}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-200 ${-c.base})`);
+  let headUp = 0;
+  if (c.neck) { const L = c.neck.len, k = (L + c.lift.v * m) / L; c.neck.g.setAttribute("transform", `translate(200 ${c.neck.bottom}) scale(1 ${k.toFixed(3)}) translate(-200 ${-c.neck.bottom})`); headUp = c.lift.v * m; }
+  c.head.g.setAttribute("transform", `translate(0 ${(-headUp + (c.headY.v + headYx) * m).toFixed(1)}) ${rot((c.headRot.v + headX) * m, c.head.px, c.head.py)}`);
+  if (c.tail) { const amp = tm.wag ? 28 : 10, spd = tm.wag ? 12 : 2.6; c.tail.g.setAttribute("transform", rot(Math.sin(c.t * spd) * amp * m, c.tail.px, c.tail.py)); }
+  c.legs.forEach((l, i) => l.g.setAttribute("transform", rot((i ? -1 : 1) * walkPhase * 12 * m, l.px, l.py)));
+  const waveA = c.wave > 0 ? Math.sin(c.t * 14) * 22 : 0;
+  c.arms.forEach((a, i) => { const off = i ? c.armR.v + waveA + armRx : c.armL.v + armLx; a.g.setAttribute("transform", rot(a.rest + off * m, a.px, a.py)); });
+  const flap = tm.clap && c.kind === "doshin" ? Math.sin(c.t * 7) * 14 : 0;
+  c.ears.forEach((e, i) => e.g.setAttribute("transform", rot((i ? c.earR.v - flap : c.earL.v + flap) * m, e.px, e.py)));
+  const es = c.eyeScale.v, ex = c.eyeX.v, ey = c.eyeY.v;
+  c.eyes.forEach(e => {
+    e.g.setAttribute("transform", `translate(${ex.toFixed(1)} ${ey.toFixed(1)}) translate(${e.cx} ${e.cy}) scale(${es.toFixed(3)} ${(es * blinkS).toFixed(3)}) translate(${-e.cx} ${-e.cy})`);
+    if (c.happy) e.g.setAttribute("opacity", c.happyOn ? 0 : 1);
+  });
+  if (c.happy) c.happy.setAttribute("opacity", c.happyOn ? 1 : 0);
+  if (c.closedEyes) { const open = es > 1.1; c.closedEyes.setAttribute("opacity", open ? 0 : 1); c.eyes.forEach(e => e.g.setAttribute("opacity", open ? 1 : 0)); }
+  if (c.brows) c.brows.setAttribute("transform", `translate(0 ${(-(es - 1) * 40 - (c.kind === "gao" ? c.lift.v * .2 : 0)).toFixed(1)})`);
+  if (c.blush) c.blush.setAttribute("opacity", c.headRot.t > 10 || tm.shy ? 1 : 0);
+  if (c.glint) c.glint.setAttribute("opacity", c.lift.v > 40 ? 1 : 0);
+  const o = Math.max(0, Math.min(1, Math.max(c.mouthOpen.v, c.speakingLevel, mouthX)));
+  const M = c.mouth;
+  if (M.type === "trunk") { M.g.setAttribute("transform", rot((Math.sin(c.t * 10) * Math.max(c.speakingLevel, mouthX) * 10 + c.mouthOpen.v * 12) * m, M.px, M.py)); return; }
+  if (M.type === "jaw") { M.el.setAttribute("ry", (2 + o * 14).toFixed(1)); M.el.setAttribute("cy", (238 + o * 8).toFixed(1)); return; }
+  const top = M.top, k = M.w / 22;
+  if (c.roundMouth) {
+    const r = (8 + o * 8) * k; M.path.setAttribute("fill", "#FF6F91");
+    M.path.setAttribute("d", `M${M.x} ${top} m${-r} 0 a${r} ${r * 1.2} 0 1 0 ${r * 2} 0 a${r} ${r * 1.2} 0 1 0 ${-r * 2} 0`);
+    M.tongue.setAttribute("rx", 0); M.tongue.setAttribute("ry", 0);
+  } else if (o < 0.06) {
+    M.path.setAttribute("d", c.sadMouth ? `M${M.x - 18 * k} ${top + 12} Q${M.x} ${top} ${M.x + 18 * k} ${top + 12}` : (M.closed || `M${M.x - 22 * k} ${top + 2} Q${M.x} ${top + 14 * k} ${M.x + 22 * k} ${top + 2}`));
+    M.path.setAttribute("fill", "none"); M.tongue.setAttribute("rx", 0); M.tongue.setAttribute("ry", 0);
+  } else {
+    const w = (22 + 6 * o) * k, depth = (8 + 30 * o) * k;
+    M.path.setAttribute("fill", "#FF6F91");
+    M.path.setAttribute("d", `M${M.x - w} ${top} Q${M.x} ${top + 5 * k} ${M.x + w} ${top} Q${M.x} ${top + depth * 2} ${M.x - w} ${top} Z`);
+    M.tongue.setAttribute("cy", top + depth * 0.68); M.tongue.setAttribute("rx", w * 0.45); M.tongue.setAttribute("ry", depth * 0.22);
+  }
+}
+
+/* ---------- 演技（共通） ---------- */
+const later = (ms, f) => setTimeout(f, ms);
+function jump(c, power = 1) { c.jumpV = -1100 * power * Math.sqrt(c.tempo); c.jumpY = -0.01; c.squash.vel += 1.6; }
+function joy(c) {
+  if (c.mouth.type !== "smile") { c.mouthOpen.t = .8; later(800, () => c.mouthOpen.t = 0); }
+  jump(c, 1); c.happyOn = true; c.armL.t = 130; c.armR.t = -130; c.mouthOpen.t = .7; c.earL.t = 12; c.earR.t = -12;
+  later(900, () => { c.armL.t = 0; c.armR.t = 0; c.mouthOpen.t = 0; c.earL.t = 0; c.earR.t = 0; });
+  later(1300, () => { c.happyOn = false; });
+}
+function surprise(c) {
+  jump(c, .55); c.eyeScale.t = 1.3; c.roundMouth = true; c.mouthOpen.t = .6; c.earL.t = 18; c.earR.t = -18; c.armL.t = 40; c.armR.t = -40;
+  later(900, () => { c.eyeScale.t = 1; c.roundMouth = false; c.mouthOpen.t = 0; c.earL.t = 0; c.earR.t = 0; c.armL.t = 0; c.armR.t = 0; });
+}
+function flop(c) {
+  c.lean.t = 38; c.squash.t = .82; c.headRot.t = 14; c.blink = 0; c.nextBlink = 1.2; c.armL.t = 50; c.armR.t = -50;
+  blip(300, 120, .12, "sawtooth");
+  later(750 / c.tempo, () => { c.lean.t = 0; c.squash.t = 1; c.headRot.t = 0; c.armL.t = 0; c.armR.t = 0; c.squash.vel += 1.2; blip(420, 700, .1); });
+}
+function wave(c) { c.armR.t = -130; c.wave = 1; c.headRot.t = -6; later(1600, () => { c.wave = 0; c.armR.t = 0; c.headRot.t = 0; }); }
+function setListen(c, on) { c.listening = on; c.headRot.t = on ? -10 : 0; c.earL.t = on ? -14 : 0; c.earR.t = on ? 14 : 0; showEar(c, on); }
+
+/* ---------- その子らしい喜び方 ---------- */
+const SPECIAL = {
+  pony: c => joy(c),
+  shima: c => joy(c),
+  doshin: c => { c.tm.clap = 2.2; c.mouthOpen.t = .6; later(2200, () => c.mouthOpen.t = 0); blip(90, 70, .25, "triangle"); later(500, () => blip(90, 70, .25, "triangle")); },
+  nobbo: c => { c.lift.t = 110; c.happyOn = true; blip(400, 1200, .35, "triangle"); later(1200, () => { c.lift.t = 0; c.happyOn = false; }); },
+  gao: c => { jump(c, .5); c.headRot.t = 20; c.lean.t = -8; c.lift.t = 40; later(1500, () => { c.headRot.t = 0; c.lean.t = 0; c.lift.t = 0; }); },
+  chu: c => { jump(c, 1.3); c.eyeScale.t = 1.4; blip(900, 1600, .12, "square"); later(500, () => { c.eyeScale.t = 1; c.happyOn = true; }); later(1400, () => c.happyOn = false); },
+  pyon: c => { jump(c, .75); c.happyOn = true; c.earL.t = -25; c.earR.t = 25; later(480, () => jump(c, .75)); later(1300, () => { c.happyOn = false; c.earL.t = 0; c.earR.t = 0; }); },
+  mii: c => { c.headRot.t = -18; c.blink = 0; c.nextBlink = 1.4; c.tm.wag = 1.6; later(1600, () => c.headRot.t = 0); },
+  kamejii: c => { c.dx.t = 2200; c.lean.t = -20; blip(200, 900, .4, "sawtooth"); later(900, () => { c.dx.t = 0; c.lean.t = 0; }); },
+  pyonmama: c => { c.happyOn = true; wave(c); later(1400, () => c.happyOn = false); },
+  gaojii: c => { c.tm.nod = 1.2; c.happyOn = true; later(1300, () => c.happyOn = false); },
+  miibaa: c => { c.tm.nod = 1.2; c.happyOn = true; c.tm.wag = 1.4; later(1300, () => c.happyOn = false); },
+  doshinpapa: c => { c.tm.clap = 1.6; c.mouthOpen.t = .5; later(1600, () => c.mouthOpen.t = 0); },
+  kon: c => { jump(c, .8); c.happyOn = true; c.tm.wag = 1.6; later(1300, () => c.happyOn = false); },
+  mama: c => { c.happyOn = true; wave(c); later(1400, () => c.happyOn = false); },
+  gaomama: c => { c.happyOn = true; wave(c); later(1400, () => c.happyOn = false); },
+  miimama: c => { c.happyOn = true; wave(c); later(1400, () => c.happyOn = false); },
+  chumama: c => { c.happyOn = true; wave(c); later(1400, () => c.happyOn = false); },
+  kamedr: c => { c.tm.nod = 1.4; c.happyOn = true; later(1400, () => c.happyOn = false); },
+  wanko: c => { c.tm.nod = 1.4; c.happyOn = true; later(1400, () => c.happyOn = false); },
+  biba: c => { c.happyOn = true; wave(c); later(1400, () => c.happyOn = false); },
+  piyoko: c => { c.happyOn = true; wave(c); later(1400, () => c.happyOn = false); },
+  ookami: c => { c.tm.shiver = 1; },
+  ojisan: c => { c.tm.nod = 1.2; },
+  papa: c => { c.tm.nod = 1.2; c.happyOn = true; later(1300, () => c.happyOn = false); },
+  gaopapa: c => { c.tm.clap = 1.4; c.mouthOpen.t = .5; later(1400, () => c.mouthOpen.t = 0); },
+  gaonii: c => { c.tm.nod = 1.2; c.happyOn = true; later(1300, () => c.happyOn = false); },
+  onii: c => { c.tm.nod = 1.2; c.happyOn = true; later(1300, () => c.happyOn = false); },
+  tora: c => { jump(c, .6); c.happyOn = true; later(1200, () => c.happyOn = false); },
+  kuma: c => { c.tm.nod = 1.4; c.happyOn = true; later(1400, () => c.happyOn = false); },
+  panna: c => { jump(c, .5); c.happyOn = true; later(1200, () => c.happyOn = false); },
+  pannamama: c => { c.tm.nod = 1.4; c.happyOn = true; later(1400, () => c.happyOn = false); },
+  omawari: c => { c.tm.nod = 1.2; c.armR.t = -140; later(1000, () => c.armR.t = 0); },
+  piko: c => { c.tm.dance = 1.4; c.happyOn = true; later(1400, () => c.happyOn = false); },
+  gabo: c => { c.tm.nod = 1.6; c.happyOn = true; later(1600, () => c.happyOn = false); },
+  inukei: c => { c.tm.nod = 1.2; c.armR.t = -150; later(1000, () => c.armR.t = 0); }, // けいれい
+  oni: c => { c.armR.t = -160; later(500, () => c.armR.t = 30); later(1100, () => c.armR.t = 0); }, // かなぼうを ふる
+  momotaro: c => { c.armR.t = -170; c.happyOn = true; later(1300, () => { c.armR.t = 0; c.happyOn = false; }); },
+  inu: c => { jump(c, .5); c.happyOn = true; later(1200, () => c.happyOn = false); },
+  kiji: c => { c.armL.t = -70; c.armR.t = 70; jump(c, .6); later(900, () => { c.armL.t = 0; c.armR.t = 0; }); },
+  saru: c => { jump(c, .7); c.happyOn = true; later(1200, () => c.happyOn = false); },
+  kumadr: c => { c.tm.nod = 1.4; c.happyOn = true; later(1400, () => c.happyOn = false); },
+  meebaa: c => { c.armL.t = -55; c.armR.t = 55; c.happyOn = true; c.lean.t = 6; later(500, () => c.lean.t = -6); later(1000, () => c.lean.t = 0); later(1400, () => { c.armL.t = 0; c.armR.t = 0; c.happyOn = false; }); },
+};
+
+/* ================= えほんの 絵（ももたろう） =================
+   作り方：キャラは「関節つきの 部品（人形）」で 1回だけ 作り、ページでは 置いて 動かすだけ。
+   線は こげちゃ（すごろくより 細め）、色は 絵本らしい やわらかい 色。 */
+const EI = "#3B2E2A";
+const SK = (w = 4.5) => ({ stroke: EI, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round" });
+const NOF = { fill: "none" };
+let TICK = new Set(); // 場面の 中で まいフレーム よぶ 関数（false を かえすと おわり）。場面を かえると まるごと すてる
+const ease = { io: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, out: t => 1 - Math.pow(1 - t, 3), back: t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }, lin: t => t };
+function tw(obj, key, to, dur, e = ease.io) { // obj[key] を to へ（dur 秒）
+  const from = obj[key]; let t = 0;
+  return new Promise(res => TICK.add(function f(dt) { t += dt; const k = Math.min(1, t / dur); obj[key] = from + (to - from) * e(k); if (k >= 1) { res(); return false; } }));
+}
+const wait = s => new Promise(res => { let t = 0; TICK.add(dt => { t += dt; if (t >= s) { res(); return false; } }); });
+const gradL = (id, stops, x2 = 0, y2 = 1) => { const g = el("linearGradient", { id, x1: 0, y1: 0, x2, y2 }, defs); stops.forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, g)); return `url(#${id})`; };
+const gradR = (id, stops, cx = .5, cy = .5, r = .5) => { const g = el("radialGradient", { id, cx, cy, r }, defs); stops.forEach(([o, c, a]) => el("stop", { offset: o, "stop-color": c, "stop-opacity": a == null ? 1 : a }, g)); return `url(#${id})`; };
+const T3 = (g, a, px, py) => g.setAttribute("transform", `rotate(${a.toFixed(2)} ${px} ${py})`);
+
+/* ---------- 人形（パペット） ----------
+   原点は 足もと。あたま・うで・あしは 関節（ピボット）で まわる。 */
+class Puppet {
+  constructor() {
+    this.root = el("g"); this.flipG = el("g", {}, this.root); this.body = el("g", {}, this.flipG);
+    const S = (v, k = 160, d = 14) => new Spring(v, k, d);
+    this.sp = { lean: S(0, 90, 10), head: S(0, 120, 11), headY: S(0, 160, 13), armL: S(0, 130, 11), armR: S(0, 130, 11), legL: S(0), legR: S(0), sq: S(1, 260, 12), jump: S(0, 200, 16) };
+    this.x = 0; this.y = 0; this.s = 1; this.face = 1; this.t = Math.random() * 9; this.walking = 0; this.walkSpd = 8;
+    this.blink = 1; this.nextBlink = 1 + Math.random() * 3; this.happy = 0; this.talk = 0; this.swing = 1; this.extra = [];
+    TICK.add(dt => { this.update(dt); });
+  }
+  part(parent, px, py) { const g = el("g", {}, parent); return { g, px, py }; }
+  update(dt) {
+    this.t += dt; const sp = this.sp; Object.values(sp).forEach(s => s.step(dt));
+    // まばたき
+    this.nextBlink -= dt; if (this.nextBlink < 0) { this.blink = 0; this.nextBlink = 2.2 + Math.random() * 3; }
+    this.blink = Math.min(1, this.blink + dt * 8);
+    const bk = this.happy ? 1 : (this.blink < .5 ? 1 - this.blink * 1.9 : .05 + (this.blink - .5) * 1.9);
+    (this.eyes || []).forEach(e => e.g.setAttribute("transform", `translate(${e.cx} ${e.cy}) scale(1 ${Math.max(.08, bk).toFixed(3)}) translate(${-e.cx} ${-e.cy})`));
+    if (this.happyG) { this.happyG.setAttribute("opacity", this.happy ? 1 : 0); (this.eyes || []).forEach(e => e.g.setAttribute("opacity", this.happy ? 0 : 1)); }
+    // あるく
+    const w = this.walking ? Math.sin(this.t * this.walkSpd) : 0;
+    const bob = this.walking ? -Math.abs(Math.sin(this.t * this.walkSpd)) * 9 : 0;
+    const breath = 1 + Math.sin(this.t * 2.1) * .012;
+    // からだ
+    const sq = sp.sq.v * breath;
+    this.body.setAttribute("transform", `translate(0 ${(bob + sp.jump.v).toFixed(2)}) rotate(${sp.lean.v.toFixed(2)} 0 0) scale(${(1 / Math.sqrt(sq)).toFixed(4)} ${sq.toFixed(4)})`);
+    this.flipG.setAttribute("transform", `scale(${this.face} 1)`);
+    if (this.legL) { T3(this.legL.g, sp.legL.v + w * 22, this.legL.px, this.legL.py); T3(this.legR.g, sp.legR.v - w * 22, this.legR.px, this.legR.py); }
+    if (this.armL) { T3(this.armL.g, sp.armL.v - w * 16 * this.swing, this.armL.px, this.armL.py); T3(this.armR.g, sp.armR.v + w * 16 * this.swing, this.armR.px, this.armR.py); }
+    if (this.head) { this.head.g.setAttribute("transform", `translate(0 ${sp.headY.v.toFixed(2)}) rotate(${(sp.head.v + Math.sin(this.t * 1.3) * 1.2).toFixed(2)} ${this.head.px} ${this.head.py})`); }
+    if (this.mouthOpen) { const k = Math.max(0, Math.min(1, this.talk)); this.mouthOpen.setAttribute("transform", `translate(0 ${this.mouthY}) scale(1 ${(.15 + k).toFixed(2)}) translate(0 ${-this.mouthY})`); }
+    this.extra.forEach(f => f(dt, this.t));
+    this.root.setAttribute("transform", `translate(${this.x.toFixed(1)} ${this.y.toFixed(1)}) scale(${this.s})`);
+  }
+  async walkTo(x, dur) { this.face = x < this.x ? -1 : 1; this.walking = 1; await tw(this, "x", x, dur, ease.lin); this.walking = 0; }
+  hop(p = 1) { this.sp.jump.vel -= 700 * p; this.sp.sq.vel += 1.2 * p; }
+  joy(ms = 1400) { this.happy = 1; this.sp.armL.t = 150; this.sp.armR.t = -150; this.hop(.8); setTimeout(() => { this.happy = 0; this.sp.armL.t = 0; this.sp.armR.t = 0; }, ms); }
+  surprise() { this.sp.sq.vel -= 2.2; this.sp.headY.vel -= 300; this.sp.armL.t = 70; this.sp.armR.t = -70; setTimeout(() => { this.sp.armL.t = 0; this.sp.armR.t = 0; }, 1100); }
+}
+
+/* かおの 部品 */
+function face(p, h, o) { // h＝あたまの 中心
+  const [x, y] = h;
+  // め（やさしい たれめ）
+  p.eyes = [-1, 1].map(sd => { const g = el("g", {}, p.head.g); const cx = x + sd * o.eyeDx, cy = y + o.eyeY; el("ellipse", { cx, cy, rx: 6.5, ry: 8.5, fill: EI }, g); el("circle", { cx: cx - 2, cy: cy - 3, r: 2.4, fill: "#fff" }, g); return { g, cx, cy }; });
+  p.happyG = el("g", { opacity: 0, ...NOF, ...SK(4.5) }, p.head.g);
+  [-1, 1].forEach(sd => { const cx = x + sd * o.eyeDx, cy = y + o.eyeY; el("path", { d: `M${cx - 9} ${cy + 3} Q${cx} ${cy - 9} ${cx + 9} ${cy + 3}` }, p.happyG); });
+  // ほお
+  [-1, 1].forEach(sd => el("ellipse", { cx: x + sd * (o.eyeDx + 14), cy: y + o.eyeY + 20, rx: 13, ry: 8, fill: "#F2A08E", opacity: .55 }, p.head.g));
+}
+
+/* ---------- おじいさん ---------- */
+function makeJii() {
+  const p = new Puppet(), b = p.body;
+  const SKIN = "#F2CBA2", SKD = "#DDA97F", KIMO = "#8E6A47", KIMD = "#73543A", OBI = "#4A3B30", HAIR = "#F4F1EA";
+  // あし（もんぺ）とぞうり
+  p.legL = p.part(b, -16, -46); p.legR = p.part(b, 16, -46);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 16 : -16;
+    el("path", { d: `M${x - 14} -52 L${x - 13} -10 Q${x} -4 ${x + 13} -10 L${x + 14} -52 Z`, fill: "#5E5148", ...SK() }, L.g);
+    el("ellipse", { cx: x + (i ? 5 : -5), cy: -3, rx: 19, ry: 7, fill: "#D9B26A", ...SK(4) }, L.g); });
+  // うしろの うで（ひだり）
+  p.armL = p.part(b, -40, -150);
+  // からだ（きもの）
+  const body = el("g", {}, b);
+  el("path", { d: "M-44 -158 Q0 -172 44 -158 Q60 -100 64 -44 Q0 -30 -64 -44 Q-60 -100 -44 -158 Z", fill: KIMO, ...SK() }, body);
+  el("path", { d: "M-30 -150 Q-20 -100 -50 -50 M34 -146 Q40 -104 52 -52", ...NOF, stroke: KIMD, "stroke-width": 4, "stroke-linecap": "round" }, body);
+  el("path", { d: "M-22 -162 L6 -112 L26 -160", fill: "#F1E6D2", ...SK(4) }, body); // えり（しろ）
+  el("path", { d: "M-30 -160 L4 -104 M30 -160 L4 -104", ...NOF, stroke: KIMD, "stroke-width": 8, "stroke-linecap": "round" }, body);
+  el("path", { d: "M-58 -100 Q0 -88 58 -100 L60 -80 Q0 -68 -60 -80 Z", fill: OBI, ...SK(4) }, body);
+  // まえの うで（みぎ）
+  p.armR = p.part(b, 40, -150);
+  const sleeve = (A, sd) => { // そで と て
+    el("path", { d: `M${sd * 34} -160 Q${sd * 58} -150 ${sd * 60} -112 Q${sd * 62} -84 ${sd * 46} -80 Q${sd * 30} -82 ${sd * 30} -110 Z`, fill: KIMO, ...SK() }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 46, cy: -74, r: 12, fill: SKIN, ...SK(4) }, A.hand); A.hx = sd * 46; A.hy = -74; };
+  sleeve(p.armL, -1); sleeve(p.armR, 1);
+  b.insertBefore(p.armL.g, body); // ひだりうでは からだの うしろ
+  // あたま
+  p.head = p.part(b, 0, -168);
+  const H = p.head.g, hx = 0, hy = -222;
+  [-1, 1].forEach(sd => { el("ellipse", { cx: sd * 58, cy: hy + 4, rx: 13, ry: 15, fill: SKIN, ...SK(4) }, H); }); // みみ
+  el("ellipse", { cx: hx, cy: hy, rx: 60, ry: 57, fill: SKIN, ...SK() }, H);
+  el("ellipse", { cx: hx - 18, cy: hy - 38, rx: 16, ry: 8, fill: "#FFF3E2", opacity: .8, transform: `rotate(-18 ${hx - 18} ${hy - 38})` }, H); // てかり
+  [-1, 1].forEach(sd => el("path", { d: `M${sd * 44} ${hy - 30} Q${sd * 70} ${hy - 14} ${sd * 60} ${hy + 14} Q${sd * 50} ${hy + 4} ${sd * 46} ${hy - 6} Z`, fill: HAIR, ...SK(4) }, H)); // よこの かみ
+  el("path", { d: `M-24 ${hy - 46} q6 -4 12 0 M0 ${hy - 50} q6 -4 12 0`, ...NOF, stroke: SKD, "stroke-width": 3, "stroke-linecap": "round" }, H); // しわ
+  face(p, [hx, hy], { eyeDx: 21, eyeY: -2 });
+  [-1, 1].forEach(sd => el("path", { d: `M${sd * 8} ${hy - 26} Q${sd * 26} ${hy - 38} ${sd * 44} ${hy - 18} Q${sd * 26} ${hy - 26} ${sd * 10} ${hy - 19} Z`, fill: HAIR, ...SK(3.5) }, H)); // まゆ
+  // ひげ（くちは ひげの 中）
+  el("path", { d: `M-34 ${hy + 16} Q-40 ${hy + 52} -12 ${hy + 66} Q0 ${hy + 74} 12 ${hy + 66} Q40 ${hy + 52} 34 ${hy + 16} Q18 ${hy + 28} 0 ${hy + 22} Q-18 ${hy + 28} -34 ${hy + 16} Z`, fill: HAIR, ...SK(4) }, H);
+  el("path", { d: `M-10 ${hy + 44} q4 6 0 12 M8 ${hy + 46} q4 6 0 12`, ...NOF, stroke: "#D6D0C4", "stroke-width": 3, "stroke-linecap": "round" }, H);
+  el("ellipse", { cx: hx, cy: hy + 12, rx: 10, ry: 8, fill: SKD, ...SK(3.5) }, H); // はな
+  p.mouthY = hy + 32; p.mouthOpen = el("ellipse", { cx: 0, cy: hy + 32, rx: 7, ry: 6, fill: "#8C4A43", ...SK(3) }, H);
+  [-1, 1].forEach(sd => el("path", { d: `M0 ${hy + 22} Q${sd * 18} ${hy + 18} ${sd * 30} ${hy + 30} Q${sd * 18} ${hy + 30} 0 ${hy + 26} Z`, fill: HAIR, ...SK(3.5) }, H)); // くちひげ
+  return p;
+}
+
+/* ---------- おばあさん ---------- */
+function makeBaa() {
+  const p = new Puppet(), b = p.body;
+  const SKIN = "#F4CFA8", SKD = "#E0AE86", KIMO = "#5C78A8", KIMD = "#475F8A", OBI = "#B85C4E", HAIR = "#D9D6D2", HAIRD = "#B8B3AD";
+  p.legL = p.part(b, -14, -42); p.legR = p.part(b, 14, -42);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 14 : -14;
+    el("rect", { x: x - 9, y: -46, width: 18, height: 38, rx: 7, fill: "#F2EDE4", ...SK(4) }, L.g);
+    el("ellipse", { cx: x + (i ? 5 : -5), cy: -4, rx: 17, ry: 7, fill: "#C9A060", ...SK(4) }, L.g); });
+  p.armL = p.part(b, -38, -140);
+  const body = el("g", {}, b);
+  el("path", { d: "M-40 -146 Q0 -160 40 -146 Q56 -96 60 -36 Q0 -24 -60 -36 Q-56 -96 -40 -146 Z", fill: KIMO, ...SK() }, body);
+  // かすりの もよう
+  [[-34, -60], [-14, -50], [10, -62], [32, -48], [-40, -120], [36, -118], [-22, -132]].forEach(([x, y]) => el("path", { d: `M${x - 5} ${y} h10 M${x} ${y - 5} v10`, stroke: "#E8EEF7", "stroke-width": 3.5, "stroke-linecap": "round" }, body));
+  el("path", { d: "M-20 -150 L4 -104 L24 -148", fill: "#F1E6D2", ...SK(4) }, body);
+  el("path", { d: "M-28 -148 L4 -96 M28 -148 L4 -96", ...NOF, stroke: KIMD, "stroke-width": 8, "stroke-linecap": "round" }, body);
+  el("path", { d: "M-54 -96 Q0 -84 54 -96 L56 -74 Q0 -62 -56 -74 Z", fill: OBI, ...SK(4) }, body);
+  el("path", { d: "M-6 -90 h12", stroke: "#F2D06B", "stroke-width": 5, "stroke-linecap": "round" }, body); // おびじめ
+  p.armR = p.part(b, 38, -140);
+  const sleeve = (A, sd) => {
+    el("path", { d: `M${sd * 30} -150 Q${sd * 54} -140 ${sd * 56} -104 Q${sd * 58} -76 ${sd * 42} -72 Q${sd * 26} -74 ${sd * 28} -102 Z`, fill: KIMO, ...SK() }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 42, cy: -66, r: 11, fill: SKIN, ...SK(4) }, A.hand); A.hx = sd * 42; A.hy = -66; };
+  sleeve(p.armL, -1); sleeve(p.armR, 1);
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -156);
+  const H = p.head.g, hy = -208;
+  el("circle", { cx: 0, cy: hy - 66, r: 26, fill: HAIR, ...SK() }, H); // おだんご
+  el("path", { d: `M-34 ${hy - 70} L36 ${hy - 58}`, stroke: "#9C5B3E", "stroke-width": 7, "stroke-linecap": "round" }, H); // かんざし
+  el("circle", { cx: 38, cy: hy - 58, r: 6, fill: "#E5655A", ...SK(3) }, H);
+  [-1, 1].forEach(sd => el("ellipse", { cx: sd * 55, cy: hy + 6, rx: 12, ry: 14, fill: SKIN, ...SK(4) }, H));
+  el("ellipse", { cx: 0, cy: hy, rx: 57, ry: 55, fill: SKIN, ...SK() }, H);
+  // かみ（まんなかで わけた まえがみ）
+  el("path", { d: `M-58 ${hy + 4} Q-62 ${hy - 56} 0 ${hy - 58} Q62 ${hy - 56} 58 ${hy + 4} Q52 ${hy - 26} 26 ${hy - 34} Q10 ${hy - 36} 0 ${hy - 46} Q-10 ${hy - 36} -26 ${hy - 34} Q-52 ${hy - 26} -58 ${hy + 4} Z`, fill: HAIR, ...SK() }, H);
+  el("path", { d: `M-40 ${hy - 40} Q-20 ${hy - 50} -4 ${hy - 50} M40 ${hy - 40} Q20 ${hy - 50} 4 ${hy - 50}`, ...NOF, stroke: HAIRD, "stroke-width": 3, "stroke-linecap": "round" }, H);
+  face(p, [0, hy], { eyeDx: 20, eyeY: 2 });
+  el("path", { d: `M-30 ${hy - 10} q8 -6 16 0 M14 ${hy - 10} q8 -6 16 0`, ...NOF, stroke: HAIRD, "stroke-width": 3.5, "stroke-linecap": "round" }, H); // まゆ
+  el("path", { d: `M-3 ${hy + 10} q4 6 8 2`, ...NOF, stroke: SKD, "stroke-width": 4, "stroke-linecap": "round" }, H); // はな
+  p.mouthY = hy + 30; p.mouthOpen = el("path", { d: `M-11 ${hy + 27} Q0 ${hy + 40} 11 ${hy + 27} Z`, fill: "#A4504A", ...SK(3.5) }, H);
+  return p;
+}
+
+/* ---------- もも（ふたつに われる） ---------- */
+function makePeach() {
+  const root = el("g"), body = el("g", {}, root);
+  const fl = gradR("peachG", [[0, "#FFE9C7"], [.55, "#FFB39A"], [1, "#F07C86"]], .38, .35, .75);
+  const L = el("g", {}, body), R = el("g", {}, body), inside = el("g", {}, body);
+  // ひだり・みぎ の はんぶん（まんなかの すじで あう）
+  el("path", { d: "M0 -168 Q-38 -192 -84 -150 Q-122 -104 -104 -50 Q-80 6 0 4 Q-10 -60 0 -168 Z", fill: fl, ...SK(5) }, L);
+  el("path", { d: "M0 -168 Q38 -192 84 -150 Q122 -104 104 -50 Q80 6 0 4 Q-10 -60 0 -168 Z", fill: fl, ...SK(5) }, R);
+  el("ellipse", { cx: -54, cy: -124, rx: 18, ry: 10, fill: "#FFFFFF", opacity: .55, transform: "rotate(-35 -54 -124)" }, L);
+  el("path", { d: "M0 -168 Q-10 -60 0 4", ...NOF, stroke: "#D9606E", "stroke-width": 4, "stroke-linecap": "round", opacity: .6 }, R);
+  // は と えだ
+  const leaf = el("g", {}, L);
+  el("path", { d: "M2 -170 Q6 -186 14 -192", ...NOF, ...SK(6) }, leaf);
+  el("path", { d: "M8 -184 Q40 -214 74 -196 Q44 -170 8 -184 Z", fill: "#7DB55A", ...SK(4) }, leaf);
+  el("path", { d: "M14 -186 Q40 -194 64 -196", ...NOF, stroke: "#5E9443", "stroke-width": 3 }, leaf);
+  el("path", { d: "M2 -180 Q-30 -216 -62 -200 Q-34 -172 2 -180 Z", fill: "#8CC266", ...SK(4) }, leaf);
+  return { root, body, L, R, inside, x: 0, y: 0, s: 1, rot: 0, open: 0, bob: 0, wob: 0,
+    update(t) {
+      const o = this.open;
+      this.L.setAttribute("transform", `translate(${-o * 46} 0) rotate(${(-o * 22 + Math.sin(t * 40) * this.wob * 3).toFixed(2)} -40 0)`);
+      this.R.setAttribute("transform", `translate(${o * 46} 0) rotate(${(o * 22 - Math.sin(t * 40) * this.wob * 3).toFixed(2)} 40 0)`);
+      this.root.setAttribute("transform", `translate(${this.x.toFixed(1)} ${(this.y + this.bob).toFixed(1)}) rotate(${this.rot.toFixed(2)}) scale(${this.s})`);
+    } };
+}
+
+/* ---------- あかちゃん ---------- */
+function makeBaby() {
+  const p = new Puppet(), b = p.body;
+  const SKIN = "#FCD9BB";
+  p.armL = p.part(b, -30, -86); p.armR = p.part(b, 30, -86);
+  const body = el("g", {}, b);
+  el("ellipse", { cx: 0, cy: -48, rx: 44, ry: 46, fill: SKIN, ...SK() }, body);
+  el("path", { d: "M-40 -40 Q0 -22 40 -40 L38 -14 Q0 4 -38 -14 Z", fill: "#E5655A", ...SK(4) }, body); // はらがけ
+  el("text", { x: 0, y: -19, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: "#FFF3D0", "font-family": "Zen Maru Gothic, sans-serif" }, body).textContent = "も";
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("ellipse", { cx: sd * 40, cy: -74, rx: 13, ry: 22, fill: SKIN, ...SK(4), transform: `rotate(${sd * -30} ${sd * 40} -74)` }, A.g); });
+  p.head = p.part(b, 0, -90);
+  const H = p.head.g, hy = -128;
+  el("ellipse", { cx: 0, cy: hy, rx: 46, ry: 42, fill: SKIN, ...SK() }, H);
+  el("path", { d: `M-6 ${hy - 40} Q0 ${hy - 62} 12 ${hy - 56} Q2 ${hy - 50} 6 ${hy - 40}`, fill: "#3B2E2A" }, H); // ちょんまげ みたいな けの ひとふさ
+  face(p, [0, hy], { eyeDx: 16, eyeY: 2 });
+  p.mouthY = hy + 22; p.mouthOpen = el("ellipse", { cx: 0, cy: hy + 22, rx: 9, ry: 8, fill: "#C9545A", ...SK(3.5) }, H);
+  p.swing = 0;
+  return p;
+}
+
+/* ---------- 道具 ---------- */
+function sickle(g) { // かま（てに もつ）
+  const k = el("g", {}, g);
+  el("path", { d: "M0 0 L0 -58", stroke: "#9B6A3F", "stroke-width": 9, "stroke-linecap": "round" }, k);
+  el("path", { d: "M0 0 L0 -58", ...NOF, ...SK(2.5), stroke: "#6E4A2C" }, k);
+  el("path", { d: "M0 -54 Q30 -80 58 -60 Q30 -66 2 -46 Z", fill: "#C9D3DA", ...SK(3.5) }, k);
+  return k;
+}
+function knife(g) { // ほうちょう
+  const k = el("g", {}, g);
+  el("rect", { x: -6, y: -30, width: 12, height: 30, rx: 4, fill: "#8A5A35", ...SK(3.5) }, k);
+  el("path", { d: "M-7 -30 L-7 -96 Q8 -100 14 -84 L8 -30 Z", fill: "#DDE4E8", ...SK(3.5) }, k);
+  return k;
+}
+function shiba(g) { // せなかの しば（たきぎ の たば）
+  const k = el("g", {}, g);
+  for (let i = 0; i < 7; i++) el("path", { d: `M${-40 + i * 12} 10 L${-52 + i * 16} -70`, stroke: ["#8B6B45", "#A07C52", "#7A5C3B"][i % 3], "stroke-width": 9, "stroke-linecap": "round" }, k);
+  el("path", { d: "M-46 -24 Q0 -14 46 -26", ...NOF, stroke: "#C9A060", "stroke-width": 7, "stroke-linecap": "round" }, k);
+  return k;
+}
+function tarai(g) { // たらい と せんたくもの
+  const k = el("g", {}, g);
+  el("path", { d: "M-80 -42 L-66 0 Q0 10 66 0 L80 -42 Z", fill: "#C08A56", ...SK() }, k);
+  el("path", { d: "M-74 -24 Q0 -14 74 -24", ...NOF, stroke: "#8B5E34", "stroke-width": 5 }, k);
+  el("ellipse", { cx: 0, cy: -42, rx: 80, ry: 16, fill: "#9AD3E6", ...SK() }, k);
+  el("path", { d: "M-40 -46 Q-20 -64 4 -48 Q24 -62 44 -44", fill: "#F7F3EA", ...SK(4) }, k);
+  return k;
+}
+
+/* ---------- 背景の 部品 ---------- */
+function cloud(g, x, y, s) {
+  const c = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g);
+  el("path", { d: "M-90 20 Q-110 -10 -70 -20 Q-60 -60 -10 -50 Q20 -80 60 -48 Q110 -50 100 -6 Q120 22 80 26 Z", fill: "#FFFFFF", opacity: .95 }, c);
+  el("path", { d: "M-84 18 Q0 34 86 22", ...NOF, stroke: "#DCE9EF", "stroke-width": 8, "stroke-linecap": "round" }, c);
+  return c;
+}
+function roundTree(g, x, y, s, cols = ["#7DB55A", "#6AA64C", "#8CC266"]) {
+  const t = el("g", {}, g), top = el("g", {}, t);
+  el("path", { d: `M${x - 14 * s} ${y} Q${x - 8 * s} ${y - 70 * s} ${x - 10 * s} ${y - 120 * s} L${x + 10 * s} ${y - 120 * s} Q${x + 8 * s} ${y - 70 * s} ${x + 14 * s} ${y} Z`, fill: "#8B6342", ...SK(4) }, t);
+  t.appendChild(top);
+  [[0, -170, 70], [-56, -130, 52], [56, -128, 54], [-30, -206, 46], [34, -204, 48]].forEach(([dx, dy, r], i) => el("circle", { cx: x + dx * s, cy: y + dy * s, r: r * s, fill: cols[i % 3], ...SK(4) }, top));
+  [[0, -170, 66], [-56, -130, 48], [56, -128, 50], [-30, -206, 42], [34, -204, 44]].forEach(([dx, dy, r], i) => el("circle", { cx: x + dx * s, cy: y + dy * s, r: r * s, fill: cols[i % 3] }, top));
+  [[-20, -190], [30, -150], [-50, -140]].forEach(([dx, dy]) => el("ellipse", { cx: x + dx * s, cy: y + dy * s, rx: 16 * s, ry: 9 * s, fill: "#FFFFFF", opacity: .22 }, top));
+  const ph = Math.random() * 6; TICK.add((dt, t2) => { top.setAttribute("transform", `rotate(${(Math.sin(now() * 1.1 + ph) * 1.4).toFixed(2)} ${x} ${y - 110 * s})`); });
+  return t;
+}
+function pine(g, x, y, s) { // まつ
+  const t = el("g", {}, g);
+  el("path", { d: `M${x - 12 * s} ${y} Q${x - 4 * s} ${y - 90 * s} ${x + 18 * s} ${y - 150 * s} L${x + 32 * s} ${y - 146 * s} Q${x + 12 * s} ${y - 90 * s} ${x + 12 * s} ${y} Z`, fill: "#7A5A3E", ...SK(4) }, t);
+  [[24, -160, 70, 26], [-20, -112, 64, 24], [52, -104, 56, 22]].forEach(([dx, dy, rx, ry]) => el("ellipse", { cx: x + dx * s, cy: y + dy * s, rx: rx * s, ry: ry * s, fill: "#4F8A55", ...SK(4) }, t));
+  return t;
+}
+function tuft(g, x, y, s = 1, col = "#6FA84E") { // くさの ひとむら（とがった はを 5まい）
+  const t = el("g", {}, g); const dk = mixHex(col, "#2F5A2A", .25);
+  [[-16, -30, -26], [-7, -44, -10], [0, -52, 2], [8, -42, 14], [16, -28, 26]].forEach(([bx, h, tip], i) =>
+    el("path", { d: `M${x + (bx - 7) * s} ${y} Q${x + (bx - 2) * s} ${y + h * .55 * s} ${x + tip * s} ${y + h * s} Q${x + (bx + 3) * s} ${y + h * .5 * s} ${x + (bx + 7) * s} ${y} Z`, fill: i % 2 ? dk : col, ...SK(3) }, t));
+  return t;
+}
+function flower(g, x, y, col) { [0, 72, 144, 216, 288].forEach(a => el("circle", { cx: x + Math.cos(a * Math.PI / 180) * 7, cy: y + Math.sin(a * Math.PI / 180) * 7, r: 6, fill: col, ...SK(2.5) }, g)); el("circle", { cx: x, cy: y, r: 4.5, fill: "#F7D25C" }, g); }
+function mountains(g, layers) { // layers: [[y, amp, col, seed]]
+  layers.forEach(([y, amp, col, seed]) => {
+    let d = `M-50 ${y}`; const n = 7;
+    for (let i = 0; i <= n; i++) { const x = -50 + i * 1700 / n, h = y - amp * (.55 + .45 * Math.sin(seed + i * 2.3)); d += ` Q${x - 1700 / n / 2} ${h - amp * .25} ${x} ${y - amp * .15 * Math.cos(seed + i)}`; }
+    d += ` L1650 1100 L-50 1100 Z`; el("path", { d, fill: col }, g);
+  });
+}
+function sky(g, id, top = "#BFE1EE", bot = "#FBF3DD") { el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: gradL(id, [[0, top], [1, bot]]) }, g); }
+function birds(g) { // わたりどり
+  const B = el("g", {}, g); const list = [[0, 0], [60, 24], [-50, 30]];
+  const ws = list.map(([dx, dy]) => el("path", { ...NOF, ...SK(4) }, B));
+  let x = -200; TICK.add(dt => { x += dt * 70; if (x > 1800) x = -300; const f = Math.sin(now() * 9);
+    ws.forEach((w, i) => { const [dx, dy] = list[i]; const X = x + dx, Y = 170 + dy + Math.sin(now() + i) * 6; w.setAttribute("d", `M${X - 16} ${Y + f * 6} Q${X - 8} ${Y - 8} ${X} ${Y} Q${X + 8} ${Y - 8} ${X + 16} ${Y + f * 6}`); }); });
+}
+function driftClouds(g, list) { list.forEach(([x, y, s, v]) => { const c = cloud(g, x, y, s); let X = x; TICK.add(dt => { X += v * dt; if (X > 1800) X = -250; c.setAttribute("transform", `translate(${X.toFixed(1)} ${y}) scale(${s})`); }); }); }
+function house(g, x, y, s) { // かやぶきの いえ
+  const h = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g);
+  el("rect", { x: -190, y: -150, width: 380, height: 150, fill: "#B88B5C", ...SK(5) }, h);
+  [-120, -40, 40, 120].forEach(px => el("path", { d: `M${px} -150 V0`, stroke: "#8A6340", "stroke-width": 5 }, h));
+  el("rect", { x: -30, y: -118, width: 64, height: 118, fill: "#5A4232", ...SK(4) }, h); // いりぐち
+  el("rect", { x: -160, y: -110, width: 90, height: 64, fill: "#F3ECD8", ...SK(4) }, h); // しょうじ
+  el("path", { d: "M-130 -110 V-46 M-100 -110 V-46 M-160 -78 H-70", ...NOF, stroke: "#B89C74", "stroke-width": 3 }, h);
+  el("rect", { x: 70, y: -110, width: 90, height: 64, fill: "#F3ECD8", ...SK(4) }, h);
+  el("path", { d: "M100 -110 V-46 M130 -110 V-46 M70 -78 H160", ...NOF, stroke: "#B89C74", "stroke-width": 3 }, h);
+  el("path", { d: "M-250 -120 Q-150 -330 0 -360 Q150 -330 250 -120 Q0 -100 -250 -120 Z", fill: "#D8B46C", ...SK(5) }, h); // やね
+  for (let i = 0; i < 14; i++) { const a = -230 + i * 34; el("path", { d: `M${a} -126 Q${a * .5} -240 ${a * .2} -330`, ...NOF, stroke: "#B8944E", "stroke-width": 3.5, "stroke-linecap": "round" }, h); }
+  el("path", { d: "M-80 -330 Q0 -372 80 -330 L70 -300 Q0 -330 -70 -300 Z", fill: "#9C7A44", ...SK(4) }, h); // むね
+  el("rect", { x: -220, y: 0, width: 440, height: 22, rx: 6, fill: "#A98A68", ...SK(4) }, h); // どだい
+  return h;
+}
+function river(g, y0, y1) { // よこに ながれる かわ（ながれの 線が うごく）
+  const R = el("g", {}, g);
+  const d = `M-60 ${y0} Q400 ${y0 - 20} 800 ${y0} Q1200 ${y0 + 20} 1660 ${y0} L1660 ${y1} Q1200 ${y1 + 16} 800 ${y1} Q400 ${y1 - 16} -60 ${y1} Z`;
+  el("path", { d, fill: gradL("riverG", [[0, "#7EC1DC"], [1, "#A9DCEB"]]), ...SK(5) }, R);
+  const lines = [];
+  for (let i = 0; i < 9; i++) {
+    const yy = y0 + 22 + (i % 3) * (y1 - y0 - 40) / 3 + (i * 13) % 20, x = (i * 211) % 1600;
+    lines.push({ e: el("path", { d: `M0 0 q30 -10 60 0 q30 10 60 0`, ...NOF, stroke: "#E8F7FC", "stroke-width": 5, "stroke-linecap": "round", opacity: .85 }, R), x, y: yy, v: 60 + (i % 3) * 25 });
+  }
+  TICK.add(dt => { lines.forEach(L => { L.x += L.v * dt; if (L.x > 1700) L.x = -200; L.e.setAttribute("transform", `translate(${L.x.toFixed(1)} ${L.y})`); }); });
+  return R;
+}
+function rock(g, x, y, s, col = "#A9A39A") { el("path", { d: `M${x - 40 * s} ${y} Q${x - 44 * s} ${y - 30 * s} ${x - 10 * s} ${y - 36 * s} Q${x + 30 * s} ${y - 40 * s} ${x + 42 * s} ${y - 8 * s} Q${x + 44 * s} ${y + 4 * s} ${x} ${y + 4 * s} Z`, fill: col, ...SK(4) }, g); el("path", { d: `M${x - 20 * s} ${y - 24 * s} q12 -8 26 -6`, ...NOF, stroke: "#FFFFFF", "stroke-width": 4, opacity: .4, "stroke-linecap": "round" }, g); }
+function ripple(g, x, y) { // わ が ひろがる
+  const r = el("ellipse", { cx: x, cy: y, rx: 10, ry: 4, ...NOF, stroke: "#FFFFFF", "stroke-width": 5, opacity: .9 }, g); let t = 0;
+  TICK.add(dt => { t += dt; r.setAttribute("rx", (10 + t * 140).toFixed(1)); r.setAttribute("ry", (4 + t * 34).toFixed(1)); r.setAttribute("opacity", Math.max(0, .9 - t * .9).toFixed(2)); if (t > 1) { r.remove(); return false; } });
+}
+function sparkleBurst(g, x, y, n = 12, cols = ["#FFE27A", "#FFFFFF", "#FFB3C1"]) {
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + Math.random() * .3, sp = 220 + Math.random() * 200, c = el("path", { d: "M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z", fill: cols[i % cols.length], ...SK(2.5) }, g);
+    let t = 0; TICK.add(dt => { t += dt; const k = ease.out(Math.min(1, t / .9)); c.setAttribute("transform", `translate(${(x + Math.cos(a) * sp * k).toFixed(1)} ${(y + Math.sin(a) * sp * k).toFixed(1)}) rotate(${t * 200}) scale(${(1 - t * .8).toFixed(2)})`); if (t > 1) { c.remove(); return false; } });
+  }
+}
+function popWord(g, x, y, txt, col = "#E5655A", size = 120) { // 「ぱかっ！」の もじ
+  const t = el("text", { x, y, "text-anchor": "middle", "font-size": size, "font-family": "Mochiy Pop One, sans-serif", fill: col, stroke: "#FFFFFF", "stroke-width": 14, "paint-order": "stroke", "stroke-linejoin": "round" }, g); t.textContent = txt;
+  let k = 0; TICK.add(dt => { k += dt; const s = k < .25 ? ease.back(k / .25) : 1; t.setAttribute("transform", `translate(${x} ${y}) scale(${s.toFixed(3)}) translate(${-x} ${-y})`); t.setAttribute("opacity", k > 1.6 ? Math.max(0, 1 - (k - 1.6) * 3).toFixed(2) : 1); if (k > 2) { t.remove(); return false; } });
+}
+let _now = 0; const now = () => _now;
+
+/* ================= 場面（ももたろう） =================
+   SCENES[名前].build(g) で 絵を つくり、ACT[ページ番号](st) で その ページの うごきを する。
+   おなじ 場面が つづく ページ（かわ・いえ）は 絵を つくりなおさず、うごきだけ つづける。
+   だいじな ものは 見える はんい（x 150〜1450・y 120〜900）に おく。 */
+const GROUND = 840;
+function place2(p, x, y, s, face = 1) { p.x = x; p.y = y; p.s = s; p.face = face; p.update(0); }
+
+const SCENES = {
+  sato(g) {
+    sky(g, "skyA"); driftClouds(g, [[200, 190, 1, 14], [900, 140, .8, 10], [1400, 240, .7, 18]]); birds(g);
+    mountains(g, [[560, 220, "#C3D4C0", 1], [640, 160, "#A9C49E", 4]]);
+    el("path", { d: "M-60 700 Q400 640 800 690 Q1200 650 1660 700 L1660 1100 L-60 1100 Z", fill: "#A6CF7E", ...SK(5) }, g);
+    roundTree(g, 230, 760, 1.15); pine(g, 1430, 740, 1.1);
+    house(g, 960, 720, .95);
+    el("path", { d: "M900 742 Q860 820 700 900 Q600 960 560 1100 L760 1100 Q800 980 900 900 Q960 850 1020 742 Z", fill: "#EAD2A3", ...SK(4) }, g); // みち
+    [[120, 900], [380, 880], [1260, 900], [1500, 880], [460, 980], [1140, 990]].forEach(([x, y], i) => tuft(g, x, y, 1.1 + (i % 2) * .3));
+    [[300, 950, "#FFB3C1"], [1330, 960, "#FFFFFF"], [180, 1000, "#F7D25C"]].forEach(([x, y, c]) => flower(g, x, y, c));
+    const jii = makeJii(), baa = makeBaa(); g.appendChild(jii.root); g.appendChild(baa.root);
+    place2(jii, 560, 870, 1.25, 1); place2(baa, 720, 880, 1.25, -1);
+    return { jii, baa };
+  },
+  yama(g) {
+    sky(g, "skyB", "#B8DCEB", "#F6F0D8"); driftClouds(g, [[300, 160, .9, 12], [1200, 220, .7, 16]]);
+    mountains(g, [[500, 200, "#B7CDB6", 2], [600, 220, "#93B58A", 5]]);
+    el("path", { d: "M-60 760 Q500 700 900 640 Q1300 590 1660 540 L1660 1100 L-60 1100 Z", fill: "#8FBF6E", ...SK(5) }, g);
+    pine(g, 1250, 640, 1.2); pine(g, 1480, 600, 1.0); pine(g, 120, 780, 1.1); roundTree(g, 1080, 690, .9, ["#9CC86A", "#86B95A", "#B0D57C"]);
+    const kusa = el("g", {}, g); // かる くさ
+    for (let i = 0; i < 9; i++) tuft(kusa, 860 + i * 34, 820 - i * 8 + (i % 2) * 14, 1.5, i % 2 ? "#6FA84E" : "#5E9A44");
+    [[200, 960], [520, 940], [1350, 900], [1500, 960]].forEach(([x, y]) => tuft(g, x, y, 1.2));
+    const jii = makeJii(); g.appendChild(jii.root);
+    const back = shiba(el("g", { transform: "translate(-58 -118) rotate(-12)" })); jii.body.insertBefore(back.parentNode, jii.body.firstChild);
+    sickle(el("g", { transform: `translate(${jii.armR.hx} ${jii.armR.hy}) rotate(10)` }, jii.armR.hand));
+    place2(jii, -120, 900, 1.25, 1);
+    return { jii, kusa };
+  },
+  kawa(g) {
+    sky(g, "skyC", "#BEE2F0", "#FAF4E0"); driftClouds(g, [[250, 150, .8, 12], [1100, 200, .9, 9]]); birds(g);
+    mountains(g, [[470, 180, "#C6D7C3", 3], [520, 120, "#AFC8A3", 6]]);
+    el("path", { d: "M-60 560 Q800 520 1660 560 L1660 620 L-60 620 Z", fill: "#9CCB78", ...SK(5) }, g); // むこうぎし
+    roundTree(g, 160, 560, .7); roundTree(g, 560, 548, .6, ["#9CC86A", "#86B95A", "#B0D57C"]); pine(g, 1380, 552, .8); roundTree(g, 1020, 552, .65);
+    river(g, 600, 790);
+    const front = el("g", {}, g), water = el("g", {}, g);
+    g.insertBefore(water, front);
+    el("path", { d: "M-60 800 Q400 770 800 790 Q1200 810 1660 780 L1660 1100 L-60 1100 Z", fill: "#B3D88A", ...SK(5) }, front); // てまえの きし
+    [[1300, 800, 1.1], [1440, 820, .8], [180, 806, .9], [80, 820, .7]].forEach(([x, y, s]) => rock(front, x, y, s));
+    [[300, 930], [620, 960], [1500, 950]].forEach(([x, y]) => tuft(front, x, y, 1.2));
+    flower(front, 420, 990, "#FFB3C1"); flower(front, 1380, 1000, "#FFFFFF");
+    const cp = el("clipPath", { id: "wclip" }, defs); el("rect", { x: -200, y: -200, width: 2000, height: 942 }, cp); water.setAttribute("clip-path", "url(#wclip)");
+    const peach = makePeach(); water.appendChild(peach.root); peach.x = -260; peach.y = 770; peach.s = .7;
+    const foam = el("g", {}, g); g.insertBefore(foam, front); el("path", { d: "M-74 0 Q-40 -12 0 -4 Q40 -12 74 0 Q40 8 0 4 Q-40 8 -74 0 Z", fill: "#EAF8FC", opacity: .9 }, foam);
+    TICK.add(() => { peach.update(now()); foam.setAttribute("transform", `translate(${peach.x.toFixed(1)} 742) scale(${(1 + Math.sin(now() * 3) * .06).toFixed(3)} 1)`); });
+    const tub = tarai(el("g", {}, front)); tub.parentNode.setAttribute("transform", "translate(930 880)");
+    const baa = makeBaa(); front.appendChild(baa.root); place2(baa, 1820, 900, 1.3, -1);
+    return { baa, peach, water, front };
+  },
+  michi(g) {
+    sky(g, "skyD", "#F7D9B0", "#FBEFD6"); // ゆうがた
+    el("circle", { cx: 1300, cy: 260, r: 80, fill: "#FFD27A", opacity: .9 }, g);
+    driftClouds(g, [[300, 170, .8, 10], [900, 230, .7, 14]]); birds(g);
+    mountains(g, [[600, 200, "#D3C6A8", 2], [660, 140, "#B8BE92", 5]]);
+    el("path", { d: "M-60 700 Q600 660 1000 690 Q1300 700 1660 680 L1660 1100 L-60 1100 Z", fill: "#AFCF80", ...SK(5) }, g);
+    house(g, 1340, 690, .5);
+    el("path", { d: "M-60 900 Q500 880 900 820 Q1150 780 1300 700 L1380 700 Q1220 820 960 900 Q600 990 -60 1020 Z", fill: "#EAD2A3", ...SK(4) }, g);
+    roundTree(g, 160, 730, 1.0, ["#9FBF5C", "#8AAE4E", "#B4CC6E"]); pine(g, 760, 690, .8);
+    [[420, 1000], [1100, 980], [1500, 940]].forEach(([x, y]) => tuft(g, x, y, 1.2, "#7FA84E"));
+    const baa = makeBaa(); g.appendChild(baa.root);
+    const peach = makePeach(); baa.body.appendChild(peach.root); peach.x = 64; peach.y = -36; peach.s = .48; TICK.add(() => peach.update(now()));
+    baa.sp.armL.t = -40; baa.sp.armR.t = -55; baa.swing = 0; baa.sp.lean.t = -4;
+    place2(baa, -150, 980, 1.2, 1);
+    return { baa, peach };
+  },
+  ie(g) {
+    el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#E9D8B4" }, g); // かべ
+    el("rect", { x: -100, y: -100, width: 1800, height: 140, fill: "#8A6343" }, g); // はり
+    [140, 560, 1040, 1460].forEach(x => el("rect", { x: x - 22, y: 30, width: 44, height: 700, fill: "#9A6E48", ...SK(4) }, g)); // はしら
+    // しょうじ（ひかりが さす）
+    const sh = el("g", {}, g); el("rect", { x: 600, y: 150, width: 400, height: 480, fill: "#FBF6E6", ...SK(5) }, sh);
+    for (let i = 1; i < 4; i++) el("path", { d: `M${600 + i * 100} 150 V630`, stroke: "#C9AE84", "stroke-width": 5 }, sh);
+    for (let i = 1; i < 6; i++) el("path", { d: `M600 ${150 + i * 80} H1000`, stroke: "#C9AE84", "stroke-width": 5 }, sh);
+    // かけじく
+    el("rect", { x: 230, y: 170, width: 200, height: 360, fill: "#F5EEDC", ...SK(4) }, g); el("rect", { x: 216, y: 160, width: 228, height: 18, rx: 6, fill: "#7A5A3E", ...SK(3) }, g);
+    el("circle", { cx: 330, cy: 300, r: 56, fill: "#F4A3A0", opacity: .7 }, g); el("path", { d: "M246 470 L300 380 L330 420 L366 360 L414 470 Z", fill: "#9DB7A0", ...SK(3) }, g); el("path", { d: "M352 382 L366 360 L380 382 Q366 390 352 382 Z", fill: "#FFFFFF" }, g); // やまの え
+    // たたみ
+    el("path", { d: "M-100 730 L1700 730 L1700 1100 L-100 1100 Z", fill: "#D6D49A", ...SK(5) }, g);
+    el("path", { d: "M-100 730 H1700", stroke: "#6E5A3A", "stroke-width": 14 }, g);
+    [[-100, 870, 1700, 870], [500, 730, 420, 1100], [1100, 730, 1180, 1100]].forEach(([a, b, c, d]) => el("path", { d: `M${a} ${b} L${c} ${d}`, stroke: "#5C6B3A", "stroke-width": 10, opacity: .55 }, g));
+    // ひかり
+    el("path", { d: "M600 630 L1000 630 L1180 1000 L420 1000 Z", fill: "#FFF7D6", opacity: .35 }, g);
+    const glow = el("circle", { cx: 800, cy: 760, r: 260, fill: gradR("glowG", [[0, "#FFF6C2", .95], [1, "#FFF6C2", 0]]), opacity: 0 }, g);
+    const mid = el("g", {}, g);
+    const peach = makePeach(); mid.appendChild(peach.root); peach.x = 800; peach.y = 880; peach.s = 1.0; TICK.add(() => peach.update(now()));
+    const baby = makeBaby(); peach.inside.appendChild(baby.root); place2(baby, 0, -20, 0.001, 1);
+    const jii = makeJii(), baa = makeBaa(); mid.appendChild(jii.root); mid.appendChild(baa.root);
+    place2(jii, 470, 920, 1.25, 1); place2(baa, 1140, 930, 1.25, -1);
+    const kn = el("g", { transform: `translate(${jii.armR.hx} ${jii.armR.hy}) rotate(150)`, opacity: 0 }, jii.armR.hand); knife(kn);
+    return { jii, baa, peach, baby, glow, kn, fx: el("g", {}, g) };
+  },
+};
+
+/* ページの うごき（ぽにーが 読みはじめる 前に はじまる） */
+const ACT = [
+  async st => { await wait(.4); st.jii.joy(1200); await wait(.5); st.baa.joy(1200); await wait(1.4); st.jii.sp.head.t = 8; st.baa.sp.head.t = -8; },
+  async st => {
+    await st.jii.walkTo(700, 2.4);
+    for (let i = 0; i < 3; i++) { st.jii.sp.armR.t = -120; st.jii.sp.lean.t = 4; await wait(.35); st.jii.sp.armR.t = 20; st.jii.sp.lean.t = 12; await wait(.18);
+      sparkleBurst(st.kusa, 900, 790, 6, ["#7DB55A", "#A6CF7E", "#5E9A44"]); blip(900, 500, .08, "triangle", .05); await wait(.3); }
+    st.jii.sp.armR.t = 0; st.jii.sp.lean.t = 0; st.jii.joy(1100);
+  },
+  async st => {
+    await st.baa.walkTo(1110, 2.2); st.baa.face = -1; st.baa.sp.lean.t = 14;
+    st.scrub = true; st.baa.swing = 0; let ph = 0;
+    st.baa.extra.push(dt => { if (!st.scrub) return; ph += dt * 7; st.baa.sp.armR.t = -40 + Math.sin(ph) * 22; st.baa.sp.armL.t = -30 - Math.sin(ph) * 22; });
+  },
+  async st => {
+    const P = st.peach; let bt = 0; st.bobOn = true;
+    TICK.add(dt => { if (!st.bobOn) return; bt += dt; P.bob = Math.sin(bt * 2.2) * 10; P.rot = Math.sin(bt * 1.6) * 5; });
+    await tw(P, "x", 520, 3.2, ease.out);
+    st.scrub = false; st.baa.sp.armL.t = 0; st.baa.sp.armR.t = 0; st.baa.sp.lean.t = 0; st.baa.surprise(); st.baa.sp.head.t = -6;
+  },
+  async st => {
+    const P = st.peach; st.bobOn = false; let bt = 0; st.big = true;
+    TICK.add(dt => { if (!st.big) return; bt += dt; P.bob = Math.sin(bt * 3.2) * 26; P.rot = Math.sin(bt * 3.2 + .8) * 9; if (Math.sin(bt * 3.2) > .97 && !st.rp) { st.rp = 1; ripple(st.water, P.x, 740); } if (Math.sin(bt * 3.2) < 0) st.rp = 0; });
+    await tw(P, "x", 700, 3, ease.io);
+  },
+  async st => {
+    st.baa.joy(1300); await tw(st.peach, "x", 800, 1.6, ease.io); st.baa.happy = 1;
+    st.baa.sp.armL.t = -28; st.baa.sp.armR.t = 28; st.baa.sp.head.t = -10; st.baa.sp.lean.t = 6; // てを まえで あわせる
+  },
+  async st => { await st.baa.walkTo(1180, 5.2); st.baa.joy(1200); },
+  async st => {
+    await st.jii.walkTo(530, 1); st.kn.setAttribute("opacity", 1); st.jii.sp.armR.t = -125; st.jii.sp.lean.t = -4; await wait(.6);
+    st.peach.wob = 1; await wait(.7); st.peach.wob = 0;
+    st.jii.sp.armR.t = -60; st.jii.sp.lean.t = 8; await wait(.15);
+    popWord(st.fx, 800, 520, "ぱかっ！"); blip(1200, 300, .18, "square", .08); sparkleBurst(st.fx, 800, 700, 14);
+    tw(st.peach, "open", 1, .5, ease.back); st.glow.setAttribute("opacity", .9);
+    st.jii.surprise(); st.baa.surprise(); await wait(.5); st.jii.sp.armR.t = 0; st.jii.sp.lean.t = 0; st.kn.setAttribute("opacity", 0);
+  },
+  async st => {
+    const B = st.baby; tw(B, "s", 1.1, .7, ease.back); await wait(.5); B.joy(2000); chime();
+    let cry = 0; st.cry = true; B.extra.push(dt => { if (!st.cry) { B.talk = 0; return; } cry += dt; B.talk = .5 + .5 * Math.sin(cry * 12); });
+    sparkleBurst(st.fx, 800, 640, 16); await wait(.4); st.jii.joy(1600); st.baa.joy(1600);
+    B.sp.armL.t = 120; B.sp.armR.t = -120; await wait(1.6); st.cry = false;
+  },
+  async st => {
+    const B = st.baby; B.happy = 1; st.jii.walkTo(540, 1); await st.baa.walkTo(1060, 1); st.baa.face = -1; st.jii.face = 1;
+    st.jii.happy = 1; st.baa.happy = 1; st.jii.sp.head.t = 10; st.baa.sp.head.t = -10;
+    hearts(st.fx);
+  },
+];
+function hearts(g) { // さくらの はなびら が まう
+  for (let i = 0; i < 18; i++) {
+    const c = el("path", { d: "M0 0 Q-12 -14 0 -22 Q12 -14 0 0 Z", fill: i % 3 ? "#FFC2CF" : "#FF9EB3", ...SK(2) }, g);
+    let x = 300 + Math.random() * 1000, y = -40 - Math.random() * 500, v = 60 + Math.random() * 60, ph = Math.random() * 6;
+    TICK.add(dt => { y += v * dt; ph += dt * 2; if (y > 1100) { y = -40; } c.setAttribute("transform", `translate(${(x + Math.sin(ph) * 40).toFixed(1)} ${y.toFixed(1)}) rotate(${(ph * 40).toFixed(1)})`); });
+  }
+}
+
+const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。"}, "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]};
+
+/* ================= おんどく えほん（しさく）：すすめかた =================
+   ページを ひらく → 場面の うごき → ぽにーが 読む（もじが こえに あわせて 色が かわる）
+   → 「よんで みて！」→ こどもが 声に 出して 読む → 判定 → はなまる・したの まるシマが すすむ → つぎの ページ。
+   言えなかったら：ゆっくり 読む → くぎって 読む（言えなくても さきへ すすむ。減点なし）。 */
+const Q = new URLSearchParams(location.search);
+const AUTO = Q.has("auto");            // テスト用：聞きとりを 自動で「よめた」に する
+const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：その ページの 絵だけ 出す
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const PAGES = SCRIPT.pages;
+
+/* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
+(function paper() {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), im = x.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 225 + Math.random() * 30; im.data[i] = v; im.data[i + 1] = v * .985; im.data[i + 2] = v * .95; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0); document.getElementById("paper").style.backgroundImage = `url(${c.toDataURL()})`;
+})();
+
+/* ---------- 場面の きりかえ ---------- */
+const world = document.getElementById("world");
+let curScene = null, st = null;
+function buildScene(name) {
+  TICK = new Set(); world.innerHTML = ""; curScene = name;
+  const g = el("g", {}, world); st = SCENES[name](g);
+}
+const fadeEl = document.getElementById("fade");
+async function turnTo(i) {
+  const name = PAGES[i].scene;
+  if (name !== curScene) { fadeEl.classList.add("on"); await sleep(480); buildScene(name); blip(380, 760, .25, "sine", .06); fadeEl.classList.remove("on"); await sleep(300); }
+  document.getElementById("pageNo").textContent = `${i + 1} / ${PAGES.length}`;
+}
+
+/* ---------- もじ（ひともじ ずつ 色を かえられる ように） ---------- */
+const textEl = document.getElementById("text");
+let CH = [];  // ページの もじ（text の ならびと おなじ。くうはくは null）
+function setText(t) {
+  textEl.innerHTML = ""; CH = [];
+  let w = null;
+  [...t].forEach(ch => {
+    if (ch === " ") { textEl.appendChild(document.createTextNode(" ")); w = null; CH.push(null); return; }
+    if (!w) { w = document.createElement("span"); w.className = "w"; textEl.appendChild(w); }
+    const s = document.createElement("span"); s.className = "c"; s.textContent = ch; w.appendChild(s); CH.push(s);
+    if ("、。！".includes(ch)) w = null; // 「、」の あとでも おりかえせる ように
+  });
+}
+const SMALL = "ゃゅょぁぃぅぇぉ";
+const weight = ch => ch == null ? 0 : "、，".includes(ch) ? 2.2 : "。！？".includes(ch) ? 1.2 : "「」".includes(ch) ? 0 : ch === "…" ? 1.5 : SMALL.includes(ch) ? .35 : 1;
+function karaoke(text, from, to, dur, delay = .12) { // text[from,to) を dur 秒で 読む
+  const ws = [...text].slice(from, to).map(weight), tot = ws.reduce((a, b) => a + b, 0) || 1;
+  const t0 = performance.now() / 1000 + delay, span = Math.max(.3, dur - delay - .15);
+  return new Promise(res => {
+    const f = () => {
+      const k = (performance.now() / 1000 - t0) / span; let acc = 0;
+      ws.forEach((w, j) => { acc += w; const e = CH[from + j]; if (e) e.classList.toggle("on", acc / tot <= k + .02); });
+      if (k < 1.05) requestAnimationFrame(f); else res();
+    };
+    requestAnimationFrame(f);
+  });
+}
+const clearHi = () => CH.forEach(e => e && e.classList.remove("on"));
+
+/* ---------- 声 ---------- */
+const AUD = {}; const BASEURL = "audio/";
+async function loadAudio(k) {
+  if (k in AUD) return AUD[k];
+  AUD[k] = fetch(BASEURL + k + ".mp3").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((res, rej) => audio().decodeAudioData(b, res, rej))).catch(() => null);
+  return AUD[k];
+}
+let speaker = null;
+async function speak(k, text, range) { // range＝[text, from, to]：もじの 色を あわせる
+  const buf = await loadAudio(k); speaker = PONY;
+  const dur = buf ? buf.duration : Math.max(1, text.length * .16);
+  const hi = range ? karaoke(range[0], range[1], range[2], dur) : null;
+  if (buf && ctx) {
+    await new Promise(res => { const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser); s.onended = res; s.start(); setTimeout(res, dur * 1000 + 800); });
+  } else await sleep(dur * 1000);
+  if (hi) await hi;
+  speaker = null; PONY.speakingLevel = 0;
+}
+function lipSync() {
+  if (!speaker || !analyser) return;
+  analyser.getFloatTimeDomainData(abuf); let s = 0; for (let i = 0; i < abuf.length; i += 4) s += abuf[i] * abuf[i];
+  speaker.speakingLevel = Math.min(1, Math.sqrt(s / (abuf.length / 4)) * 7);
+}
+
+/* ---------- 聞きとり（ことばのたね・めいろ と おなじ ゆるさ） ---------- */
+const SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+let srUsable = !!SRC;
+const kata2hira = s => s.replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+const norm = s => kata2hira(s).replace(/[\s、。！？!?,.・「」…]/g, "");
+function fuzzyIn(t, v) { const m = v.length; if (m < 5 || !t) return false; let prev = new Array(m + 1).fill(0).map((_, j) => j);
+  for (let i = 1; i <= t.length; i++) { const cur = [0]; for (let j = 1; j <= m; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (t[i - 1] === v[j - 1] ? 0 : 1)); if (cur[m] <= 1) return true; prev = cur; }
+  return prev[m] <= 1; }
+function hear(onText, ms) {
+  let stopped = false, rec = null, resolveDone; const endAt = performance.now() + ms;
+  const done = new Promise(r => resolveDone = r);
+  const finish = () => { stopped = true; resolveDone(); };
+  const go = () => {
+    if (stopped || !srUsable) return finish();
+    try {
+      rec = new SRC(); rec.lang = "ja-JP"; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = false;
+      rec.onresult = e => { const out = []; for (let i = 0; i < e.results.length; i++) for (let j = 0; j < e.results[i].length; j++) out.push(e.results[i][j].transcript); onText(out); };
+      rec.onerror = e => { if (e.error !== "no-speech" && e.error !== "aborted") srUsable = false; };
+      rec.onend = () => { rec = null; if (!stopped && srUsable && performance.now() < endAt - 700) go(); else finish(); };
+      rec.start();
+    } catch (err) { srUsable = false; finish(); }
+  };
+  go();
+  return { done, stop() { if (stopped) return; stopped = true; try { rec && rec.abort(); } catch (e) { } resolveDone(); } };
+}
+const micEl = document.getElementById("mic");
+function listenOn(on) { micEl.classList.toggle("on", on); textEl.classList.toggle("listen", on); RUN.listening = on; if (PONY) { PONY.headRot.t = on ? -8 : 0; } }
+function listen(groups, ms = 8000) {
+  if (AUTO) { listenOn(true); return sleep(900).then(() => { listenOn(false); return "ok"; }); }
+  if (!srUsable) return sleep(1500).then(() => "none");
+  return new Promise(resolve => {
+    let best = 0, heard = "", fin = false, soon = null, idle = null; const got = new Set();
+    const need = groups.length >= 4 ? groups.length - 2 : groups.length >= 2 ? groups.length - 1 : 1;
+    const verdict = () => best >= need ? "ok" : best > 0 ? "part" : "none";
+    const end = r => { if (fin) return; fin = true; clearTimeout(soon); clearTimeout(idle); clearTimeout(tmr); h.stop(); listenOn(false); setTimeout(() => resolve(r), 250); };
+    listenOn(true);
+    const h = hear(texts => {
+      for (const t of texts) groups.forEach((g, i) => { if (g.some(v => norm(t).includes(norm(v)) || t.includes(v) || fuzzyIn(norm(t), norm(v)))) got.add(i); });
+      heard = texts[0] || heard; best = got.size;
+      if (best === groups.length) end("ok");
+      else if (best >= need) { clearTimeout(soon); soon = setTimeout(() => end("ok"), 900); }
+      else if (heard && !/^[えあうんーっとまそのおぇぁ]*$/.test(norm(heard))) { clearTimeout(idle); idle = setTimeout(() => end(verdict()), 3200); }
+    }, ms);
+    h.done.then(() => end(verdict()));
+    const tmr = setTimeout(() => end(verdict()), ms + 400);
+  });
+}
+const chunkKeys = (chunk, keys) => { const g = keys.filter(v => v.some(w => norm(chunk).includes(norm(w)))); return g.length ? g : [[...norm(chunk)].slice(0, 2).join("")]; };
+
+/* ---------- はなまる ---------- */
+const stamp = document.getElementById("stamp");
+function hanamaru() {
+  stamp.innerHTML = ""; stamp.style.display = "block";
+  let d = "M0 -6"; for (let a = 0; a <= Math.PI * 2 * 2.6; a += .15) { const r = 6 + a * 7.2; d += ` L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r * .9 - 6).toFixed(1)}`; }
+  const p = el("path", { d, fill: "none", stroke: "#E5404F", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, stamp);
+  [0, 1, 2, 3, 4].forEach(i => { const a = i / 5 * Math.PI * 2 - Math.PI / 2; el("ellipse", { cx: Math.cos(a) * 46, cy: Math.sin(a) * 42 - 6, rx: 13, ry: 8, fill: "#FF8FA3", stroke: "#E5404F", "stroke-width": 3, transform: `rotate(${a * 180 / Math.PI + 90} ${Math.cos(a) * 46} ${Math.sin(a) * 42 - 6})`, opacity: 0, class: "pet" }, stamp); });
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = "stroke-dashoffset .55s ease-out";
+  requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; }));
+  setTimeout(() => stamp.querySelectorAll(".pet").forEach((e, i) => setTimeout(() => e.setAttribute("opacity", 1), i * 60)), 450);
+}
+
+/* ---------- ぽにー と したの まるシマ ---------- */
+const PONY = (() => { const c = makeChar("pony"); document.getElementById("ponySvg").appendChild(c.root); place(c, 200, 410, .92); return c; })();
+const RUN = (() => { const c = makeChar("shima"); document.getElementById("runSvg").appendChild(c.root); place(c, 200, 405, .9); return c; })();
+RUN.walkT = 0;
+const runnerEl = document.getElementById("runner"), track = document.getElementById("track");
+const posOf = i => 5 + (86 - 5) * i / PAGES.length; // ％（さいごは ゴールの はた）
+PAGES.forEach((_, i) => { const d = document.createElement("div"); d.className = "dot"; d.style.left = posOf(i + 1) + "%"; d.id = "dot" + i; if (i < PAGES.length - 1) track.insertBefore(d, runnerEl); });
+function runTo(i) { runnerEl.style.left = posOf(i) + "%"; RUN.walkT = 1.4; const d = document.getElementById("dot" + (i - 1)); if (d) d.classList.add("done"); }
+runTo(0);
+
+/* ---------- はなび ---------- */
+const fw = document.getElementById("fw"), fx = fw.getContext("2d"); let sparks = [], rockets = [];
+function sizeFw() { fw.width = innerWidth * devicePixelRatio; fw.height = innerHeight * devicePixelRatio; } sizeFw(); addEventListener("resize", sizeFw);
+function boom() { if (!ctx) return; const t = ctx.currentTime, n = ctx.createBufferSource(), b = ctx.createBuffer(1, ctx.sampleRate * .8, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); n.buffer = b; const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 600; const g = ctx.createGain(); g.gain.value = .5; n.connect(f).connect(g).connect(ctx.destination); n.start(t); }
+function fireworks(n = 7) {
+  const W = fw.width, H = fw.height, cols = ["#FFD25E", "#FF6F91", "#7FD3F0", "#B5E27A", "#FFFFFF", "#C9A0FF"];
+  for (let i = 0; i < n; i++) setTimeout(() => { rockets.push({ x: W * (.15 + Math.random() * .7), y: H, vy: -H * (1.15 + Math.random() * .3), ty: H * (.15 + Math.random() * .3), col: cols[i % cols.length] }); blip(200, 900, .5, "sine", .04); }, i * 420);
+}
+function stepFw(dt) {
+  if (!rockets.length && !sparks.length) { fx.clearRect(0, 0, fw.width, fw.height); return; }
+  fx.globalCompositeOperation = "destination-out"; fx.fillStyle = "rgba(0,0,0,.25)"; fx.fillRect(0, 0, fw.width, fw.height); fx.globalCompositeOperation = "lighter";
+  const R = devicePixelRatio;
+  rockets = rockets.filter(r => { r.y += r.vy * dt; r.vy *= .985; fx.fillStyle = r.col; fx.beginPath(); fx.arc(r.x, r.y, 3 * R, 0, 7); fx.fill();
+    if (r.y <= r.ty) { boom(); const n = 70; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = (180 + Math.random() * 160) * R; sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.4 + Math.random() * .6, col: Math.random() < .2 ? "#FFFFFF" : r.col }); } return false; } return true; });
+  sparks = sparks.filter(s => { s.life -= dt; s.vy += 160 * R * dt; s.vx *= .985; s.vy *= .985; s.x += s.vx * dt; s.y += s.vy * dt; fx.globalAlpha = Math.max(0, Math.min(1, s.life)); fx.fillStyle = s.col; fx.beginPath(); fx.arc(s.x, s.y, 2.6 * R, 0, 7); fx.fill(); fx.globalAlpha = 1; return s.life > 0; });
+}
+
+/* ---------- まいフレーム ---------- */
+let last = performance.now(), simT = 0;
+function stepWorld(dt) { simT += dt; _now = simT; TICK.forEach(f => { if (f(dt) === false) TICK.delete(f); }); }
+function frame(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  stepWorld(dt); lipSync(); stepFw(dt);
+  [PONY, RUN].forEach(c => { if (c.walkT > 0) c.walkT -= dt; try { drawChar(c, dt, c.walkT > 0); } catch (e) { } });
+  requestAnimationFrame(frame);
+}
+
+/* ---------- すすめかた ---------- */
+let goodN = 0;
+async function praise() { const n = (goodN++ % 3) + 1; hanamaru(); chime(); PONY.happyOn = true; jump(PONY, .5); await speak("p_good" + n, SCRIPT.pony["p_good" + n]); PONY.happyOn = false; }
+async function readPage(i) {
+  const p = PAGES[i]; stamp.style.display = "none";
+  await turnTo(i); setText(p.text); textEl.classList.add("dim");
+  const act = ACT[i](st);
+  await sleep(700);
+  await speak("m" + i, p.text, [p.text, 0, p.text.length]);
+  await act; await sleep(200);
+  textEl.classList.remove("dim"); clearHi();
+  if (i < 2) await speak("p_yonde", SCRIPT.pony.p_yonde);
+  let r = await listen(p.keys);
+  if (r !== "ok") {
+    if (r === "part") await speak("p_close", SCRIPT.pony.p_close);
+    await speak("p_slow", SCRIPT.pony.p_slow); textEl.classList.add("dim");
+    await speak("s" + i, p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
+    r = await listen(p.keys, 9000);
+  }
+  if (r !== "ok") { // くぎって 読む
+    await speak("p_kugiri", SCRIPT.pony.p_kugiri);
+    let at = 0;
+    for (let j = 0; j < p.chunks.length; j++) {
+      const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
+      textEl.classList.add("dim"); await speak(`c${i}_${j}`, c, [p.text, a, a + c.length]); textEl.classList.remove("dim"); clearHi();
+      CH.slice(a, a + c.length).forEach(e => e && e.classList.add("on"));
+      await listen(chunkKeys(c, p.keys), 6000); clearHi();
+    }
+  }
+  await praise(); runTo(i + 1); await sleep(900);
+}
+async function begin() {
+  document.getElementById("start").style.display = "none"; audio();
+  Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio("m" + i));
+  await speak("p_intro", SCRIPT.pony.p_intro);
+  const from = Q.has("page") ? +Q.get("page") : 0;
+  for (let i = from; i < PAGES.length; i++) { loadAudio("m" + (i + 1)); loadAudio("s" + i); await readPage(i); }
+  // ゴール！
+  RUN.walkT = 2; jump(RUN, .9); PONY.happyOn = true; fireworks(8); chime();
+  await speak("p_goal", SCRIPT.pony.p_goal);
+  await sleep(2500); document.getElementById("again").style.display = "grid";
+}
+document.getElementById("go").addEventListener("click", begin);
+document.getElementById("againBtn").addEventListener("click", () => location.reload());
+
+/* ---------- しらべ用（?still=ページ&t=秒）：その ページまでの うごきを はやおくりして 絵を 止める ---------- */
+async function still(n, tSec) {
+  document.getElementById("start").style.display = "none";
+  const ff = async (pr, max) => { let done = false; pr.then(() => done = true); for (let k = 0; k < max * 60 && !done; k++) { stepWorld(1 / 60); if (k % 10 === 0) await null; } };
+  for (let i = 0; i <= n; i++) {
+    if (PAGES[i].scene !== curScene) buildScene(PAGES[i].scene);
+    if (PAGES[i].scene !== PAGES[n].scene) continue;
+    const pr = ACT[i](st);
+    if (i < n) await ff(pr, 12); else { let k = 0; while (k < tSec * 60) { stepWorld(1 / 60); k++; if (k % 10 === 0) await null; } }
+  }
+  setText(PAGES[n].text); document.getElementById("pageNo").textContent = `${n + 1} / ${PAGES.length}`; runTo(n);
+  window.__ready = true;
+}
+if (STILL != null) { still(STILL, +(Q.get("t") || 3)); last = performance.now(); requestAnimationFrame(t => { last = t; (function loop(t2) { lipSync(); stepFw(.016); [PONY, RUN].forEach(c => { try { drawChar(c, .016, false); } catch (e) { } }); requestAnimationFrame(loop); })(t); }); }
+else requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

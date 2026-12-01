@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>おんどく えほん ももたろう（しさく）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<style>
+:root { --ink: #3B2E2A; --paper: #FBF5E6; --display: "Mochiy Pop One", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif; --read: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; color: var(--ink); overscroll-behavior: none; }
+#book { position: fixed; inset: env(safe-area-inset-top) 0 0 0; display: flex; flex-direction: column; }
+/* え */
+#picWrap { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #FBF3DD; }
+@media (orientation: portrait) { #picWrap { flex: 0 0 auto; height: min(86vw, 50dvh); } }
+#pic { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#paper { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
+#vign { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgba(90, 60, 30, .28); }
+#fade { position: absolute; inset: 0; background: #FBF5E6; opacity: 0; pointer-events: none; transition: opacity .45s; }
+#fade.on { opacity: 1; }
+#pageNo { position: absolute; right: 14px; bottom: 10px; font: 700 clamp(13px, 2.2vw, 20px) var(--read); color: #5A463A; background: #FBF5E6cc; border-radius: 99px; padding: .1em .7em; }
+/* もじ */
+#band { position: relative; flex: 0 0 auto; min-height: 19dvh; display: flex; align-items: center; gap: 1.5vw; padding: 1.2dvh 3vw 1dvh 1vw; background: var(--paper); border-top: 5px solid var(--ink); }
+@media (orientation: portrait) { #band { flex: 1 1 auto; } }
+#ponyBox { flex: 0 0 auto; width: min(18vw, 18dvh); aspect-ratio: 1 / 1.05; position: relative; }
+#ponySvg { width: 100%; height: 100%; display: block; }
+#text { flex: 1 1 auto; min-width: 0; position: relative; font-family: var(--read); font-weight: 900; font-size: clamp(22px, min(4.3vw, 5.4dvh), 54px); line-height: 1.6; letter-spacing: .04em; word-break: keep-all; overflow-wrap: anywhere; }
+#text .w { display: inline-block; white-space: nowrap; }
+#text .c { transition: color .12s; color: #3B2E2A; }
+#text .c.on { color: #E26A3C; }
+#text.dim .c { color: #3B2E2A99; }
+#text.dim .c.on { color: #E26A3C; }
+#text.listen { background: #FFF1C9; border-radius: 18px; box-shadow: 0 0 0 6px #FFD25E; }
+#mic { position: absolute; right: -6px; top: -14px; width: 54px; height: 54px; border-radius: 50%; background: #FF6F91; border: 4px solid var(--ink); display: none; place-items: center; }
+#mic.on { display: grid; animation: pulse 1s ease-in-out infinite; }
+#mic svg { width: 60%; height: 60%; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+#stamp { position: absolute; right: 2%; top: 50%; width: clamp(80px, 14vw, 150px); transform: translateY(-50%) rotate(-12deg); pointer-events: none; }
+/* すすみぐあい */
+#track { position: relative; flex: 0 0 auto; height: max(64px, 10dvh); background: #8FC46E; border-top: 4px solid var(--ink); overflow: hidden; }
+#road { position: absolute; left: 5%; right: 9%; top: 58%; height: 14px; margin-top: -7px; background: #EAD2A3; border-radius: 99px; border: 3px solid var(--ink); }
+.dot { position: absolute; top: 58%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+.dot.done { background: #FFD25E; }
+#runner { position: absolute; top: 0; height: 100%; aspect-ratio: 1 / 1; transform: translateX(-50%); transition: left 1.4s cubic-bezier(.3, .8, .3, 1); }
+#runner svg, #flag svg { width: 100%; height: 100%; display: block; }
+#flag { position: absolute; right: 2%; top: 4%; height: 92%; aspect-ratio: .8 / 1; }
+#fw { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-events: none; }
+/* はじめ・おわり */
+.cover { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(43, 32, 26, .45); }
+.cover button { font-family: var(--display); font-size: clamp(26px, 6.5vw, 54px); padding: .45em 1.3em; border-radius: 999px; border: 6px solid var(--ink); background: #FFD25E; color: var(--ink); box-shadow: 0 8px 0 var(--ink); }
+.cover button:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink); }
+#title { font-family: var(--display); color: #fff; font-size: clamp(40px, 10vw, 110px); text-shadow: 0 6px 0 var(--ink), 0 0 30px #E26A3C; margin-bottom: .2em; text-align: center; }
+#again { display: none; }
+#credit { position: fixed; right: 8px; bottom: 2px; font: 10px system-ui, sans-serif; color: #2B2A3399; pointer-events: none; }
+#hidden { position: absolute; width: 0; height: 0; }
+@media (orientation: portrait) { #ponyBox { width: 26vw; } #text { font-size: clamp(20px, 6.4vw, 44px); } #track { height: 9dvh; } }
+</style>
+</head>
+<body>
+<svg id="hidden" aria-hidden="true"><defs id="defs"></defs><g id="charLayer"></g></svg>
+<div id="book">
+  <div id="picWrap"><svg id="pic" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"><g id="world"></g></svg>
+    <div id="paper"></div><div id="vign"></div><div id="fade"></div><div id="pageNo"></div></div>
+  <div id="band"><div id="ponyBox"><svg id="ponySvg" viewBox="0 0 400 420"></svg></div>
+    <div id="text"></div>
+    <div id="mic"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="12" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+    <svg id="stamp" viewBox="-60 -60 120 120" style="display:none"></svg></div>
+  <div id="track"><div id="road"></div><div id="runner"><svg id="runSvg" viewBox="0 0 400 420"></svg></div>
+    <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
+</div>
+<canvas id="fw"></canvas>
+<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ よみはじめる</button></div></div>
+<div class="cover" id="again"><button id="againBtn">もういちど</button></div>
+<div id="credit">VOICEVOX:四国めたん</div>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+/* ================= おんどく えほん（しさく）：すすめかた =================
+   ページを ひらく → 場面の うごき → ぽにーが 読む（もじが こえに あわせて 色が かわる）
+   → 「よんで みて！」→ こどもが 声に 出して 読む → 判定 → はなまる・したの まるシマが すすむ → つぎの ページ。
+   言えなかったら：ゆっくり 読む → くぎって 読む（言えなくても さきへ すすむ。減点なし）。 */
+const Q = new URLSearchParams(location.search);
+const AUTO = Q.has("auto");            // テスト用：聞きとりを 自動で「よめた」に する
+const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：その ページの 絵だけ 出す
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const PAGES = SCRIPT.pages;
+
+/* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
+(function paper() {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), im = x.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 225 + Math.random() * 30; im.data[i] = v; im.data[i + 1] = v * .985; im.data[i + 2] = v * .95; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0); document.getElementById("paper").style.backgroundImage = `url(${c.toDataURL()})`;
+})();
+
+/* ---------- 場面の きりかえ ---------- */
+const world = document.getElementById("world");
+let curScene = null, st = null;
+function buildScene(name) {
+  TICK = new Set(); world.innerHTML = ""; curScene = name;
+  const g = el("g", {}, world); st = SCENES[name](g);
+}
+const fadeEl = document.getElementById("fade");
+async function turnTo(i) {
+  const name = PAGES[i].scene;
+  if (name !== curScene) { fadeEl.classList.add("on"); await sleep(480); buildScene(name); blip(380, 760, .25, "sine", .06); fadeEl.classList.remove("on"); await sleep(300); }
+  document.getElementById("pageNo").textContent = `${i + 1} / ${PAGES.length}`;
+}
+
+/* ---------- もじ（ひともじ ずつ 色を かえられる ように） ---------- */
+const textEl = document.getElementById("text");
+let CH = [];  // ページの もじ（text の ならびと おなじ。くうはくは null）
+function setText(t) {
+  textEl.innerHTML = ""; CH = [];
+  let w = null;
+  [...t].forEach(ch => {
+    if (ch === " ") { textEl.appendChild(document.createTextNode(" ")); w = null; CH.push(null); return; }
+    if (!w) { w = document.createElement("span"); w.className = "w"; textEl.appendChild(w); }
+    const s = document.createElement("span"); s.className = "c"; s.textContent = ch; w.appendChild(s); CH.push(s);
+    if ("、。！".includes(ch)) w = null; // 「、」の あとでも おりかえせる ように
+  });
+}
+const SMALL = "ゃゅょぁぃぅぇぉ";
+const weight = ch => ch == null ? 0 : "、，".includes(ch) ? 2.2 : "。！？".includes(ch) ? 1.2 : "「」".includes(ch) ? 0 : ch === "…" ? 1.5 : SMALL.includes(ch) ? .35 : 1;
+function karaoke(text, from, to, dur, delay = .12) { // text[from,to) を dur 秒で 読む
+  const ws = [...text].slice(from, to).map(weight), tot = ws.reduce((a, b) => a + b, 0) || 1;
+  const t0 = performance.now() / 1000 + delay, span = Math.max(.3, dur - delay - .15);
+  return new Promise(res => {
+    const f = () => {
+      const k = (performance.now() / 1000 - t0) / span; let acc = 0;
+      ws.forEach((w, j) => { acc += w; const e = CH[from + j]; if (e) e.classList.toggle("on", acc / tot <= k + .02); });
+      if (k < 1.05) requestAnimationFrame(f); else res();
+    };
+    requestAnimationFrame(f);
+  });
+}
+const clearHi = () => CH.forEach(e => e && e.classList.remove("on"));
+
+/* ---------- 声 ---------- */
+const AUD = {}; const BASEURL = "audio/";
+async function loadAudio(k) {
+  if (k in AUD) return AUD[k];
+  AUD[k] = fetch(BASEURL + k + ".mp3").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((res, rej) => audio().decodeAudioData(b, res, rej))).catch(() => null);
+  return AUD[k];
+}
+let speaker = null;
+async function speak(k, text, range) { // range＝[text, from, to]：もじの 色を あわせる
+  const buf = await loadAudio(k); speaker = PONY;
+  const dur = buf ? buf.duration : Math.max(1, text.length * .16);
+  const hi = range ? karaoke(range[0], range[1], range[2], dur) : null;
+  if (buf && ctx) {
+    await new Promise(res => { const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser); s.onended = res; s.start(); setTimeout(res, dur * 1000 + 800); });
+  } else await sleep(dur * 1000);
+  if (hi) await hi;
+  speaker = null; PONY.speakingLevel = 0;
+}
+function lipSync() {
+  if (!speaker || !analyser) return;
+  analyser.getFloatTimeDomainData(abuf); let s = 0; for (let i = 0; i < abuf.length; i += 4) s += abuf[i] * abuf[i];
+  speaker.speakingLevel = Math.min(1, Math.sqrt(s / (abuf.length / 4)) * 7);
+}
+
+/* ---------- 聞きとり（ことばのたね・めいろ と おなじ ゆるさ） ---------- */
+const SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+let srUsable = !!SRC;
+const kata2hira = s => s.replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+const norm = s => kata2hira(s).replace(/[\s、。！？!?,.・「」…]/g, "");
+function fuzzyIn(t, v) { const m = v.length; if (m < 5 || !t) return false; let prev = new Array(m + 1).fill(0).map((_, j) => j);
+  for (let i = 1; i <= t.length; i++) { const cur = [0]; for (let j = 1; j <= m; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (t[i - 1] === v[j - 1] ? 0 : 1)); if (cur[m] <= 1) return true; prev = cur; }
+  return prev[m] <= 1; }
+function hear(onText, ms) {
+  let stopped = false, rec = null, resolveDone; const endAt = performance.now() + ms;
+  const done = new Promise(r => resolveDone = r);
+  const finish = () => { stopped = true; resolveDone(); };
+  const go = () => {
+    if (stopped || !srUsable) return finish();
+    try {
+      rec = new SRC(); rec.lang = "ja-JP"; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = false;
+      rec.onresult = e => { const out = []; for (let i = 0; i < e.results.length; i++) for (let j = 0; j < e.results[i].length; j++) out.push(e.results[i][j].transcript); onText(out); };
+      rec.onerror = e => { if (e.error !== "no-speech" && e.error !== "aborted") srUsable = false; };
+      rec.onend = () => { rec = null; if (!stopped && srUsable && performance.now() < endAt - 700) go(); else finish(); };
+      rec.start();
+    } catch (err) { srUsable = false; finish(); }
+  };
+  go();
+  return { done, stop() { if (stopped) return; stopped = true; try { rec && rec.abort(); } catch (e) { } resolveDone(); } };
+}
+const micEl = document.getElementById("mic");
+function listenOn(on) { micEl.classList.toggle("on", on); textEl.classList.toggle("listen", on); RUN.listening = on; if (PONY) { PONY.headRot.t = on ? -8 : 0; } }
+function listen(groups, ms = 8000) {
+  if (AUTO) { listenOn(true); return sleep(900).then(() => { listenOn(false); return "ok"; }); }
+  if (!srUsable) return sleep(1500).then(() => "none");
+  return new Promise(resolve => {
+    let best = 0, heard = "", fin = false, soon = null, idle = null; const got = new Set();
+    const need = groups.length >= 4 ? groups.length - 2 : groups.length >= 2 ? groups.length - 1 : 1;
+    const verdict = () => best >= need ? "ok" : best > 0 ? "part" : "none";
+    const end = r => { if (fin) return; fin = true; clearTimeout(soon); clearTimeout(idle); clearTimeout(tmr); h.stop(); listenOn(false); setTimeout(() => resolve(r), 250); };
+    listenOn(true);
+    const h = hear(texts => {
+      for (const t of texts) groups.forEach((g, i) => { if (g.some(v => norm(t).includes(norm(v)) || t.includes(v) || fuzzyIn(norm(t), norm(v)))) got.add(i); });
+      heard = texts[0] || heard; best = got.size;
+      if (best === groups.length) end("ok");
+      else if (best >= need) { clearTimeout(soon); soon = setTimeout(() => end("ok"), 900); }
+      else if (heard && !/^[えあうんーっとまそのおぇぁ]*$/.test(norm(heard))) { clearTimeout(idle); idle = setTimeout(() => end(verdict()), 3200); }
+    }, ms);
+    h.done.then(() => end(verdict()));
+    const tmr = setTimeout(() => end(verdict()), ms + 400);
+  });
+}
+const chunkKeys = (chunk, keys) => { const g = keys.filter(v => v.some(w => norm(chunk).includes(norm(w)))); return g.length ? g : [[...norm(chunk)].slice(0, 2).join("")]; };
+
+/* ---------- はなまる ---------- */
+const stamp = document.getElementById("stamp");
+function hanamaru() {
+  stamp.innerHTML = ""; stamp.style.display = "block";
+  let d = "M0 -6"; for (let a = 0; a <= Math.PI * 2 * 2.6; a += .15) { const r = 6 + a * 7.2; d += ` L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r * .9 - 6).toFixed(1)}`; }
+  const p = el("path", { d, fill: "none", stroke: "#E5404F", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, stamp);
+  [0, 1, 2, 3, 4].forEach(i => { const a = i / 5 * Math.PI * 2 - Math.PI / 2; el("ellipse", { cx: Math.cos(a) * 46, cy: Math.sin(a) * 42 - 6, rx: 13, ry: 8, fill: "#FF8FA3", stroke: "#E5404F", "stroke-width": 3, transform: `rotate(${a * 180 / Math.PI + 90} ${Math.cos(a) * 46} ${Math.sin(a) * 42 - 6})`, opacity: 0, class: "pet" }, stamp); });
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = "stroke-dashoffset .55s ease-out";
+  requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; }));
+  setTimeout(() => stamp.querySelectorAll(".pet").forEach((e, i) => setTimeout(() => e.setAttribute("opacity", 1), i * 60)), 450);
+}
+
+/* ---------- ぽにー と したの まるシマ ---------- */
+const PONY = (() => { const c = makeChar("pony"); document.getElementById("ponySvg").appendChild(c.root); place(c, 200, 410, .92); return c; })();
+const RUN = (() => { const c = makeChar("shima"); document.getElementById("runSvg").appendChild(c.root); place(c, 200, 405, .9); return c; })();
+RUN.walkT = 0;
+const runnerEl = document.getElementById("runner"), track = document.getElementById("track");
+const posOf = i => 5 + (86 - 5) * i / PAGES.length; // ％（さいごは ゴールの はた）
+PAGES.forEach((_, i) => { const d = document.createElement("div"); d.className = "dot"; d.style.left = posOf(i + 1) + "%"; d.id = "dot" + i; if (i < PAGES.length - 1) track.insertBefore(d, runnerEl); });
+function runTo(i) { runnerEl.style.left = posOf(i) + "%"; RUN.walkT = 1.4; const d = document.getElementById("dot" + (i - 1)); if (d) d.classList.add("done"); }
+runTo(0);
+
+/* ---------- はなび ---------- */
+const fw = document.getElementById("fw"), fx = fw.getContext("2d"); let sparks = [], rockets = [];
+function sizeFw() { fw.width = innerWidth * devicePixelRatio; fw.height = innerHeight * devicePixelRatio; } sizeFw(); addEventListener("resize", sizeFw);
+function boom() { if (!ctx) return; const t = ctx.currentTime, n = ctx.createBufferSource(), b = ctx.createBuffer(1, ctx.sampleRate * .8, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); n.buffer = b; const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 600; const g = ctx.createGain(); g.gain.value = .5; n.connect(f).connect(g).connect(ctx.destination); n.start(t); }
+function fireworks(n = 7) {
+  const W = fw.width, H = fw.height, cols = ["#FFD25E", "#FF6F91", "#7FD3F0", "#B5E27A", "#FFFFFF", "#C9A0FF"];
+  for (let i = 0; i < n; i++) setTimeout(() => { rockets.push({ x: W * (.15 + Math.random() * .7), y: H, vy: -H * (1.15 + Math.random() * .3), ty: H * (.15 + Math.random() * .3), col: cols[i % cols.length] }); blip(200, 900, .5, "sine", .04); }, i * 420);
+}
+function stepFw(dt) {
+  if (!rockets.length && !sparks.length) { fx.clearRect(0, 0, fw.width, fw.height); return; }
+  fx.globalCompositeOperation = "destination-out"; fx.fillStyle = "rgba(0,0,0,.25)"; fx.fillRect(0, 0, fw.width, fw.height); fx.globalCompositeOperation = "lighter";
+  const R = devicePixelRatio;
+  rockets = rockets.filter(r => { r.y += r.vy * dt; r.vy *= .985; fx.fillStyle = r.col; fx.beginPath(); fx.arc(r.x, r.y, 3 * R, 0, 7); fx.fill();
+    if (r.y <= r.ty) { boom(); const n = 70; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = (180 + Math.random() * 160) * R; sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.4 + Math.random() * .6, col: Math.random() < .2 ? "#FFFFFF" : r.col }); } return false; } return true; });
+  sparks = sparks.filter(s => { s.life -= dt; s.vy += 160 * R * dt; s.vx *= .985; s.vy *= .985; s.x += s.vx * dt; s.y += s.vy * dt; fx.globalAlpha = Math.max(0, Math.min(1, s.life)); fx.fillStyle = s.col; fx.beginPath(); fx.arc(s.x, s.y, 2.6 * R, 0, 7); fx.fill(); fx.globalAlpha = 1; return s.life > 0; });
+}
+
+/* ---------- まいフレーム ---------- */
+let last = performance.now(), simT = 0;
+function stepWorld(dt) { simT += dt; _now = simT; TICK.forEach(f => { if (f(dt) === false) TICK.delete(f); }); }
+function frame(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  stepWorld(dt); lipSync(); stepFw(dt);
+  [PONY, RUN].forEach(c => { if (c.walkT > 0) c.walkT -= dt; try { drawChar(c, dt, c.walkT > 0); } catch (e) { } });
+  requestAnimationFrame(frame);
+}
+
+/* ---------- すすめかた ---------- */
+let goodN = 0;
+async function praise() { const n = (goodN++ % 3) + 1; hanamaru(); chime(); PONY.happyOn = true; jump(PONY, .5); await speak("p_good" + n, SCRIPT.pony["p_good" + n]); PONY.happyOn = false; }
+async function readPage(i) {
+  const p = PAGES[i]; stamp.style.display = "none";
+  await turnTo(i); setText(p.text); textEl.classList.add("dim");
+  const act = ACT[i](st);
+  await sleep(700);
+  await speak("m" + i, p.text, [p.text, 0, p.text.length]);
+  await act; await sleep(200);
+  textEl.classList.remove("dim"); clearHi();
+  if (i < 2) await speak("p_yonde", SCRIPT.pony.p_yonde);
+  let r = await listen(p.keys);
+  if (r !== "ok") {
+    if (r === "part") await speak("p_close", SCRIPT.pony.p_close);
+    await speak("p_slow", SCRIPT.pony.p_slow); textEl.classList.add("dim");
+    await speak("s" + i, p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
+    r = await listen(p.keys, 9000);
+  }
+  if (r !== "ok") { // くぎって 読む
+    await speak("p_kugiri", SCRIPT.pony.p_kugiri);
+    let at = 0;
+    for (let j = 0; j < p.chunks.length; j++) {
+      const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
+      textEl.classList.add("dim"); await speak(`c${i}_${j}`, c, [p.text, a, a + c.length]); textEl.classList.remove("dim"); clearHi();
+      CH.slice(a, a + c.length).forEach(e => e && e.classList.add("on"));
+      await listen(chunkKeys(c, p.keys), 6000); clearHi();
+    }
+  }
+  await praise(); runTo(i + 1); await sleep(900);
+}
+async function begin() {
+  document.getElementById("start").style.display = "none"; audio();
+  Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio("m" + i));
+  await speak("p_intro", SCRIPT.pony.p_intro);
+  const from = Q.has("page") ? +Q.get("page") : 0;
+  for (let i = from; i < PAGES.length; i++) { loadAudio("m" + (i + 1)); loadAudio("s" + i); await readPage(i); }
+  // ゴール！
+  RUN.walkT = 2; jump(RUN, .9); PONY.happyOn = true; fireworks(8); chime();
+  await speak("p_goal", SCRIPT.pony.p_goal);
+  await sleep(2500); document.getElementById("again").style.display = "grid";
+}
+document.getElementById("go").addEventListener("click", begin);
+document.getElementById("againBtn").addEventListener("click", () => location.reload());
+
+/* ---------- しらべ用（?still=ページ&t=秒）：その ページまでの うごきを はやおくりして 絵を 止める ---------- */
+async function still(n, tSec) {
+  document.getElementById("start").style.display = "none";
+  const ff = async (pr, max) => { let done = false; pr.then(() => done = true); for (let k = 0; k < max * 60 && !done; k++) { stepWorld(1 / 60); if (k % 10 === 0) await null; } };
+  for (let i = 0; i <= n; i++) {
+    if (PAGES[i].scene !== curScene) buildScene(PAGES[i].scene);
+    if (PAGES[i].scene !== PAGES[n].scene) continue;
+    const pr = ACT[i](st);
+    if (i < n) await ff(pr, 12); else { let k = 0; while (k < tSec * 60) { stepWorld(1 / 60); k++; if (k % 10 === 0) await null; } }
+  }
+  setText(PAGES[n].text); document.getElementById("pageNo").textContent = `${n + 1} / ${PAGES.length}`; runTo(n);
+  window.__ready = true;
+}
+if (STILL != null) { still(STILL, +(Q.get("t") || 3)); last = performance.now(); requestAnimationFrame(t => { last = t; (function loop(t2) { lipSync(); stepFw(.016); [PONY, RUN].forEach(c => { try { drawChar(c, .016, false); } catch (e) { } }); requestAnimationFrame(loop); })(t); }); }
+else requestAnimationFrame(frame);
