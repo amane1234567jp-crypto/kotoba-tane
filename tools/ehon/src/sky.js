@@ -92,14 +92,26 @@ async function openSky(viewOnly = false) {
   house(el("g", { opacity: .9 }, g), 1150, 800, .32); el("rect", { x: 1135, y: 735, width: 30, height: 30, fill: "#FFD98A" }, g); // あかりの ついた いえ
   if (SKY.total >= 150) { const sh = el("path", { d: "M0 0 L-160 60", stroke: "#FFFFFF", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, g); let t = 0; TICK.add(dt => { t += dt; const k = (t % 5) / 1.2; sh.setAttribute("opacity", k < 1 ? (1 - k).toFixed(2) : 0); sh.setAttribute("transform", `translate(${1300 - k * 500} ${120 + k * 180})`); }); }
   const pony = makeChar("pony"); const pg = el("g", {}, sv); pg.appendChild(pony.root); place(pony, 230, 980, .62); pony.face = 1;
-  TICK.add(dt => { if (speaker === PONY) pony.speakingLevel = PONY.speakingLevel; try { drawChar(pony, dt, false); } catch (e) { } });
-  await sleep(700);
-  // この かいの ほしが ひとつずつ とんで くる
-  for (let i = 0; i < earned.length; i++) {
-    const s = SKY.stars[newIdx + i]; const st2 = starShape(fresh, s.x, s.y, s.k, 1.3);
-    let t = 0; const sx = 230, sy = 820;
-    TICK.add(dt => { t += dt; const k = Math.min(1, t / .6), e = ease.out(k); st2.setAttribute("transform", `translate(${(sx + (s.x - sx) * e).toFixed(1)} ${(sy + (s.y - sy) * e - Math.sin(k * Math.PI) * 120).toFixed(1)})`); if (k >= 1) return false; });
-    blip(700 + i * 90, 1200 + i * 90, .18, "triangle", .05); await sleep(260);
+  const shima = makeChar("shima"); pg.appendChild(shima.root); place(shima, 420, 975, .6); shima.face = 1;
+  TICK.add(dt => { if (speaker === PONY) pony.speakingLevel = PONY.speakingLevel; [pony, shima].forEach(c => { try { drawChar(c, dt, false); } catch (e) { } }); });
+  await sleep(600);
+  // すごろくの たねまき と おなじ：まるシマが もらった ほしを ひとつずつ そらへ なげる（ドレミの おと）
+  if (earned.length) {
+    await speak("p_nageru", SCRIPT.pony.p_nageru);
+    const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5], iv = Math.max(220, 560 - earned.length * 20), flights = [];
+    for (let i = 0; i < earned.length; i++) {
+      const s = SKY.stars[newIdx + i], sx = 470, sy = 820;
+      shima.armR.t = -150; shima.armL.t = 40; if (i % 2 === 0) jump(shima, .35); setTimeout(() => { shima.armR.t = 0; shima.armL.t = 0; }, 260);
+      blip(500, 900, .1, "triangle", .05);
+      const st2 = starShape(fresh, sx, sy, s.k, .6); st2.setAttribute("opacity", 0);
+      flights.push(new Promise(res => { let t = 0; const dur = .8;
+        TICK.add(dt => { t += dt; const kk = Math.min(1, t / dur), e = ease.out(kk);
+          st2.setAttribute("opacity", 1); st2.setAttribute("transform", `translate(${(sx + (s.x - sx) * e).toFixed(1)} ${(sy + (s.y - sy) * e - Math.sin(kk * Math.PI) * 140).toFixed(1)}) rotate(${(kk * 540).toFixed(0)}) scale(${(.6 + .7 * kk).toFixed(3)})`);
+          if (kk >= 1) { st2.setAttribute("transform", `translate(${s.x} ${s.y}) scale(1.3)`); sparkleBurst(fresh, s.x, s.y, 6, ["#FFF1A8", "#FFFFFF"]);
+            const f = PENTA[i % 6] * (i >= 6 ? 2 : 1); blip(f, f * 1.01, .14, "triangle", .08); setTimeout(() => blip(f * 1.5, f * 1.5, .08, "sine", .05), 60); res(); return false; } }); }));
+      await sleep(iv);
+    }
+    await Promise.all(flights);
   }
   await sleep(500);
   if (first) { // せいざが できる
