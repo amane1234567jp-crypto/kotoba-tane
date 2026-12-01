@@ -63,6 +63,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 #sky.on { display: block; }
 #skySvg { width: 100%; height: 100%; display: block; }
 #skyClose { display: none; position: absolute; right: 16px; bottom: 16px; font-family: var(--display); font-size: clamp(20px, 4vw, 34px); padding: .3em 1em; border-radius: 99px; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); }
+#go2 { margin-top: .5em; background: #FF9EB3; }
 .cover button.sub { margin-top: .6em; font-size: clamp(18px, 4.4vw, 34px); background: #2B3C77; color: #FFF1A8; }
 @media (orientation: portrait) { #ponyBox { width: 26vw; } #text { font-size: clamp(20px, 6.4vw, 44px); } #track { height: 9dvh; } }
 </style>
@@ -81,9 +82,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas>
-<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ よみはじめる</button><br><button id="skyBtn" class="sub">★ ほしぞらを みる</button></div></div>
+<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ まえの おはなし</button><br><button id="go2">▶ あとの おはなし</button><br><button id="skyBtn" class="sub">★ ほしぞらを みる</button></div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
-<div class="cover" id="again"><button id="againBtn">もういちど</button></div>
+<div class="cover" id="again"><div style="text-align:center"><button id="nextBtn">▶ つぎの おはなし</button><br><button id="againBtn" class="sub">もういちど</button></div></div>
 <div id="credit">VOICEVOX:四国めたん</div>
 <script>
 /* ---------- キャラの 部品（tools/game/rig/part_chars.js）が つかう 共通の 道具 ---------- */
@@ -1336,9 +1337,9 @@ function sparkleBurst(g, x, y, n = 12, cols = ["#FFE27A", "#FFFFFF", "#FFB3C1"])
     let t = 0; TICK.add(dt => { t += dt; const k = ease.out(Math.min(1, t / .9)); c.setAttribute("transform", `translate(${(x + Math.cos(a) * sp * k).toFixed(1)} ${(y + Math.sin(a) * sp * k).toFixed(1)}) rotate(${t * 200}) scale(${(1 - t * .8).toFixed(2)})`); if (t > 1) { c.remove(); return false; } });
   }
 }
-function popWord(g, x, y, txt, col = "#E5655A", size = 120) { // 「ぱかっ！」の もじ
+function popWord(g, x, y, txt, col = "#E5655A", size = 120, hold = false) { // 「ぱかっ！」の もじ
   const t = el("text", { x, y, "text-anchor": "middle", "font-size": size, "font-family": "Mochiy Pop One, sans-serif", fill: col, stroke: "#FFFFFF", "stroke-width": 14, "paint-order": "stroke", "stroke-linejoin": "round" }, g); t.textContent = txt;
-  let k = 0; TICK.add(dt => { k += dt; const s = k < .25 ? ease.back(k / .25) : 1; t.setAttribute("transform", `translate(${x} ${y}) scale(${s.toFixed(3)}) translate(${-x} ${-y})`); t.setAttribute("opacity", k > 1.6 ? Math.max(0, 1 - (k - 1.6) * 3).toFixed(2) : 1); if (k > 2) { t.remove(); return false; } });
+  let k = 0; TICK.add(dt => { k += dt; const s = k < .25 ? ease.back(k / .25) : 1; t.setAttribute("transform", `translate(${x} ${y}) scale(${s.toFixed(3)}) translate(${-x} ${-y})`); if (hold) { if (k > .3) return false; return; } t.setAttribute("opacity", k > 1.6 ? Math.max(0, 1 - (k - 1.6) * 3).toFixed(2) : 1); if (k > 2) { t.remove(); return false; } });
 }
 let _now = 0; const now = () => _now;
 function sweat(g, x, y) { // あせ の しずく
@@ -1357,6 +1358,229 @@ function rays(g, x, y, n = 18, col = "#FFF1A8") { // ひかりの すじ（ま�
   return o;
 }
 function flash(g, a = .9) { const f = el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: "#FFFFFF", opacity: a }, g); let t = 0; TICK.add(dt => { t += dt; f.setAttribute("opacity", Math.max(0, a - t * 2.2).toFixed(3)); if (t > .5) { f.remove(); return false; } }); }
+
+/* ================= えほんの 絵（ももたろう あと）：あたらしい キャラと 道具 =================
+   ももたろう（男の子）・いぬ・さる・きじ・おに（あか・あお）。作り方は art.js と おなじ 人形（Puppet）。 */
+
+/* ---------- ももたろう（男の子） ---------- */
+function makeMomo() {
+  const p = new Puppet(), b = p.body;
+  const SKIN = "#F6D2AE", SKD = "#E3AE86", HAORI = "#E8674E", HAORID = "#C24E3A", HAKAMA = "#3E5A8A", HAIR = "#2F2826";
+  p.legL = p.part(b, -15, -50); p.legR = p.part(b, 15, -50);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 15 : -15;
+    el("path", { d: `M${x - 18} -60 L${x - 16} -14 L${x + 16} -14 L${x + 18} -60 Z`, fill: HAKAMA, ...SK() }, L.g); // はかま
+    el("path", { d: `M${x - 2} -56 L${x} -16`, stroke: "#2E4568", "stroke-width": 3 }, L.g);
+    el("ellipse", { cx: x + (i ? 5 : -5), cy: -6, rx: 17, ry: 7, fill: "#D9B26A", ...SK(4) }, L.g); });
+  p.armL = p.part(b, -36, -138);
+  const body = el("g", {}, b);
+  el("path", { d: "M-40 -146 Q0 -158 40 -146 Q50 -104 46 -60 Q0 -52 -46 -60 Q-50 -104 -40 -146 Z", fill: HAORI, ...SK() }, body); // じんばおり
+  el("path", { d: "M-18 -150 L2 -110 L20 -148", fill: "#F7F1E3", ...SK(4) }, body);
+  el("path", { d: "M-26 -148 L2 -100 M26 -148 L2 -100", ...NOF, stroke: HAORID, "stroke-width": 7, "stroke-linecap": "round" }, body);
+  el("path", { d: "M-46 -74 Q0 -66 46 -74 L46 -60 Q0 -52 -46 -60 Z", fill: "#F2D06B", ...SK(4) }, body); // おび
+  // むねの もものの もん
+  el("circle", { cx: -22, cy: -112, r: 13, fill: "#FFF3E6", ...SK(3) }, body);
+  el("path", { d: "M-22 -120 Q-31 -118 -31 -110 Q-29 -102 -22 -102 Q-15 -102 -13 -110 Q-13 -118 -22 -120 Z", fill: "#FF9EA6", ...SK(2.5) }, body);
+  el("path", { d: "M-22 -120 l4 -5", stroke: "#5E9443", "stroke-width": 3, "stroke-linecap": "round" }, body);
+  // こしの きびだんごの ふくろ
+  p.bag = el("g", { opacity: 0 }, body);
+  el("path", { d: "M30 -66 Q48 -66 50 -46 Q48 -30 32 -30 Q20 -32 22 -48 Z", fill: "#D9A65A", ...SK(4) }, p.bag);
+  el("path", { d: "M26 -62 Q36 -56 46 -62", ...NOF, stroke: "#8B5E34", "stroke-width": 3 }, p.bag);
+  p.armR = p.part(b, 36, -138);
+  const sleeve = (A, sd) => {
+    el("path", { d: `M${sd * 30} -148 Q${sd * 52} -138 ${sd * 52} -104 Q${sd * 52} -80 ${sd * 40} -78 Q${sd * 26} -80 ${sd * 28} -104 Z`, fill: HAORI, ...SK() }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 40, cy: -70, r: 11, fill: SKIN, ...SK(4) }, A.hand); A.hx = sd * 40; A.hy = -70; };
+  sleeve(p.armL, -1); sleeve(p.armR, 1);
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -150);
+  const H = p.head.g, hy = -204;
+  el("path", { d: `M-14 ${hy - 62} Q0 ${hy - 92} 14 ${hy - 62} Z`, fill: HAIR, ...SK(4) }, H); // ちょんまげ
+  el("ellipse", { cx: 0, cy: hy - 58, rx: 12, ry: 6, fill: "#E5655A", ...SK(3) }, H);
+  [-1, 1].forEach(sd => el("ellipse", { cx: sd * 54, cy: hy + 6, rx: 11, ry: 13, fill: SKIN, ...SK(4) }, H));
+  el("ellipse", { cx: 0, cy: hy, rx: 54, ry: 52, fill: SKIN, ...SK() }, H);
+  el("path", { d: `M-56 ${hy + 2} Q-60 ${hy - 54} 0 ${hy - 56} Q60 ${hy - 54} 56 ${hy + 2} Q46 ${hy - 20} 30 ${hy - 26} Q34 ${hy - 14} 22 ${hy - 6} Q16 ${hy - 26} 0 ${hy - 30} Q-14 ${hy - 26} -22 ${hy - 8} Q-32 ${hy - 16} -30 ${hy - 26} Q-48 ${hy - 20} -56 ${hy + 2} Z`, fill: HAIR, ...SK() }, H);
+  // はちまき（もも の しるし）
+  el("path", { d: `M-56 ${hy - 20} Q0 ${hy - 40} 56 ${hy - 20} L55 ${hy - 6} Q0 ${hy - 26} -55 ${hy - 6} Z`, fill: "#FFFFFF", ...SK(4) }, H);
+  el("path", { d: `M0 ${hy - 34} Q-8 ${hy - 33} -8 ${hy - 26} Q-6 ${hy - 19} 0 ${hy - 19} Q6 ${hy - 19} 8 ${hy - 26} Q8 ${hy - 33} 0 ${hy - 34} Z`, fill: "#FF8F9A", ...SK(2.5) }, H);
+  p.tie = el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: "#FFFFFF", "stroke-width": 9, "stroke-linecap": "round" }, H);
+  el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: EI, "stroke-width": 2, opacity: .5 }, H);
+  face(p, [0, hy], { eyeDx: 19, eyeY: 6 });
+  el("path", { d: `M-32 ${hy - 6} Q-21 ${hy - 11} -10 ${hy - 6} M32 ${hy - 6} Q21 ${hy - 11} 10 ${hy - 6}`, ...NOF, ...SK(5) }, H); // まゆ（げんきに）
+  p.mouthY = hy + 28; p.mouthOpen = el("path", { d: `M-12 ${hy + 24} Q0 ${hy + 40} 12 ${hy + 24} Z`, fill: "#A4504A", ...SK(3.5) }, H);
+  return p;
+}
+function nobori(g) { // のぼり「にっぽんいち」（せなかに さす）
+  const k = el("g", {}, g);
+  el("path", { d: "M0 0 V-250", stroke: "#8B6342", "stroke-width": 9, "stroke-linecap": "round" }, k);
+  const f = el("g", {}, k); el("path", { d: "M-4 -240 H-66 V-60 H-4 Z", fill: "#FFFDF4", ...SK(4) }, f); // はたは うしろがわ（あたまに かくれない）
+  el("path", { d: "M-4 -240 H-66 V-226 H-4 Z", fill: "#E5655A" }, f);
+  [..."にっぽんいち"].forEach((ch, i) => { const t = el("text", { x: -35, y: -200 + i * 26, "text-anchor": "middle", "font-size": 24, "font-weight": 900, "font-family": "Zen Maru Gothic, sans-serif", fill: EI }, f); t.textContent = ch; });
+  TICK.add(() => f.setAttribute("transform", `skewY(${(Math.sin(now() * 3) * 2).toFixed(2)})`));
+  return k;
+}
+function dangoBag(g) { const k = el("g", {}, g); el("path", { d: "M-24 -10 Q-30 -46 0 -48 Q30 -46 24 -10 Q20 6 0 6 Q-20 6 -24 -10 Z", fill: "#D9A65A", ...SK(4) }, k); el("path", { d: "M-16 -40 Q0 -30 16 -40", ...NOF, stroke: "#8B5E34", "stroke-width": 4 }, k); return k; }
+function dango(g, x, y, s = 1) { const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); el("circle", { r: 16, fill: "#F4D27A", ...SK(4) }, k); el("ellipse", { cx: -5, cy: -6, rx: 5, ry: 3, fill: "#FFF6D6" }, k); return k; }
+function dangoPlate(g, x, y) { const k = el("g", { transform: `translate(${x} ${y})` }, g); el("ellipse", { cx: 0, cy: 0, rx: 80, ry: 20, fill: "#F2EEE4", ...SK(4) }, k); [[-36, -14], [-8, -16], [20, -14], [46, -10], [-22, -36], [8, -38], [34, -32]].forEach(([dx, dy]) => dango(k, dx, dy, .9)); return k; }
+
+/* ---------- いぬ（しばいぬ・4本あし、よこむき） ---------- */
+function makeInu() {
+  const p = new Puppet(), b = p.body; const C = "#E0A15A", W = "#FFF3E2", D = "#B97A3C";
+  p.legL = p.part(b, -38, -62); p.legR = p.part(b, -26, -62); p.armL = p.part(b, 30, -64); p.armR = p.part(b, 44, -64);
+  [[p.legL, -38, 1], [p.armL, 30, 1], [p.legR, -26, 0], [p.armR, 44, 0]].forEach(([L, x, back]) => { el("rect", { x: x - 9, y: -66, width: 18, height: 64, rx: 8, fill: back ? D : C, ...SK(4) }, L.g); el("ellipse", { cx: x + 3, cy: -3, rx: 12, ry: 7, fill: W, ...SK(3.5) }, L.g); });
+  const body = el("g", {}, b);
+  p.tail = el("g", {}, body); el("path", { d: "M-58 -86 Q-92 -120 -70 -142 Q-48 -150 -50 -126 Q-56 -112 -44 -100 Z", fill: C, ...SK(4) }, p.tail); el("path", { d: "M-66 -136 Q-56 -140 -56 -128", ...NOF, stroke: W, "stroke-width": 6, "stroke-linecap": "round" }, p.tail);
+  el("ellipse", { cx: 0, cy: -82, rx: 64, ry: 34, fill: C, ...SK() }, body);
+  el("path", { d: "M-30 -60 Q0 -50 40 -60 Q30 -70 0 -66 Q-20 -66 -30 -60 Z", fill: W }, body);
+  b.insertBefore(p.legR.g, body); b.insertBefore(p.armR.g, body); // おくの あしは からだの うしろ
+  b.insertBefore(p.legL.g, b.firstChild); b.insertBefore(p.armL.g, b.firstChild);
+  b.appendChild(p.legR.g); b.appendChild(p.armR.g); // てまえの あしは まえ
+  p.head = p.part(b, 44, -96);
+  const H = p.head.g, hx = 64, hy = -128;
+  [[-1, -24], [1, 22]].forEach(([sd, dx]) => el("path", { d: `M${hx + dx - 14} ${hy - 26} L${hx + dx} ${hy - 62} L${hx + dx + 14} ${hy - 24} Z`, fill: C, ...SK(4) }, H)); // みみ
+  el("ellipse", { cx: hx, cy: hy, rx: 44, ry: 40, fill: C, ...SK() }, H);
+  el("path", { d: `M${hx - 30} ${hy + 6} Q${hx} ${hy + 44} ${hx + 34} ${hy + 6} Q${hx + 20} ${hy + 18} ${hx} ${hy + 16} Q${hx - 16} ${hy + 18} ${hx - 30} ${hy + 6} Z`, fill: W }, H);
+  el("ellipse", { cx: hx + 26, cy: hy + 12, rx: 22, ry: 16, fill: W, ...SK(4) }, H); // はな まわり
+  el("ellipse", { cx: hx + 38, cy: hy + 6, rx: 8, ry: 6, fill: EI }, H);
+  face(p, [hx - 2, hy - 6], { eyeDx: 15, eyeY: -2 });
+  p.mouthY = hy + 24; p.mouthOpen = el("ellipse", { cx: hx + 28, cy: hy + 24, rx: 7, ry: 6, fill: "#C9545A", ...SK(3) }, H);
+  p.swing = 1; p.wag = 1; p.extra.push((dt, t) => p.tail.setAttribute("transform", `rotate(${(Math.sin(t * 14) * 14 * p.wag).toFixed(1)} -52 -96)`));
+  return p;
+}
+
+/* ---------- さる ---------- */
+function makeSaru() {
+  const p = new Puppet(), b = p.body; const F = "#9C6B45", FD = "#7E5434", K = "#F2C6A0";
+  p.legL = p.part(b, -14, -46); p.legR = p.part(b, 14, -46);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 14 : -14; el("rect", { x: x - 10, y: -50, width: 20, height: 46, rx: 9, fill: F, ...SK(4) }, L.g); el("ellipse", { cx: x + (i ? 5 : -5), cy: -5, rx: 14, ry: 7, fill: K, ...SK(3.5) }, L.g); });
+  const body = el("g", {}, b);
+  p.tail = el("path", { d: "M-30 -60 Q-90 -60 -86 -120 Q-82 -150 -60 -140", ...NOF, stroke: EI, "stroke-width": 16, "stroke-linecap": "round" }, body);
+  el("path", { d: "M-30 -60 Q-90 -60 -86 -120 Q-82 -150 -60 -140", ...NOF, stroke: F, "stroke-width": 9, "stroke-linecap": "round" }, body);
+  el("ellipse", { cx: 0, cy: -88, rx: 38, ry: 46, fill: F, ...SK() }, body);
+  el("ellipse", { cx: 0, cy: -80, rx: 24, ry: 30, fill: K }, body);
+  p.armL = p.part(b, -32, -118); p.armR = p.part(b, 32, -118);
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("path", { d: `M${sd * 30} -124 Q${sd * 46} -90 ${sd * 42} -50`, ...NOF, stroke: EI, "stroke-width": 20, "stroke-linecap": "round" }, A.g); el("path", { d: `M${sd * 30} -124 Q${sd * 46} -90 ${sd * 42} -50`, ...NOF, stroke: F, "stroke-width": 13, "stroke-linecap": "round" }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 42, cy: -46, r: 10, fill: K, ...SK(3.5) }, A.hand); A.hx = sd * 42; A.hy = -46; });
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -130);
+  const H = p.head.g, hy = -170;
+  [-1, 1].forEach(sd => { el("circle", { cx: sd * 48, cy: hy, r: 16, fill: K, ...SK(4) }, H); });
+  el("circle", { cx: 0, cy: hy, r: 46, fill: F, ...SK() }, H);
+  el("path", { d: `M-34 ${hy + 4} Q-36 ${hy - 30} -14 ${hy - 26} Q0 ${hy - 20} 14 ${hy - 26} Q36 ${hy - 30} 34 ${hy + 4} Q36 ${hy + 38} 0 ${hy + 40} Q-36 ${hy + 38} -34 ${hy + 4} Z`, fill: K, ...SK(4) }, H); // ハートの かお
+  face(p, [0, hy - 4], { eyeDx: 15, eyeY: 0 });
+  el("path", { d: `M-5 ${hy + 12} h10`, stroke: SKD_OF(K), "stroke-width": 4, "stroke-linecap": "round" }, H);
+  p.mouthY = hy + 26; p.mouthOpen = el("path", { d: `M-12 ${hy + 22} Q0 ${hy + 36} 12 ${hy + 22} Z`, fill: "#A4504A", ...SK(3) }, H);
+  return p;
+}
+const SKD_OF = c => mixHex(c, "#7E5434", .45);
+
+/* ---------- きじ（とり。armR＝はね） ---------- */
+function makeKiji() {
+  const p = new Puppet(), b = p.body;
+  p.legL = p.part(b, -8, -40); p.legR = p.part(b, 8, -40);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 8 : -8; el("path", { d: `M${x} -44 L${x} -4 M${x} -4 l12 0 M${x} -4 l-8 4`, ...NOF, stroke: "#E0A040", "stroke-width": 6, "stroke-linecap": "round" }, L.g); });
+  const body = el("g", {}, b);
+  [["#8B6B45", -70], ["#A98458", -58], ["#7A5C3B", -82]].forEach(([c, a]) => { el("path", { d: `M-30 -70 L${-150} ${a - 40} L${-146} ${a - 22} Z`, fill: c, ...SK(3.5) }, body); }); // ながい おばね
+  el("path", { d: "M-120 -108 l8 6 M-100 -100 l8 6 M-80 -92 l8 6", stroke: "#3B2E2A", "stroke-width": 3 }, body);
+  el("ellipse", { cx: 0, cy: -72, rx: 46, ry: 34, fill: "#3F8A6A", ...SK() }, body);
+  el("path", { d: "M-20 -48 Q10 -40 36 -56", ...NOF, stroke: "#2E6B52", "stroke-width": 5, "stroke-linecap": "round" }, body);
+  p.armL = p.part(b, 0, -86); p.armR = p.part(b, 0, -86);
+  p.wing = el("path", { d: "M-6 -92 Q-60 -96 -64 -64 Q-34 -50 10 -70 Z", fill: "#8E6D47", ...SK(4) }, p.armR.g);
+  el("path", { d: "M-50 -70 l14 -4 M-40 -62 l14 -4", stroke: "#F2E3C4", "stroke-width": 3 }, p.armR.g);
+  p.head = p.part(b, 28, -96);
+  const H = p.head.g, hx = 40, hy = -122;
+  el("path", { d: `M${hx - 14} ${hy + 18} Q${hx - 20} ${hy + 40} ${hx - 2} ${hy + 46} L${hx + 14} ${hy + 22} Z`, fill: "#2C6F86", ...SK(4) }, H); // くび
+  el("ellipse", { cx: hx, cy: hy, rx: 26, ry: 24, fill: "#2B6A4E", ...SK() }, H);
+  el("ellipse", { cx: hx + 6, cy: hy, rx: 14, ry: 16, fill: "#E04848", ...SK(3) }, H); // あかい かお
+  el("path", { d: `M${hx + 22} ${hy - 4} L${hx + 44} ${hy + 4} L${hx + 22} ${hy + 10} Z`, fill: "#F2C64E", ...SK(3.5) }, H); // くちばし
+  p.eyes = [(() => { const g = el("g", {}, H), cx = hx + 8, cy = hy - 4; el("circle", { cx, cy, r: 6.5, fill: EI }, g); el("circle", { cx: cx - 2, cy: cy - 2, r: 2, fill: "#fff" }, g); return { g, cx, cy }; })()];
+  p.happyG = el("path", { d: `M${hx} ${hy - 2} Q${hx + 8} ${hy - 12} ${hx + 16} ${hy - 2}`, ...NOF, ...SK(4), opacity: 0 }, H);
+  p.flap = 0; p.swing = 0; p.extra.push((dt, t) => { if (p.flap) p.sp.armR.t = Math.sin(t * 22) * 40 - 20; });
+  return p;
+}
+
+/* ---------- おに ---------- */
+function makeOni(col = "#E3584A") {
+  const p = new Puppet(), b = p.body; const SKD = mixHex(col, "#3B2E2A", .2), TORA = "#F2C14E";
+  p.legL = p.part(b, -22, -60); p.legR = p.part(b, 22, -60);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 22 : -22; el("rect", { x: x - 15, y: -66, width: 30, height: 62, rx: 12, fill: col, ...SK() }, L.g); el("ellipse", { cx: x + (i ? 6 : -6), cy: -5, rx: 19, ry: 8, fill: SKD, ...SK(4) }, L.g); });
+  p.armL = p.part(b, -50, -160);
+  const body = el("g", {}, b);
+  el("ellipse", { cx: 0, cy: -118, rx: 64, ry: 66, fill: col, ...SK() }, body);
+  el("ellipse", { cx: 0, cy: -104, rx: 38, ry: 36, fill: mixHex(col, "#FFFFFF", .25) }, body); // おなか
+  el("path", { d: "M-60 -86 Q0 -70 60 -86 L58 -52 Q0 -40 -58 -52 Z", fill: TORA, ...SK() }, body); // とらの パンツ
+  [[-40, -84], [-14, -78], [12, -78], [38, -84]].forEach(([x, y]) => el("path", { d: `M${x} ${y} q4 12 -2 24`, ...NOF, stroke: EI, "stroke-width": 6, "stroke-linecap": "round" }, body));
+  p.armR = p.part(b, 50, -160);
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("path", { d: `M${sd * 46} -168 Q${sd * 80} -130 ${sd * 70} -88`, ...NOF, stroke: EI, "stroke-width": 34, "stroke-linecap": "round" }, A.g); el("path", { d: `M${sd * 46} -168 Q${sd * 80} -130 ${sd * 70} -88`, ...NOF, stroke: col, "stroke-width": 25, "stroke-linecap": "round" }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 70, cy: -80, r: 17, fill: col, ...SK(4) }, A.hand); A.hx = sd * 70; A.hy = -80; });
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -176);
+  const H = p.head.g, hy = -236;
+  [-1, 1].forEach(sd => el("path", { d: `M${sd * 26} ${hy - 44} L${sd * 40} ${hy - 96} L${sd * 50} ${hy - 40} Z`, fill: "#F7E7B0", ...SK(4) }, H)); // つの
+  el("ellipse", { cx: 0, cy: hy, rx: 62, ry: 56, fill: col, ...SK() }, H);
+  [-46, -24, 0, 24, 46].forEach((x, i) => el("circle", { cx: x, cy: hy - 48 + Math.abs(x) * .2, r: 16, fill: "#3B2E2A" }, H)); // ちぢれ げ
+  face(p, [0, hy], { eyeDx: 22, eyeY: 2 });
+  p.eyes.forEach(e => { const w = el("circle", { cx: e.cx, cy: e.cy, r: 13, fill: "#FFFFFF", ...SK(3.5) }, e.g); e.g.insertBefore(w, e.g.firstChild); });
+  p.brows = el("path", { d: `M-40 ${hy - 22} L-10 ${hy - 12} M40 ${hy - 22} L10 ${hy - 12}`, ...NOF, ...SK(7) }, H);
+  p.sadBrows = el("path", { d: `M-40 ${hy - 12} L-10 ${hy - 22} M40 ${hy - 12} L10 ${hy - 22}`, ...NOF, ...SK(7), opacity: 0 }, H);
+  el("ellipse", { cx: 0, cy: hy + 14, rx: 11, ry: 8, fill: SKD, ...SK(3.5) }, H);
+  p.mouthY = hy + 34; p.mouthOpen = el("path", { d: `M-22 ${hy + 28} Q0 ${hy + 48} 22 ${hy + 28} Z`, fill: "#7A2E2A", ...SK(3.5) }, H);
+  [-1, 1].forEach(sd => el("path", { d: `M${sd * 12} ${hy + 29} l${sd * 4} 9 l${sd * 4} -8`, fill: "#FFFFFF", ...SK(2.5) }, H)); // きば
+  p.tears = el("g", { opacity: 0 }, H); [-1, 1].forEach(sd => el("path", { d: `M${sd * 30} ${hy + 10} q${sd * 6} 16 0 22 q${-sd * 6} -6 0 -22 Z`, fill: "#9AD3E6", ...SK(2.5) }, p.tears));
+  p.sad = v => { p.sadBrows.setAttribute("opacity", v ? 1 : 0); p.brows.setAttribute("opacity", v ? 0 : 1); p.tears.setAttribute("opacity", v ? 1 : 0); };
+  return p;
+}
+function kanabou(g) { const k = el("g", {}, g); el("path", { d: "M-10 10 L-16 -150 Q0 -166 16 -150 L10 10 Z", fill: "#55525A", ...SK(4) }, k); for (let i = 0; i < 6; i++) el("circle", { cx: (i % 2 ? 6 : -6), cy: -30 - i * 20, r: 4.5, fill: "#C9C3B8" }, k); return k; }
+
+/* ---------- のりもの・たからもの ---------- */
+function boat(g) { // こぶね（ほ つき）
+  const k = el("g", {}, g);
+  el("path", { d: "M0 -20 V-250", stroke: "#8B6342", "stroke-width": 10 }, k);
+  el("path", { d: "M8 -240 Q110 -170 96 -60 L8 -60 Z", fill: "#FFFDF4", ...SK(4) }, k);
+  el("path", { d: "M28 -150 Q44 -160 58 -150 Q60 -132 44 -126 Q28 -132 28 -150 Z", fill: "#FF8F9A", ...SK(3) }, k); // ほの もも
+  k.hull = el("path", { d: "M-260 -60 L260 -60 Q230 20 150 26 L-150 26 Q-230 20 -260 -60 Z", fill: "#A0703F", ...SK(5) }, k);
+  el("path", { d: "M-236 -30 H236", stroke: "#7A5230", "stroke-width": 5 }, k);
+  return k;
+}
+function treasure(g, s = 1) { // たからの やま
+  const k = el("g", { transform: `scale(${s})` }, g);
+  el("path", { d: "M-90 0 L-80 -70 L80 -70 L90 0 Z", fill: "#B5733C", ...SK() }, k); // はこ
+  el("path", { d: "M-80 -70 L80 -70 L70 -100 L-70 -100 Z", fill: "#C9874A", ...SK() }, k);
+  [[-50, -96], [-20, -108], [14, -104], [44, -98], [-4, -122]].forEach(([x, y], i) => { el("ellipse", { cx: x, cy: y, rx: 18, ry: 11, fill: "#F2C64E", ...SK(3.5) }, k); el("ellipse", { cx: x, cy: y, rx: 10, ry: 5, ...NOF, stroke: "#C9963A", "stroke-width": 2 }, k); }); // こばん
+  el("path", { d: "M50 -110 Q58 -150 70 -140 M60 -120 Q76 -136 84 -126 M54 -112 Q40 -140 30 -136", ...NOF, stroke: "#E5655A", "stroke-width": 8, "stroke-linecap": "round" }, k); // さんご
+  el("rect", { x: -76, y: -150, width: 40, height: 26, rx: 6, fill: "#D9A65A", ...SK(4), transform: "rotate(-20 -56 -137)" }, k); el("path", { d: "M-50 -128 L-34 -96", stroke: "#8B5E34", "stroke-width": 7, "stroke-linecap": "round" }, k); // こづち
+  el("path", { d: "M-60 -40 h120", stroke: "#8B5E34", "stroke-width": 5 }, k);
+  return k;
+}
+function cart(g) { const k = el("g", {}, g); el("rect", { x: -120, y: -60, width: 240, height: 30, rx: 6, fill: "#A0703F", ...SK(5) }, k); el("path", { d: "M120 -46 L220 -30", stroke: "#8B6342", "stroke-width": 10, "stroke-linecap": "round" }, k);
+  k.wheels = [-70, 70].map(x => { const w = el("g", { transform: `translate(${x} -16)` }, k); el("circle", { r: 34, fill: "#C9A060", ...SK(5) }, w); [0, 60, 120].forEach(a => el("path", { d: `M${Math.cos(a * Math.PI / 180) * -30} ${Math.sin(a * Math.PI / 180) * -30} L${Math.cos(a * Math.PI / 180) * 30} ${Math.sin(a * Math.PI / 180) * 30}`, stroke: "#8B6342", "stroke-width": 5 }, w)); return { w, x }; });
+  return k; }
+function fightCloud(g, x, y) { // けんかの けむり（ドタバタ）：たたかいは 見せずに けむりで あらわす
+  const k = el("g", {}, g); const puffs = [];
+  for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; puffs.push({ e: el("circle", { r: 70, fill: "#F4EEE2", ...SK(5) }, k), a, r: 90 + (i % 3) * 22 }); }
+  const fx = el("g", {}, k);
+  const bits = [["★", "#F2C64E"], ["！", "#E5404F"], ["★", "#FFFFFF"], ["！", "#E5404F"]].map(([t, c]) => { const e = el("text", { "font-size": 70, "text-anchor": "middle", "font-family": "Mochiy Pop One, sans-serif", fill: c, stroke: EI, "stroke-width": 4, "paint-order": "stroke" }, fx); e.textContent = t; return e; });
+  const limbs = [0, 1, 2].map(i => el("path", { d: "M0 0 l60 -10", stroke: ["#E3584A", "#E0A15A", "#9C6B45"][i], "stroke-width": 22, "stroke-linecap": "round" }, k));
+  k.on = true; TICK.add(dt => { if (!k.isConnected) return false; const t = now();
+    puffs.forEach((p, i) => { const r = p.r + Math.sin(t * 9 + i) * 16; p.e.setAttribute("cx", (Math.cos(p.a + t * .8) * r * 1.3).toFixed(1)); p.e.setAttribute("cy", (Math.sin(p.a + t * .8) * r * .8).toFixed(1)); p.e.setAttribute("r", (64 + Math.sin(t * 11 + i * 2) * 12).toFixed(1)); });
+    bits.forEach((b, i) => { const a = t * 3 + i * 1.6; b.setAttribute("x", (Math.cos(a) * 170).toFixed(1)); b.setAttribute("y", (Math.sin(a * 1.3) * 120 - 40).toFixed(1)); });
+    limbs.forEach((l, i) => { const a = t * 6 + i * 2.1; l.setAttribute("transform", `translate(${(Math.cos(a) * 150).toFixed(1)} ${(Math.sin(a) * 90).toFixed(1)}) rotate(${(a * 57).toFixed(0)})`); });
+    k.setAttribute("transform", `translate(${x + Math.sin(t * 13) * 10} ${y + Math.cos(t * 17) * 8})`); });
+  return k;
+}
+function sea(g, y0) { // うみ（なみが うごく）
+  el("rect", { x: -100, y: y0, width: 1800, height: 1200 - y0, fill: gradL("seaG", [[0, "#6FB7D8"], [1, "#3E86B8"]]) }, g);
+  const W = [];
+  for (let r = 0; r < 5; r++) { const y = y0 + 30 + r * 70, e = el("path", { ...NOF, stroke: "#DFF3FA", "stroke-width": 6 - r * .6, "stroke-linecap": "round", opacity: .8 }, g); W.push({ e, y, r }); }
+  TICK.add(() => { const t = now(); W.forEach(w => { let d = ""; for (let x = -100; x < 1700; x += 120) { const o = Math.sin(t * 1.5 + x * .01 + w.r) * 8; d += `M${x + ((t * 30 * (w.r + 1)) % 120)} ${w.y + o} q30 -14 60 0 `; } w.e.setAttribute("d", d); }); });
+}
+function island(g, x, y, s) { // おにがしま
+  const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g);
+  el("path", { d: "M-260 0 Q-240 -120 -150 -150 L-120 -230 L-80 -160 Q-20 -200 30 -170 L70 -250 L100 -160 Q200 -140 250 0 Z", fill: "#6E6470", ...SK(6) }, k);
+  el("path", { d: "M-120 -230 L-80 -160 M70 -250 L100 -160", ...NOF, stroke: "#4E4652", "stroke-width": 6 }, k);
+  el("path", { d: "M-70 0 L-70 -90 Q0 -130 70 -90 L70 0 Z", fill: "#3B3340", ...SK(5) }, k); // もん
+  el("path", { d: "M-90 -96 H90 M-80 -110 H80", stroke: "#B8453E", "stroke-width": 12, "stroke-linecap": "round" }, k);
+  return k;
+}
+function moonNight(g, x, y) { el("circle", { cx: x, cy: y, r: 120, fill: gradR("mnG", [[0, "#FFF6C8", .5], [1, "#FFF6C8", 0]]) }, g); el("circle", { cx: x, cy: y, r: 56, fill: "#FFF3B8" }, g); }
 
 /* ================= 場面（ももたろう） =================
    SCENES[名前].build(g) で 絵を つくり、ACT[ページ番号](st) で その ページの うごきを する。
@@ -1535,7 +1759,324 @@ function hearts(g) { // さくらの はなびら が まう
   }
 }
 
-const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_nageru": "もらった ほしを、そらに なげよう！", "p_seiza": "ももたろう ざが できたよ！", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。"}, "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]};
+/* ================= 場面（ももたろう あと） ================= */
+function bgVillage(g, night) { // むら（ひる／よる）
+  if (night) { sky(g, "skyN", "#1E2850", "#4A4F80"); moonNight(g, 1300, 230); for (let i = 0; i < 26; i++) el("circle", { cx: (i * 263) % 1600, cy: 60 + (i * 97) % 380, r: 2 + (i % 3), fill: "#FFF6C8", opacity: .8 }, g); }
+  else { sky(g, "skyA2"); driftClouds(g, [[200, 190, 1, 14], [900, 140, .8, 10], [1400, 240, .7, 18]]); birds(g); }
+  mountains(g, [[560, 220, night ? "#3C4670" : "#C3D4C0", 1], [640, 160, night ? "#323B60" : "#A9C49E", 4]]);
+  el("path", { d: "M-60 700 Q400 640 800 690 Q1200 650 1660 700 L1660 1100 L-60 1100 Z", fill: night ? "#2F4A3A" : "#A6CF7E", ...SK(5) }, g);
+  roundTree(g, 230, 760, 1.15, night ? ["#3E6648", "#355A3F", "#4A7352"] : undefined); pine(g, 1430, 740, 1.1);
+  const h = house(g, 960, 720, .95); if (night) h.setAttribute("opacity", .75);
+  el("path", { d: "M900 742 Q860 820 700 900 Q600 960 560 1100 L760 1100 Q800 980 900 900 Q960 850 1020 742 Z", fill: night ? "#7A6E5A" : "#EAD2A3", ...SK(4) }, g);
+  [[120, 900], [380, 880], [1260, 900], [1500, 880], [460, 980], [1140, 990]].forEach(([x, y], i) => tuft(g, x, y, 1.1 + (i % 2) * .3, night ? "#3F6A4A" : undefined));
+  if (night) el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#1A2048", opacity: .25 }, g);
+}
+const SCENES2 = {
+  sato2(g) {
+    bgVillage(g, false); flower(g, 300, 950, "#FFB3C1"); flower(g, 1330, 960, "#FFFFFF");
+    const jii = makeJii(), baa = makeBaa(), momo = makeMomo(); [jii, baa, momo].forEach(c => g.appendChild(c.root));
+    place2(jii, 420, 880, 1.2, 1); place2(baa, 1160, 890, 1.2, -1); place2(momo, 790, 900, 1.25, 1);
+    return { jii, baa, momo, fx: el("g", {}, g), cam: camera(g) };
+  },
+  yoru(g) {
+    bgVillage(g, true);
+    const sack = () => { const s = el("g"); el("path", { d: "M-50 -10 Q-70 -90 0 -96 Q70 -90 50 -10 Q30 10 0 10 Q-30 10 -50 -10 Z", fill: "#C9A877", ...SK(5) }, s); el("ellipse", { cx: -10, cy: -100, rx: 16, ry: 9, fill: "#F2C64E", ...SK(3) }, s); el("ellipse", { cx: 16, cy: -94, rx: 14, ry: 8, fill: "#F2C64E", ...SK(3) }, s); return s; };
+    const a = makeOni("#E3584A"), b = makeOni("#5B8DD6"); [a, b].forEach((o, i) => { g.appendChild(o.root); const s = sack(); s.setAttribute("transform", "translate(-70 -150) rotate(-14)"); o.body.insertBefore(s, o.body.firstChild); place2(o, -260 - i * 300, 900 + i * 20, .95, 1); o.walkSpd = 12; });
+    return { a, b, fx: el("g", {}, g), cam: camera(g) };
+  },
+  ie2(g) {
+    el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#E9D8B4" }, g);
+    el("rect", { x: -100, y: -100, width: 1800, height: 140, fill: "#8A6343" }, g);
+    [140, 560, 1040, 1460].forEach(x => el("rect", { x: x - 22, y: 30, width: 44, height: 700, fill: "#9A6E48", ...SK(4) }, g));
+    const sh = el("g", {}, g); el("rect", { x: 600, y: 150, width: 400, height: 480, fill: "#FBF6E6", ...SK(5) }, sh);
+    for (let i = 1; i < 4; i++) el("path", { d: `M${600 + i * 100} 150 V630`, stroke: "#C9AE84", "stroke-width": 5 }, sh);
+    for (let i = 1; i < 6; i++) el("path", { d: `M600 ${150 + i * 80} H1000`, stroke: "#C9AE84", "stroke-width": 5 }, sh);
+    el("path", { d: "M-100 730 L1700 730 L1700 1100 L-100 1100 Z", fill: "#D6D49A", ...SK(5) }, g); el("path", { d: "M-100 730 H1700", stroke: "#6E5A3A", "stroke-width": 14 }, g);
+    el("rect", { x: 640, y: 800, width: 320, height: 40, rx: 8, fill: "#9A6E48", ...SK(5) }, g); el("rect", { x: 670, y: 836, width: 30, height: 60, fill: "#7A5230", ...SK(4) }, g); el("rect", { x: 900, y: 836, width: 30, height: 60, fill: "#7A5230", ...SK(4) }, g); // ちゃぶだい
+    const plate = dangoPlate(g, 800, 796);
+    const baa = makeBaa(), momo = makeMomo(); [baa, momo].forEach(c => g.appendChild(c.root));
+    place2(baa, 1080, 930, 1.25, -1); place2(momo, 500, 940, 1.25, 1);
+    const bag = dangoBag(el("g", { opacity: 0 }, g)); bag.parentNode.setAttribute("transform", "translate(1020 760)");
+    return { baa, momo, plate, bag: bag.parentNode, fx: el("g", {}, g) };
+  },
+  michi2(g) {
+    sky(g, "skyM2", "#BFE1EE", "#FBF3DD"); driftClouds(g, [[300, 170, .9, 12], [1100, 220, .8, 16]]); birds(g);
+    mountains(g, [[560, 200, "#C3D4C0", 3], [640, 150, "#A9C49E", 6]]);
+    el("path", { d: "M-60 720 Q600 680 1000 700 Q1300 710 1660 690 L1660 1100 L-60 1100 Z", fill: "#A6CF7E", ...SK(5) }, g);
+    el("path", { d: "M-60 900 Q600 860 1660 880 L1660 1010 Q600 980 -60 1020 Z", fill: "#EAD2A3", ...SK(4) }, g); // よこの みち
+    const tree = roundTree(g, 1240, 760, 1.3); pine(g, 120, 740, 1.0);
+    [[300, 1040], [900, 1050], [1500, 1040], [600, 840], [1050, 840]].forEach(([x, y]) => tuft(g, x, y, 1.2));
+    const mid = el("g", {}, g);
+    const momo = makeMomo(); mid.appendChild(momo.root); momo.bag.setAttribute("opacity", 1);
+    const nb = nobori(el("g", { transform: "translate(-44 -110) rotate(-6)" })); momo.body.insertBefore(nb.parentNode, momo.body.firstChild);
+    place2(momo, -200, 960, 1.15, 1);
+    const inu = makeInu(), saru = makeSaru(), kiji = makeKiji(); [inu, saru, kiji].forEach(c => mid.appendChild(c.root));
+    place2(inu, 1900, 960, 1.05, -1); place2(saru, 1240, 300, 1.0, -1); place2(kiji, 1900, 300, 1.0, -1);
+    saru.root.setAttribute("opacity", 0); kiji.root.setAttribute("opacity", 0);
+    return { momo, inu, saru, kiji, fx: el("g", {}, g) };
+  },
+  umi(g) {
+    sky(g, "skyU", "#AEDDF0", "#F8F0DA"); driftClouds(g, [[200, 160, .9, 20], [800, 220, .7, 14], [1400, 140, .8, 18]]); birds(g);
+    const isl = island(g, 1380, 600, .7);
+    sea(g, 580);
+    const ride = el("g", {}, g), bt = boat(el("g", {}, ride));
+    const momo = makeMomo(), inu = makeInu(), saru = makeSaru(), kiji = makeKiji();
+    momo.bag.setAttribute("opacity", 1);
+    [[saru, -170, -40, .75, 1], [inu, -60, -40, .7, 1], [momo, 150, -40, .85, 1]].forEach(([c, x, y, s, f]) => { bt.insertBefore(c.root, bt.hull); place2(c, x, y, s, f); }); // ほ の まえ・ふねの なか
+    bt.parentNode.appendChild(kiji.root); place2(kiji, 120, -320, .8, 1); kiji.flap = 1;
+    const st2 = { x: 380, y: 830 }; TICK.add(() => { const t = now(); ride.setAttribute("transform", `translate(${st2.x.toFixed(1)} ${(st2.y + Math.sin(t * 2) * 10).toFixed(1)}) rotate(${(Math.sin(t * 1.6) * 3).toFixed(2)})`); });
+    // まえの なみ（ふねの したを かくす）
+    const fw = el("path", { fill: "#5BA3CC", ...SK(5) }, g); TICK.add(() => { const t = now(); let d = "M-100 1100 L-100 880"; for (let x = -100; x <= 1700; x += 100) d += ` Q${x + 50} ${880 + Math.sin(t * 2 + x * .02) * 14 - 16} ${x + 100} ${880 + Math.sin(t * 2 + (x + 100) * .02) * 10}`; d += " L1700 1100 Z"; fw.setAttribute("d", d); });
+    return { momo, inu, saru, kiji, ride: st2, fx: el("g", {}, g) };
+  },
+  shima(g) {
+    sky(g, "skyS", "#8C7FA8", "#E9C9B0");
+    el("rect", { x: -100, y: 760, width: 1800, height: 400, fill: "#6E6470" }, g);
+    const gate = el("g", { transform: "translate(800 760)" }, g); // おにがしまの もん（おおきく）
+    el("path", { d: "M-420 0 L-420 -380 Q0 -470 420 -380 L420 0 Z", fill: "#4A4150", ...SK(6) }, gate);
+    el("path", { d: "M-230 0 L-230 -260 Q0 -330 230 -260 L230 0 Z", fill: "#2A2430", ...SK(6) }, gate);
+    el("path", { d: "M-470 -380 H470 M-440 -420 H440", stroke: "#B8453E", "stroke-width": 26, "stroke-linecap": "round" }, gate);
+    [-300, 300].forEach(x => el("path", { d: `M${x - 40} -470 L${x} -560 L${x + 40} -470 Z`, fill: "#F7E7B0", ...SK(5) }, gate));
+    [[150, 860], [1450, 870], [380, 960], [1250, 980]].forEach(([x, y]) => rock(g, x, y, 1.4, "#8A808C"));
+    const a = makeOni("#E3584A"), b = makeOni("#5B8DD6"); [a, b].forEach(o => g.appendChild(o.root));
+    place2(a, 980, 900, 1.05, -1); place2(b, 1250, 900, .95, -1);
+    kanabou(el("g", { transform: `translate(${a.armR.hx} ${a.armR.hy})` }, a.armR.hand)); kanabou(el("g", { transform: `translate(${b.armR.hx} ${b.armR.hy})` }, b.armR.hand));
+    const momo = makeMomo(), inu = makeInu(), saru = makeSaru(), kiji = makeKiji(); momo.bag.setAttribute("opacity", 1);
+    [momo, inu, saru, kiji].forEach(c => g.appendChild(c.root));
+    place2(momo, 460, 930, 1.15, 1); place2(inu, 260, 960, .95, 1); place2(saru, 610, 960, .95, 1); place2(kiji, 380, 560, .9, 1); kiji.flap = 1;
+    return { a, b, momo, inu, saru, kiji, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
+  },
+  kaeri(g) {
+    bgVillage(g, false);
+    const jii = makeJii(), baa = makeBaa(); [jii, baa].forEach(c => g.appendChild(c.root)); place2(jii, 1120, 880, 1.15, -1); place2(baa, 1300, 890, 1.15, -1);
+    const train = el("g", {}, g); const cr = cart(train); treasure(el("g", { transform: "translate(-10 -60) scale(.9)" }, cr));
+    const momo = makeMomo(), inu = makeInu(), saru = makeSaru(), kiji = makeKiji(); momo.bag.setAttribute("opacity", 1);
+    [inu, saru, momo].forEach(c => train.appendChild(c.root)); place2(momo, 250, 0, 1.0, 1); place2(saru, -170, -10, .85, 1); place2(inu, -310, 0, .85, 1);
+    g.appendChild(kiji.root); place2(kiji, 300, 520, .85, 1); kiji.flap = 1;
+    momo.sp.armL.t = -60; momo.sp.armR.t = -60; momo.swing = 0; saru.sp.armL.t = -70; saru.sp.armR.t = -70; saru.swing = 0;
+    const tr = { x: -500 }; TICK.add(() => { train.setAttribute("transform", `translate(${tr.x.toFixed(1)} 900)`); cr.wheels.forEach(w => w.w.setAttribute("transform", `translate(${w.x} -16) rotate(${(tr.x * 1.6).toFixed(0)})`)); kiji.x = tr.x + 760; kiji.y = 520 + Math.sin(now() * 3) * 16; });
+    return { jii, baa, momo, inu, saru, kiji, tr, parts: [momo, inu, saru], fx: el("g", {}, g), top: el("g", {}, g) };
+  },
+};
+
+const ACTS2 = [
+  async st => { // すくすく おおきく
+    const M = st.momo; M.s = .55; M.happy = 1;
+    for (const s of [.75, 1.0, 1.25]) { await wait(.6); tw(M, "s", s, .35, ease.back); M.hop(.6); sparkleBurst(st.fx, M.x, 900 - 200 * s, 8); blip(400 + s * 300, 800 + s * 300, .15, "triangle", .06); }
+    await wait(.3); st.jii.joy(1400); st.baa.joy(1400); M.happy = 0;
+  },
+  async st => { // おにが たからを とって いく（よる）
+    st.a.walking = 1; st.b.walking = 1; tw(st.a, "x", 1900, 4.2, ease.lin); await wait(1.2);
+    popWord(st.fx, 800, 560, "ドスドス", "#E5655A", 90); st.cam.shake = .4; await tw(st.b, "x", 1800, 4.0, ease.lin);
+  },
+  async st => { // ぼくが いきます！
+    const M = st.momo; await wait(.3); M.sp.armR.t = -160; M.hop(1.2); M.happy = 1; st.cam.shake = .25; popWord(st.fx, M.x, 440, "！", "#E5404F", 120);
+    await wait(.5); st.jii.bigSurprise(st.fx, st.jii.x, 560); st.baa.bigSurprise(st.fx, st.baa.x, 560);
+    await wait(1.6); st.jii.sp.head.t = 8; st.baa.sp.head.t = -8; st.jii.sp.armL.t = 0; st.jii.sp.armR.t = 0; st.baa.sp.armL.t = 0; st.baa.sp.armR.t = 0; await wait(.4); st.jii.hop(.4); st.baa.hop(.4);
+  },
+  async st => { // きびだんご
+    const B = st.baa, M = st.momo; B.sp.lean.t = 14; let ph = 0; st.mk = true; B.swing = 0;
+    B.extra.push(dt => { if (!st.mk) return; ph += dt * 8; B.sp.armR.t = -50 + Math.sin(ph) * 18; B.sp.armL.t = -40 - Math.sin(ph) * 18; }); // だんごを まるめる
+    await wait(1.8); st.mk = false; B.sp.lean.t = 0; B.sp.armL.t = 0; B.sp.armR.t = 0;
+    st.bag.setAttribute("opacity", 1); await M.walkTo(700, 1.1); M.face = 1;
+    let t = 0; const bag = st.bag; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / .6); bag.setAttribute("transform", `translate(${(1020 - 300 * k).toFixed(1)} ${(760 - Math.sin(k * Math.PI) * 120).toFixed(1)})`); if (k >= 1) { r(); return false; } }));
+    bag.setAttribute("opacity", 0); M.bag.setAttribute("opacity", 1); M.joy(1400); chime(); sparkleBurst(st.fx, 720, 820, 10);
+  },
+  async st => { // いぬ
+    const M = st.momo, I = st.inu; await M.walkTo(520, 2); M.face = 1;
+    await I.walkTo(820, 1.4); I.face = -1; I.sp.lean.t = 0; I.hop(.6);
+    for (let i = 0; i < 3; i++) { I.talk = 1; await wait(.18); I.talk = 0; await wait(.12); }
+    await wait(.3); M.sp.armR.t = -70; const d = dango(st.fx, 0, 0); let t = 0;
+    await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / .6); d.setAttribute("transform", `translate(${(560 + 230 * k).toFixed(1)} ${(800 - Math.sin(k * Math.PI) * 140).toFixed(1)})`); if (k >= 1) { r(); return false; } }));
+    d.remove(); M.sp.armR.t = 0; I.joy(1400); I.wag = 2.2; blip(700, 1300, .2, "triangle", .07);
+  },
+  async st => { // さると きじ
+    const S = st.saru, K = st.kiji, M = st.momo, I = st.inu; M.walkTo(380, .8).then(() => M.face = 1);
+    S.root.setAttribute("opacity", 1); S.y = 300; tw(S, "y", 960, .7, ease.out).then(() => { S.hop(.8); blip(300, 600, .15, "triangle", .07); }); S.x = 1050;
+    await wait(.9); K.root.setAttribute("opacity", 1); K.flap = 1; K.x = 1800; K.y = 380; tw(K, "x", 1220, 1.2, ease.out); await tw(K, "y", 820, 1.2, ease.out); K.flap = 0;
+    for (const c of [S, K]) { const d = dango(st.fx, 0, 0); let t = 0; const tx = c.x, ty = c === K ? 700 : 760;
+      await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / .5); d.setAttribute("transform", `translate(${(560 + (tx - 560) * k).toFixed(1)} ${(800 + (ty - 800) * k - Math.sin(k * Math.PI) * 140).toFixed(1)})`); if (k >= 1) { r(); return false; } }));
+      d.remove(); c.joy(1200); blip(700, 1300, .2, "triangle", .07); }
+    // ならんで「なかま」
+    I.walkTo(600, .8); S.walkTo(800, .7); K.flap = 1; tw(K, "x", 990, .7); await tw(K, "y", 930, .7); K.flap = 0; // よこに ならぶ
+    [M, I, S, K].forEach(c => { c.face = 1; c.joy(1800); }); chime(); sparkleBurst(st.fx, 800, 700, 16);
+  },
+  async st => { await tw(st.ride, "x", 860, 5, ease.io); },
+  async st => { // たたかい（けむりで）
+    const C = st.cam; C.cx = 800; C.cy = 860;
+    st.momo.sp.armR.t = -150; st.a.sp.armR.t = -140; st.b.sp.armR.t = -140; st.inu.hop(.6); st.saru.hop(.6); await wait(.5);
+    [st.momo, st.inu, st.saru, st.kiji].forEach(c => tw(c, "x", 760, .35, ease.in || ease.io)); tw(st.a, "x", 860, .35); tw(st.b, "x", 900, .35); await wait(.3);
+    [st.momo, st.inu, st.saru, st.kiji, st.a, st.b].forEach(c => c.root.setAttribute("opacity", 0));
+    flash(st.top, .7); C.shake = 1; tw(C, "z", 1.15, .4, ease.out); boom();
+    st.cloud = fightCloud(st.top, 820, 760);
+    const words = [["えい！", 520, 480, "#E5655A"], ["やあ！", 1100, 520, "#5B8DD6"], ["えい！", 700, 400, "#E5655A"], ["やあ！", 980, 430, "#5B8DD6"]];
+    for (const [w, x, y, c] of words) { popWord(st.top, x, y, w, c, 110); C.shake = .6; blip(200, 900, .12, "square", .05); await wait(.6); }
+  },
+  async st => { // まいった（おにが あやまる）
+    const C = st.cam; if (st.cloud) st.cloud.remove(); flash(st.top, .5); tw(C, "z", 1, .6);
+    [st.momo, st.inu, st.saru, st.kiji, st.a, st.b].forEach(c => c.root.setAttribute("opacity", 1));
+    st.momo.x = 520; st.inu.x = 330; st.saru.x = 680; st.kiji.x = 420; st.kiji.flap = 0; st.kiji.y = 560;
+    st.a.x = 1000; st.b.x = 1260;
+    [st.a, st.b].forEach(o => { o.sad(1); o.sp.lean.t = 8; o.sp.jump.t = 34; o.sp.armL.t = -30; o.sp.armR.t = 30; o.sp.head.t = 16; o.sp.legL.t = -20; o.sp.legR.t = 20; o.hop(.4); }); // すわりこんで あたまを さげる
+    st.a.armR.hand.querySelector("g") && st.a.armR.hand.querySelector("g").setAttribute("opacity", 0); st.b.armR.hand.querySelector("g") && st.b.armR.hand.querySelector("g").setAttribute("opacity", 0);
+    popWord(st.top, 1130, 520, "まいった！", "#5B8DD6", 90);
+    st.momo.sp.armR.t = 0; st.momo.sp.armL.t = 40; st.momo.happy = 1;
+    let t = 0; st.a.extra.push(dt => { t += dt; st.a.talk = t < 2.4 ? .5 + .5 * Math.sin(t * 13) : 0; st.b.talk = st.a.talk; });
+    await wait(1.2); [st.inu, st.saru, st.kiji].forEach(c => c.joy(1500)); st.kiji.flap = 1; await wait(1.2); st.kiji.flap = 0;
+  },
+  async st => { // かえる・めでたし
+    st.parts.forEach(c => c.walking = 1); st.kiji.flap = 1;
+    await tw(st.tr, "x", 640, 3.6, ease.out); st.parts.forEach(c => c.walking = 0);
+    st.jii.joy(1800); st.baa.joy(1800); st.momo.happy = 1; chime(); sparkleBurst(st.fx, 700, 640, 18);
+    await wait(.8); popWord(st.top, 800, 470, "めでたし めでたし", "#E5655A", 96, true); hearts(st.fx);
+  },
+];
+
+const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_nageru": "もらった ほしを、そらに なげよう！", "p_seiza": "ももたろう ざが できたよ！", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "p_goal2": "さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。"}, "books": [{"id": "momotaro", "title": "ももたろう（まえ）", "prefix": "", "goal": "p_goal", "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]}, {"id": "momotaro2", "title": "ももたろう（あと）", "prefix": "b_", "goal": "p_goal2", "pages": [{"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "chunks": ["ももたろうは、", "すくすく おおきく なりました。"], "keys": [["ももたろう", "桃太郎"], ["すくすく"], ["おおきく", "大きく"], ["なりました"]]}, {"scene": "yoru", "text": "あるひ、おにが むらの たからを とって いきました。", "chunks": ["あるひ、おにが", "むらの たからを", "とって いきました。"], "keys": [["あるひ", "ある日"], ["おに", "鬼"], ["むら", "村"], ["たから", "宝"], ["とって", "取って", "盗って"], ["いきました", "行きました"]]}, {"scene": "sato2", "text": "「ぼくが、おにたいじに いきます！」", "chunks": ["「ぼくが、", "おにたいじに いきます！」"], "keys": [["ぼく", "僕"], ["おにたいじ", "鬼退治", "退治"], ["いきます", "行きます"]]}, {"scene": "ie2", "text": "おばあさんは、きびだんごを つくって くれました。", "chunks": ["おばあさんは、", "きびだんごを つくって くれました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["きびだんご", "吉備団子", "黍団子", "だんご"], ["つくって", "作って"], ["くれました"]]}, {"scene": "michi2", "text": "「きびだんごを ひとつ ください。」と、いぬが いいました。", "chunks": ["「きびだんごを ひとつ ください。」", "と、いぬが いいました。"], "keys": [["きびだんご", "吉備団子", "だんご"], ["ひとつ", "一つ", "1つ"], ["ください", "下さい"], ["いぬ", "犬"], ["いいました", "言いました"]]}, {"scene": "michi2", "text": "さると きじも、なかまに なりました。", "chunks": ["さると きじも、", "なかまに なりました。"], "keys": [["さる", "猿"], ["きじ", "雉", "キジ"], ["なかま", "仲間"], ["なりました"]]}, {"scene": "umi", "text": "みんなで ふねに のって、おにがしまへ むかいました。", "chunks": ["みんなで ふねに のって、", "おにがしまへ むかいました。"], "keys": [["みんな", "皆"], ["ふね", "船", "舟"], ["のって", "乗って"], ["おにがしま", "鬼ヶ島", "鬼が島"], ["むかいました", "向かいました"]]}, {"scene": "shima", "text": "「えい！ やあ！」 おにたいじの はじまりです。", "chunks": ["「えい！ やあ！」", "おにたいじの はじまりです。"], "keys": [["えい", "エイ"], ["やあ", "やぁ", "ヤア"], ["おにたいじ", "鬼退治", "退治"], ["はじまり", "始まり"]]}, {"scene": "shima", "text": "「まいった！ もう わるさは しません。」", "chunks": ["「まいった！", "もう わるさは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるさ", "悪さ"], ["しません"]]}, {"scene": "kaeri", "text": "ももたろうは たからを もって かえりました。めでたし、めでたし。", "chunks": ["ももたろうは たからを", "もって かえりました。", "めでたし、めでたし。"], "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]}]}]};
+
+/* ================= ほしぞら（ごほうび） =================
+   1ページ よむごとに ほしが 1つ。はなまる＝おおきな きんいろ・◎＝きいろ・○＝ちいさな しろ。
+   はじめて 1さつ よみおえると、その おはなしの せいざ が できる（ももたろう ざ＝もも の かたち）。
+   おなじ おはなしを なんど よんでも ほしは ふえる → よぞらが にぎやかに なる。
+   おつきさまは ほし 10こごとに みちていく（80こで まんげつ）。100こで あまのがわ、150こで ながれぼし。
+   セーブ：localStorage「ondoku-ehon-sky」 */
+const SKY_KEY = "ondoku-ehon-sky";
+const SEIZA = { // せいざ（おはなし ごとに 10この ほしの いち と つなぎかた）
+  momotaro: { name: "ももたろう ざ", pts: [[570, 130], [625, 180], [642, 255], [612, 328], [545, 372], [478, 352], [438, 285], [450, 212], [502, 160], [625, 105]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0], [0, 9]] },
+  momotaro2: { name: "おに ざ", pts: [[930, 230], [985, 200], [1050, 205], [1095, 245], [1090, 320], [1040, 370], [970, 370], [920, 315], [920, 140], [1110, 150]], // おにの かお と 2ほんの つの
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 8], [8, 1], [2, 9], [9, 3]] },
+};
+const inSeiza = (x, y) => Object.values(SEIZA).some(z => { const xs = z.pts.map(p => p[0]), ys = z.pts.map(p => p[1]); return x > Math.min(...xs) - 60 && x < Math.max(...xs) + 60 && y > Math.min(...ys) - 60 && y < Math.max(...ys) + 100; });
+let STORY = "momotaro"; // いま よんで いる おはなし（setBook で かわる）
+// ひきの 絵：ほし 30こ までは ちかくの 絵。そこから ふえる ほど ひいて、そらが ひろがる（すごろくの もり と おなじ）
+const skyCam = n => n <= 30 ? 1 : Math.max(.3, 1 / Math.sqrt(1 + (n - 30) / 35));
+let SKYZ = 1; // いまの カメラ（ほし・せんの 大きさを たもつ ため）
+const toWorld = (x, y, z) => ({ x: 800 + (x - 800) / z, y: 1000 + (y - 1000) / z });
+const toScreen = (x, y, z) => ({ x: 800 + (x - 800) * z, y: 1000 + (y - 1000) * z });
+function loadSky() { try { const v = JSON.parse(localStorage.getItem(SKY_KEY)); if (v && v.stars) return v; } catch (e) { } return { total: 0, stars: [], seiza: {}, reads: {} }; }
+function saveSky(v) { try { localStorage.setItem(SKY_KEY, JSON.stringify(v)); } catch (e) { } }
+let SKY = loadSky();
+const earned = []; // この かいで もらった ほし（kind）
+
+/* ---------- よみながら：ほしが とんで いく ---------- */
+const starPill = document.getElementById("starPill"), starNum = document.getElementById("starNum");
+function showCount(n) { starNum.textContent = n; }
+showCount(SKY.total);
+const STAR_D = "M0 -50 L14 -16 L50 -12 L22 12 L31 48 L0 28 L-31 48 L-22 12 L-50 -12 L-14 -16 Z";
+const STAR_COL = { 1: "#FFD25E", 2: "#FFE89A", 3: "#FFFFFF" };
+function giveStar(kind) {
+  earned.push(kind); SKY.total++; SKY.stars.push(newStarPos(kind)); saveSky(SKY);
+  const from = stamp.getBoundingClientRect(), to = starPill.getBoundingClientRect();
+  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "-60 -60 120 120"); s.classList.add("flyStar");
+  el("path", { d: STAR_D, fill: STAR_COL[kind], stroke: "#3B2E2A", "stroke-width": 7, "stroke-linejoin": "round" }, s);
+  const sz = kind === 1 ? 90 : kind === 2 ? 72 : 56;
+  Object.assign(s.style, { left: (from.left + from.width / 2 - sz / 2) + "px", top: (from.top + from.height / 2 - sz / 2) + "px", width: sz + "px", height: sz + "px" });
+  document.body.appendChild(s); blip(900, 1500, .25, "triangle", .06);
+  requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = `translate(${to.left + to.width * .22 - from.left - from.width / 2 + sz / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(.35) rotate(360deg)`; }));
+  setTimeout(() => { s.remove(); showCount(SKY.total); starPill.classList.remove("pop"); void starPill.offsetWidth; starPill.classList.add("pop"); blip(1200, 1800, .12, "sine", .07); }, 950);
+}
+function newStarPos(kind) { // あいて いる ところに ほしを おく（せいざ・おつきさまと かさならない）。ひろがった そら ぜんたいを つかう
+  const z = skyCam(SKY.total); let best = null;
+  for (let k = 0; k < 30; k++) {
+    const p = toWorld(70 + Math.random() * 1460, 50 + Math.random() * 560, z), x = p.x, y = p.y;
+    if (inSeiza(x, y)) continue; // せいざの ばしょ
+    const q = toScreen(x, y, z); if (q.x > 1150 && q.y < 330) continue; // おつきさま（がめんに こてい）の ばしょ
+    const d = Math.min(9999, ...SKY.stars.map(s => Math.hypot(s.x - x, s.y - y)));
+    if (!best || d > best.d) best = { x, y, d };
+  }
+  return { x: Math.round(best.x), y: Math.round(best.y), k: kind };
+}
+
+/* ---------- ゴールの あと：よぞらを 見る ---------- */
+const skyEl = document.getElementById("sky"), sv = document.getElementById("skySvg");
+function drawMoon(g, total) {
+  const ph = Math.min(8, Math.floor(total / 10)), R = 70 + Math.min(30, total / 5); // みちる ほど すこし おおきく
+  const m = el("g", { transform: "translate(1330 170)" }, g);
+  el("circle", { r: R + 40, fill: gradR("moonGlow", [[0, "#FFF6C8", .5], [1, "#FFF6C8", 0]]) }, m);
+  el("circle", { r: R, fill: "#2A3560" }, m); // まだ ひかって いない ところ
+  const cp = el("clipPath", { id: "moonClip" }, defs); el("circle", { r: R }, cp);
+  const lit = el("g", { "clip-path": "url(#moonClip)" }, m);
+  if (ph >= 8) el("circle", { r: R, fill: "#FFF3B8" }, lit);
+  else { // みかづき → はんげつ → まんげつ（ひかる ぶぶんを えがく）
+    const k = ph / 8; // 0〜1
+    el("circle", { r: R, fill: "#FFF3B8" }, lit);
+    el("ellipse", { cx: -R * (k * 2.2), cy: 0, rx: R * (1.02 + k * .2), ry: R * 1.05, fill: "#2A3560" }, lit);
+    if (ph === 0) el("path", { d: `M${R * .55} ${-R * .8} Q${R * 1.05} 0 ${R * .55} ${R * .8} Q${R * .8} 0 ${R * .55} ${-R * .8} Z`, fill: "#FFF3B8" }, m);
+  }
+  [[-20, -14, 12], [18, 22, 9], [-8, 30, 6]].forEach(([x, y, r]) => el("circle", { cx: x * R / 70, cy: y * R / 70, r: r * R / 70, fill: "#000", opacity: .06 }, lit));
+  el("circle", { r: R, fill: "none", stroke: "#F2E3A0", "stroke-width": 3, opacity: .8 }, m);
+  return m;
+}
+function starShape(g, x, y, kind, big = 1) {
+  const s = el("g", { transform: `translate(${x} ${y})` }, g), sc = (kind === 1 ? .34 : kind === 2 ? .26 : .18) * big;
+  el("circle", { r: 60 * sc * 1.6, fill: gradR("starGlow" + kind, [[0, STAR_COL[kind], .55], [1, STAR_COL[kind], 0]]) }, s);
+  const p = el("path", { d: STAR_D, fill: STAR_COL[kind], transform: `scale(${sc})` }, s);
+  const ph = Math.random() * 6, glow = s.firstChild; TICK.add(dt => { const tw = 1 + Math.sin(now() * 2.4 + ph) * .14, keep = 1 / Math.pow(SKYZ, .65); // ひいても ほしが ちいさく なりすぎない
+    p.setAttribute("transform", `scale(${(sc * tw * keep).toFixed(3)})`); glow.setAttribute("transform", `scale(${keep.toFixed(3)})`); });
+  return s;
+}
+async function openSky(viewOnly = false) {
+  // この かいで よんだ ほしの ばしょ：はじめて なら せいざ、2かいめ から は あいて いる ところ
+  const first = !viewOnly && !SKY.seiza[STORY] && earned.length >= SEIZA[STORY].pts.length;
+  if (!viewOnly) SKY.reads[STORY] = (SKY.reads[STORY] || 0) + 1;
+  const newIdx = SKY.stars.length - earned.length;
+  if (first) { SEIZA[STORY].pts.forEach(([x, y], i) => { if (SKY.stars[newIdx + i]) { SKY.stars[newIdx + i].x = x; SKY.stars[newIdx + i].y = y; SKY.stars[newIdx + i].z = STORY; } }); SKY.seiza[STORY] = true; }
+  saveSky(SKY);
+  TICK = new Set(); sv.innerHTML = ""; skyEl.classList.add("on"); speaker = null;
+  const zEnd = skyCam(SKY.total), zOld = skyCam(newIdx); SKYZ = zEnd < 1 ? Math.min(1, zOld + .25) : 1; // ひろい そらは すこし ちかくから はじめて ひいていく
+  const bg = el("g", {}, sv); // がめんに こてい：そらの いろ・あまのがわ・おつきさま
+  el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: gradL("nightG", [[0, "#141B3D"], [.7, "#2B3C77"], [1, "#5A5A8E"]]) }, bg);
+  if (SKY.total >= 100) el("path", { d: "M-100 700 Q400 300 900 260 Q1300 230 1700 -60 L1700 120 Q1300 380 900 420 Q400 460 -100 900 Z", fill: "#BFC8FF", opacity: .13 }, bg);
+  const g = el("g", {}, sv); // せかい（カメラで ひく）
+  TICK.add(() => { g.setAttribute("transform", `translate(800 1000) scale(${SKYZ.toFixed(4)}) translate(-800 -1000)`); });
+  // むかしの ほし（もう ある ぶん）
+  const old = el("g", {}, g), fresh = el("g", {}, g), lines = el("g", {}, g);
+  for (let i = 0; i < newIdx; i++) { const s = SKY.stars[i]; starShape(old, s.x, s.y, s.k); }
+  // できて いる せいざの せん（まえの かい まで）
+  Object.keys(SKY.seiza).forEach(id => { if (id === STORY && first) return; const z = SEIZA[id]; z.lines.forEach(([a, b]) => el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#CFE0FF", "stroke-width": 3, opacity: .35, "stroke-dasharray": "2 10", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }, lines)); });
+  // ひろい やまなみ と むら（ひくと いえの あかりが ふえて 見える）
+  let d = "M-9000 3000 L-9000 760"; for (let x = -9000; x < 10600; x += 260) d += ` Q${x + 130} ${700 + ((x / 260) % 3) * 22} ${x + 260} ${760 - ((x / 260) % 2) * 20}`; d += " L10600 3000 Z";
+  el("path", { d, fill: "#141A33" }, g);
+  [[1150, 800, .32], [1900, 790, .3], [200, 800, .3], [2700, 800, .3], [-700, 790, .28], [3600, 800, .3], [-1700, 800, .3]].forEach(([x, y, s]) => { house(el("g", { opacity: .9 }, g), x, y, s); el("rect", { x: x - 15, y: y - 65, width: 30, height: 30, fill: "#FFD98A" }, g); });
+  const moon = drawMoon(bg, newIdx);
+  if (SKY.total >= 150) { const sh = el("path", { d: "M0 0 L-160 60", stroke: "#FFFFFF", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, bg); let t = 0; TICK.add(dt => { t += dt; const k = (t % 5) / 1.2; sh.setAttribute("opacity", k < 1 ? (1 - k).toFixed(2) : 0); sh.setAttribute("transform", `translate(${1300 - k * 500} ${120 + k * 180})`); }); }
+  const pony = makeChar("pony"); const pg = el("g", {}, sv); pg.appendChild(pony.root); place(pony, 230, 980, .62); pony.face = 1;
+  const shima = makeChar("shima"); pg.appendChild(shima.root); place(shima, 420, 975, .6); shima.face = 1;
+  TICK.add(dt => { if (speaker === PONY) pony.speakingLevel = PONY.speakingLevel; [pony, shima].forEach(c => { try { drawChar(c, dt, false); } catch (e) { } }); });
+  if (SKYZ !== zEnd) { await sleep(400); const cam = { z: SKYZ }; let t = 0; await new Promise(res => TICK.add(dt => { t += dt; const kk = Math.min(1, t / 2.6); SKYZ = cam.z + (zEnd - cam.z) * ease.io(kk); if (kk >= 1) { res(); return false; } })); } // ゆっくり ひいて いく
+  await sleep(600);
+  // すごろくの たねまき と おなじ：まるシマが もらった ほしを ひとつずつ そらへ なげる（ドレミの おと）
+  if (earned.length) {
+    await speak("p_nageru", SCRIPT.pony.p_nageru);
+    const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5], iv = Math.max(220, 560 - earned.length * 20), flights = [];
+    for (let i = 0; i < earned.length; i++) {
+      const s = SKY.stars[newIdx + i], w0 = toWorld(470, 820, SKYZ), sx = w0.x, sy = w0.y;
+      shima.armR.t = -150; shima.armL.t = 40; if (i % 2 === 0) jump(shima, .35); setTimeout(() => { shima.armR.t = 0; shima.armL.t = 0; }, 260);
+      blip(500, 900, .1, "triangle", .05);
+      const st2 = starShape(fresh, sx, sy, s.k, 1); st2.setAttribute("opacity", 0);
+      flights.push(new Promise(res => { let t = 0; const dur = .8;
+        TICK.add(dt => { t += dt; const kk = Math.min(1, t / dur), e = ease.out(kk);
+          st2.setAttribute("opacity", 1); st2.setAttribute("transform", `translate(${(sx + (s.x - sx) * e).toFixed(1)} ${(sy + (s.y - sy) * e - Math.sin(kk * Math.PI) * 140 / SKYZ).toFixed(1)}) rotate(${(kk * 540).toFixed(0)}) scale(${(.5 + .5 * kk).toFixed(3)})`);
+          if (kk >= 1) { st2.setAttribute("transform", `translate(${s.x} ${s.y}) scale(1.3)`); sparkleBurst(fresh, s.x, s.y, 6, ["#FFF1A8", "#FFFFFF"]); st2.setAttribute("transform", `translate(${s.x} ${s.y})`);
+            const f = PENTA[i % 6] * (i >= 6 ? 2 : 1); blip(f, f * 1.01, .14, "triangle", .08); setTimeout(() => blip(f * 1.5, f * 1.5, .08, "sine", .05), 60); res(); return false; } }); }));
+      await sleep(iv);
+    }
+    await Promise.all(flights);
+  }
+  await sleep(500);
+  if (first) { // せいざが できる
+    const z = SEIZA[STORY];
+    for (const [a, b] of z.lines) { const p = el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#FFF1A8", "stroke-width": 5, "stroke-linecap": "round", opacity: .85, "vector-effect": "non-scaling-stroke" }, lines); drawIn(p, .22); await sleep(150); }
+    const lab = el("text", { x: 520, y: 470, "text-anchor": "middle", "font-size": (54 / Math.pow(SKYZ, .7)).toFixed(0), "font-family": "Mochiy Pop One, sans-serif", fill: "#FFF1A8" }, g); lab.textContent = z.name;
+    chime(); await speak("p_seiza", SCRIPT.pony.p_seiza);
+  } else if (earned.length) await speak("p_hoshi", SCRIPT.pony.p_hoshi);
+  // おつきさまが みちる
+  const before = Math.min(8, Math.floor(newIdx / 10)), after = Math.min(8, Math.floor(SKY.total / 10));
+  if (after > before) { await sleep(300); moon.remove(); const m2 = drawMoon(bg, SKY.total); let t = 0; TICK.add(dt => { t += dt; const s = ease.back(Math.min(1, t / .6)); m2.setAttribute("transform", `translate(1330 170) scale(${(.6 + .4 * s).toFixed(3)})`); if (t > .6) return false; }); chime(); await speak("p_tsuki", SCRIPT.pony.p_tsuki); }
+  await sleep(800);
+}
+function viewSky() { earned.length = 0; return openSky(true).then(() => { document.getElementById("skyClose").style.display = "block"; }); }
 
 /* ================= おんどく えほん（しさく）：すすめかた =================
    ページを ひらく → 場面の うごき → ぽにーが 読む（もじが こえに あわせて 色が かわる）
@@ -1545,7 +2086,10 @@ const Q = new URLSearchParams(location.search);
 const AUTO = Q.has("auto");            // テスト用：聞きとりを 自動で「よめた」に する
 const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：その ページの 絵だけ 出す
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PAGES = SCRIPT.pages;
+const BOOKS = SCRIPT.books;
+let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
+const ALL_SCENES = { ...SCENES, ...SCENES2 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2 };
+const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
 (function paper() {
@@ -1559,7 +2103,7 @@ const world = document.getElementById("world");
 let curScene = null, st = null;
 function buildScene(name) {
   TICK = new Set(); world.innerHTML = ""; curScene = name;
-  const g = el("g", {}, world); st = SCENES[name](g);
+  const g = el("g", {}, world); st = ALL_SCENES[name](g);
 }
 const fadeEl = document.getElementById("fade");
 async function turnTo(i) {
@@ -1693,7 +2237,9 @@ const RUN = (() => { const c = makeChar("shima"); document.getElementById("runSv
 RUN.walkT = 0;
 const runnerEl = document.getElementById("runner"), track = document.getElementById("track");
 const posOf = i => 5 + (86 - 5) * i / PAGES.length; // ％（さいごは ゴールの はた）
-PAGES.forEach((_, i) => { const d = document.createElement("div"); d.className = "dot"; d.style.left = posOf(i + 1) + "%"; d.id = "dot" + i; if (i < PAGES.length - 1) track.insertBefore(d, runnerEl); });
+function makeDots() { track.querySelectorAll(".dot").forEach(d => d.remove()); PAGES.forEach((_, i) => { const d = document.createElement("div"); d.className = "dot"; d.style.left = posOf(i + 1) + "%"; d.id = "dot" + i; if (i < PAGES.length - 1) track.insertBefore(d, runnerEl); }); }
+makeDots();
+function setBook(n) { BOOK = BOOKS[n]; PAGES = BOOK.pages; STORY = BOOK.id; makeDots(); runTo(0); }
 function runTo(i) { runnerEl.style.left = posOf(i) + "%"; RUN.walkT = 1.4; const d = document.getElementById("dot" + (i - 1)); if (d) d.classList.add("done"); }
 runTo(0);
 
@@ -1735,9 +2281,9 @@ async function praise(kind) { // kind：1＝1かいめで よめた（はなま�
 async function readPage(i) {
   const p = PAGES[i]; stamp.style.display = "none";
   await turnTo(i); setText(p.text); textEl.classList.add("dim");
-  const act = ACT[i](st);
+  const act = ALL_ACTS[BOOK.id][i](st);
   await sleep(700);
-  await speak("m" + i, p.text, [p.text, 0, p.text.length]);
+  await speak(VK("m" + i), p.text, [p.text, 0, p.text.length]);
   await act; await sleep(200);
   textEl.classList.remove("dim"); clearHi();
   if (i < 2) await speak("p_yonde", SCRIPT.pony.p_yonde);
@@ -1745,7 +2291,7 @@ async function readPage(i) {
   if (r !== "ok") { kind = 2;
     if (r === "part") await speak("p_close", SCRIPT.pony.p_close);
     await speak("p_slow", SCRIPT.pony.p_slow); textEl.classList.add("dim");
-    await speak("s" + i, p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
+    await speak(VK("s" + i), p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
     r = await listen(p.keys, 9000);
   }
   if (r !== "ok") { // くぎって 読む
@@ -1753,7 +2299,7 @@ async function readPage(i) {
     let at = 0;
     for (let j = 0; j < p.chunks.length; j++) {
       const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
-      textEl.classList.add("dim"); await speak(`c${i}_${j}`, c, [p.text, a, a + c.length]); textEl.classList.remove("dim"); clearHi();
+      textEl.classList.add("dim"); await speak(VK(`c${i}_${j}`), c, [p.text, a, a + c.length]); textEl.classList.remove("dim"); clearHi();
       CH.slice(a, a + c.length).forEach(e => e && e.classList.add("on"));
       await listen(chunkKeys(c, p.keys), 6000); clearHi();
     }
@@ -1761,19 +2307,22 @@ async function readPage(i) {
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
   await praise(kind); giveStar(kind); runTo(i + 1); await sleep(1100);
 }
-async function begin() {
-  document.getElementById("start").style.display = "none"; audio();
-  Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio("m" + i));
+async function begin(n) {
+  setBook(n); document.getElementById("start").style.display = "none"; audio();
+  Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
   await speak("p_intro", SCRIPT.pony.p_intro);
   const from = Q.has("page") ? +Q.get("page") : 0;
-  for (let i = from; i < PAGES.length; i++) { loadAudio("m" + (i + 1)); loadAudio("s" + i); await readPage(i); }
+  for (let i = from; i < PAGES.length; i++) { loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); await readPage(i); }
   // ゴール！
   RUN.walkT = 2; jump(RUN, .9); PONY.happyOn = true; fireworks(8); chime();
-  await speak("p_goal", SCRIPT.pony.p_goal);
+  await speak(BOOK.goal, SCRIPT.pony[BOOK.goal]);
   await sleep(1800); await openSky(); // ほしぞらで ごほうびを 見る
+  document.getElementById("nextBtn").style.display = BOOKS.indexOf(BOOK) < BOOKS.length - 1 ? "" : "none";
   document.getElementById("again").style.display = "grid";
 }
-document.getElementById("go").addEventListener("click", begin);
+document.getElementById("go").addEventListener("click", () => begin(0));
+document.getElementById("go2").addEventListener("click", () => begin(1));
+document.getElementById("nextBtn").addEventListener("click", () => { location.href = "?book=" + (BOOKS.indexOf(BOOK) + 2); });
 document.getElementById("againBtn").addEventListener("click", () => location.reload());
 document.getElementById("skyBtn").addEventListener("click", () => { audio(); document.getElementById("start").style.display = "none"; viewSky(); });
 document.getElementById("skyClose").addEventListener("click", () => location.reload());
@@ -1782,10 +2331,11 @@ document.getElementById("skyClose").addEventListener("click", () => location.rel
 async function still(n, tSec) {
   document.getElementById("start").style.display = "none";
   const ff = async (pr, max) => { let done = false; pr.then(() => done = true); for (let k = 0; k < max * 60 && !done; k++) { stepWorld(1 / 60); if (k % 10 === 0) await null; } };
+  setBook(BOOKS.indexOf(BOOK));
   for (let i = 0; i <= n; i++) {
     if (PAGES[i].scene !== curScene) buildScene(PAGES[i].scene);
     if (PAGES[i].scene !== PAGES[n].scene) continue;
-    const pr = ACT[i](st);
+    const pr = ALL_ACTS[BOOK.id][i](st);
     if (i < n) await ff(pr, 12); else { let k = 0; while (k < tSec * 60) { stepWorld(1 / 60); k++; if (k % 10 === 0) await null; } }
   }
   setText(PAGES[n].text); document.getElementById("pageNo").textContent = `${n + 1} / ${PAGES.length}`; runTo(n);
@@ -1793,147 +2343,6 @@ async function still(n, tSec) {
 }
 if (STILL != null) { still(STILL, +(Q.get("t") || 3)); last = performance.now(); requestAnimationFrame(t => { last = t; (function loop(t2) { lipSync(); stepFw(.016); [PONY, RUN].forEach(c => { try { drawChar(c, .016, false); } catch (e) { } }); requestAnimationFrame(loop); })(t); }); }
 else requestAnimationFrame(frame);
-
-/* ================= ほしぞら（ごほうび） =================
-   1ページ よむごとに ほしが 1つ。はなまる＝おおきな きんいろ・◎＝きいろ・○＝ちいさな しろ。
-   はじめて 1さつ よみおえると、その おはなしの せいざ が できる（ももたろう ざ＝もも の かたち）。
-   おなじ おはなしを なんど よんでも ほしは ふえる → よぞらが にぎやかに なる。
-   おつきさまは ほし 10こごとに みちていく（80こで まんげつ）。100こで あまのがわ、150こで ながれぼし。
-   セーブ：localStorage「ondoku-ehon-sky」 */
-const SKY_KEY = "ondoku-ehon-sky";
-const SEIZA = { // せいざ（おはなし ごとに 10この ほしの いち と つなぎかた）
-  momotaro: { name: "ももたろう ざ", pts: [[570, 130], [625, 180], [642, 255], [612, 328], [545, 372], [478, 352], [438, 285], [450, 212], [502, 160], [625, 105]],
-    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0], [0, 9]] },
-};
-const STORY = "momotaro";
-// ひきの 絵：ほし 30こ までは ちかくの 絵。そこから ふえる ほど ひいて、そらが ひろがる（すごろくの もり と おなじ）
-const skyCam = n => n <= 30 ? 1 : Math.max(.3, 1 / Math.sqrt(1 + (n - 30) / 35));
-let SKYZ = 1; // いまの カメラ（ほし・せんの 大きさを たもつ ため）
-const toWorld = (x, y, z) => ({ x: 800 + (x - 800) / z, y: 1000 + (y - 1000) / z });
-const toScreen = (x, y, z) => ({ x: 800 + (x - 800) * z, y: 1000 + (y - 1000) * z });
-function loadSky() { try { const v = JSON.parse(localStorage.getItem(SKY_KEY)); if (v && v.stars) return v; } catch (e) { } return { total: 0, stars: [], seiza: {}, reads: {} }; }
-function saveSky(v) { try { localStorage.setItem(SKY_KEY, JSON.stringify(v)); } catch (e) { } }
-let SKY = loadSky();
-const earned = []; // この かいで もらった ほし（kind）
-
-/* ---------- よみながら：ほしが とんで いく ---------- */
-const starPill = document.getElementById("starPill"), starNum = document.getElementById("starNum");
-function showCount(n) { starNum.textContent = n; }
-showCount(SKY.total);
-const STAR_D = "M0 -50 L14 -16 L50 -12 L22 12 L31 48 L0 28 L-31 48 L-22 12 L-50 -12 L-14 -16 Z";
-const STAR_COL = { 1: "#FFD25E", 2: "#FFE89A", 3: "#FFFFFF" };
-function giveStar(kind) {
-  earned.push(kind); SKY.total++; SKY.stars.push(newStarPos(kind)); saveSky(SKY);
-  const from = stamp.getBoundingClientRect(), to = starPill.getBoundingClientRect();
-  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "-60 -60 120 120"); s.classList.add("flyStar");
-  el("path", { d: STAR_D, fill: STAR_COL[kind], stroke: "#3B2E2A", "stroke-width": 7, "stroke-linejoin": "round" }, s);
-  const sz = kind === 1 ? 90 : kind === 2 ? 72 : 56;
-  Object.assign(s.style, { left: (from.left + from.width / 2 - sz / 2) + "px", top: (from.top + from.height / 2 - sz / 2) + "px", width: sz + "px", height: sz + "px" });
-  document.body.appendChild(s); blip(900, 1500, .25, "triangle", .06);
-  requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = `translate(${to.left + to.width * .22 - from.left - from.width / 2 + sz / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(.35) rotate(360deg)`; }));
-  setTimeout(() => { s.remove(); showCount(SKY.total); starPill.classList.remove("pop"); void starPill.offsetWidth; starPill.classList.add("pop"); blip(1200, 1800, .12, "sine", .07); }, 950);
-}
-function newStarPos(kind) { // あいて いる ところに ほしを おく（せいざ・おつきさまと かさならない）。ひろがった そら ぜんたいを つかう
-  const z = skyCam(SKY.total); let best = null;
-  for (let k = 0; k < 30; k++) {
-    const p = toWorld(70 + Math.random() * 1460, 50 + Math.random() * 560, z), x = p.x, y = p.y;
-    if (x > 380 && x < 680 && y > 60 && y < 430) continue; // せいざの ばしょ
-    const q = toScreen(x, y, z); if (q.x > 1150 && q.y < 330) continue; // おつきさま（がめんに こてい）の ばしょ
-    const d = Math.min(9999, ...SKY.stars.map(s => Math.hypot(s.x - x, s.y - y)));
-    if (!best || d > best.d) best = { x, y, d };
-  }
-  return { x: Math.round(best.x), y: Math.round(best.y), k: kind };
-}
-
-/* ---------- ゴールの あと：よぞらを 見る ---------- */
-const skyEl = document.getElementById("sky"), sv = document.getElementById("skySvg");
-function drawMoon(g, total) {
-  const ph = Math.min(8, Math.floor(total / 10)), R = 70 + Math.min(30, total / 5); // みちる ほど すこし おおきく
-  const m = el("g", { transform: "translate(1330 170)" }, g);
-  el("circle", { r: R + 40, fill: gradR("moonGlow", [[0, "#FFF6C8", .5], [1, "#FFF6C8", 0]]) }, m);
-  el("circle", { r: R, fill: "#2A3560" }, m); // まだ ひかって いない ところ
-  const cp = el("clipPath", { id: "moonClip" }, defs); el("circle", { r: R }, cp);
-  const lit = el("g", { "clip-path": "url(#moonClip)" }, m);
-  if (ph >= 8) el("circle", { r: R, fill: "#FFF3B8" }, lit);
-  else { // みかづき → はんげつ → まんげつ（ひかる ぶぶんを えがく）
-    const k = ph / 8; // 0〜1
-    el("circle", { r: R, fill: "#FFF3B8" }, lit);
-    el("ellipse", { cx: -R * (k * 2.2), cy: 0, rx: R * (1.02 + k * .2), ry: R * 1.05, fill: "#2A3560" }, lit);
-    if (ph === 0) el("path", { d: `M${R * .55} ${-R * .8} Q${R * 1.05} 0 ${R * .55} ${R * .8} Q${R * .8} 0 ${R * .55} ${-R * .8} Z`, fill: "#FFF3B8" }, m);
-  }
-  [[-20, -14, 12], [18, 22, 9], [-8, 30, 6]].forEach(([x, y, r]) => el("circle", { cx: x * R / 70, cy: y * R / 70, r: r * R / 70, fill: "#000", opacity: .06 }, lit));
-  el("circle", { r: R, fill: "none", stroke: "#F2E3A0", "stroke-width": 3, opacity: .8 }, m);
-  return m;
-}
-function starShape(g, x, y, kind, big = 1) {
-  const s = el("g", { transform: `translate(${x} ${y})` }, g), sc = (kind === 1 ? .34 : kind === 2 ? .26 : .18) * big;
-  el("circle", { r: 60 * sc * 1.6, fill: gradR("starGlow" + kind, [[0, STAR_COL[kind], .55], [1, STAR_COL[kind], 0]]) }, s);
-  const p = el("path", { d: STAR_D, fill: STAR_COL[kind], transform: `scale(${sc})` }, s);
-  const ph = Math.random() * 6, glow = s.firstChild; TICK.add(dt => { const tw = 1 + Math.sin(now() * 2.4 + ph) * .14, keep = 1 / Math.pow(SKYZ, .65); // ひいても ほしが ちいさく なりすぎない
-    p.setAttribute("transform", `scale(${(sc * tw * keep).toFixed(3)})`); glow.setAttribute("transform", `scale(${keep.toFixed(3)})`); });
-  return s;
-}
-async function openSky(viewOnly = false) {
-  // この かいで よんだ ほしの ばしょ：はじめて なら せいざ、2かいめ から は あいて いる ところ
-  const first = !viewOnly && !SKY.seiza[STORY] && earned.length >= SEIZA[STORY].pts.length;
-  if (!viewOnly) SKY.reads[STORY] = (SKY.reads[STORY] || 0) + 1;
-  const newIdx = SKY.stars.length - earned.length;
-  if (first) { SEIZA[STORY].pts.forEach(([x, y], i) => { if (SKY.stars[newIdx + i]) { SKY.stars[newIdx + i].x = x; SKY.stars[newIdx + i].y = y; SKY.stars[newIdx + i].z = STORY; } }); SKY.seiza[STORY] = true; }
-  saveSky(SKY);
-  TICK = new Set(); sv.innerHTML = ""; skyEl.classList.add("on"); speaker = null;
-  const zEnd = skyCam(SKY.total), zOld = skyCam(newIdx); SKYZ = zEnd < 1 ? Math.min(1, zOld + .25) : 1; // ひろい そらは すこし ちかくから はじめて ひいていく
-  const bg = el("g", {}, sv); // がめんに こてい：そらの いろ・あまのがわ・おつきさま
-  el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: gradL("nightG", [[0, "#141B3D"], [.7, "#2B3C77"], [1, "#5A5A8E"]]) }, bg);
-  if (SKY.total >= 100) el("path", { d: "M-100 700 Q400 300 900 260 Q1300 230 1700 -60 L1700 120 Q1300 380 900 420 Q400 460 -100 900 Z", fill: "#BFC8FF", opacity: .13 }, bg);
-  const g = el("g", {}, sv); // せかい（カメラで ひく）
-  TICK.add(() => { g.setAttribute("transform", `translate(800 1000) scale(${SKYZ.toFixed(4)}) translate(-800 -1000)`); });
-  // むかしの ほし（もう ある ぶん）
-  const old = el("g", {}, g), fresh = el("g", {}, g), lines = el("g", {}, g);
-  for (let i = 0; i < newIdx; i++) { const s = SKY.stars[i]; starShape(old, s.x, s.y, s.k); }
-  // できて いる せいざの せん（まえの かい まで）
-  Object.keys(SKY.seiza).forEach(id => { if (id === STORY && first) return; const z = SEIZA[id]; z.lines.forEach(([a, b]) => el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#CFE0FF", "stroke-width": 3, opacity: .35, "stroke-dasharray": "2 10", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }, lines)); });
-  // ひろい やまなみ と むら（ひくと いえの あかりが ふえて 見える）
-  let d = "M-9000 3000 L-9000 760"; for (let x = -9000; x < 10600; x += 260) d += ` Q${x + 130} ${700 + ((x / 260) % 3) * 22} ${x + 260} ${760 - ((x / 260) % 2) * 20}`; d += " L10600 3000 Z";
-  el("path", { d, fill: "#141A33" }, g);
-  [[1150, 800, .32], [1900, 790, .3], [200, 800, .3], [2700, 800, .3], [-700, 790, .28], [3600, 800, .3], [-1700, 800, .3]].forEach(([x, y, s]) => { house(el("g", { opacity: .9 }, g), x, y, s); el("rect", { x: x - 15, y: y - 65, width: 30, height: 30, fill: "#FFD98A" }, g); });
-  const moon = drawMoon(bg, newIdx);
-  if (SKY.total >= 150) { const sh = el("path", { d: "M0 0 L-160 60", stroke: "#FFFFFF", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, bg); let t = 0; TICK.add(dt => { t += dt; const k = (t % 5) / 1.2; sh.setAttribute("opacity", k < 1 ? (1 - k).toFixed(2) : 0); sh.setAttribute("transform", `translate(${1300 - k * 500} ${120 + k * 180})`); }); }
-  const pony = makeChar("pony"); const pg = el("g", {}, sv); pg.appendChild(pony.root); place(pony, 230, 980, .62); pony.face = 1;
-  const shima = makeChar("shima"); pg.appendChild(shima.root); place(shima, 420, 975, .6); shima.face = 1;
-  TICK.add(dt => { if (speaker === PONY) pony.speakingLevel = PONY.speakingLevel; [pony, shima].forEach(c => { try { drawChar(c, dt, false); } catch (e) { } }); });
-  if (SKYZ !== zEnd) { await sleep(400); const cam = { z: SKYZ }; let t = 0; await new Promise(res => TICK.add(dt => { t += dt; const kk = Math.min(1, t / 2.6); SKYZ = cam.z + (zEnd - cam.z) * ease.io(kk); if (kk >= 1) { res(); return false; } })); } // ゆっくり ひいて いく
-  await sleep(600);
-  // すごろくの たねまき と おなじ：まるシマが もらった ほしを ひとつずつ そらへ なげる（ドレミの おと）
-  if (earned.length) {
-    await speak("p_nageru", SCRIPT.pony.p_nageru);
-    const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5], iv = Math.max(220, 560 - earned.length * 20), flights = [];
-    for (let i = 0; i < earned.length; i++) {
-      const s = SKY.stars[newIdx + i], w0 = toWorld(470, 820, SKYZ), sx = w0.x, sy = w0.y;
-      shima.armR.t = -150; shima.armL.t = 40; if (i % 2 === 0) jump(shima, .35); setTimeout(() => { shima.armR.t = 0; shima.armL.t = 0; }, 260);
-      blip(500, 900, .1, "triangle", .05);
-      const st2 = starShape(fresh, sx, sy, s.k, 1); st2.setAttribute("opacity", 0);
-      flights.push(new Promise(res => { let t = 0; const dur = .8;
-        TICK.add(dt => { t += dt; const kk = Math.min(1, t / dur), e = ease.out(kk);
-          st2.setAttribute("opacity", 1); st2.setAttribute("transform", `translate(${(sx + (s.x - sx) * e).toFixed(1)} ${(sy + (s.y - sy) * e - Math.sin(kk * Math.PI) * 140 / SKYZ).toFixed(1)}) rotate(${(kk * 540).toFixed(0)}) scale(${(.5 + .5 * kk).toFixed(3)})`);
-          if (kk >= 1) { st2.setAttribute("transform", `translate(${s.x} ${s.y}) scale(1.3)`); sparkleBurst(fresh, s.x, s.y, 6, ["#FFF1A8", "#FFFFFF"]); st2.setAttribute("transform", `translate(${s.x} ${s.y})`);
-            const f = PENTA[i % 6] * (i >= 6 ? 2 : 1); blip(f, f * 1.01, .14, "triangle", .08); setTimeout(() => blip(f * 1.5, f * 1.5, .08, "sine", .05), 60); res(); return false; } }); }));
-      await sleep(iv);
-    }
-    await Promise.all(flights);
-  }
-  await sleep(500);
-  if (first) { // せいざが できる
-    const z = SEIZA[STORY];
-    for (const [a, b] of z.lines) { const p = el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#FFF1A8", "stroke-width": 5, "stroke-linecap": "round", opacity: .85, "vector-effect": "non-scaling-stroke" }, lines); drawIn(p, .22); await sleep(150); }
-    const lab = el("text", { x: 520, y: 470, "text-anchor": "middle", "font-size": (54 / Math.pow(SKYZ, .7)).toFixed(0), "font-family": "Mochiy Pop One, sans-serif", fill: "#FFF1A8" }, g); lab.textContent = z.name;
-    chime(); await speak("p_seiza", SCRIPT.pony.p_seiza);
-  } else if (earned.length) await speak("p_hoshi", SCRIPT.pony.p_hoshi);
-  // おつきさまが みちる
-  const before = Math.min(8, Math.floor(newIdx / 10)), after = Math.min(8, Math.floor(SKY.total / 10));
-  if (after > before) { await sleep(300); moon.remove(); const m2 = drawMoon(bg, SKY.total); let t = 0; TICK.add(dt => { t += dt; const s = ease.back(Math.min(1, t / .6)); m2.setAttribute("transform", `translate(1330 170) scale(${(.6 + .4 * s).toFixed(3)})`); if (t > .6) return false; }); chime(); await speak("p_tsuki", SCRIPT.pony.p_tsuki); }
-  await sleep(800);
-}
-function viewSky() { earned.length = 0; return openSky(true).then(() => { document.getElementById("skyClose").style.display = "block"; }); }
 
 </script>
 </body>

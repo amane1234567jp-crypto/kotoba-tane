@@ -63,6 +63,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 #sky.on { display: block; }
 #skySvg { width: 100%; height: 100%; display: block; }
 #skyClose { display: none; position: absolute; right: 16px; bottom: 16px; font-family: var(--display); font-size: clamp(20px, 4vw, 34px); padding: .3em 1em; border-radius: 99px; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); }
+#go2 { margin-top: .5em; background: #FF9EB3; }
 .cover button.sub { margin-top: .6em; font-size: clamp(18px, 4.4vw, 34px); background: #2B3C77; color: #FFF1A8; }
 @media (orientation: portrait) { #ponyBox { width: 26vw; } #text { font-size: clamp(20px, 6.4vw, 44px); } #track { height: 9dvh; } }
 </style>
@@ -81,9 +82,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas>
-<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ よみはじめる</button><br><button id="skyBtn" class="sub">★ ほしぞらを みる</button></div></div>
+<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ まえの おはなし</button><br><button id="go2">▶ あとの おはなし</button><br><button id="skyBtn" class="sub">★ ほしぞらを みる</button></div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
-<div class="cover" id="again"><button id="againBtn">もういちど</button></div>
+<div class="cover" id="again"><div style="text-align:center"><button id="nextBtn">▶ つぎの おはなし</button><br><button id="againBtn" class="sub">もういちど</button></div></div>
 <div id="credit">VOICEVOX:四国めたん</div>
 <script>
 /*__JS__*/

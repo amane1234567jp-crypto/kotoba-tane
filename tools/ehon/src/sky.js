@@ -8,8 +8,11 @@ const SKY_KEY = "ondoku-ehon-sky";
 const SEIZA = { // せいざ（おはなし ごとに 10この ほしの いち と つなぎかた）
   momotaro: { name: "ももたろう ざ", pts: [[570, 130], [625, 180], [642, 255], [612, 328], [545, 372], [478, 352], [438, 285], [450, 212], [502, 160], [625, 105]],
     lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0], [0, 9]] },
+  momotaro2: { name: "おに ざ", pts: [[930, 230], [985, 200], [1050, 205], [1095, 245], [1090, 320], [1040, 370], [970, 370], [920, 315], [920, 140], [1110, 150]], // おにの かお と 2ほんの つの
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 8], [8, 1], [2, 9], [9, 3]] },
 };
-const STORY = "momotaro";
+const inSeiza = (x, y) => Object.values(SEIZA).some(z => { const xs = z.pts.map(p => p[0]), ys = z.pts.map(p => p[1]); return x > Math.min(...xs) - 60 && x < Math.max(...xs) + 60 && y > Math.min(...ys) - 60 && y < Math.max(...ys) + 100; });
+let STORY = "momotaro"; // いま よんで いる おはなし（setBook で かわる）
 // ひきの 絵：ほし 30こ までは ちかくの 絵。そこから ふえる ほど ひいて、そらが ひろがる（すごろくの もり と おなじ）
 const skyCam = n => n <= 30 ? 1 : Math.max(.3, 1 / Math.sqrt(1 + (n - 30) / 35));
 let SKYZ = 1; // いまの カメラ（ほし・せんの 大きさを たもつ ため）
@@ -41,7 +44,7 @@ function newStarPos(kind) { // あいて いる ところに ほしを おく（
   const z = skyCam(SKY.total); let best = null;
   for (let k = 0; k < 30; k++) {
     const p = toWorld(70 + Math.random() * 1460, 50 + Math.random() * 560, z), x = p.x, y = p.y;
-    if (x > 380 && x < 680 && y > 60 && y < 430) continue; // せいざの ばしょ
+    if (inSeiza(x, y)) continue; // せいざの ばしょ
     const q = toScreen(x, y, z); if (q.x > 1150 && q.y < 330) continue; // おつきさま（がめんに こてい）の ばしょ
     const d = Math.min(9999, ...SKY.stars.map(s => Math.hypot(s.x - x, s.y - y)));
     if (!best || d > best.d) best = { x, y, d };

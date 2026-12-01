@@ -6,7 +6,10 @@ const Q = new URLSearchParams(location.search);
 const AUTO = Q.has("auto");            // テスト用：聞きとりを 自動で「よめた」に する
 const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：その ページの 絵だけ 出す
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const PAGES = SCRIPT.pages;
+const BOOKS = SCRIPT.books;
+let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
+const ALL_SCENES = { ...SCENES, ...SCENES2 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2 };
+const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
 (function paper() {
@@ -20,7 +23,7 @@ const world = document.getElementById("world");
 let curScene = null, st = null;
 function buildScene(name) {
   TICK = new Set(); world.innerHTML = ""; curScene = name;
-  const g = el("g", {}, world); st = SCENES[name](g);
+  const g = el("g", {}, world); st = ALL_SCENES[name](g);
 }
 const fadeEl = document.getElementById("fade");
 async function turnTo(i) {
@@ -154,7 +157,9 @@ const RUN = (() => { const c = makeChar("shima"); document.getElementById("runSv
 RUN.walkT = 0;
 const runnerEl = document.getElementById("runner"), track = document.getElementById("track");
 const posOf = i => 5 + (86 - 5) * i / PAGES.length; // ％（さいごは ゴールの はた）
-PAGES.forEach((_, i) => { const d = document.createElement("div"); d.className = "dot"; d.style.left = posOf(i + 1) + "%"; d.id = "dot" + i; if (i < PAGES.length - 1) track.insertBefore(d, runnerEl); });
+function makeDots() { track.querySelectorAll(".dot").forEach(d => d.remove()); PAGES.forEach((_, i) => { const d = document.createElement("div"); d.className = "dot"; d.style.left = posOf(i + 1) + "%"; d.id = "dot" + i; if (i < PAGES.length - 1) track.insertBefore(d, runnerEl); }); }
+makeDots();
+function setBook(n) { BOOK = BOOKS[n]; PAGES = BOOK.pages; STORY = BOOK.id; makeDots(); runTo(0); }
 function runTo(i) { runnerEl.style.left = posOf(i) + "%"; RUN.walkT = 1.4; const d = document.getElementById("dot" + (i - 1)); if (d) d.classList.add("done"); }
 runTo(0);
 
@@ -196,9 +201,9 @@ async function praise(kind) { // kind：1＝1かいめで よめた（はなま�
 async function readPage(i) {
   const p = PAGES[i]; stamp.style.display = "none";
   await turnTo(i); setText(p.text); textEl.classList.add("dim");
-  const act = ACT[i](st);
+  const act = ALL_ACTS[BOOK.id][i](st);
   await sleep(700);
-  await speak("m" + i, p.text, [p.text, 0, p.text.length]);
+  await speak(VK("m" + i), p.text, [p.text, 0, p.text.length]);
   await act; await sleep(200);
   textEl.classList.remove("dim"); clearHi();
   if (i < 2) await speak("p_yonde", SCRIPT.pony.p_yonde);
@@ -206,7 +211,7 @@ async function readPage(i) {
   if (r !== "ok") { kind = 2;
     if (r === "part") await speak("p_close", SCRIPT.pony.p_close);
     await speak("p_slow", SCRIPT.pony.p_slow); textEl.classList.add("dim");
-    await speak("s" + i, p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
+    await speak(VK("s" + i), p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
     r = await listen(p.keys, 9000);
   }
   if (r !== "ok") { // くぎって 読む
@@ -214,7 +219,7 @@ async function readPage(i) {
     let at = 0;
     for (let j = 0; j < p.chunks.length; j++) {
       const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
-      textEl.classList.add("dim"); await speak(`c${i}_${j}`, c, [p.text, a, a + c.length]); textEl.classList.remove("dim"); clearHi();
+      textEl.classList.add("dim"); await speak(VK(`c${i}_${j}`), c, [p.text, a, a + c.length]); textEl.classList.remove("dim"); clearHi();
       CH.slice(a, a + c.length).forEach(e => e && e.classList.add("on"));
       await listen(chunkKeys(c, p.keys), 6000); clearHi();
     }
@@ -222,19 +227,22 @@ async function readPage(i) {
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
   await praise(kind); giveStar(kind); runTo(i + 1); await sleep(1100);
 }
-async function begin() {
-  document.getElementById("start").style.display = "none"; audio();
-  Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio("m" + i));
+async function begin(n) {
+  setBook(n); document.getElementById("start").style.display = "none"; audio();
+  Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
   await speak("p_intro", SCRIPT.pony.p_intro);
   const from = Q.has("page") ? +Q.get("page") : 0;
-  for (let i = from; i < PAGES.length; i++) { loadAudio("m" + (i + 1)); loadAudio("s" + i); await readPage(i); }
+  for (let i = from; i < PAGES.length; i++) { loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); await readPage(i); }
   // ゴール！
   RUN.walkT = 2; jump(RUN, .9); PONY.happyOn = true; fireworks(8); chime();
-  await speak("p_goal", SCRIPT.pony.p_goal);
+  await speak(BOOK.goal, SCRIPT.pony[BOOK.goal]);
   await sleep(1800); await openSky(); // ほしぞらで ごほうびを 見る
+  document.getElementById("nextBtn").style.display = BOOKS.indexOf(BOOK) < BOOKS.length - 1 ? "" : "none";
   document.getElementById("again").style.display = "grid";
 }
-document.getElementById("go").addEventListener("click", begin);
+document.getElementById("go").addEventListener("click", () => begin(0));
+document.getElementById("go2").addEventListener("click", () => begin(1));
+document.getElementById("nextBtn").addEventListener("click", () => { location.href = "?book=" + (BOOKS.indexOf(BOOK) + 2); });
 document.getElementById("againBtn").addEventListener("click", () => location.reload());
 document.getElementById("skyBtn").addEventListener("click", () => { audio(); document.getElementById("start").style.display = "none"; viewSky(); });
 document.getElementById("skyClose").addEventListener("click", () => location.reload());
@@ -243,10 +251,11 @@ document.getElementById("skyClose").addEventListener("click", () => location.rel
 async function still(n, tSec) {
   document.getElementById("start").style.display = "none";
   const ff = async (pr, max) => { let done = false; pr.then(() => done = true); for (let k = 0; k < max * 60 && !done; k++) { stepWorld(1 / 60); if (k % 10 === 0) await null; } };
+  setBook(BOOKS.indexOf(BOOK));
   for (let i = 0; i <= n; i++) {
     if (PAGES[i].scene !== curScene) buildScene(PAGES[i].scene);
     if (PAGES[i].scene !== PAGES[n].scene) continue;
-    const pr = ACT[i](st);
+    const pr = ALL_ACTS[BOOK.id][i](st);
     if (i < n) await ff(pr, 12); else { let k = 0; while (k < tSec * 60) { stepWorld(1 / 60); k++; if (k % 10 === 0) await null; } }
   }
   setText(PAGES[n].text); document.getElementById("pageNo").textContent = `${n + 1} / ${PAGES.length}`; runTo(n);
