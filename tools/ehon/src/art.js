@@ -210,10 +210,18 @@ function knife(g) { // ほうちょう
   el("path", { d: "M-7 -30 L-7 -96 Q8 -100 14 -84 L8 -30 Z", fill: "#DDE4E8", ...SK(3.5) }, k);
   return k;
 }
-function shiba(g) { // せなかの しば（たきぎ の たば）
+function shiba(g) { // せなかの しば（ほそい えだの たば。なわで 2かしょ しばる）
+  const k = el("g", {}, g); const R = (n => () => (n = (n * 9301 + 49297) % 233280) / 233280)(7);
+  for (let i = 0; i < 13; i++) { const x0 = -34 + i * 5.5 + R() * 4, x1 = x0 - 14 + R() * 10, top = -76 - R() * 18;
+    el("path", { d: `M${x0} 16 L${x1} ${top}`, stroke: ["#8B6B45", "#A07C52", "#7A5C3B", "#96734B"][i % 4], "stroke-width": 5 + R() * 3, "stroke-linecap": "round" }, k);
+    if (i % 3 === 0) el("path", { d: `M${(x0 + x1) / 2 - 2} ${top * .7} l${-10 - R() * 8} ${-12 - R() * 6}`, stroke: "#7A5C3B", "stroke-width": 3, "stroke-linecap": "round" }, k); }
+  [-8, -50].forEach(y => el("path", { d: `M-42 ${y + 4} Q-6 ${y + 12} 38 ${y - 2}`, ...NOF, stroke: "#C9A060", "stroke-width": 6, "stroke-linecap": "round" }, k));
+  return k;
+}
+function shrub(g, x, y, s = 1) { // しばかりの ひくい 木（えだ と は）
   const k = el("g", {}, g);
-  for (let i = 0; i < 7; i++) el("path", { d: `M${-40 + i * 12} 10 L${-52 + i * 16} -70`, stroke: ["#8B6B45", "#A07C52", "#7A5C3B"][i % 3], "stroke-width": 9, "stroke-linecap": "round" }, k);
-  el("path", { d: "M-46 -24 Q0 -14 46 -26", ...NOF, stroke: "#C9A060", "stroke-width": 7, "stroke-linecap": "round" }, k);
+  [[-30, -70], [-14, -96], [0, -104], [16, -92], [32, -66]].forEach(([dx, dy]) => el("path", { d: `M${x} ${y} Q${x + dx * .4 * s} ${y + dy * .5 * s} ${x + dx * s} ${y + dy * s}`, ...NOF, stroke: "#7A5C3B", "stroke-width": 5, "stroke-linecap": "round" }, k));
+  [[-30, -74], [-16, -100], [2, -108], [18, -94], [34, -70], [-6, -80], [12, -72]].forEach(([dx, dy], i) => el("ellipse", { cx: x + dx * s, cy: y + dy * s, rx: 15 * s, ry: 10 * s, fill: i % 2 ? "#6FA84E" : "#86BB5C", ...SK(3), transform: `rotate(${(dx * 1.2).toFixed(0)} ${x + dx * s} ${y + dy * s})` }, k));
   return k;
 }
 function tarai(g) { // たらい と せんたくもの
