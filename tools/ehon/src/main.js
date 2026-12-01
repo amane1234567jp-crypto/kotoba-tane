@@ -110,6 +110,7 @@ function hear(onText, ms) {
 const micEl = document.getElementById("mic");
 function listenOn(on) { micEl.classList.toggle("on", on); textEl.classList.toggle("listen", on); RUN.listening = on; if (PONY) { PONY.headRot.t = on ? -8 : 0; } }
 function listen(groups, ms = 8000) {
+  srUsable = !!SRC; // まえに エラーが でても、まいかい やりなおす
   if (AUTO) { listenOn(true); return sleep(900).then(() => { listenOn(false); return "ok"; }); }
   if (!srUsable) return sleep(1500).then(() => "none");
   return new Promise(resolve => {
@@ -131,16 +132,20 @@ function listen(groups, ms = 8000) {
 }
 const chunkKeys = (chunk, keys) => { const g = keys.filter(v => v.some(w => norm(chunk).includes(norm(w)))); return g.length ? g : [[...norm(chunk)].slice(0, 2).join("")]; };
 
-/* ---------- はなまる ---------- */
+/* ---------- まる（1かいめで よめたら はなまる・2かいめ ◎・3かいめは よめても よめなくても ○） ---------- */
 const stamp = document.getElementById("stamp");
-function hanamaru() {
+function drawIn(p, dur) { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = `stroke-dashoffset ${dur}s ease-out`; requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; })); }
+function markStamp(kind) {
   stamp.innerHTML = ""; stamp.style.display = "block";
-  let d = "M0 -6"; for (let a = 0; a <= Math.PI * 2 * 2.6; a += .15) { const r = 6 + a * 7.2; d += ` L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r * .9 - 6).toFixed(1)}`; }
-  const p = el("path", { d, fill: "none", stroke: "#E5404F", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, stamp);
-  [0, 1, 2, 3, 4].forEach(i => { const a = i / 5 * Math.PI * 2 - Math.PI / 2; el("ellipse", { cx: Math.cos(a) * 46, cy: Math.sin(a) * 42 - 6, rx: 13, ry: 8, fill: "#FF8FA3", stroke: "#E5404F", "stroke-width": 3, transform: `rotate(${a * 180 / Math.PI + 90} ${Math.cos(a) * 46} ${Math.sin(a) * 42 - 6})`, opacity: 0, class: "pet" }, stamp); });
-  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = "stroke-dashoffset .55s ease-out";
-  requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; }));
-  setTimeout(() => stamp.querySelectorAll(".pet").forEach((e, i) => setTimeout(() => e.setAttribute("opacity", 1), i * 60)), 450);
+  const red = { fill: "none", stroke: "#E5404F", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" };
+  const circ = (r, rot = -100) => { const a0 = rot * Math.PI / 180; let d = ""; for (let i = 0; i <= 64; i++) { const a = a0 + i / 64 * Math.PI * 2.08; d += `${i ? "L" : "M"}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r * .92).toFixed(1)} `; } return d; };
+  if (kind === 1) { // はなまる：うずまき＋はなびら
+    let d = "M0 -6"; for (let a = 0; a <= Math.PI * 2 * 2.6; a += .15) { const r = 4 + a * 3.1; d += ` L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r * .9 - 6).toFixed(1)}`; }
+    drawIn(el("path", { d, ...red }, stamp), .55);
+    [0, 1, 2, 3, 4].forEach(i => { const a = i / 5 * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 58, y = Math.sin(a) * 54 - 6; const e = el("ellipse", { cx: x, cy: y, rx: 13, ry: 8, fill: "#FF8FA3", stroke: "#E5404F", "stroke-width": 3, transform: `rotate(${a * 180 / Math.PI + 90} ${x} ${y})`, opacity: 0 }, stamp); setTimeout(() => e.setAttribute("opacity", 1), 450 + i * 60); });
+  } else if (kind === 2) { // にじゅうまる
+    drawIn(el("path", { d: circ(44), ...red }, stamp), .4); setTimeout(() => drawIn(el("path", { d: circ(24, -80), ...red }, stamp), .3), 380);
+  } else { drawIn(el("path", { d: circ(40), ...red }, stamp), .45); } // まる
 }
 
 /* ---------- ぽにー と したの まるシマ ---------- */
@@ -183,7 +188,11 @@ function frame(t) {
 
 /* ---------- すすめかた ---------- */
 let goodN = 0;
-async function praise() { const n = (goodN++ % 3) + 1; hanamaru(); chime(); PONY.happyOn = true; jump(PONY, .5); await speak("p_good" + n, SCRIPT.pony["p_good" + n]); PONY.happyOn = false; }
+async function praise(kind) { // kind：1＝1かいめで よめた（はなまる）・2＝2かいめ（◎）・3＝くぎって よんだ（○）
+  markStamp(kind); chime(); PONY.happyOn = true; jump(PONY, kind === 1 ? .6 : .35);
+  if (kind === 3) await speak("p_ganba", SCRIPT.pony.p_ganba);
+  else { const n = kind === 2 ? 1 : (goodN++ % 3) + 1; await speak("p_good" + n, SCRIPT.pony["p_good" + n]); }
+  PONY.happyOn = false; }
 async function readPage(i) {
   const p = PAGES[i]; stamp.style.display = "none";
   await turnTo(i); setText(p.text); textEl.classList.add("dim");
@@ -193,15 +202,15 @@ async function readPage(i) {
   await act; await sleep(200);
   textEl.classList.remove("dim"); clearHi();
   if (i < 2) await speak("p_yonde", SCRIPT.pony.p_yonde);
-  let r = await listen(p.keys);
-  if (r !== "ok") {
+  let r = await listen(p.keys), kind = 1;
+  if (r !== "ok") { kind = 2;
     if (r === "part") await speak("p_close", SCRIPT.pony.p_close);
     await speak("p_slow", SCRIPT.pony.p_slow); textEl.classList.add("dim");
     await speak("s" + i, p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
     r = await listen(p.keys, 9000);
   }
   if (r !== "ok") { // くぎって 読む
-    await speak("p_kugiri", SCRIPT.pony.p_kugiri);
+    kind = 3; await speak("p_kugiri", SCRIPT.pony.p_kugiri);
     let at = 0;
     for (let j = 0; j < p.chunks.length; j++) {
       const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
@@ -210,7 +219,8 @@ async function readPage(i) {
       await listen(chunkKeys(c, p.keys), 6000); clearHi();
     }
   }
-  await praise(); runTo(i + 1); await sleep(900);
+  textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
+  await praise(kind); runTo(i + 1); await sleep(900);
 }
 async function begin() {
   document.getElementById("start").style.display = "none"; audio();

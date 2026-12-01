@@ -65,7 +65,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
   <div id="band"><div id="ponyBox"><svg id="ponySvg" viewBox="0 0 400 420"></svg></div>
     <div id="text"></div>
     <div id="mic"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="12" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
-    <svg id="stamp" viewBox="-60 -60 120 120" style="display:none"></svg></div>
+    <svg id="stamp" viewBox="-75 -75 150 150" style="display:none"></svg></div>
   <div id="track"><div id="road"></div><div id="runner"><svg id="runSvg" viewBox="0 0 400 420"></svg></div>
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
@@ -1523,7 +1523,7 @@ function hearts(g) { // さくらの はなびら が まう
   }
 }
 
-const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。"}, "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]};
+const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。"}, "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]};
 
 /* ================= おんどく えほん（しさく）：すすめかた =================
    ページを ひらく → 場面の うごき → ぽにーが 読む（もじが こえに あわせて 色が かわる）
@@ -1637,6 +1637,7 @@ function hear(onText, ms) {
 const micEl = document.getElementById("mic");
 function listenOn(on) { micEl.classList.toggle("on", on); textEl.classList.toggle("listen", on); RUN.listening = on; if (PONY) { PONY.headRot.t = on ? -8 : 0; } }
 function listen(groups, ms = 8000) {
+  srUsable = !!SRC; // まえに エラーが でても、まいかい やりなおす
   if (AUTO) { listenOn(true); return sleep(900).then(() => { listenOn(false); return "ok"; }); }
   if (!srUsable) return sleep(1500).then(() => "none");
   return new Promise(resolve => {
@@ -1658,16 +1659,20 @@ function listen(groups, ms = 8000) {
 }
 const chunkKeys = (chunk, keys) => { const g = keys.filter(v => v.some(w => norm(chunk).includes(norm(w)))); return g.length ? g : [[...norm(chunk)].slice(0, 2).join("")]; };
 
-/* ---------- はなまる ---------- */
+/* ---------- まる（1かいめで よめたら はなまる・2かいめ ◎・3かいめは よめても よめなくても ○） ---------- */
 const stamp = document.getElementById("stamp");
-function hanamaru() {
+function drawIn(p, dur) { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = `stroke-dashoffset ${dur}s ease-out`; requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; })); }
+function markStamp(kind) {
   stamp.innerHTML = ""; stamp.style.display = "block";
-  let d = "M0 -6"; for (let a = 0; a <= Math.PI * 2 * 2.6; a += .15) { const r = 6 + a * 7.2; d += ` L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r * .9 - 6).toFixed(1)}`; }
-  const p = el("path", { d, fill: "none", stroke: "#E5404F", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, stamp);
-  [0, 1, 2, 3, 4].forEach(i => { const a = i / 5 * Math.PI * 2 - Math.PI / 2; el("ellipse", { cx: Math.cos(a) * 46, cy: Math.sin(a) * 42 - 6, rx: 13, ry: 8, fill: "#FF8FA3", stroke: "#E5404F", "stroke-width": 3, transform: `rotate(${a * 180 / Math.PI + 90} ${Math.cos(a) * 46} ${Math.sin(a) * 42 - 6})`, opacity: 0, class: "pet" }, stamp); });
-  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transition = "stroke-dashoffset .55s ease-out";
-  requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; }));
-  setTimeout(() => stamp.querySelectorAll(".pet").forEach((e, i) => setTimeout(() => e.setAttribute("opacity", 1), i * 60)), 450);
+  const red = { fill: "none", stroke: "#E5404F", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" };
+  const circ = (r, rot = -100) => { const a0 = rot * Math.PI / 180; let d = ""; for (let i = 0; i <= 64; i++) { const a = a0 + i / 64 * Math.PI * 2.08; d += `${i ? "L" : "M"}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r * .92).toFixed(1)} `; } return d; };
+  if (kind === 1) { // はなまる：うずまき＋はなびら
+    let d = "M0 -6"; for (let a = 0; a <= Math.PI * 2 * 2.6; a += .15) { const r = 4 + a * 3.1; d += ` L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r * .9 - 6).toFixed(1)}`; }
+    drawIn(el("path", { d, ...red }, stamp), .55);
+    [0, 1, 2, 3, 4].forEach(i => { const a = i / 5 * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 58, y = Math.sin(a) * 54 - 6; const e = el("ellipse", { cx: x, cy: y, rx: 13, ry: 8, fill: "#FF8FA3", stroke: "#E5404F", "stroke-width": 3, transform: `rotate(${a * 180 / Math.PI + 90} ${x} ${y})`, opacity: 0 }, stamp); setTimeout(() => e.setAttribute("opacity", 1), 450 + i * 60); });
+  } else if (kind === 2) { // にじゅうまる
+    drawIn(el("path", { d: circ(44), ...red }, stamp), .4); setTimeout(() => drawIn(el("path", { d: circ(24, -80), ...red }, stamp), .3), 380);
+  } else { drawIn(el("path", { d: circ(40), ...red }, stamp), .45); } // まる
 }
 
 /* ---------- ぽにー と したの まるシマ ---------- */
@@ -1710,7 +1715,11 @@ function frame(t) {
 
 /* ---------- すすめかた ---------- */
 let goodN = 0;
-async function praise() { const n = (goodN++ % 3) + 1; hanamaru(); chime(); PONY.happyOn = true; jump(PONY, .5); await speak("p_good" + n, SCRIPT.pony["p_good" + n]); PONY.happyOn = false; }
+async function praise(kind) { // kind：1＝1かいめで よめた（はなまる）・2＝2かいめ（◎）・3＝くぎって よんだ（○）
+  markStamp(kind); chime(); PONY.happyOn = true; jump(PONY, kind === 1 ? .6 : .35);
+  if (kind === 3) await speak("p_ganba", SCRIPT.pony.p_ganba);
+  else { const n = kind === 2 ? 1 : (goodN++ % 3) + 1; await speak("p_good" + n, SCRIPT.pony["p_good" + n]); }
+  PONY.happyOn = false; }
 async function readPage(i) {
   const p = PAGES[i]; stamp.style.display = "none";
   await turnTo(i); setText(p.text); textEl.classList.add("dim");
@@ -1720,15 +1729,15 @@ async function readPage(i) {
   await act; await sleep(200);
   textEl.classList.remove("dim"); clearHi();
   if (i < 2) await speak("p_yonde", SCRIPT.pony.p_yonde);
-  let r = await listen(p.keys);
-  if (r !== "ok") {
+  let r = await listen(p.keys), kind = 1;
+  if (r !== "ok") { kind = 2;
     if (r === "part") await speak("p_close", SCRIPT.pony.p_close);
     await speak("p_slow", SCRIPT.pony.p_slow); textEl.classList.add("dim");
     await speak("s" + i, p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
     r = await listen(p.keys, 9000);
   }
   if (r !== "ok") { // くぎって 読む
-    await speak("p_kugiri", SCRIPT.pony.p_kugiri);
+    kind = 3; await speak("p_kugiri", SCRIPT.pony.p_kugiri);
     let at = 0;
     for (let j = 0; j < p.chunks.length; j++) {
       const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
@@ -1737,7 +1746,8 @@ async function readPage(i) {
       await listen(chunkKeys(c, p.keys), 6000); clearHi();
     }
   }
-  await praise(); runTo(i + 1); await sleep(900);
+  textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
+  await praise(kind); runTo(i + 1); await sleep(900);
 }
 async function begin() {
   document.getElementById("start").style.display = "none"; audio();
