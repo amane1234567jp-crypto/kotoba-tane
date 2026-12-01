@@ -25,11 +25,11 @@ const SCENES = {
     el("path", { d: "M-60 760 Q500 700 900 640 Q1300 590 1660 540 L1660 1100 L-60 1100 Z", fill: "#8FBF6E", ...SK(5) }, g);
     pine(g, 1250, 640, 1.2); pine(g, 1480, 600, 1.0); pine(g, 120, 780, 1.1); roundTree(g, 1080, 690, .9, ["#9CC86A", "#86B95A", "#B0D57C"]);
     const kusa = el("g", {}, g); // かる くさ
-    for (let i = 0; i < 9; i++) tuft(kusa, 860 + i * 34, 820 - i * 8 + (i % 2) * 14, 1.5, i % 2 ? "#6FA84E" : "#5E9A44");
+    [[880, 840, 1], [960, 818, 1.15], [1050, 806, .95], [1130, 790, 1.1]].forEach(([x, y, s]) => shrub(kusa, x, y, s));
     [[200, 960], [520, 940], [1350, 900], [1500, 960]].forEach(([x, y]) => tuft(g, x, y, 1.2));
     const jii = makeJii(); g.appendChild(jii.root);
     const back = shiba(el("g", { transform: "translate(-58 -118) rotate(-12)" })); jii.body.insertBefore(back.parentNode, jii.body.firstChild);
-    sickle(el("g", { transform: `translate(${jii.armR.hx} ${jii.armR.hy}) rotate(10)` }, jii.armR.hand));
+    sickle(el("g", { transform: `translate(${jii.armR.hx} ${jii.armR.hy}) rotate(100)` }, jii.armR.hand));
     place2(jii, -120, 900, 1.25, 1);
     return { jii, kusa };
   },
@@ -49,7 +49,7 @@ const SCENES = {
     const peach = makePeach(); water.appendChild(peach.root); peach.x = -260; peach.y = 770; peach.s = .7;
     const foam = el("g", {}, g); g.insertBefore(foam, front); el("path", { d: "M-74 0 Q-40 -12 0 -4 Q40 -12 74 0 Q40 8 0 4 Q-40 8 -74 0 Z", fill: "#EAF8FC", opacity: .9 }, foam);
     TICK.add(() => { peach.update(now()); foam.setAttribute("transform", `translate(${peach.x.toFixed(1)} 742) scale(${(1 + Math.sin(now() * 3) * .06).toFixed(3)} 1)`); });
-    const tub = tarai(el("g", {}, front)); tub.parentNode.setAttribute("transform", "translate(930 880)");
+    const tub = tarai(el("g", {}, front)); tub.parentNode.setAttribute("transform", "translate(985 885)");
     const baa = makeBaa(); front.appendChild(baa.root); place2(baa, 1820, 900, 1.3, -1);
     return { baa, peach, water, front };
   },
@@ -103,7 +103,7 @@ const ACT = [
   async st => {
     await st.jii.walkTo(700, 2.4);
     for (let i = 0; i < 3; i++) { st.jii.sp.armR.t = -120; st.jii.sp.lean.t = 4; await wait(.35); st.jii.sp.armR.t = 20; st.jii.sp.lean.t = 12; await wait(.18);
-      sparkleBurst(st.kusa, 900, 790, 6, ["#7DB55A", "#A6CF7E", "#5E9A44"]); blip(900, 500, .08, "triangle", .05); await wait(.3); }
+      sparkleBurst(st.kusa, 900, 770, 6, ["#7DB55A", "#A6CF7E", "#8B6B45"]); st.jii.sp.head.t = 10; blip(900, 500, .08, "triangle", .05); await wait(.3); }
     st.jii.sp.armR.t = 0; st.jii.sp.lean.t = 0; st.jii.joy(1100);
   },
   async st => {
@@ -129,11 +129,10 @@ const ACT = [
   async st => { await st.baa.walkTo(1180, 5.2); st.baa.joy(1200); },
   async st => {
     await st.jii.walkTo(530, 1); st.kn.setAttribute("opacity", 1); st.jii.sp.armR.t = -125; st.jii.sp.lean.t = -4; await wait(.6);
-    st.peach.wob = 1; await wait(.7); st.peach.wob = 0;
-    st.jii.sp.armR.t = -60; st.jii.sp.lean.t = 8; await wait(.15);
+    st.peach.wob = 1; await wait(.9); st.peach.wob = 0; // きる まえに ひとりでに われる
     popWord(st.fx, 800, 520, "ぱかっ！"); blip(1200, 300, .18, "square", .08); sparkleBurst(st.fx, 800, 700, 14);
     tw(st.peach, "open", 1, .5, ease.back); st.glow.setAttribute("opacity", .9);
-    st.jii.surprise(); st.baa.surprise(); await wait(.5); st.jii.sp.armR.t = 0; st.jii.sp.lean.t = 0; st.kn.setAttribute("opacity", 0);
+    st.jii.surprise(); st.baa.surprise(); st.jii.sp.lean.t = -10; await wait(.7); st.jii.sp.armR.t = 0; st.jii.sp.lean.t = 0; st.kn.setAttribute("opacity", 0);
   },
   async st => {
     const B = st.baby; tw(B, "s", 1.1, .7, ease.back); await wait(.5); B.joy(2000); chime();
@@ -144,9 +143,16 @@ const ACT = [
   async st => {
     const B = st.baby; B.happy = 1; st.jii.walkTo(540, 1); await st.baa.walkTo(1060, 1); st.baa.face = -1; st.jii.face = 1;
     st.jii.happy = 1; st.baa.happy = 1; st.jii.sp.head.t = 10; st.baa.sp.head.t = -10;
-    hearts(st.fx);
+    meimei(st.fx); hearts(st.fx);
   },
 ];
+function meimei(g) { // かべに はる「めいめい」の かみ
+  const k = el("g", {}, g); el("rect", { x: -90, y: -170, width: 180, height: 400, fill: "#FFFDF6", ...SK(4) }, k);
+  el("rect", { x: -102, y: -182, width: 204, height: 16, rx: 6, fill: "#9C6B45", ...SK(3) }, k);
+  const t = (y, s, txt, col = "#3B2E2A") => [...txt].forEach((ch, i) => { const e = el("text", { x: 0, y: y + i * s * 1.05, "text-anchor": "middle", "font-size": s, "font-family": "Zen Maru Gothic, sans-serif", "font-weight": 900, fill: col }, k); e.textContent = ch; }); // たてがき（1もじずつ）
+  t(-128, 26, "めいめい", "#C9454F"); t(14, 44, "ももたろう");
+  let u = 0; TICK.add(dt => { u = Math.min(1, u + dt * 1.6); k.setAttribute("transform", `translate(1270 520) scale(1 ${ease.back(u).toFixed(3)})`); if (u >= 1) return false; });
+}
 function hearts(g) { // さくらの はなびら が まう
   for (let i = 0; i < 18; i++) {
     const c = el("path", { d: "M0 0 Q-12 -14 0 -22 Q12 -14 0 0 Z", fill: i % 3 ? "#FFC2CF" : "#FF9EB3", ...SK(2) }, g);
