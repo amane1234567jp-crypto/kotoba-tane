@@ -25,6 +25,7 @@ PONY = {
     "p_hoshi": ("よぞらに、ほしが ふえたね！", "夜空に、星が増えたね！"),
     "p_tsuki": ("おつきさまが、おおきく なったね！", "お月様が、大きくなったね！"),
     "p_goal": ("さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "最後まで読めたね！ すごい！ お話は、次に続くよ。"),
+    "p_goal2": ("さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。", "最後まで読めたね！ すごい！ 桃太郎のお話は、これでおしまい。"),
 }
 
 # ページ：text＝表示（わかちがき）、say＝声の 文、chunks＝くぎって 読む ときの 区切り（text の 一部）、
@@ -72,6 +73,44 @@ PAGES = [
      "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]},
 ]
 
+# 2さつめ：ももたろう（あと）。声の なまえは b_ つき
+PAGES2 = [
+    {"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "say": "桃太郎は、すくすく大きくなりました。",
+     "chunks": ["ももたろうは、", "すくすく おおきく なりました。"],
+     "keys": [["ももたろう", "桃太郎"], ["すくすく"], ["おおきく", "大きく"], ["なりました"]]},
+    {"scene": "yoru", "text": "あるひ、おにが むらの たからを とって いきました。", "say": "ある日、鬼が、村の宝を、取って行きました。",
+     "chunks": ["あるひ、おにが", "むらの たからを", "とって いきました。"],
+     "keys": [["あるひ", "ある日"], ["おに", "鬼"], ["むら", "村"], ["たから", "宝"], ["とって", "取って", "盗って"], ["いきました", "行きました"]]},
+    {"scene": "sato2", "text": "「ぼくが、おにたいじに いきます！」", "say": "ぼくが、鬼退治に行きます！",
+     "chunks": ["「ぼくが、", "おにたいじに いきます！」"],
+     "keys": [["ぼく", "僕"], ["おにたいじ", "鬼退治", "退治"], ["いきます", "行きます"]]},
+    {"scene": "ie2", "text": "おばあさんは、きびだんごを つくって くれました。", "say": "おばあさんは、きびだんごを、作ってくれました。",
+     "chunks": ["おばあさんは、", "きびだんごを つくって くれました。"],
+     "keys": [["おばあさん", "お婆さん", "ばあさん"], ["きびだんご", "吉備団子", "黍団子", "だんご"], ["つくって", "作って"], ["くれました"]]},
+    {"scene": "michi2", "text": "「きびだんごを ひとつ ください。」と、いぬが いいました。", "say": "きびだんごを、一つください。と、犬が言いました。",
+     "chunks": ["「きびだんごを ひとつ ください。」", "と、いぬが いいました。"],
+     "keys": [["きびだんご", "吉備団子", "だんご"], ["ひとつ", "一つ", "1つ"], ["ください", "下さい"], ["いぬ", "犬"], ["いいました", "言いました"]]},
+    {"scene": "michi2", "text": "さると きじも、なかまに なりました。", "say": "猿と雉も、仲間になりました。",
+     "chunks": ["さると きじも、", "なかまに なりました。"],
+     "keys": [["さる", "猿"], ["きじ", "雉", "キジ"], ["なかま", "仲間"], ["なりました"]]},
+    {"scene": "umi", "text": "みんなで ふねに のって、おにがしまへ むかいました。", "say": "みんなで船に乗って、鬼ヶ島へ向かいました。",
+     "chunks": ["みんなで ふねに のって、", "おにがしまへ むかいました。"],
+     "keys": [["みんな", "皆"], ["ふね", "船", "舟"], ["のって", "乗って"], ["おにがしま", "鬼ヶ島", "鬼が島"], ["むかいました", "向かいました"]]},
+    {"scene": "shima", "text": "「えい！ やあ！」 おにたいじの はじまりです。", "say": "えい！ やあ！ 鬼退治の、始まりです。",
+     "chunks": ["「えい！ やあ！」", "おにたいじの はじまりです。"],
+     "keys": [["えい", "エイ"], ["やあ", "やぁ", "ヤア"], ["おにたいじ", "鬼退治", "退治"], ["はじまり", "始まり"]]},
+    {"scene": "shima", "text": "「まいった！ もう わるさは しません。」", "say": "参った！ もう、悪さはしません。",
+     "chunks": ["「まいった！", "もう わるさは しません。」"],
+     "keys": [["まいった", "参った"], ["もう"], ["わるさ", "悪さ"], ["しません"]]},
+    {"scene": "kaeri", "text": "ももたろうは たからを もって かえりました。めでたし、めでたし。", "say": "桃太郎は、宝を持って帰りました。めでたし、めでたし。",
+     "chunks": ["ももたろうは たからを", "もって かえりました。", "めでたし、めでたし。"],
+     "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]},
+]
+BOOKS = [
+    {"id": "momotaro", "title": "ももたろう（まえ）", "prefix": "", "goal": "p_goal", "pages": PAGES},
+    {"id": "momotaro2", "title": "ももたろう（あと）", "prefix": "b_", "goal": "p_goal2", "pages": PAGES2},
+]
+
 # ぽにーの アクセントの 手直し（声を 作ったあと イントネーション点検で 足す）。key → カナ
 KANA = {  # 2026-12-01 イントネーション点検（しば刈りの よみ・ぱかっと・ももたろう・よもう・きろう）
     "p_intro": "モモタ'ロオノ/エホ'ンオ/ヨモ'オ、ボ'クガ/サキニ'/ヨ'ムカラ、ツギ'ニ、コ'エニ/ダ'_シテ/ヨ'ンデネ",
@@ -90,20 +129,23 @@ def chunk_say(page, j):
 
 def main():
     pony = [[k, v[1], {}, KANA.get(k)] for k, v in PONY.items()]
-    for i, p in enumerate(PAGES):
-        for c in p["chunks"]:
-            assert c in p["text"], (i, c)
-        pony.append([f"m{i}", p["say"], {}, KANA.get(f"m{i}")])
-        pony.append([f"s{i}", p["say"], {"speed": .72}, KANA.get(f"m{i}")])
-        for j in range(len(p["chunks"])):
-            pony.append([f"c{i}_{j}", chunk_say(p, j), {"speed": .8}, KANA.get(f"c{i}_{j}")])
+    for B in BOOKS:
+        P = B["prefix"]
+        for i, p in enumerate(B["pages"]):
+            for c in p["chunks"]:
+                assert c in p["text"], (B["id"], i, c)
+            pony.append([f"{P}m{i}", p["say"], {}, KANA.get(f"{P}m{i}")])
+            pony.append([f"{P}s{i}", p["say"], {"speed": .72}, KANA.get(f"{P}m{i}")])
+            for j in range(len(p["chunks"])):
+                pony.append([f"{P}c{i}_{j}", chunk_say(p, j), {"speed": .8}, KANA.get(f"{P}c{i}_{j}")])
     vd = ROOT / "ehon/voice"; vd.mkdir(parents=True, exist_ok=True)
     (vd / "pony.json").write_text(json.dumps(pony, ensure_ascii=False, indent=0))
     data = {"pony": {k: v[0] for k, v in PONY.items()},
-            "pages": [{k: p[k] for k in ["scene", "text", "chunks", "keys"]} for p in PAGES]}
+            "books": [{"id": B["id"], "title": B["title"], "prefix": B["prefix"], "goal": B["goal"],
+                       "pages": [{k: p[k] for k in ["scene", "text", "chunks", "keys"]} for p in B["pages"]]} for B in BOOKS]}
     (HERE / "src").mkdir(exist_ok=True)
     (HERE / "src/data.js").write_text("const SCRIPT = " + json.dumps(data, ensure_ascii=False) + ";\n")
-    print(len(pony), "pony lines,", len(PAGES), "pages")
+    print(len(pony), "pony lines,", sum(len(B["pages"]) for B in BOOKS), "pages")
 
 
 if __name__ == "__main__":

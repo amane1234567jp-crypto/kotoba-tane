@@ -325,9 +325,9 @@ function sparkleBurst(g, x, y, n = 12, cols = ["#FFE27A", "#FFFFFF", "#FFB3C1"])
     let t = 0; TICK.add(dt => { t += dt; const k = ease.out(Math.min(1, t / .9)); c.setAttribute("transform", `translate(${(x + Math.cos(a) * sp * k).toFixed(1)} ${(y + Math.sin(a) * sp * k).toFixed(1)}) rotate(${t * 200}) scale(${(1 - t * .8).toFixed(2)})`); if (t > 1) { c.remove(); return false; } });
   }
 }
-function popWord(g, x, y, txt, col = "#E5655A", size = 120) { // 「ぱかっ！」の もじ
+function popWord(g, x, y, txt, col = "#E5655A", size = 120, hold = false) { // 「ぱかっ！」の もじ
   const t = el("text", { x, y, "text-anchor": "middle", "font-size": size, "font-family": "Mochiy Pop One, sans-serif", fill: col, stroke: "#FFFFFF", "stroke-width": 14, "paint-order": "stroke", "stroke-linejoin": "round" }, g); t.textContent = txt;
-  let k = 0; TICK.add(dt => { k += dt; const s = k < .25 ? ease.back(k / .25) : 1; t.setAttribute("transform", `translate(${x} ${y}) scale(${s.toFixed(3)}) translate(${-x} ${-y})`); t.setAttribute("opacity", k > 1.6 ? Math.max(0, 1 - (k - 1.6) * 3).toFixed(2) : 1); if (k > 2) { t.remove(); return false; } });
+  let k = 0; TICK.add(dt => { k += dt; const s = k < .25 ? ease.back(k / .25) : 1; t.setAttribute("transform", `translate(${x} ${y}) scale(${s.toFixed(3)}) translate(${-x} ${-y})`); if (hold) { if (k > .3) return false; return; } t.setAttribute("opacity", k > 1.6 ? Math.max(0, 1 - (k - 1.6) * 3).toFixed(2) : 1); if (k > 2) { t.remove(); return false; } });
 }
 let _now = 0; const now = () => _now;
 function sweat(g, x, y) { // あせ の しずく
