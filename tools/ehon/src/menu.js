@@ -1,0 +1,40 @@
+/* ================= ぜんたいの メニュー（ほんだな） =================
+   お話は どんどん ふえる。SCRIPT.books の じゅんに ほんだなへ ならべる（1だん 3さつ × 2だん、ふえたら ◀ ▶ で ページを めくる。スクロールは しない）。
+   ほんの ひょうしは COVERS[id]（なければ ふつうの ひょうし）。よんだ ことが ある ほんには ★と よんだ かいすう。 */
+const COVERS = {
+  momotaro(g) { // ぜんぺん：かわを ながれる もも
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g);
+    el("path", { d: "M0 150 Q200 130 400 150 L400 300 L0 300 Z", fill: "#7EC1DC" }, g);
+    [[60, 190], [250, 230], [150, 270]].forEach(([x, y]) => el("path", { d: `M${x} ${y} q20 -8 40 0 q20 8 40 0`, fill: "none", stroke: "#E8F7FC", "stroke-width": 5, "stroke-linecap": "round" }, g));
+    const p = makePeach(); g.appendChild(p.root); p.x = 200; p.y = 230; p.s = .82; TICK_MENU.add(() => { p.bob = Math.sin(now() * 2.2) * 6; p.rot = Math.sin(now() * 1.6) * 4; p.update(now()); });
+  },
+  momotaro2(g) { // こうへん：ももたろう と おに
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#E9C9B0" }, g);
+    el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#8A808C" }, g);
+    const o = makeOni("#E3584A"), m = makeMomo(); g.appendChild(o.root); g.appendChild(m.root);
+    place2(o, 290, 290, .78, -1); place2(m, 120, 290, .88, 1); m.happy = 1; m.sp.armR.t = -150;
+  },
+};
+let TICK_MENU = new Set();
+const SHELF_N = () => innerWidth > innerHeight ? 6 : 4;
+let shelfPage = 0;
+function buildMenu() {
+  const shelf = document.getElementById("shelf"); shelf.innerHTML = ""; const prevT = TICK; TICK = TICK_MENU = new Set();
+  const n = SHELF_N(), pages = Math.max(1, Math.ceil(BOOKS.length / n)); shelfPage = Math.min(shelfPage, pages - 1);
+  BOOKS.slice(shelfPage * n, shelfPage * n + n).forEach(B => {
+    const i = BOOKS.indexOf(B), card = document.createElement("button"); card.className = "book";
+    const sv2 = document.createElementNS(NS, "svg"); sv2.setAttribute("viewBox", "0 0 400 300"); sv2.setAttribute("preserveAspectRatio", "xMidYMid slice"); card.appendChild(sv2);
+    const g = el("g", {}, sv2); (COVERS[B.id] || (gg => { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2E3C4" }, gg); }))(g);
+    const reads = (SKY.reads || {})[B.id] || 0;
+    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★ ${reads}かい</div>` : ""));
+    card.addEventListener("click", () => begin(i));
+    shelf.appendChild(card);
+  });
+  document.getElementById("shelfPrev").style.visibility = shelfPage > 0 ? "visible" : "hidden";
+  document.getElementById("shelfNext").style.visibility = shelfPage < pages - 1 ? "visible" : "hidden";
+  document.getElementById("menuStars").textContent = SKY.total;
+  TICK = prevT === TICK_MENU ? TICK_MENU : TICK_MENU;
+}
+document.getElementById("shelfPrev").addEventListener("click", () => { shelfPage--; buildMenu(); blip(500, 700, .1, "sine", .05); });
+document.getElementById("shelfNext").addEventListener("click", () => { shelfPage++; buildMenu(); blip(700, 900, .1, "sine", .05); });
+addEventListener("resize", () => { if (document.getElementById("start").style.display !== "none") buildMenu(); });

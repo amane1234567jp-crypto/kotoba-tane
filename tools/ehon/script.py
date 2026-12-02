@@ -73,7 +73,7 @@ PAGES = [
      "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]},
 ]
 
-# 2さつめ：ももたろう（あと）。声の なまえは b_ つき
+# 2さつめ：ももたろう こうへん。声の なまえは b_ つき
 PAGES2 = [
     {"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "say": "桃太郎は、すくすく大きくなりました。",
      "chunks": ["ももたろうは、", "すくすく おおきく なりました。"],
@@ -107,8 +107,8 @@ PAGES2 = [
      "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]},
 ]
 BOOKS = [
-    {"id": "momotaro", "title": "ももたろう（まえ）", "prefix": "", "goal": "p_goal", "pages": PAGES},
-    {"id": "momotaro2", "title": "ももたろう（あと）", "prefix": "b_", "goal": "p_goal2", "pages": PAGES2},
+    {"id": "momotaro", "series": "ももたろう", "part": "ぜんぺん", "prefix": "", "goal": "p_goal", "pages": PAGES},
+    {"id": "momotaro2", "series": "ももたろう", "part": "こうへん", "prefix": "b_", "goal": "p_goal2", "pages": PAGES2},
 ]
 
 # ぽにーの アクセントの 手直し（声を 作ったあと イントネーション点検で 足す）。key → カナ
@@ -148,7 +148,7 @@ def main():
     vd = ROOT / "ehon/voice"; vd.mkdir(parents=True, exist_ok=True)
     (vd / "pony.json").write_text(json.dumps(pony, ensure_ascii=False, indent=0))
     data = {"pony": {k: v[0] for k, v in PONY.items()},
-            "books": [{"id": B["id"], "title": B["title"], "prefix": B["prefix"], "goal": B["goal"],
+            "books": [{"id": B["id"], "series": B["series"], "part": B["part"], "prefix": B["prefix"], "goal": B["goal"],
                        "pages": [{k: p[k] for k in ["scene", "text", "chunks", "keys"]} for p in B["pages"]]} for B in BOOKS]}
     (HERE / "src").mkdir(exist_ok=True)
     (HERE / "src/data.js").write_text("const SCRIPT = " + json.dumps(data, ensure_ascii=False) + ";\n")
