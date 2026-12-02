@@ -1944,7 +1944,7 @@ const SKY_KEY = "ondoku-ehon-sky";
 const SEIZA = { // せいざ（おはなし ごとに 10この ほしの いち と つなぎかた）
   momotaro: { name: "ももたろう ざ", pts: [[570, 130], [625, 180], [642, 255], [612, 328], [545, 372], [478, 352], [438, 285], [450, 212], [502, 160], [625, 105]],
     lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0], [0, 9]] },
-  momotaro2: { name: "おに ざ", pts: [[930, 230], [985, 200], [1050, 205], [1095, 245], [1090, 320], [1040, 370], [970, 370], [920, 315], [920, 140], [1110, 150]], // おにの かお と 2ほんの つの
+  momotaro2: { name: "おに ざ", pts: [[930, 230], [985, 200], [1050, 205], [1095, 245], [1090, 320], [1040, 370], [970, 370], [920, 315], [960, 100], [1078, 112]], // おにの かお と 2ほんの つの
     lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 8], [8, 1], [2, 9], [9, 3]] },
 };
 const inSeiza = (x, y) => Object.values(SEIZA).some(z => { const xs = z.pts.map(p => p[0]), ys = z.pts.map(p => p[1]); return x > Math.min(...xs) - 60 && x < Math.max(...xs) + 60 && y > Math.min(...ys) - 60 && y < Math.max(...ys) + 100; });
@@ -2068,7 +2068,8 @@ async function openSky(viewOnly = false) {
   if (first) { // せいざが できる
     const z = SEIZA[STORY];
     for (const [a, b] of z.lines) { const p = el("path", { d: `M${z.pts[a][0]} ${z.pts[a][1]} L${z.pts[b][0]} ${z.pts[b][1]}`, stroke: "#FFF1A8", "stroke-width": 5, "stroke-linecap": "round", opacity: .85, "vector-effect": "non-scaling-stroke" }, lines); drawIn(p, .22); await sleep(150); }
-    const lab = el("text", { x: 520, y: 470, "text-anchor": "middle", "font-size": (54 / Math.pow(SKYZ, .7)).toFixed(0), "font-family": "Mochiy Pop One, sans-serif", fill: "#FFF1A8" }, g); lab.textContent = z.name;
+    const xs = z.pts.map(p => p[0]), ys = z.pts.map(p => p[1]);
+    const lab = el("text", { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: Math.max(...ys) + 85, "text-anchor": "middle", "font-size": (54 / Math.pow(SKYZ, .7)).toFixed(0), "font-family": "Mochiy Pop One, sans-serif", fill: "#FFF1A8" }, g); lab.textContent = z.name;
     chime(); await speak("p_seiza", SCRIPT.pony.p_seiza);
   } else if (earned.length) await speak("p_hoshi", SCRIPT.pony.p_hoshi);
   // おつきさまが みちる
