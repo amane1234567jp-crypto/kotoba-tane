@@ -240,9 +240,10 @@ async function begin(n) {
   document.getElementById("nextBtn").style.display = BOOKS.indexOf(BOOK) < BOOKS.length - 1 ? "" : "none";
   document.getElementById("again").style.display = "grid";
 }
-document.getElementById("go").addEventListener("click", () => begin(0));
-document.getElementById("go2").addEventListener("click", () => begin(1));
-document.getElementById("nextBtn").addEventListener("click", () => { location.href = "?book=" + (BOOKS.indexOf(BOOK) + 2); });
+document.getElementById("menuBtn").addEventListener("click", () => { location.href = location.pathname; });
+document.getElementById("nextBtn").addEventListener("click", () => { // つぎの おはなしへ（その まま はじめる）
+  document.getElementById("again").style.display = "none"; skyEl.classList.remove("on"); document.getElementById("skyClose").style.display = "none";
+  earned.length = 0; curScene = null; stamp.style.display = "none"; PONY.happyOn = false; begin(BOOKS.indexOf(BOOK) + 1); });
 document.getElementById("againBtn").addEventListener("click", () => location.reload());
 document.getElementById("skyBtn").addEventListener("click", () => { audio(); document.getElementById("start").style.display = "none"; viewSky(); });
 document.getElementById("skyClose").addEventListener("click", () => location.reload());
@@ -261,5 +262,6 @@ async function still(n, tSec) {
   setText(PAGES[n].text); document.getElementById("pageNo").textContent = `${n + 1} / ${PAGES.length}`; runTo(n);
   window.__ready = true;
 }
+if (STILL == null) buildMenu();
 if (STILL != null) { still(STILL, +(Q.get("t") || 3)); last = performance.now(); requestAnimationFrame(t => { last = t; (function loop(t2) { lipSync(); stepFw(.016); [PONY, RUN].forEach(c => { try { drawChar(c, .016, false); } catch (e) { } }); requestAnimationFrame(loop); })(t); }); }
 else requestAnimationFrame(frame);

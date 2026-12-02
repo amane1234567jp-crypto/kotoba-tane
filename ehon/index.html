@@ -63,7 +63,20 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 #sky.on { display: block; }
 #skySvg { width: 100%; height: 100%; display: block; }
 #skyClose { display: none; position: absolute; right: 16px; bottom: 16px; font-family: var(--display); font-size: clamp(20px, 4vw, 34px); padding: .3em 1em; border-radius: 99px; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); }
-#go2 { margin-top: .5em; background: #FF9EB3; }
+#start { background: repeating-linear-gradient(90deg, #8A6343 0 60px, #93694A 60px 120px); }
+#menu { width: min(96vw, 1200px); display: flex; flex-direction: column; align-items: center; gap: 1.6dvh; }
+#menuTitle { font-family: var(--display); color: #FFF6DC; font-size: clamp(30px, 6vw, 64px); text-shadow: 0 5px 0 var(--ink); }
+#shelfRow { display: flex; align-items: center; gap: 1vw; width: 100%; }
+#shelf { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2dvh 2vw; padding: 2dvh 2vw; background: #6E4B32; border: 6px solid var(--ink); border-radius: 18px; box-shadow: inset 0 -14px 0 #5A3C28; }
+@media (orientation: portrait) { #shelf { grid-template-columns: repeat(2, 1fr); } }
+#shelf .book { font-size: 16px; padding: 0; margin: 0; width: 100%; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; background: #FFFBF0; border: 5px solid var(--ink); border-radius: 12px 18px 18px 12px; overflow: hidden; box-shadow: 0 7px 0 var(--ink); position: relative; }
+#shelf .book:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
+#shelf .book svg { width: 100%; aspect-ratio: 4 / 3; height: auto; display: block; max-height: 26dvh; border-bottom: 4px solid var(--ink); }
+#shelf .book .bt { display: flex; flex-direction: column; align-items: center; gap: .15em; padding: .3em .3em .4em; white-space: nowrap; font-family: var(--display); color: var(--ink); }
+#shelf .book .series { font-size: clamp(16px, 2.6vw, 30px); line-height: 1.2; }
+#shelf .book .part { font-size: clamp(13px, 1.9vw, 22px); color: #FFFFFF; background: #E5655A; border-radius: 99px; padding: .05em .6em; }
+#shelf .book .read { position: absolute; right: 6px; top: 6px; font: 900 clamp(12px, 1.6vw, 18px) var(--read); background: #2B3C77; color: #FFF1A8; border-radius: 99px; padding: .1em .55em; border: 3px solid var(--ink); }
+#shelfRow .arrow { font-family: var(--display); font-size: clamp(22px, 4vw, 40px); width: 1.8em; height: 1.8em; border-radius: 50%; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); padding: 0; flex: 0 0 auto; }
 .cover button.sub { margin-top: .6em; font-size: clamp(18px, 4.4vw, 34px); background: #2B3C77; color: #FFF1A8; }
 @media (orientation: portrait) { #ponyBox { width: 26vw; } #text { font-size: clamp(20px, 6.4vw, 44px); } #track { height: 9dvh; } }
 </style>
@@ -82,9 +95,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas>
-<div class="cover" id="start"><div style="text-align:center"><div id="title">ももたろう</div><button id="go">▶ まえの おはなし</button><br><button id="go2">▶ あとの おはなし</button><br><button id="skyBtn" class="sub">★ ほしぞらを みる</button></div></div>
+<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div>
+  <div id="shelfRow"><button id="shelfPrev" class="arrow">◀</button><div id="shelf"></div><button id="shelfNext" class="arrow">▶</button></div>
+  <button id="skyBtn" class="sub">★ <span id="menuStars">0</span>　ほしぞらを みる</button></div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
-<div class="cover" id="again"><div style="text-align:center"><button id="nextBtn">▶ つぎの おはなし</button><br><button id="againBtn" class="sub">もういちど</button></div></div>
+<div class="cover" id="again"><div style="text-align:center"><button id="nextBtn">▶ つぎの おはなし</button><br><button id="againBtn" class="sub">もういちど</button><br><button id="menuBtn" class="sub">ほんだなへ</button></div></div>
 <div id="credit">VOICEVOX:四国めたん</div>
 <script>
 /* ---------- キャラの 部品（tools/game/rig/part_chars.js）が つかう 共通の 道具 ---------- */
@@ -1932,7 +1947,7 @@ const ACTS2 = [
   },
 ];
 
-const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_nageru": "もらった ほしを、そらに なげよう！", "p_seiza": "ももたろう ざが できたよ！", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "p_goal2": "さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。"}, "books": [{"id": "momotaro", "title": "ももたろう（まえ）", "prefix": "", "goal": "p_goal", "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]}, {"id": "momotaro2", "title": "ももたろう（あと）", "prefix": "b_", "goal": "p_goal2", "pages": [{"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "chunks": ["ももたろうは、", "すくすく おおきく なりました。"], "keys": [["ももたろう", "桃太郎"], ["すくすく"], ["おおきく", "大きく"], ["なりました"]]}, {"scene": "yoru", "text": "あるひ、おにが むらの たからを とって いきました。", "chunks": ["あるひ、おにが", "むらの たからを", "とって いきました。"], "keys": [["あるひ", "ある日"], ["おに", "鬼"], ["むら", "村"], ["たから", "宝"], ["とって", "取って", "盗って"], ["いきました", "行きました"]]}, {"scene": "sato2", "text": "「ぼくが、おにたいじに いきます！」", "chunks": ["「ぼくが、", "おにたいじに いきます！」"], "keys": [["ぼく", "僕"], ["おにたいじ", "鬼退治", "退治"], ["いきます", "行きます"]]}, {"scene": "ie2", "text": "おばあさんは、きびだんごを つくって くれました。", "chunks": ["おばあさんは、", "きびだんごを つくって くれました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["きびだんご", "吉備団子", "黍団子", "だんご"], ["つくって", "作って"], ["くれました"]]}, {"scene": "michi2", "text": "「きびだんごを ひとつ ください。」と、いぬが いいました。", "chunks": ["「きびだんごを ひとつ ください。」と、", "いぬが いいました。"], "keys": [["きびだんご", "吉備団子", "だんご"], ["ひとつ", "一つ", "1つ"], ["ください", "下さい"], ["いぬ", "犬"], ["いいました", "言いました"]]}, {"scene": "michi2", "text": "さると きじも、なかまに なりました。", "chunks": ["さると きじも、", "なかまに なりました。"], "keys": [["さる", "猿"], ["きじ", "雉", "キジ"], ["なかま", "仲間"], ["なりました"]]}, {"scene": "umi", "text": "みんなで ふねに のって、おにがしまへ むかいました。", "chunks": ["みんなで ふねに のって、", "おにがしまへ むかいました。"], "keys": [["みんな", "皆"], ["ふね", "船", "舟"], ["のって", "乗って"], ["おにがしま", "鬼ヶ島", "鬼が島"], ["むかいました", "向かいました"]]}, {"scene": "shima", "text": "「えい！ やあ！」 おにたいじの はじまりです。", "chunks": ["「えい！ やあ！」", "おにたいじの はじまりです。"], "keys": [["えい", "エイ"], ["やあ", "やぁ", "ヤア"], ["おにたいじ", "鬼退治", "退治"], ["はじまり", "始まり"]]}, {"scene": "shima", "text": "「まいった！ もう わるさは しません。」", "chunks": ["「まいった！", "もう わるさは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるさ", "悪さ"], ["しません"]]}, {"scene": "kaeri", "text": "ももたろうは たからを もって かえりました。めでたし、めでたし。", "chunks": ["ももたろうは たからを", "もって かえりました。", "めでたし、めでたし。"], "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]}]}]};
+const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_nageru": "もらった ほしを、そらに なげよう！", "p_seiza": "ももたろう ざが できたよ！", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "p_goal2": "さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。"}, "books": [{"id": "momotaro", "series": "ももたろう", "part": "ぜんぺん", "prefix": "", "goal": "p_goal", "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]}, {"id": "momotaro2", "series": "ももたろう", "part": "こうへん", "prefix": "b_", "goal": "p_goal2", "pages": [{"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "chunks": ["ももたろうは、", "すくすく おおきく なりました。"], "keys": [["ももたろう", "桃太郎"], ["すくすく"], ["おおきく", "大きく"], ["なりました"]]}, {"scene": "yoru", "text": "あるひ、おにが むらの たからを とって いきました。", "chunks": ["あるひ、おにが", "むらの たからを", "とって いきました。"], "keys": [["あるひ", "ある日"], ["おに", "鬼"], ["むら", "村"], ["たから", "宝"], ["とって", "取って", "盗って"], ["いきました", "行きました"]]}, {"scene": "sato2", "text": "「ぼくが、おにたいじに いきます！」", "chunks": ["「ぼくが、", "おにたいじに いきます！」"], "keys": [["ぼく", "僕"], ["おにたいじ", "鬼退治", "退治"], ["いきます", "行きます"]]}, {"scene": "ie2", "text": "おばあさんは、きびだんごを つくって くれました。", "chunks": ["おばあさんは、", "きびだんごを つくって くれました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["きびだんご", "吉備団子", "黍団子", "だんご"], ["つくって", "作って"], ["くれました"]]}, {"scene": "michi2", "text": "「きびだんごを ひとつ ください。」と、いぬが いいました。", "chunks": ["「きびだんごを ひとつ ください。」と、", "いぬが いいました。"], "keys": [["きびだんご", "吉備団子", "だんご"], ["ひとつ", "一つ", "1つ"], ["ください", "下さい"], ["いぬ", "犬"], ["いいました", "言いました"]]}, {"scene": "michi2", "text": "さると きじも、なかまに なりました。", "chunks": ["さると きじも、", "なかまに なりました。"], "keys": [["さる", "猿"], ["きじ", "雉", "キジ"], ["なかま", "仲間"], ["なりました"]]}, {"scene": "umi", "text": "みんなで ふねに のって、おにがしまへ むかいました。", "chunks": ["みんなで ふねに のって、", "おにがしまへ むかいました。"], "keys": [["みんな", "皆"], ["ふね", "船", "舟"], ["のって", "乗って"], ["おにがしま", "鬼ヶ島", "鬼が島"], ["むかいました", "向かいました"]]}, {"scene": "shima", "text": "「えい！ やあ！」 おにたいじの はじまりです。", "chunks": ["「えい！ やあ！」", "おにたいじの はじまりです。"], "keys": [["えい", "エイ"], ["やあ", "やぁ", "ヤア"], ["おにたいじ", "鬼退治", "退治"], ["はじまり", "始まり"]]}, {"scene": "shima", "text": "「まいった！ もう わるさは しません。」", "chunks": ["「まいった！", "もう わるさは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるさ", "悪さ"], ["しません"]]}, {"scene": "kaeri", "text": "ももたろうは たからを もって かえりました。めでたし、めでたし。", "chunks": ["ももたろうは たからを", "もって かえりました。", "めでたし、めでたし。"], "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]}]}]};
 
 /* ================= ほしぞら（ごほうび） =================
    1ページ よむごとに ほしが 1つ。はなまる＝おおきな きんいろ・◎＝きいろ・○＝ちいさな しろ。
@@ -2078,6 +2093,47 @@ async function openSky(viewOnly = false) {
   await sleep(800);
 }
 function viewSky() { earned.length = 0; return openSky(true).then(() => { document.getElementById("skyClose").style.display = "block"; }); }
+
+/* ================= ぜんたいの メニュー（ほんだな） =================
+   お話は どんどん ふえる。SCRIPT.books の じゅんに ほんだなへ ならべる（1だん 3さつ × 2だん、ふえたら ◀ ▶ で ページを めくる。スクロールは しない）。
+   ほんの ひょうしは COVERS[id]（なければ ふつうの ひょうし）。よんだ ことが ある ほんには ★と よんだ かいすう。 */
+const COVERS = {
+  momotaro(g) { // ぜんぺん：かわを ながれる もも
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g);
+    el("path", { d: "M0 150 Q200 130 400 150 L400 300 L0 300 Z", fill: "#7EC1DC" }, g);
+    [[60, 190], [250, 230], [150, 270]].forEach(([x, y]) => el("path", { d: `M${x} ${y} q20 -8 40 0 q20 8 40 0`, fill: "none", stroke: "#E8F7FC", "stroke-width": 5, "stroke-linecap": "round" }, g));
+    const p = makePeach(); g.appendChild(p.root); p.x = 200; p.y = 230; p.s = .82; TICK_MENU.add(() => { p.bob = Math.sin(now() * 2.2) * 6; p.rot = Math.sin(now() * 1.6) * 4; p.update(now()); });
+  },
+  momotaro2(g) { // こうへん：ももたろう と おに
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#E9C9B0" }, g);
+    el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#8A808C" }, g);
+    const o = makeOni("#E3584A"), m = makeMomo(); g.appendChild(o.root); g.appendChild(m.root);
+    place2(o, 290, 290, .78, -1); place2(m, 120, 290, .88, 1); m.happy = 1; m.sp.armR.t = -150;
+  },
+};
+let TICK_MENU = new Set();
+const SHELF_N = () => innerWidth > innerHeight ? 6 : 4;
+let shelfPage = 0;
+function buildMenu() {
+  const shelf = document.getElementById("shelf"); shelf.innerHTML = ""; const prevT = TICK; TICK = TICK_MENU = new Set();
+  const n = SHELF_N(), pages = Math.max(1, Math.ceil(BOOKS.length / n)); shelfPage = Math.min(shelfPage, pages - 1);
+  BOOKS.slice(shelfPage * n, shelfPage * n + n).forEach(B => {
+    const i = BOOKS.indexOf(B), card = document.createElement("button"); card.className = "book";
+    const sv2 = document.createElementNS(NS, "svg"); sv2.setAttribute("viewBox", "0 0 400 300"); sv2.setAttribute("preserveAspectRatio", "xMidYMid slice"); card.appendChild(sv2);
+    const g = el("g", {}, sv2); (COVERS[B.id] || (gg => { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2E3C4" }, gg); }))(g);
+    const reads = (SKY.reads || {})[B.id] || 0;
+    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★ ${reads}かい</div>` : ""));
+    card.addEventListener("click", () => begin(i));
+    shelf.appendChild(card);
+  });
+  document.getElementById("shelfPrev").style.visibility = shelfPage > 0 ? "visible" : "hidden";
+  document.getElementById("shelfNext").style.visibility = shelfPage < pages - 1 ? "visible" : "hidden";
+  document.getElementById("menuStars").textContent = SKY.total;
+  TICK = prevT === TICK_MENU ? TICK_MENU : TICK_MENU;
+}
+document.getElementById("shelfPrev").addEventListener("click", () => { shelfPage--; buildMenu(); blip(500, 700, .1, "sine", .05); });
+document.getElementById("shelfNext").addEventListener("click", () => { shelfPage++; buildMenu(); blip(700, 900, .1, "sine", .05); });
+addEventListener("resize", () => { if (document.getElementById("start").style.display !== "none") buildMenu(); });
 
 /* ================= おんどく えほん（しさく）：すすめかた =================
    ページを ひらく → 場面の うごき → ぽにーが 読む（もじが こえに あわせて 色が かわる）
@@ -2321,9 +2377,10 @@ async function begin(n) {
   document.getElementById("nextBtn").style.display = BOOKS.indexOf(BOOK) < BOOKS.length - 1 ? "" : "none";
   document.getElementById("again").style.display = "grid";
 }
-document.getElementById("go").addEventListener("click", () => begin(0));
-document.getElementById("go2").addEventListener("click", () => begin(1));
-document.getElementById("nextBtn").addEventListener("click", () => { location.href = "?book=" + (BOOKS.indexOf(BOOK) + 2); });
+document.getElementById("menuBtn").addEventListener("click", () => { location.href = location.pathname; });
+document.getElementById("nextBtn").addEventListener("click", () => { // つぎの おはなしへ（その まま はじめる）
+  document.getElementById("again").style.display = "none"; skyEl.classList.remove("on"); document.getElementById("skyClose").style.display = "none";
+  earned.length = 0; curScene = null; stamp.style.display = "none"; PONY.happyOn = false; begin(BOOKS.indexOf(BOOK) + 1); });
 document.getElementById("againBtn").addEventListener("click", () => location.reload());
 document.getElementById("skyBtn").addEventListener("click", () => { audio(); document.getElementById("start").style.display = "none"; viewSky(); });
 document.getElementById("skyClose").addEventListener("click", () => location.reload());
@@ -2342,6 +2399,7 @@ async function still(n, tSec) {
   setText(PAGES[n].text); document.getElementById("pageNo").textContent = `${n + 1} / ${PAGES.length}`; runTo(n);
   window.__ready = true;
 }
+if (STILL == null) buildMenu();
 if (STILL != null) { still(STILL, +(Q.get("t") || 3)); last = performance.now(); requestAnimationFrame(t => { last = t; (function loop(t2) { lipSync(); stepFw(.016); [PONY, RUN].forEach(c => { try { drawChar(c, .016, false); } catch (e) { } }); requestAnimationFrame(loop); })(t); }); }
 else requestAnimationFrame(frame);
 
