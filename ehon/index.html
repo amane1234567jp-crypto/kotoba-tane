@@ -2178,6 +2178,14 @@ const OUTFIT = {
   rupert: { coat: "#8A2E3A", trim: "#E2B84E", pants: "#2B2730", boots: "#1C1A20", acc: ["cape", "buttons2"] },
   guard:  { coat: "#4A4E5A", trim: "#B8B0A0", pants: "#2B2F36", boots: "#1C1D22", acc: ["buttons2", "shako"] },
   priest: { coat: "#F4F1EA", trim: "#E2B84E", pants: "#F4F1EA", boots: "#C9B27A", acc: ["robe", "miter"] },
+  prof:   { coat: "#6E4A3A", trim: "#6E4A3A", pants: "#4A3A32", boots: "#3B2E2A", acc: ["tie", "buttons"] },
+  profG:  { coat: "#7A5A3E", trim: "#5A3A22", pants: "#4A3A32", boots: "#3B2E2A", acc: ["pack", "straps", "belt2", "hat"] },
+  axel:   { coat: "#4E6E9A", trim: "#4E6E9A", pants: "#5A4A3E", boots: "#3B2E2A", acc: ["tie", "buttons"] },
+  axelG:  { coat: "#5E7A8A", trim: "#5A3A22", pants: "#5A4A3E", boots: "#3B2E2A", acc: ["pack", "straps", "belt2"] },
+  hans:   { coat: "#6E7A5A", trim: "#5A3A22", pants: "#4A4A40", boots: "#3B2E2A", acc: ["fur", "furhat", "belt2"] },
+  hansG:  { coat: "#6E7A5A", trim: "#5A3A22", pants: "#4A4A40", boots: "#3B2E2A", acc: ["fur", "furhat", "belt2", "pack", "straps"] },
+  giant:  { coat: "#8A6A4A", trim: "#6E5232", pants: "#8A6A4A", boots: "#6E5232", acc: ["fur", "patch"] },
+  sailor: { coat: "#3E5A8A", trim: "#F4F1EA", pants: "#F4F1EA", boots: "#2B2230", acc: ["buttons"] },
   josef:  { coat: "#6E5A48", trim: "#6E5A48", pants: "#4A4038", boots: "#3B2E2A", acc: ["apron"] },
   town1:  { coat: "#B8654A", trim: "#B8654A", pants: "#5A4A3E", boots: "#3B2E2A", acc: ["hat"] },
   town2:  { coat: "#5A7AA8", trim: "#5A7AA8", pants: "#4A4038", boots: "#3B2E2A", acc: ["tie"] },
@@ -2189,6 +2197,7 @@ function makeEuro(o = {}) { // o: skin, hair, style(short|curly|bald), beard(non
   [p.legL, p.legR].forEach((L, i) => { const x = i ? 18 : -18; reg("pants", el("path", { d: `M${x - 17} -84 L${x - 15} -24 L${x + 15} -24 L${x + 17} -84 Z`, fill: "#555", ...SK() }, L.g)); reg("boots", el("path", { d: `M${x - 16} -30 L${x - 16} -4 L${x + (i ? 26 : 14)} -4 Q${x + (i ? 26 : 14)} -16 ${x + 14} -18 L${x + 14} -30 Z`, fill: "#333", ...SK(4) }, L.g)); });
   p.armL = p.part(b, -40, -184);
   const back = el("g", {}, b);
+  A.pack = el("g", {}, back); el("rect", { x: -62, y: -200, width: 70, height: 110, rx: 14, fill: "#8B6A42", ...SK(4) }, A.pack); el("rect", { x: -72, y: -120, width: 26, height: 40, rx: 8, fill: "#6E5232", ...SK(3) }, A.pack); el("path", { d: "M-60 -96 Q-30 -84 -10 -96", ...NOF, stroke: "#C9A27A", "stroke-width": 8 }, A.pack); // せなかの にもつ
   A.cape = el("path", { d: "M-46 -196 Q-90 -100 -70 -40 L70 -40 Q90 -100 46 -196 Z", fill: "#2B2230", ...SK(), opacity: 0 }, back);
   const body = el("g", {}, b);
   reg("coat", el("path", { d: "M-44 -196 Q0 -206 44 -196 Q54 -140 50 -74 Q0 -64 -50 -74 Q-54 -140 -44 -196 Z", fill: "#555", ...SK() }, body));
@@ -2201,6 +2210,9 @@ function makeEuro(o = {}) { // o: skin, hair, style(short|curly|bald), beard(non
   A.sash2 = el("path", { d: "M-40 -196 L44 -96 L44 -80 L-46 -180 Z", fill: "#8E5AA8", ...SK(3.5) }, body);
   A.patch = el("g", {}, body); el("path", { d: "M-30 -150 l14 4 l-4 14 l-12 -4 Z M20 -110 l14 2 l-2 12 l-14 -2 Z", fill: "#A39882", ...SK(2.5) }, A.patch); el("path", { d: "M-44 -84 l8 -10 l6 10 l8 -12 l6 12", ...NOF, ...SK(3) }, A.patch);
   A.robe = el("path", { d: "M-50 -90 L-60 -4 L60 -4 L50 -90 Z", fill: "#F4F1EA", ...SK(4) }, body); // ながい ころも
+  A.straps = el("path", { d: "M-30 -198 L-24 -100 M30 -198 L24 -100", stroke: "#6E5232", "stroke-width": 8 }, body);
+  A.belt2 = el("g", {}, body); el("path", { d: "M-48 -92 Q0 -82 48 -92", ...NOF, stroke: "#5A3A22", "stroke-width": 10 }, A.belt2); el("rect", { x: 24, y: -98, width: 24, height: 30, rx: 4, fill: "#7A5A3E", ...SK(3) }, A.belt2);
+  A.fur = el("path", { d: "M-48 -196 Q0 -214 48 -196 L52 -170 Q0 -184 -52 -170 Z", fill: "#D9CBB0", ...SK(3.5) }, body); // けがわの えり
   A.apron = el("path", { d: "M-34 -150 L34 -150 L40 -60 L-40 -60 Z", fill: "#F2EDE0", ...SK(3.5) }, body);
   p.armR = p.part(b, 40, -184);
   [p.armL, p.armR].forEach((Ar, i) => { const sd = i ? 1 : -1; reg("coat", el("path", { d: `M${sd * 34} -198 Q${sd * 58} -186 ${sd * 58} -144 Q${sd * 56} -112 ${sd * 46} -108 Q${sd * 30} -110 ${sd * 30} -144 Z`, fill: "#555", ...SK() }, Ar.g));
@@ -2225,6 +2237,8 @@ function makeEuro(o = {}) { // o: skin, hair, style(short|curly|bald), beard(non
   if (bd === "bigmous") el("path", { d: `M-40 ${hy + 16} Q-20 ${hy + 8} 0 ${hy + 18} Q20 ${hy + 8} 40 ${hy + 16} Q30 ${hy + 32} 0 ${hy + 26} Q-30 ${hy + 32} -40 ${hy + 16} Z`, fill: HAIR, ...SK(3.5) }, H);
   p.mouthY = hy + 32; p.mouthOpen = el("path", { d: `M-9 ${hy + 28} Q0 ${hy + 40} 9 ${hy + 28} Z`, fill: "#A4504A", ...SK(3) }, H);
   if (o.smirk) el("path", { d: `M-12 ${hy + 30} Q4 ${hy + 34} 16 ${hy + 24}`, ...NOF, ...SK(3.5) }, H); // にやり
+  if (o.glasses) { el("circle", { cx: -16, cy: hy + 4, r: 15, fill: "#FFFFFF", "fill-opacity": .25, ...SK(4) }, H); el("circle", { cx: 16, cy: hy + 4, r: 15, fill: "#FFFFFF", "fill-opacity": .25, ...SK(4) }, H); el("path", { d: `M-1 ${hy + 2} H1`, ...SK(4) }, H); }
+  A.furhat = el("g", {}, H); el("path", { d: `M-46 ${hy - 20} Q-48 ${hy - 76} 0 ${hy - 78} Q48 ${hy - 76} 46 ${hy - 20} Q0 ${hy - 34} -46 ${hy - 20} Z`, fill: "#8A6A4A", ...SK(4) }, A.furhat); el("path", { d: `M-48 ${hy - 22} Q0 ${hy - 40} 48 ${hy - 22} L48 ${hy - 8} Q0 ${hy - 24} -48 ${hy - 8} Z`, fill: "#D9CBB0", ...SK(3.5) }, A.furhat);
   A.hat = el("g", {}, H); el("ellipse", { cx: 0, cy: hy - 40, rx: 62, ry: 12, fill: "#5A4A3E", ...SK(4) }, A.hat); el("path", { d: `M-36 ${hy - 42} L-32 ${hy - 86} Q0 ${hy - 94} 32 ${hy - 86} L36 ${hy - 42} Z`, fill: "#5A4A3E", ...SK(4) }, A.hat);
   A.shako = el("g", {}, H); el("path", { d: `M-34 ${hy - 36} L-30 ${hy - 104} L30 ${hy - 104} L34 ${hy - 36} Z`, fill: "#2B2F36", ...SK(4) }, A.shako); el("rect", { x: -36, y: hy - 44, width: 72, height: 10, fill: "#B8B0A0", ...SK(3) }, A.shako); el("circle", { cx: 0, cy: hy - 80, r: 9, fill: "#E2B84E", ...SK(3) }, A.shako);
   A.miter = el("g", {}, H); el("path", { d: `M-30 ${hy - 36} Q-34 ${hy - 90} 0 ${hy - 120} Q34 ${hy - 90} 30 ${hy - 36} Z`, fill: "#F4F1EA", ...SK(4) }, A.miter); el("path", { d: `M0 ${hy - 104} V${hy - 50} M-14 ${hy - 82} H14`, stroke: "#E2B84E", "stroke-width": 6 }, A.miter);
@@ -2246,6 +2260,10 @@ const makeRupert = () => makeEuro({ hair: "#E8C25E", style: "curly", smirk: 1, o
 const makeGuard = () => makeEuro({ hair: "#5A4232", style: "short", beard: "mous", skin: "#EBC3A0", outfit: "guard" });
 const makePriest = () => makeEuro({ hair: "#D9D6D2", style: "bald", beard: "full", skin: "#F0C8A8", outfit: "priest" });
 const makeTown = (k = 1, hair = "#7A5232") => makeEuro({ hair, style: k === 1 ? "short" : "slick", beard: k === 1 ? "mous" : "none", outfit: "town" + k });
+const makeProf = (outfit = "prof") => makeEuro({ hair: "#D9D6D2", style: "curly", glasses: 1, skin: "#F0C8A8", outfit }); // リーデンブロック きょうじゅ
+const makeAxel = (outfit = "axel") => makeEuro({ hair: "#E8C25E", style: "short", outfit }); // アクセル
+const makeHans = (outfit = "hans") => makeEuro({ hair: "#E8C25E", style: "short", beard: "full", skin: "#F2C9A8", outfit }); // ハンス
+const makeGiant = () => makeEuro({ hair: "#5A4232", style: "curly", beard: "full", skin: "#D9A880", outfit: "giant" }); // ちていの きょじん
 const makeJosef = () => makeEuro({ hair: "#D9D6D2", style: "bald", skin: "#F0C8A8", outfit: "josef" });
 
 function makeLadyE(o = {}) { // o: hair, dress, dressD, tiara

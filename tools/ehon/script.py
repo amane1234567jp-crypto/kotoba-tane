@@ -449,7 +449,10 @@ def _chunks(text):
             sp = [m.start() for m in _re.finditer(" ", t)]; k = min(sp, key=lambda x: abs(x - len(t) / 2)); res += [t[:k], t[k + 1:]]
         else: res.append(t)
     return [c for c in res if c in text]
-ZPAGES = {n: [{"scene": sc, "text": t, "say": sy, "chunks": _chunks(t), "keys": k} for sc, t, sy, k in L] for n, L in Z.items()}
+# くぎって よむ ときに ひらがなだと よみが くずれる ことば（おうさま→オ・ウサマ など）を かんじに して こえを つくる
+CFIX_Z = {"おうさま": "王様", "いえで": "家で", "いえに": "家に", "かみの けは": "髪の毛は", "さんぽ": "散歩", "ひめ": "姫", "だれも": "誰も", "だれだ": "誰だ", "よる": "夜",
+          "まどの": "窓の", "へいたい": "兵隊", "はいる": "入る", "はねばし": "跳ね橋", "うえの ほうに": "上の方に", "ゼンダじょうは": "ゼンダ城は", "おしろ": "お城", "かいたのは": "書いたのは", "にせもの": "偽物"}
+ZPAGES = {n: [{"scene": sc, "text": t, "say": sy, "chunks": _chunks(t), "keys": k, "cfix": CFIX_Z} for sc, t, sy, k in L] for n, L in Z.items()}
 BOOKS = [
     {"id": "momotaro", "series": "ももたろう", "part": "ぜんぺん", "prefix": "", "intro": "p_intro", "goal": "p_goal", "pages": PAGES},
     {"id": "momotaro2", "series": "ももたろう", "part": "こうへん", "prefix": "b_", "intro": "p_intro", "goal": "p_goal2", "pages": PAGES2},
@@ -465,6 +468,9 @@ BOOKS = [
 
 # ぽにーの アクセントの 手直し（声を 作ったあと イントネーション点検で 足す）。key → カナ
 KANA = {  # 2026-12-01 イントネーション点検（しば刈りの よみ・ぱかっと・ももたろう・よもう・きろう）
+    # ゼンダじょうの とりこ：みやこ（ト→ミヤコ）・カキン・よもう・とりこ
+    "p_intro_z": "ゼンダ'ジョオノ/トリコノ'/エホ'ンオ/ヨモ'オ、ボ'クガ/サキニ'/ヨ'ムカラ、ツギ'ニ、コ'エニ/ダ'_シテ/ヨ'ンデネ",
+    "z3_m1": "バ'シャニ/ノッテ'、ミ'ヤコエ/ムカイマ'_ス", "z9_m3": "カキ'ン、カキ'ン、カキ'イン", "z9_c3_0": "カキ'ン、カキ'ン",
     # くまの プーさん：くまの（へいばん）・おくに・はちの すを・えだが・おろして・いえに・ごちそう・あなに・ことに・まいにち・いっしゅうかん・せーのと・さみしそう・たんじょうび・きいて・かえりました（ガ→カ）・よもう
     "p_intro_w": "クマノ'/プ'ウサンノ/エホ'ンオ/ヨモ'オ、ボ'クガ/サキニ'/ヨ'ムカラ、ツギ'ニ、コ'エニ/ダ'_シテ/ヨ'ンデネ",
     "w_m0": "モリノ'/オ'クニ、クマノ'/プ'ウサンガ/ス'ンデ/イマ'_シタ", "w_c0_0": "モリノ'、オ'クニ", "w_c0_1": "クマノ'、プ'ウサンガ",
@@ -527,7 +533,9 @@ KANA = {  # 2026-12-01 イントネーション点検（しば刈りの よみ�
 
 def chunk_say(page, j):
     """くぎって 読む ときの 声の 文：表示の 区切りを そのまま 使う（ひらがな）"""
-    return page["chunks"][j].replace("「", "").replace("」", "").replace("……", "…")
+    t = page["chunks"][j].replace("「", "").replace("」", "").replace("……", "…")
+    for a, b in sorted(page.get("cfix", {}).items(), key=lambda kv: -len(kv[0])): t = t.replace(a, b)
+    return t
 
 
 def main():
