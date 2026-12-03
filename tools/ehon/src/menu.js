@@ -67,7 +67,7 @@ function buildMenu() {
     const sv2 = document.createElementNS(NS, "svg"); sv2.setAttribute("viewBox", "0 0 400 300"); sv2.setAttribute("preserveAspectRatio", "xMidYMid slice"); card.appendChild(sv2);
     const g = el("g", {}, sv2); (COVERS[B.id] || (gg => { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2E3C4" }, gg); }))(g);
     const reads = (SKY.reads || {})[B.id] || 0;
-    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★ ${reads}かい</div>` : ""));
+    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series${B.series.length > 8 ? " long" : ""}">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★ ${reads}かい</div>` : ""));
     card.addEventListener("click", () => begin(i));
     shelf.appendChild(card);
   });
@@ -79,3 +79,16 @@ function buildMenu() {
 document.getElementById("shelfPrev").addEventListener("click", () => { shelfPage--; buildMenu(); blip(500, 700, .1, "sine", .05); });
 document.getElementById("shelfNext").addEventListener("click", () => { shelfPage++; buildMenu(); blip(700, 900, .1, "sine", .05); });
 addEventListener("resize", () => { if (document.getElementById("start").style.display !== "none") buildMenu(); });
+
+Object.assign(COVERS, { // ゼンダじょうの とりこ
+  zenda1(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#BFE1EE" }, g); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#8FBF6E" }, g); const a = makeRudolf("tabi"), b = makeKing("king"); g.appendChild(a.root); g.appendChild(b.root); place2(a, 130, 292, .72, 1); place2(b, 270, 292, .72, -1); a.sp.armR.t = -150; b.sp.armR.t = -150; el("path", { d: "M200 80 V290", stroke: "#FFFFFF", "stroke-width": 5, "stroke-dasharray": "10 10" }, g); },
+  zenda2(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#B07A4E" }, g); el("rect", { x: 40, y: 30, width: 90, height: 80, fill: "#1E2850", stroke: EI, "stroke-width": 4 }, g); const k = makeKing("king"); g.appendChild(k.root); place2(k, 180, 300, .75, 1); k.sp.lean.t = 40; k.sp.eye.t = .1; el("rect", { x: 60, y: 220, width: 300, height: 80, fill: "#F2EDE0", stroke: EI, "stroke-width": 4 }, g); wineBottle(g, 300, 222, .8); zzz(g, 210, 110); },
+  zenda3(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#E9DFCC" }, g); stainedWin(g, 70, 210, .5); stainedWin(g, 330, 210, .5); const r = rays(g, 200, 120, 14); r.op = .45; const a = makeRudolf("king"); g.appendChild(a.root); place2(a, 200, 300, .82, 1); a.crown(1); a.happy = 1; },
+  zenda4(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2B88A" }, g); castleZenda(g, 210, 200, .3); el("ellipse", { cx: 210, cy: 205, rx: 130, ry: 16, fill: "#5D9CC4" }, g); el("rect", { x: 0, y: 220, width: 400, height: 80, fill: "#8FA86E" }, g); },
+  zenda5(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2E6F0" }, g); chandelier(g, 200, 110); const a = makeRudolf("king"), f = makeFlavia(); g.appendChild(a.root); g.appendChild(f.root); place2(a, 150, 300, .75, 1); place2(f, 250, 300, .75, -1); a.crown(1); a.happy = 1; f.happy = 1; a.sp.armR.t = -70; f.sp.armL.t = 70; },
+  zenda6(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#5A4A6E" }, g); letterProp(g, 200, 150, 2); },
+  zenda7(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#141B3D" }, g); el("rect", { x: 120, y: 30, width: 300, height: 170, fill: "#5A5E78" }, g); el("rect", { x: 250, y: 80, width: 40, height: 40, fill: "#FFE08A" }, g); el("rect", { x: 0, y: 200, width: 400, height: 100, fill: "#2B3C66" }, g); const r = makeRudolf("night"); g.appendChild(r.root); place2(r, 160, 300, .55, 1); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#2B3C66", opacity: .93 }, g); },
+  zenda8(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#4A4A58" }, g); const k = makeKing("ragged"), r = makeRudolf("night"); g.appendChild(k.root); g.appendChild(r.root); place2(k, 150, 295, .75, 1); place2(r, 260, 295, .75, -1); k.happy = 1; k.sp.armR.t = -100; r.sp.armL.t = 100; },
+  zenda9(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#4A4A58" }, g); const p = makeRupert(), r = makeRudolf("night"); g.appendChild(p.root); g.appendChild(r.root); place2(p, 120, 295, .72, 1); place2(r, 280, 295, .72, -1); [p, r].forEach(c => { c.sp.armR.t = -90; rapier(c.armR.hand, c.armR.hx, c.armR.hy, 0, .9); }); },
+  zenda10(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2C4A8" }, g); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#C9BCA2" }, g); rose(g, 200, 260, 2.2); },
+});

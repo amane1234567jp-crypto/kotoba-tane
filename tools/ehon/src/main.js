@@ -8,7 +8,7 @@ const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BOOKS = SCRIPT.books;
 let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
-const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5, ...SCENES6 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3, pooh: ACTS_P1, pooh2: ACTS_P2, pooh3: ACTS_P3 };
+const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5, ...SCENES6, ...SCENES7, ...SCENES8 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3, pooh: ACTS_P1, pooh2: ACTS_P2, pooh3: ACTS_P3, zenda1: ACTS_Z1, zenda2: ACTS_Z2, zenda3: ACTS_Z3, zenda4: ACTS_Z4, zenda5: ACTS_Z5, zenda6: ACTS_Z6, zenda7: ACTS_Z7, zenda8: ACTS_Z8, zenda9: ACTS_Z9, zenda10: ACTS_Z10 };
 const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
@@ -201,6 +201,7 @@ async function praise(kind) { // kind：1＝1かいめで よめた（はなま�
 async function readPage(i) {
   const p = PAGES[i]; stamp.style.display = "none";
   await turnTo(i); setText(p.text); textEl.classList.add("dim");
+  document.querySelectorAll(".thinkB").forEach(e => e.remove()); // まえの ページの おもいだす ふうせんは けす
   const act = ALL_ACTS[BOOK.id][i](st);
   await sleep(700);
   await speak(VK("m" + i), p.text, [p.text, 0, p.text.length]);
@@ -256,6 +257,7 @@ async function still(n, tSec) {
   for (let i = 0; i <= n; i++) {
     if (PAGES[i].scene !== curScene) buildScene(PAGES[i].scene);
     if (PAGES[i].scene !== PAGES[n].scene) continue;
+    document.querySelectorAll(".thinkB").forEach(e => e.remove());
     const pr = ALL_ACTS[BOOK.id][i](st);
     if (i < n) await ff(pr, 12); else { let k = 0; while (k < tSec * 60) { stepWorld(1 / 60); k++; if (k % 10 === 0) await null; } }
   }
