@@ -31,7 +31,7 @@ const SCENES5 = {
     el("path", { d: "M-100 1000 L1700 620 L1700 1100 L-100 1100 Z", fill: "#7A9A5A", ...SK(5) }, g);
     el("path", { d: "M-100 1030 L1700 660 L1700 720 L-100 1100 Z", fill: "#C9B07A", ...SK(4) }, g); // のぼり みち
     pine(g, 300, 940, 1.0); pine(g, 1300, 700, .9);
-    const team = [makeSamurai(true), makeSamurai(false), makeSamurai(false, "#4E8A5E"), makeSamurai(false, "#7A5A9A")];
+    const team = [makeSamurai(true, null, true), makeSamurai(false, null, true), makeSamurai(false, "#4E8A5E", true), makeSamurai(false, "#7A5A9A", true)]; // やまぶしの すがた
     team.forEach((c, i) => { g.appendChild(c.root); tokin(c); staff(el("g", { transform: `translate(${c.armR.hx} ${c.armR.hy})` }, c.armR.hand)); place2(c, -200 - i * 170, 1040, .95, 1); c.walkSpd = 7; });
     return { team, fx: el("g", {}, g) };
   },
@@ -44,7 +44,7 @@ const SCENES5 = {
     const mid = el("g", {}, g); zen(mid, 900, 880); zen(mid, 1150, 900);
     const big = makeOni("#D9453E"), s1 = makeOni("#5B8DD6"), s2 = makeOni("#7FB06A"); [s1, s2, big].forEach(o => mid.appendChild(o.root));
     place2(big, 1040, 930, 1.35, -1); place2(s1, 1320, 950, .8, -1); place2(s2, 760, 960, .78, -1);
-    const team = [makeSamurai(true), makeSamurai(false), makeSamurai(false, "#4E8A5E"), makeSamurai(false, "#7A5A9A")];
+    const team = [makeSamurai(true, null, true), makeSamurai(false, null, true), makeSamurai(false, "#4E8A5E", true), makeSamurai(false, "#7A5A9A", true)]; // やまぶしの すがた
     team.forEach((c, i) => { mid.appendChild(c.root); tokin(c); place2(c, [500, 370, 240, 120][i], 950, .85, 1); });
     const rp = rope(el("g", {}, mid)); const rpg = rp.parentNode; TICK.add(() => rpg.setAttribute("transform", `translate(${big.x} ${big.y}) scale(${big.s})`));
     const nt = el("g", { opacity: 0 }, g); notes(nt, 1000, 560);

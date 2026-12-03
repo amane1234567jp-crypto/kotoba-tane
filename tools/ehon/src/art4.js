@@ -131,17 +131,22 @@ function makeShika() {
 }
 
 /* ---------- おさむらい（kin＝きんとき：おとなに なった きんたろう） ---------- */
-function makeSamurai(kin, col) { // col＝けらいの いろちがい
-  const p = new Puppet(), b = p.body; const SKIN = kin ? "#F7C9A4" : "#F2CBA2", COL = kin ? "#D9453E" : (col || "#3E5A8A"), COLD = mixHex(COL, "#2B2230", .3), HAIR = "#2F2826";
+function makeSamurai(kin, col, yama) { // col＝けらいの いろちがい、yama＝やまぶしに へんそう（しろい すずかけ・ぼんてん。かたなは かくす）
+  const p = new Puppet(), b = p.body; const MARK = kin ? "#E5404F" : (col || "#3E5A8A"); const SKIN = kin ? "#F7C9A4" : "#F2CBA2", COL = yama ? "#F4F1EA" : kin ? "#D9453E" : (col || "#3E5A8A"), COLD = mixHex(COL, "#2B2230", .3), HAIR = "#2F2826";
   p.legL = p.part(b, -18, -58); p.legR = p.part(b, 18, -58);
-  [p.legL, p.legR].forEach((L, i) => { const x = i ? 18 : -18; el("path", { d: `M${x - 20} -66 L${x - 18} -14 L${x + 18} -14 L${x + 20} -66 Z`, fill: kin ? "#5A4A42" : "#6E6470", ...SK() }, L.g); el("ellipse", { cx: x + (i ? 6 : -6), cy: -6, rx: 18, ry: 7, fill: "#3B2E2A", ...SK(3) }, L.g); });
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 18 : -18; el("path", { d: `M${x - 20} -66 L${x - 18} -14 L${x + 18} -14 L${x + 20} -66 Z`, fill: yama ? "#DAD4C8" : kin ? "#5A4A42" : "#6E6470", ...SK() }, L.g); el("ellipse", { cx: x + (i ? 6 : -6), cy: -6, rx: 18, ry: 7, fill: "#3B2E2A", ...SK(3) }, L.g); });
   p.armL = p.part(b, -44, -168);
   const body = el("g", {}, b);
   el("path", { d: "M-46 -178 Q0 -190 46 -178 Q58 -120 54 -64 Q0 -54 -54 -64 Q-58 -120 -46 -178 Z", fill: COL, ...SK() }, body);
-  if (kin) { for (let y = -160; y < -70; y += 20) el("path", { d: `M-48 ${y} Q0 ${y + 8} 48 ${y}`, ...NOF, stroke: "#F2C64E", "stroke-width": 4 }, body); el("circle", { cx: 0, cy: -130, r: 16, fill: "#FFF3D0", ...SK(3) }, body); const t = el("text", { x: 0, y: -122, "text-anchor": "middle", "font-size": 22, "font-weight": 900, "font-family": "Zen Maru Gothic, sans-serif", fill: EI }, body); t.textContent = "金"; } // よろい
+  if (yama) { // すずかけ（こうし もよう）と ぼんてん
+    for (let x = -40; x <= 40; x += 16) el("path", { d: `M${x} -178 L${x * 1.15} -66`, stroke: "#CFC8BA", "stroke-width": 3 }, body);
+    for (let y = -164; y < -70; y += 18) el("path", { d: `M-50 ${y} Q0 ${y + 6} 50 ${y}`, ...NOF, stroke: "#CFC8BA", "stroke-width": 3 }, body);
+    el("path", { d: "M-18 -182 L2 -136 L20 -180", fill: "#FFFFFF", ...SK(4) }, body);
+    [-150, -124, -98].forEach((y, i) => [-1, 1].forEach(sd => el("circle", { cx: sd * 20, cy: y, r: 11, fill: i % 2 ? "#FFFFFF" : MARK, ...SK(3) }, body)));
+  } else if (kin) { for (let y = -160; y < -70; y += 20) el("path", { d: `M-48 ${y} Q0 ${y + 8} 48 ${y}`, ...NOF, stroke: "#F2C64E", "stroke-width": 4 }, body); el("circle", { cx: 0, cy: -130, r: 16, fill: "#FFF3D0", ...SK(3) }, body); const t = el("text", { x: 0, y: -122, "text-anchor": "middle", "font-size": 22, "font-weight": 900, "font-family": "Zen Maru Gothic, sans-serif", fill: EI }, body); t.textContent = "金"; } // よろい
   else { el("path", { d: "M-18 -182 L2 -136 L20 -180", fill: "#F7F1E3", ...SK(4) }, body); el("path", { d: "M-60 -180 L-40 -150 L40 -150 L60 -180", fill: COLD, ...SK(4) }, body); } // かたぎぬ
-  el("path", { d: "M-54 -84 Q0 -76 54 -84 L54 -68 Q0 -60 -54 -68 Z", fill: "#F2D06B", ...SK(4) }, body);
-  el("path", { d: "M-60 -86 L-120 -40 M-56 -80 L-112 -34", stroke: "#2B2230", "stroke-width": 9, "stroke-linecap": "round" }, body); // こしの かたな（さやの まま）
+  el("path", { d: "M-54 -84 Q0 -76 54 -84 L54 -68 Q0 -60 -54 -68 Z", fill: yama ? "#B8B0A0" : "#F2D06B", ...SK(4) }, body);
+  if (!yama) el("path", { d: "M-60 -86 L-120 -40 M-56 -80 L-112 -34", stroke: "#2B2230", "stroke-width": 9, "stroke-linecap": "round" }, body); // こしの かたな（さやの まま）
   p.armR = p.part(b, 44, -168);
   [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("path", { d: `M${sd * 38} -180 Q${sd * 62} -168 ${sd * 62} -128 Q${sd * 60} -100 ${sd * 46} -98 Q${sd * 30} -102 ${sd * 32} -128 Z`, fill: COL, ...SK() }, A.g);
     A.hand = el("g", {}, A.g); el("circle", { cx: sd * 46, cy: -90, r: 12, fill: SKIN, ...SK(4) }, A.hand); A.hx = sd * 46; A.hy = -90; });
