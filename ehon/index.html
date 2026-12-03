@@ -3385,8 +3385,8 @@ const COVERS = {
   pooh(g) { // ぜんぺん：ふうせんで ふわふわ
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("rect", { x: 0, y: 240, width: 400, height: 60, fill: "#8FBF6E" }, g);
     const p = makePooh(); g.appendChild(p.root); place2(p, 200, 270, .62, 1); p.setMud(1); p.sp.armR.t = -160; p.happy = 1; p.swing = 0;
-    const b = el("g", {}, p.armR.hand); b.setAttribute("transform", `translate(${p.armR.hx} ${p.armR.hy})`); balloon(b, "#5B8DD6");
-    TICK_MENU.add(() => { p.y = 260 + Math.sin(now() * 1.5) * 10; });
+    const b = el("g", {}, g); balloon(el("g", { transform: "scale(.6)" }, b), "#5B8DD6"); g.appendChild(p.root); place2(p, 200, 295, .55, 1);
+    TICK_MENU.add(() => { p.y = 292 + Math.sin(now() * 1.5) * 6; const [x, y] = handPos(p, p.armR, -160); b.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); });
   },
   pooh2(g) { // ちゅうへん：あなに つっかえる
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("path", { d: "M0 300 Q60 80 200 70 Q340 80 400 300 Z", fill: "#9CCB78" }, g);
