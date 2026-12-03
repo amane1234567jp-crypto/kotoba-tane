@@ -1,6 +1,6 @@
 /* ================= 場面（ゼンダじょうの とりこ その1〜その5） ================= */
 function talk(c, sec = 1.4) { let t = 0; c.extra.push(dt => { t += dt; if (t < sec) c.talk = .5 + .5 * Math.sin(t * 12); else if (t < sec + .2) c.talk = 0; }); }
-function think(g, x, y, draw) { const off = Math.max(0, 470 - y), w = el("g", { transform: `translate(0 ${off})`, class: "thinkB" }, g); const k = thought(w, x, y); /* がめんの うえが きれない ように さげる */ draw(k.inner); const o = { v: 0 }; TICK.add(() => k.setAttribute("opacity", o.v.toFixed(2))); tw(o, "v", 1, .5); k.o = o; return k; }
+function think(g, x, y, draw) { const off = Math.max(0, 520 - y), w = el("g", { transform: `translate(0 ${off})`, class: "thinkB" }, g); const k = thought(w, x, y); /* がめんの うえが きれない ように さげる */ draw(k.inner); const o = { v: 0 }; TICK.add(() => k.setAttribute("opacity", o.v.toFixed(2))); tw(o, "v", 1, .5); k.o = o; return k; }
 function pup(parent, make, x, y, s, face = 1) { const c = make(); parent.appendChild(c.root); place2(c, x, y, s, face); return c; }
 function fadeRect(g, col, v0 = 0) { const r = el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: col, opacity: v0 }, g); const o = { v: v0 }; TICK.add(() => r.setAttribute("opacity", o.v.toFixed(3))); return o; }
 function walkIn(c, x, dur) { return c.walkTo(x, dur); }
@@ -79,7 +79,7 @@ function bgTrain(g) { // きしゃの はしる のはら
 }
 function makeTrain(g, riders = []) { // きしゃ（まどに のって いる ひと）
   const k = el("g", {}, g); const o = { x: 0, y: 0 }; TICK.add(() => k.setAttribute("transform", `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)})`)); o.g = k; o.wheels = [];
-  const car = (x, col) => { const c = el("g", { transform: `translate(${x} 0)` }, k); const inside = el("g", {}, c); el("rect", { x: -150, y: -260, width: 300, height: 170, fill: "#2B2020" }, inside); const body = el("path", { d: "M-160 -280 L160 -280 L160 -90 L-160 -90 Z M-110 -250 L-30 -250 L-30 -160 L-110 -160 Z M30 -250 L110 -250 L110 -160 L30 -160 Z", fill: col, "fill-rule": "evenodd", ...SK(5) }, c); el("path", { d: "M-170 -280 Q0 -320 170 -280 Z", fill: "#5A4A5A", ...SK(4) }, c); [-100, 100].forEach(wx => { el("circle", { cx: wx, cy: -60, r: 30, fill: "#3B2E2A", ...SK(4) }, c); o.wheels.push(el("path", { d: `M${wx - 22} -60 H${wx + 22} M${wx} -82 V-38`, stroke: "#9E968A", "stroke-width": 4 }, c)); }); return { c, inside, body }; };
+  const car = (x, col) => { const c = el("g", { transform: `translate(${x} 0)` }, k); const cid = "cc" + Math.random().toString(36).slice(2, 7); const cp = el("clipPath", { id: cid }, c); el("rect", { x: -150, y: -262, width: 300, height: 164 }, cp); const inside = el("g", { "clip-path": `url(#${cid})` }, c); /* まどの なかの ひとは しゃたいから はみださない */ el("rect", { x: -150, y: -260, width: 300, height: 170, fill: "#2B2020" }, inside); const body = el("path", { d: "M-160 -280 L160 -280 L160 -90 L-160 -90 Z M-110 -250 L-30 -250 L-30 -160 L-110 -160 Z M30 -250 L110 -250 L110 -160 L30 -160 Z", fill: col, "fill-rule": "evenodd", ...SK(5) }, c); el("path", { d: "M-170 -280 Q0 -320 170 -280 Z", fill: "#5A4A5A", ...SK(4) }, c); [-100, 100].forEach(wx => { el("circle", { cx: wx, cy: -60, r: 30, fill: "#3B2E2A", ...SK(4) }, c); o.wheels.push(el("path", { d: `M${wx - 22} -60 H${wx + 22} M${wx} -82 V-38`, stroke: "#9E968A", "stroke-width": 4 }, c)); }); return { c, inside, body }; };
   const eng = el("g", { transform: "translate(380 0)" }, k); el("path", { d: "M-150 -90 L-150 -260 L-30 -260 L-30 -200 L160 -200 L160 -90 Z", fill: "#2E4A3A", ...SK(5) }, eng); el("rect", { x: 80, y: -280, width: 40, height: 80, fill: "#2B2730", ...SK(4) }, eng); el("circle", { cx: 160, cy: -150, r: 18, fill: "#FFE08A", ...SK(4) }, eng); el("rect", { x: -130, y: -240, width: 70, height: 60, fill: "#FFF3C8", ...SK(4) }, eng); [-90, 20, 110].forEach(wx => el("circle", { cx: wx, cy: -60, r: wx < 0 ? 40 : 30, fill: "#C9353E", ...SK(4) }, eng)); o.chimney = [380 + 100, -290];
   const c1 = car(0, "#A8453E"), c2 = car(-340, "#A8453E");
   o.cars = [c1, c2];
@@ -111,7 +111,7 @@ const SCENES7 = {
   /* ---------- その3 ---------- */
   michi4(g) { // みやこへの みち
     bgRuriForest(g, "skyM4"); const ca = carriage(g, -700, 1010, 1.15); const o = { x: -700 }; TICK.add(() => { ca.setAttribute("transform", `translate(${o.x.toFixed(1)} 1010) scale(1.15)`); ca.wheels.forEach((w, i) => w.setAttribute("transform", `rotate(${(o.x * 1.2) % 360})`)); });
-    const ru = pup(ca.win, () => makeRudolf("king"), -50, -110, .5, 1); ru.swing = 0; const sa = pup(ca, makeSapt, 170, -200, .55, 1); sa.sp.jump.t = 30; sa.swing = 0; sa.sp.armL.t = -60; sa.sp.armR.t = -60; // ぎょしゃせきに サプト
+    const ru = pup(ca.win, () => makeRudolf("king"), -50, -110, .5, 1); ru.swing = 0; const sa = pup(ca, makeSapt, 195, -105, .55, 1); ca.insertBefore(sa.root, ca.horse.nextSibling); sa.sp.jump.t = 0; sa.swing = 0; sa.sp.armL.t = -60; sa.sp.armR.t = -60; // ぎょしゃせきに サプト
     const fr = pup(g, makeFritz, -300, 1000, .95, 1); g.insertBefore(fr.root, ca);
     return { ca, o, ru, sa, fr, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
@@ -161,7 +161,7 @@ Object.assign(SCENES7, {
 const ACTS_Z1 = [
   async st => { await st.ru.walkTo(700, 2.2); st.ru.face = 1; st.ru.joy(1200); }, // イギリスに ルドルフ
   async st => { // もえるような あかい かみ
-    const R = st.ru, C = st.cam; R.x = 700; C.cx = 700; C.cy = 660; await tw(C, "z", 2, .9); sparkleBurst(st.fx, 700, 640, 14, ["#E5655A", "#F2A93B", "#FFE27A"]); popWord(st.top, 700, 470, "まっか！", "#E5655A", 70); R.happy = 1; await wait(1.2); await tw(C, "z", 1, .8);
+    const R = st.ru, C = st.cam; R.x = 700; C.cx = 700; C.cy = 660; await tw(C, "z", 2, .9); sparkleBurst(st.fx, 700, 640, 14, ["#E5655A", "#F2A93B", "#FFE27A"]); popWord(st.top, 860, 620, "まっか！", "#E5655A", 50); R.happy = 1; await wait(1.2); await tw(C, "z", 1, .8);
   },
   async st => { await tw(st.tr, "x", 600, 3.2, ease.out); }, // たびに でる（きしゃ）
   async st => { // もうすぐ おまつり
@@ -287,7 +287,7 @@ const ACTS_Z4 = [
   },
   async st => { await Promise.all([st.ru.walkTo(500, 2), st.sa.walkTo(330, 2)]); st.sa.face = 1; st.ru.face = 1; st.sa.sp.armR.t = -100; talk(st.sa, 1.4); }, // ゼンダじょうに いる
   async st => { // ほりに かこまれた おしろ
-    const C = st.cam; st.ru.x = 500; st.sa.x = 330; st.sa.sp.armR.t = -100; C.cx = 1150; C.cy = 560; await tw(C, "z", 2, 1.4); sparkleBurst(st.fx, 1150, 660, 10, ["#BFE1EE", "#FFFFFF"]); popWord(st.top, 1150, 420, "ゼンダじょう", "#5A4A6A", 50); await wait(1.4); await tw(C, "z", 1, 1);
+    const C = st.cam; st.ru.x = 500; st.sa.x = 330; st.sa.sp.armR.t = -100; C.cx = 1150; C.cy = 560; await tw(C, "z", 2, 1.4); sparkleBurst(st.fx, 1150, 660, 10, ["#BFE1EE", "#FFFFFF"]); popWord(st.top, 1150, 500, "ゼンダじょう", "#5A4A6A", 40); await wait(1.4); await tw(C, "z", 1, 1);
   },
   async st => { const R = st.ru; R.crownG.setAttribute("opacity", 0); await R.walkTo(800, 0); R.sp.armR.t = -150; await wait(.4); R.crown(1); R.sp.armR.t = 0; sparkleBurst(st.fx, 800, 640, 10); st.sa.sp.head.t = 10; st.fr.sp.head.t = 10; }, // もうすこし ふりを つづける
   async st => { // かならず たすけだす
@@ -301,23 +301,23 @@ const ACTS_Z5 = [
     R.sp.armR.t = -40; let ph = 0; st.write = 1; R.extra.push(dt => { if (!st.write) return; ph += dt * 10; R.sp.armR.t = -40 + Math.sin(ph) * 10; }); await wait(1.6); st.write = 0; R.sp.armR.t = 0; R.happy = 1;
   },
   async st => { // こまって いる ひとを たすける
-    const R = st.ru; R.crown(1); if (st.desk) st.desk.remove(); st.fr.walkTo(1420, 1); const old = pup(st.fx, () => makeTown(1, "#D9D6D2"), 1900, 980, .95, -1); st.old = old; await old.walkTo(1060, 1.4); old.face = -1; old.sp.head.t = 14; sweat(st.fx, 1120, 620); talk(old, 1);
+    const R = st.ru; R.crown(1); if (st.desk) st.desk.remove(); st.fr.walkTo(1480, 1); const old = pup(st.fx, () => makeTown(1, "#D9D6D2"), 1900, 980, .95, -1); st.old = old; await old.walkTo(1060, 1.4); old.face = -1; old.sp.head.t = 14; sweat(st.fx, 1120, 620); talk(old, 1);
     await wait(1); R.sp.armR.t = -70; const bag = el("g", {}, st.fx); el("path", { d: "M-24 0 Q-30 -40 0 -44 Q30 -40 24 0 Z", fill: "#C9A27A", ...SK(3.5) }, bag); el("path", { d: "M-12 -40 L12 -40", stroke: "#8B6342", "stroke-width": 5 }, bag); const b = { x: 880, y: 880 }; TICK.add(() => bag.setAttribute("transform", `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`)); await tw(b, "x", 1010, .6); old.sp.head.t = 0; old.happy = 1; old.hop(.5); R.sp.armR.t = 0;
   },
   async st => { // まちの ひとは だいよろこび
     const R = st.ru; R.crown(1); if (st.desk) st.desk.remove(); const ppl = [[1900, () => makeLadyE({ hair: "#8A5A3A", dress: "#E8C46A" })], [2050, () => makeTown(2, "#3B2E2A")], [-300, () => makeTown(1)], [-450, () => makeLadyE({ hair: "#C8502E", dress: "#9CCB78" })]].map(([x, mk]) => pup(st.fx, mk, x, 1000, .9, x > 800 ? -1 : 1));
-    await Promise.all(ppl.map((c, i) => c.walkTo([1250, 1420, 250, 100][i], 1.4))); ppl.forEach(c => { c.face = c.x > 800 ? -1 : 1; c.joy(1500); }); hearts(st.top); popWord(st.top, 800, 440, "ばんざい！", "#C9353E", 90); R.happy = 1;
+    await Promise.all(ppl.map((c, i) => c.walkTo([1210, 1345, 300, 160][i], 1.4))); ppl.forEach(c => { c.face = c.x > 800 ? -1 : 1; c.joy(1500); }); hearts(st.top); popWord(st.top, 800, 440, "ばんざい！", "#C9353E", 90); R.happy = 1;
   },
-  async st => { const R = st.ru, F = st.fl; R.sp.armR.t = -70; F.sp.armL.t = 70; notes(st.fx, 800, 520); st.pairs.forEach(([m, l]) => { m.happy = 1; l.happy = 1; }); await wait(.4); R.happy = 1; F.happy = 1; }, // ぶとうかいで おどる
+  async st => { const R = st.ru, F = st.fl; R.sp.armR.t = -70; F.sp.armL.t = 70; st.notesG = el("g", {}, st.fx); notes(st.notesG, 800, 520); st.pairs.forEach(([m, l]) => { m.happy = 1; l.happy = 1; }); await wait(.4); R.happy = 1; F.happy = 1; }, // ぶとうかいで おどる
   async st => { // くるくる
-    const R = st.ru, F = st.fl; notes(st.fx, 800, 520); const o = { a: 0 }; TICK.add(() => { if (!st.spin) return; R.x = 800 - Math.cos(o.a) * 110; F.x = 800 + Math.cos(o.a) * 110; R.face = Math.sin(o.a) > 0 ? 1 : 1; F.face = -1; R.y = 980 + Math.sin(o.a) * 14; F.y = 980 - Math.sin(o.a) * 14; });
+    const R = st.ru, F = st.fl; const o = { a: 0 }; TICK.add(() => { if (!st.spin) return; R.x = 800 - Math.cos(o.a) * 110; F.x = 800 + Math.cos(o.a) * 110; R.face = Math.sin(o.a) > 0 ? 1 : 1; F.face = -1; R.y = 980 + Math.sin(o.a) * 14; F.y = 980 - Math.sin(o.a) * 14; });
     st.spin = 1; let t = 0; st.pairs.forEach(([m, l, x]) => { m.extra.push(dt => { t += dt / 4; m.x = x - 50 + Math.sin(t * 5) * 20; l.x = x + 50 - Math.sin(t * 5) * 20; }); });
     await tw(o, "a", Math.PI * 4, 3, ease.io); st.spin = 0; R.x = 690; F.x = 910; R.y = 980; F.y = 980; R.face = 1; F.face = -1; sparkleBurst(st.top, 800, 640, 14, ["#FFB3C1", "#FFFFFF", "#FFE27A"]);
   },
   async st => { const F = st.fl; st.ru.x = 690; F.x = 910; F.happy = 1; talk(F, 1.8); hearts(st.fx); popWord(st.top, 1000, 460, "すてき", "#E8869A", 70); }, // やさしくて すてき
   async st => { const R = st.ru; R.x = 690; st.fl.x = 910; R.happy = 1; const h = st.heart = el("path", { d: "M0 0 Q-40 -40 -20 -60 Q0 -70 0 -46 Q0 -70 20 -60 Q40 -40 0 0 Z", fill: "#E5404F", ...SK(4) }, st.top); let t = 0; TICK.add(dt => { t += dt; const s = 1.4 + Math.sin(t * 8) * .25; h.setAttribute("transform", `translate(690 560) scale(${s.toFixed(2)})`); }); blip(500, 800, .2, "sine", .06); }, // だいすきに なる
   async st => { // ほんとうの ことは いえない
-    const R = st.ru; if (st.heart) st.heart.remove(); R.x = 690; st.fl.x = 910; R.happy = 0; R.sp.head.t = 12; R.sp.headY.t = 6; sweat(st.fx, 620, 600);
+    const R = st.ru; if (st.heart) st.heart.remove(); if (st.notesG) st.notesG.remove(); R.sp.armR.t = 0; st.fl.sp.armL.t = 0; st.fl.happy = 0; R.x = 690; st.fl.x = 910; R.happy = 0; /* おんがくが とまる */ R.sp.head.t = 12; R.sp.headY.t = 6; sweat(st.fx, 620, 600);
     think(st.top, 420, 330, inner => { const k = pup(inner, () => makeKing("ragged"), 420, 470, .48, 1); k.sp.jump.t = 30; k.sp.head.t = 14; el("path", { d: "M300 400 V490 M330 400 V490 M510 400 V490 M540 400 V490", stroke: "#6E6470", "stroke-width": 6 }, inner); });
   },
   async st => { // わたしは ほんものでは ない

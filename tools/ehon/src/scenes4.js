@@ -109,18 +109,18 @@ const ACTS_K1 = [
     tw(B, "x", 940, .4); await tw(K, "x", 760, .4); K.face = 1; B.face = -1; K.sp.lean.t = 24; B.sp.lean.t = 16; K.sp.armL.t = -70; K.sp.armR.t = -70; B.sp.armL.t = -70; B.sp.armR.t = -70; tw(C, "z", 1.15, .6);
     await wait(.7); K.sp.lean.t = -14; K.sp.armL.t = 170; K.sp.armR.t = -170; K.hop(1.2); flash(st.top, .5);
     popWord(st.top, 800, 430, "えいっ！", "#E5404F", 130); B.happy = 0;
-    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1.1); B.x = 940 + 300 * k; B.y = 880 - Math.sin(k * Math.PI) * 420; B.sp.lean.t = 0; B.root.setAttribute("transform", `translate(${B.x} ${B.y}) rotate(${(k * 360).toFixed(0)} 0 -120) scale(${B.s * B.face} ${B.s})`); if (k >= 1) { r(); return false; } }));
-    B.sp.lean.t = -80; B.happy = 1; C.shake = 1.2; boom(); // あおむけに ころがる tw(C, "z", 1, .8); sparkleBurst(st.top, 1240, 860, 16, ["#C9B888", "#FFFFFF", "#FFE27A"]);
+    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1.1); B.x = 940 + 240 * k; B.y = 880 - Math.sin(k * Math.PI) * 300; B.sp.lean.t = 0; B.root.setAttribute("transform", `translate(${B.x} ${B.y}) rotate(${(k * 360).toFixed(0)} 0 -120) scale(${B.s * B.face} ${B.s})`); if (k >= 1) { r(); return false; } }));
+    B.sp.lean.t = -80; B.happy = 1; C.shake = 1.2; boom(); /* あおむけに ころがる */ tw(C, "z", 1, .8); sparkleBurst(st.top, 1180, 860, 16, ["#C9B888", "#FFFFFF", "#FFE27A"]);
     [st.usagi, st.saru, st.shika].forEach(c => c.bigSurprise(st.fx, c.x, 580)); await wait(.4); K.sp.lean.t = 0; K.sp.armL.t = 0; K.sp.armR.t = 0; K.joy(1500);
   },
   async st => { // くまも なかまに
-    const B = st.kuma, K = st.kin; B.x = 1240; B.y = 880; B.happy = 1; B.sp.lean.t = 0; await wait(.6); B.hop(.6); await B.walkTo(960, 1.4); // おきあがって くる B.face = -1;
+    const B = st.kuma, K = st.kin; B.x = 1180; B.y = 880; B.happy = 1; B.sp.lean.t = 0; await wait(.6); B.hop(.6); await B.walkTo(960, 1.4); /* おきあがって くる */ B.face = -1;
     B.sp.armL.t = 60; B.sp.armR.t = -60; K.happy = 1; K.joy(1500); B.hop(.5); [st.usagi, st.saru, st.shika].forEach(c => c.joy(1500));
     chime(); sparkleBurst(st.fx, 860, 640, 16); hearts(st.fx);
   },
 ];
 const ACTS_K2 = [
-  async st => { await Promise.all(st.party.map((c, i) => c.walkTo([420, 220, 90, -10][i], 2.4))); st.party.forEach(c => c.face = 1); st.kin.joy(900); }, // でかける
+  async st => { await Promise.all(st.party.map((c, i) => c.walkTo([480, 330, 230, 150][i], 2.4))); st.party.forEach(c => c.face = 1); st.kin.joy(900); }, // でかける
   async st => { // はしが ない
     const K = st.kin; await K.walkTo(540, 1); K.face = 1; K.bigSurprise(st.fx, K.x, 560);
     popWord(st.fx, 840, 700, "？", "#5B8DD6", 120); await wait(.5); [st.kuma, st.saru, st.usagi].forEach(c => { c.sp.head.t = 10; }); await wait(1.2); K.sp.armL.t = 0; K.sp.armR.t = 0;

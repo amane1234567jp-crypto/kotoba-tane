@@ -56,7 +56,7 @@ class Puppet {
   bigSurprise(fxG, wx, wy) { // おおきく びっくり：とびあがって め を まるく、あたまの うえに「！」
     this.happy = 0; this.blink = 1; this.nextBlink = 3; this.sp.eye.t = 2.1; this.hop(1.7); this.sp.sq.vel -= 3.5; this.sp.armL.t = 165; this.sp.armR.t = -165; this.sp.headY.vel -= 500;
     if (fxG) { const o = -this.face; popWord(fxG, wx + o * 95, wy + 40, "！", "#E5404F", 110); setTimeout(() => popWord(fxG, wx + o * 140, wy + 10, "！", "#E5404F", 90), 120); sweat(fxG, wx - o * 70, wy + 80); } // そとがわに だす
-    setTimeout(() => { this.sp.eye.t = 1; }, 1600);
+    setTimeout(() => { this.sp.eye.t = 1; if (this.sp.armL.t === 165) this.sp.armL.t = 0; if (this.sp.armR.t === -165) this.sp.armR.t = 0; }, 1600); /* びっくりの あとは うでを おろす */
   }
   async shirimochi(ms = 1400) { // しりもち
     this.sp.lean.t = -22; this.sp.jump.t = 34; this.sp.armL.t = 60; this.sp.armR.t = -100; this.sp.legL.t = -30; this.sp.legR.t = -50;
