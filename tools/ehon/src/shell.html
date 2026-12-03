@@ -64,14 +64,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 #skySvg { width: 100%; height: 100%; display: block; }
 #skyClose { display: none; position: absolute; right: 16px; bottom: 16px; font-family: var(--display); font-size: clamp(20px, 4vw, 34px); padding: .3em 1em; border-radius: 99px; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); }
 #start { background: repeating-linear-gradient(90deg, #8A6343 0 60px, #93694A 60px 120px); }
-#menu { width: min(96vw, 1200px); display: flex; flex-direction: column; align-items: center; gap: 1.6dvh; }
+#menu { width: min(96vw, 1200px); display: flex; flex-direction: column; align-items: center; gap: 1.2dvh; }
 #menuTitle { font-family: var(--display); color: #FFF6DC; font-size: clamp(30px, 6vw, 64px); text-shadow: 0 5px 0 var(--ink); }
 #shelfRow { display: flex; align-items: center; gap: 1vw; width: 100%; }
 #shelf { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2dvh 2vw; padding: 2dvh 2vw; background: #6E4B32; border: 6px solid var(--ink); border-radius: 18px; box-shadow: inset 0 -14px 0 #5A3C28; }
-@media (orientation: portrait) { #shelf { grid-template-columns: repeat(2, 1fr); } }
+@media (orientation: portrait) { #shelf { grid-template-columns: repeat(2, 1fr); } #shelf .book svg { height: 15dvh; } }
 #shelf .book { font-size: 16px; padding: 0; margin: 0; width: 100%; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; background: #FFFBF0; border: 5px solid var(--ink); border-radius: 12px 18px 18px 12px; overflow: hidden; box-shadow: 0 7px 0 var(--ink); position: relative; }
 #shelf .book:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
-#shelf .book svg { width: 100%; aspect-ratio: 4 / 3; height: auto; display: block; max-height: 26dvh; border-bottom: 4px solid var(--ink); }
+#shelf .book svg { width: 100%; height: 19dvh; display: block; border-bottom: 4px solid var(--ink); }
 #shelf .book .bt { display: flex; flex-direction: column; align-items: center; gap: .15em; padding: .3em .3em .4em; white-space: nowrap; font-family: var(--display); color: var(--ink); }
 #shelf .book .series { font-size: clamp(16px, 2.6vw, 30px); line-height: 1.2; }
 #shelf .book .part { font-size: clamp(13px, 1.9vw, 22px); color: #FFFFFF; background: #E5655A; border-radius: 99px; padding: .05em .6em; }

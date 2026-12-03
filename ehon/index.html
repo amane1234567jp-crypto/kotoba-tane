@@ -64,14 +64,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 #skySvg { width: 100%; height: 100%; display: block; }
 #skyClose { display: none; position: absolute; right: 16px; bottom: 16px; font-family: var(--display); font-size: clamp(20px, 4vw, 34px); padding: .3em 1em; border-radius: 99px; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); }
 #start { background: repeating-linear-gradient(90deg, #8A6343 0 60px, #93694A 60px 120px); }
-#menu { width: min(96vw, 1200px); display: flex; flex-direction: column; align-items: center; gap: 1.6dvh; }
+#menu { width: min(96vw, 1200px); display: flex; flex-direction: column; align-items: center; gap: 1.2dvh; }
 #menuTitle { font-family: var(--display); color: #FFF6DC; font-size: clamp(30px, 6vw, 64px); text-shadow: 0 5px 0 var(--ink); }
 #shelfRow { display: flex; align-items: center; gap: 1vw; width: 100%; }
 #shelf { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2dvh 2vw; padding: 2dvh 2vw; background: #6E4B32; border: 6px solid var(--ink); border-radius: 18px; box-shadow: inset 0 -14px 0 #5A3C28; }
-@media (orientation: portrait) { #shelf { grid-template-columns: repeat(2, 1fr); } }
+@media (orientation: portrait) { #shelf { grid-template-columns: repeat(2, 1fr); } #shelf .book svg { height: 15dvh; } }
 #shelf .book { font-size: 16px; padding: 0; margin: 0; width: 100%; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; background: #FFFBF0; border: 5px solid var(--ink); border-radius: 12px 18px 18px 12px; overflow: hidden; box-shadow: 0 7px 0 var(--ink); position: relative; }
 #shelf .book:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
-#shelf .book svg { width: 100%; aspect-ratio: 4 / 3; height: auto; display: block; max-height: 26dvh; border-bottom: 4px solid var(--ink); }
+#shelf .book svg { width: 100%; height: 19dvh; display: block; border-bottom: 4px solid var(--ink); }
 #shelf .book .bt { display: flex; flex-direction: column; align-items: center; gap: .15em; padding: .3em .3em .4em; white-space: nowrap; font-family: var(--display); color: var(--ink); }
 #shelf .book .series { font-size: clamp(16px, 2.6vw, 30px); line-height: 1.2; }
 #shelf .book .part { font-size: clamp(13px, 1.9vw, 22px); color: #FFFFFF; background: #E5655A; border-radius: 99px; padding: .05em .6em; }
@@ -1597,6 +1597,224 @@ function island(g, x, y, s) { // おにがしま
 }
 function moonNight(g, x, y) { el("circle", { cx: x, cy: y, r: 120, fill: gradR("mnG", [[0, "#FFF6C8", .5], [1, "#FFF6C8", 0]]) }, g); el("circle", { cx: x, cy: y, r: 56, fill: "#FFF3B8" }, g); }
 
+/* ================= えほんの 絵（うらしまたろう）：あたらしい キャラと 道具 =================
+   うらしまたろう（わかい りょうし。setOld で おじいさんに なる）・こども・かめ・おとひめさま・たい・ひらめ・たまてばこ */
+
+/* ---------- うらしまたろう ---------- */
+function makeUra() {
+  const p = new Puppet(), b = p.body;
+  const SKIN = "#F2C9A0", SKD = "#DDA57A", KIMO = "#4B6FA5", KIMD = "#3A5888", HAIR = "#2F2826", MINO = "#C9A25E";
+  p.legL = p.part(b, -14, -48); p.legR = p.part(b, 14, -48);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 14 : -14;
+    el("rect", { x: x - 9, y: -52, width: 18, height: 46, rx: 8, fill: SKIN, ...SK(4) }, L.g);
+    el("ellipse", { cx: x + (i ? 5 : -5), cy: -5, rx: 16, ry: 7, fill: "#D9B26A", ...SK(4) }, L.g); });
+  p.armL = p.part(b, -36, -140);
+  const body = el("g", {}, b);
+  el("path", { d: "M-40 -148 Q0 -160 40 -148 Q50 -110 46 -70 Q0 -62 -46 -70 Q-50 -110 -40 -148 Z", fill: KIMO, ...SK() }, body);
+  [[-24, -120], [8, -132], [26, -100], [-10, -92]].forEach(([x, y]) => el("path", { d: `M${x - 9} ${y} q4 -7 9 0 q4 -7 9 0`, ...NOF, stroke: "#DCE8F7", "stroke-width": 3.5, "stroke-linecap": "round" }, body)); // なみの もよう
+  el("path", { d: "M-18 -152 L2 -112 L20 -150", fill: "#F7F1E3", ...SK(4) }, body);
+  el("path", { d: "M-26 -150 L2 -102 M26 -150 L2 -102", ...NOF, stroke: KIMD, "stroke-width": 7, "stroke-linecap": "round" }, body);
+  // こしみの（わらの スカート）
+  el("path", { d: "M-50 -80 Q0 -90 50 -80 L54 -40 Q0 -30 -54 -40 Z", fill: MINO, ...SK(4) }, body);
+  for (let x = -44; x <= 44; x += 11) el("path", { d: `M${x} -78 L${x + 2} -38`, stroke: "#A07C40", "stroke-width": 3, "stroke-linecap": "round" }, body);
+  p.armR = p.part(b, 36, -140);
+  const sleeve = (A, sd) => {
+    el("path", { d: `M${sd * 30} -150 Q${sd * 50} -140 ${sd * 50} -108 Q${sd * 50} -86 ${sd * 38} -84 Q${sd * 26} -86 ${sd * 28} -108 Z`, fill: KIMO, ...SK() }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 38, cy: -76, r: 11, fill: SKIN, ...SK(4) }, A.hand); A.hx = sd * 38; A.hy = -76; };
+  sleeve(p.armL, -1); sleeve(p.armR, 1);
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -152);
+  const H = p.head.g, hy = -206;
+  const knot = el("path", { d: `M-12 ${hy - 60} Q0 ${hy - 86} 12 ${hy - 60} Z`, fill: HAIR, ...SK(4) }, H); // まげ
+  [-1, 1].forEach(sd => el("ellipse", { cx: sd * 54, cy: hy + 6, rx: 11, ry: 13, fill: SKIN, ...SK(4) }, H));
+  el("ellipse", { cx: 0, cy: hy, rx: 54, ry: 52, fill: SKIN, ...SK() }, H);
+  const young = el("g", {}, H), old = el("g", { opacity: 0 }, H); // かおの うえに かさねる
+  el("path", { d: `M-56 ${hy + 4} Q-60 ${hy - 54} 0 ${hy - 56} Q60 ${hy - 54} 56 ${hy + 4} Q50 ${hy - 22} 28 ${hy - 28} Q14 ${hy - 20} 0 ${hy - 32} Q-14 ${hy - 20} -28 ${hy - 28} Q-50 ${hy - 22} -56 ${hy + 4} Z`, fill: HAIR, ...SK() }, young);
+  // おじいさんの かみ・ひげ（setOld で でる）
+  el("ellipse", { cx: -16, cy: hy - 36, rx: 14, ry: 7, fill: "#FFF3E2", opacity: .8 }, old);
+  [-1, 1].forEach(sd => el("path", { d: `M${sd * 42} ${hy - 30} Q${sd * 68} ${hy - 12} ${sd * 58} ${hy + 16} Q${sd * 48} ${hy + 6} ${sd * 44} ${hy - 4} Z`, fill: "#F4F1EA", ...SK(4) }, old));
+  face(p, [0, hy], { eyeDx: 19, eyeY: 4 });
+  el("path", { d: `M-30 ${hy - 10} Q-20 ${hy - 15} -10 ${hy - 10} M30 ${hy - 10} Q20 ${hy - 15} 10 ${hy - 10}`, ...NOF, ...SK(4.5) }, young);
+  [-1, 1].forEach(sd => el("path", { d: `M${sd * 8} ${hy - 22} Q${sd * 24} ${hy - 32} ${sd * 40} ${hy - 16} Q${sd * 24} ${hy - 22} ${sd * 10} ${hy - 15} Z`, fill: "#F4F1EA", ...SK(3.5) }, old));
+  p.mouthY = hy + 28; p.mouthOpen = el("path", { d: `M-11 ${hy + 24} Q0 ${hy + 38} 11 ${hy + 24} Z`, fill: "#A4504A", ...SK(3.5) }, H);
+  const beard = el("g", { opacity: 0 }, H); el("path", { d: `M-34 ${hy + 16} Q-40 ${hy + 56} -12 ${hy + 70} Q0 ${hy + 78} 12 ${hy + 70} Q40 ${hy + 56} 34 ${hy + 16} Q18 ${hy + 30} 0 ${hy + 24} Q-18 ${hy + 30} -34 ${hy + 16} Z`, fill: "#F4F1EA", ...SK(4) }, beard); // しろい ひげ（くちの まえ）
+  p.setOld = k => { old.setAttribute("opacity", k); young.setAttribute("opacity", 1 - k); knot.setAttribute("fill", k ? "#F4F1EA" : HAIR); beard.setAttribute("opacity", k); };
+  return p;
+}
+function rod(g) { // つりざお
+  const k = el("g", {}, g);
+  el("path", { d: "M0 0 L150 -230", stroke: "#B58A4A", "stroke-width": 7, "stroke-linecap": "round" }, k);
+  [[30, -46], [70, -107], [110, -168]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 4, fill: "#8B6342" }, k));
+  k.line = el("path", { ...NOF, stroke: "#3B2E2A", "stroke-width": 2 }, k);
+  return k;
+}
+function basket(g, x, y) { const k = el("g", { transform: `translate(${x} ${y})` }, g); el("path", { d: "M-34 -50 Q-40 0 -26 6 L26 6 Q40 0 34 -50 Z", fill: "#C9A060", ...SK(4) }, k); for (let i = -30; i <= 30; i += 10) el("path", { d: `M${i} -48 L${i * .8} 4`, stroke: "#9C7A44", "stroke-width": 3 }, k); el("ellipse", { cx: 0, cy: -50, rx: 34, ry: 9, fill: "#B8944E", ...SK(4) }, k); return k; }
+
+/* ---------- こども（むらの 子） ---------- */
+function makeKid(col = "#E5A04E", hairType = 0) {
+  const p = new Puppet(), b = p.body; const SKIN = "#F6D2AE";
+  p.legL = p.part(b, -10, -34); p.legR = p.part(b, 10, -34);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 10 : -10; el("rect", { x: x - 7, y: -38, width: 14, height: 34, rx: 6, fill: SKIN, ...SK(4) }, L.g); el("ellipse", { cx: x + (i ? 4 : -4), cy: -4, rx: 11, ry: 5, fill: "#D9B26A", ...SK(3.5) }, L.g); });
+  p.armL = p.part(b, -26, -96);
+  const body = el("g", {}, b);
+  el("path", { d: "M-28 -102 Q0 -112 28 -102 Q36 -70 34 -36 Q0 -30 -34 -36 Q-36 -70 -28 -102 Z", fill: col, ...SK() }, body);
+  el("path", { d: "M-12 -106 L2 -78 L14 -104", fill: "#F7F1E3", ...SK(3.5) }, body);
+  el("path", { d: "M-32 -58 Q0 -52 32 -58", ...NOF, stroke: mixHex(col, "#3B2E2A", .3), "stroke-width": 7 }, body);
+  p.armR = p.part(b, 26, -96);
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("path", { d: `M${sd * 22} -104 Q${sd * 38} -96 ${sd * 36} -70 Q${sd * 34} -56 ${sd * 26} -56 Q${sd * 18} -60 ${sd * 20} -76 Z`, fill: col, ...SK(4) }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 28, cy: -50, r: 9, fill: SKIN, ...SK(3.5) }, A.hand); A.hx = sd * 28; A.hy = -50; });
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -104);
+  const H = p.head.g, hy = -146;
+  el("ellipse", { cx: 0, cy: hy, rx: 44, ry: 42, fill: SKIN, ...SK() }, H);
+  if (hairType === 0) el("path", { d: `M-46 ${hy + 2} Q-48 ${hy - 48} 0 ${hy - 48} Q48 ${hy - 48} 46 ${hy + 2} L38 ${hy - 14} Q0 ${hy - 24} -38 ${hy - 14} Z`, fill: "#2F2826", ...SK(4) }, H); // おかっぱ
+  else if (hairType === 1) { el("path", { d: `M-44 ${hy - 4} Q-44 ${hy - 46} 0 ${hy - 46} Q44 ${hy - 46} 44 ${hy - 4} Q30 ${hy - 26} 0 ${hy - 28} Q-30 ${hy - 26} -44 ${hy - 4} Z`, fill: "#2F2826", ...SK(4) }, H); [-1, 1].forEach(sd => el("circle", { cx: sd * 44, cy: hy - 30, r: 13, fill: "#2F2826", ...SK(3.5) }, H)); } // ふたつ むすび
+  else { el("path", { d: `M-40 ${hy - 14} Q-30 ${hy - 50} 0 ${hy - 46} Q30 ${hy - 50} 40 ${hy - 14} Q20 ${hy - 30} 0 ${hy - 26} Q-20 ${hy - 30} -40 ${hy - 14} Z`, fill: "#2F2826", ...SK(4) }, H); el("circle", { cx: 0, cy: hy - 50, r: 9, fill: "#2F2826" }, H); } // ぼうず＋ちょん
+  face(p, [0, hy], { eyeDx: 15, eyeY: 4 });
+  p.mouthY = hy + 22; p.mouthOpen = el("path", { d: `M-9 ${hy + 18} Q0 ${hy + 30} 9 ${hy + 18} Z`, fill: "#A4504A", ...SK(3) }, H);
+  return p;
+}
+function stick(g) { const k = el("g", {}, g); el("path", { d: "M0 0 L80 -40", stroke: "#8B6342", "stroke-width": 7, "stroke-linecap": "round" }, k); return k; }
+
+/* ---------- かめ（うみがめ、よこむき） ---------- */
+function makeKame() {
+  const p = new Puppet(), b = p.body; const SK1 = "#9BC48A", SH = "#7A8F4A", SHD = "#5E7038";
+  p.legL = p.part(b, -60, -40); p.legR = p.part(b, -40, -40); p.armL = p.part(b, 40, -46); p.armR = p.part(b, 56, -46);
+  const fl = (L, x, back, big) => el("path", { d: big ? `M${x - 6} -48 Q${x + 40} -30 ${x + 46} -6 Q${x + 18} -6 ${x - 10} -30 Z` : `M${x} -44 Q${x - 30} -26 ${x - 40} -6 Q${x - 14} -8 ${x + 8} -30 Z`, fill: back ? mixHex(SK1, "#3B2E2A", .2) : SK1, ...SK(4) }, L.g);
+  fl(p.legL, -60, 1, 0); fl(p.armL, 40, 1, 1); fl(p.legR, -40, 0, 0); fl(p.armR, 56, 0, 1);
+  const body = el("g", {}, b);
+  el("path", { d: "M-90 -40 Q-84 -130 0 -136 Q84 -130 92 -40 Q0 -26 -90 -40 Z", fill: SH, ...SK() }, body); // こうら
+  [[-46, -84], [0, -100], [44, -82], [-20, -60], [26, -58]].forEach(([x, y]) => el("path", { d: `M${x - 18} ${y} L${x - 9} ${y - 16} L${x + 9} ${y - 16} L${x + 18} ${y} L${x + 9} ${y + 14} L${x - 9} ${y + 14} Z`, fill: mixHex(SH, "#FFFFFF", .15), stroke: SHD, "stroke-width": 3 }, body));
+  el("path", { d: "M-94 -40 Q0 -22 96 -40 L92 -28 Q0 -12 -92 -28 Z", fill: "#E8D9A8", ...SK(4) }, body); // はら
+  b.insertBefore(p.legL.g, b.firstChild); b.insertBefore(p.armL.g, b.firstChild); b.appendChild(p.legR.g); b.appendChild(p.armR.g);
+  p.head = p.part(b, 84, -60);
+  const H = p.head.g, hx = 124, hy = -76;
+  el("path", { d: `M80 -50 Q96 -76 ${hx - 10} ${hy}`, ...NOF, stroke: EI, "stroke-width": 30, "stroke-linecap": "round" }, H); el("path", { d: `M80 -50 Q96 -76 ${hx - 10} ${hy}`, ...NOF, stroke: SK1, "stroke-width": 22, "stroke-linecap": "round" }, H);
+  el("ellipse", { cx: hx, cy: hy, rx: 34, ry: 28, fill: SK1, ...SK() }, H);
+  face(p, [hx + 4, hy - 6], { eyeDx: 12, eyeY: 0 });
+  p.mouthY = hy + 14; p.mouthOpen = el("path", { d: `M${hx + 4} ${hy + 10} Q${hx + 16} ${hy + 22} ${hx + 28} ${hy + 10} Z`, fill: "#A4504A", ...SK(3) }, H);
+  p.tears = el("g", { opacity: 0 }, H); el("path", { d: `M${hx - 4} ${hy + 2} q6 14 0 20 q-6 -6 0 -20 Z`, fill: "#9AD3E6", ...SK(2.5) }, p.tears);
+  p.swim = 0; p.swing = 0; p.extra.push((dt, t) => { if (p.swim) { const s = Math.sin(t * 5); p.sp.armL.t = s * 30; p.sp.armR.t = -s * 30; p.sp.legL.t = -s * 20; p.sp.legR.t = s * 20; } });
+  return p;
+}
+function ride(kame, rider) { // かめの せなかに のる（すわった かたち）
+  kame.body.appendChild(rider.root); place2(rider, -6, -120, .8, 1); rider.sp.legL.t = -70; rider.sp.legR.t = -60; rider.swing = 0; rider.sp.armL.t = -20; rider.sp.armR.t = -30;
+}
+
+/* ---------- おとひめさま ---------- */
+function makeOto() {
+  const p = new Puppet(), b = p.body; const SKIN = "#FAE0C8", HAIR = "#2B2230";
+  p.legL = p.part(b, -12, -30); p.legR = p.part(b, 12, -30);
+  [p.legL, p.legR].forEach((L, i) => el("ellipse", { cx: i ? 16 : -16, cy: -4, rx: 14, ry: 7, fill: "#FFFFFF", ...SK(3.5) }, L.g));
+  const back = el("g", {}, b);
+  el("path", { d: "M-44 -210 Q-70 -120 -56 -40 L56 -40 Q70 -120 44 -210 Z", fill: HAIR, ...SK() }, back); // ながい かみ
+  p.armL = p.part(b, -38, -150);
+  const body = el("g", {}, b);
+  [["#7FC6A4", 74], ["#F2D06B", 66], ["#E86A8A", 58]].forEach(([c, w]) => el("path", { d: `M${-w * .55} -150 Q0 -162 ${w * .55} -150 Q${w} -70 ${w + 6} -8 Q0 4 ${-w - 6} -8 Q${-w} -70 ${-w * .55} -150 Z`, fill: c, ...SK(4.5) }, body)); // じゅうにひとえ
+  el("path", { d: "M-16 -154 L2 -116 L18 -152", fill: "#FFFFFF", ...SK(3.5) }, body);
+  el("path", { d: "M-50 -96 Q0 -86 50 -96", ...NOF, stroke: "#C9454F", "stroke-width": 9, "stroke-linecap": "round" }, body);
+  p.scarf = el("path", { ...NOF, stroke: "#FFF1F6", "stroke-width": 12, "stroke-linecap": "round", opacity: .9 }, body); // はごろも
+  p.armR = p.part(b, 38, -150);
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1;
+    el("path", { d: `M${sd * 30} -154 Q${sd * 66} -140 ${sd * 66} -96 Q${sd * 64} -62 ${sd * 44} -60 Q${sd * 26} -66 ${sd * 28} -104 Z`, fill: "#E86A8A", ...SK() }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 44, cy: -60, r: 10, fill: SKIN, ...SK(3.5) }, A.hand); A.hx = sd * 44; A.hy = -60; });
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -156);
+  const H = p.head.g, hy = -206;
+  el("ellipse", { cx: 0, cy: hy, rx: 50, ry: 50, fill: SKIN, ...SK() }, H);
+  el("path", { d: `M-54 ${hy + 30} Q-62 ${hy - 54} 0 ${hy - 56} Q62 ${hy - 54} 54 ${hy + 30} Q48 ${hy - 10} 34 ${hy - 26} Q0 ${hy - 40} -34 ${hy - 26} Q-48 ${hy - 10} -54 ${hy + 30} Z`, fill: HAIR, ...SK() }, H);
+  // かんむり
+  el("path", { d: `M-30 ${hy - 50} L-22 ${hy - 78} L-8 ${hy - 58} L0 ${hy - 84} L8 ${hy - 58} L22 ${hy - 78} L30 ${hy - 50} Z`, fill: "#F2C64E", ...SK(3.5) }, H);
+  [-22, 0, 22].forEach(x => el("circle", { cx: x, cy: hy - 60, r: 4.5, fill: "#E5404F" }, H));
+  face(p, [0, hy], { eyeDx: 17, eyeY: 6 });
+  p.eyes.forEach(e => el("path", { d: `M${e.cx - 9} ${e.cy - 9} l-4 -4 M${e.cx + 9} ${e.cy - 9} l4 -4`, ...NOF, ...SK(2.5) }, e.g)); // まつげ
+  p.mouthY = hy + 26; p.mouthOpen = el("path", { d: `M-8 ${hy + 23} Q0 ${hy + 33} 8 ${hy + 23} Z`, fill: "#D9566A", ...SK(3) }, H);
+  p.swing = 0; p.walkSpd = 6;
+  p.extra.push((dt, t) => { const w = Math.sin(t * 1.6) * 14; p.scarf.setAttribute("d", `M-60 -120 Q-100 ${-80 + w} -84 ${-30 + w * .6} M60 -120 Q100 ${-80 - w} 84 ${-30 - w * .6}`); });
+  return p;
+}
+
+/* ---------- さかな（たい・ひらめ・ちいさな さかな） ---------- */
+function makeFish(kind, x, y, s = 1, face = 1) {
+  const g = el("g"), inner = el("g", {}, g), tail = el("g", {}, inner);
+  if (kind === "tai") {
+    el("path", { d: "M-70 0 L-110 -30 L-104 0 L-110 30 Z", fill: "#E8676A", ...SK(4) }, tail);
+    el("path", { d: "M-74 0 Q-40 -60 30 -46 Q80 -30 84 0 Q76 26 30 34 Q-40 40 -74 0 Z", fill: "#EE7A7C", ...SK() }, inner);
+    el("path", { d: "M-30 -48 L-10 -76 L20 -50", fill: "#E8676A", ...SK(4) }, inner); // せびれ
+    el("path", { d: "M-40 4 Q0 24 50 10", ...NOF, stroke: "#FFC9C2", "stroke-width": 6, "stroke-linecap": "round" }, inner);
+    el("circle", { cx: 50, cy: -12, r: 7, fill: EI }, inner); el("circle", { cx: 48, cy: -14, r: 2.5, fill: "#fff" }, inner);
+    el("path", { d: "M70 10 q8 4 12 -2", ...NOF, ...SK(3.5) }, inner);
+  } else if (kind === "hirame") {
+    el("path", { d: "M-70 0 L-104 -22 L-104 22 Z", fill: "#B8935E", ...SK(4) }, tail);
+    el("ellipse", { cx: 0, cy: 0, rx: 78, ry: 46, fill: "#C9A46E", ...SK() }, inner);
+    for (let i = -60; i <= 60; i += 12) el("circle", { cx: i, cy: (i % 24 ? -38 : 38), r: 5, fill: "#B8935E" }, inner); // ひれの ふち
+    [[-20, -6], [10, 14], [-36, 16], [24, -18]].forEach(([dx, dy]) => el("circle", { cx: dx, cy: dy, r: 6, fill: "#A8844E", opacity: .7 }, inner));
+    [[34, -14], [50, -2]].forEach(([dx, dy]) => { el("circle", { cx: dx, cy: dy, r: 7, fill: EI }, inner); el("circle", { cx: dx - 2, cy: dy - 2, r: 2.5, fill: "#fff" }, inner); });
+    el("path", { d: "M58 16 q8 4 12 -2", ...NOF, ...SK(3.5) }, inner);
+  } else {
+    const c = kind || "#F2C64E";
+    el("path", { d: "M-24 0 L-40 -12 L-40 12 Z", fill: c, ...SK(3) }, tail);
+    el("ellipse", { cx: 0, cy: 0, rx: 26, ry: 14, fill: c, ...SK(3.5) }, inner); el("circle", { cx: 12, cy: -3, r: 3.5, fill: EI }, inner);
+  }
+  const f = { root: g, x, y, s, face, rot: 0, bob: 0, ph: Math.random() * 6, dance: 0 };
+  TICK.add(dt => { const t = now(); const w = Math.sin(t * 8 + f.ph); tail.setAttribute("transform", `rotate(${(w * 14).toFixed(1)} ${kind === "tai" ? -74 : kind === "hirame" ? -70 : -24} 0)`);
+    const dn = f.dance ? Math.sin(t * 5 + f.ph) : 0;
+    g.setAttribute("transform", `translate(${f.x.toFixed(1)} ${(f.y + f.bob + dn * -26 * f.dance).toFixed(1)}) rotate(${(f.rot + dn * 14 * f.dance).toFixed(1)}) scale(${f.face * f.s} ${f.s})`); });
+  return f;
+}
+function bubbles(g, x0, x1, n = 14) { // あわが のぼる
+  for (let i = 0; i < n; i++) { const b = el("circle", { r: 5 + (i % 4) * 3, fill: "none", stroke: "#E8F7FC", "stroke-width": 3, opacity: .8 }, g); let x = x0 + Math.random() * (x1 - x0), y = 1000 + Math.random() * 900, v = 60 + Math.random() * 80, ph = Math.random() * 6;
+    TICK.add(dt => { y -= v * dt; if (y < -40) { y = 1050; x = x0 + Math.random() * (x1 - x0); } b.setAttribute("cx", (x + Math.sin(now() * 2 + ph) * 10).toFixed(1)); b.setAttribute("cy", y.toFixed(1)); }); }
+}
+function seaweed(g, x, y, h, col = "#4E9A6A") { const w = el("path", { fill: "none", stroke: col, "stroke-width": 16, "stroke-linecap": "round" }, g); const ph = Math.random() * 6;
+  TICK.add(() => { const t = now(); let d = `M${x} ${y}`; for (let i = 1; i <= 4; i++) d += ` Q${x + Math.sin(t * 1.4 + ph + i) * 26} ${y - h * (i - .5) / 4} ${x + Math.sin(t * 1.4 + ph + i + .6) * 14} ${y - h * i / 4}`; w.setAttribute("d", d); }); }
+function coral(g, x, y, s, col = "#F28B82") { const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); el("path", { d: "M0 0 L0 -60 M0 -30 L-26 -62 M0 -40 L24 -80 M-26 -62 L-34 -90 M24 -80 L40 -96", ...NOF, stroke: EI, "stroke-width": 18, "stroke-linecap": "round" }, k); el("path", { d: "M0 0 L0 -60 M0 -30 L-26 -62 M0 -40 L24 -80 M-26 -62 L-34 -90 M24 -80 L40 -96", ...NOF, stroke: col, "stroke-width": 11, "stroke-linecap": "round" }, k); return k; }
+function lightRays(g) { const r = el("g", { opacity: .22 }, g); [[300, 120], [700, 160], [1100, 120], [1400, 140]].forEach(([x, w]) => el("path", { d: `M${x - w / 2} -100 L${x + w / 2} -100 L${x + w * 1.6} 1100 L${x - w * .4} 1100 Z`, fill: "#FFFFFF" }, r)); TICK.add(() => r.setAttribute("opacity", (.18 + Math.sin(now() * .8) * .06).toFixed(3))); return r; }
+function ryugu(g, x, y, s) { // りゅうぐうじょう
+  const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g);
+  el("path", { d: "M-380 0 Q-360 -60 -300 -70 L300 -70 Q360 -60 380 0 Z", fill: "#8A808C", ...SK(5) }, k); // いわ
+  const floor = (w, y0, h, roof) => { el("rect", { x: -w, y: y0 - h, width: w * 2, height: h, fill: "#E5574E", ...SK(5) }, k); for (let i = -w + 30; i < w; i += 60) el("rect", { x: i, y: y0 - h + 14, width: 26, height: h - 22, fill: "#FFE7A8", ...SK(3) }, k);
+    el("path", { d: `M${-w - 60} ${y0 - h} Q${-w} ${y0 - h - 20} ${-w + 20} ${y0 - h - roof} L${w - 20} ${y0 - h - roof} Q${w} ${y0 - h - 20} ${w + 60} ${y0 - h} Z`, fill: "#2E7D6E", ...SK(5) }, k);
+    el("path", { d: `M${-w - 60} ${y0 - h} Q${-w - 70} ${y0 - h - 20} ${-w - 80} ${y0 - h - 34} M${w + 60} ${y0 - h} Q${w + 70} ${y0 - h - 20} ${w + 80} ${y0 - h - 34}`, ...NOF, stroke: "#F2C64E", "stroke-width": 10, "stroke-linecap": "round" }, k); };
+  floor(250, -70, 110, 50); floor(170, -230, 100, 46); floor(100, -376, 90, 40);
+  el("path", { d: "M0 -506 L0 -560", stroke: "#F2C64E", "stroke-width": 10 }, k); el("circle", { cx: 0, cy: -566, r: 14, fill: "#F2C64E", ...SK(4) }, k);
+  el("path", { d: "M-60 -70 L-60 -150 Q0 -190 60 -150 L60 -70 Z", fill: "#7A2E2A", ...SK(5) }, k); // もん
+  return k;
+}
+function lantern(g, x, y) { const k = el("g", {}, g); el("path", { d: `M${x} ${y - 70} V${y - 30}`, stroke: "#3B2E2A", "stroke-width": 4 }, k); el("ellipse", { cx: x, cy: y, rx: 32, ry: 40, fill: "#F28B5A", ...SK(4) }, k); el("ellipse", { cx: x, cy: y, rx: 18, ry: 34, fill: "#FFD98A", opacity: .7 }, k); el("rect", { x: x - 18, y: y - 44, width: 36, height: 8, fill: "#3B2E2A" }, k); el("rect", { x: x - 18, y: y + 36, width: 36, height: 8, fill: "#3B2E2A" }, k);
+  const ph = Math.random() * 6; TICK.add(() => k.setAttribute("transform", `rotate(${(Math.sin(now() * 1.5 + ph) * 4).toFixed(2)} ${x} ${y - 70})`)); return k; }
+function notes(g, x, y) { // おんぷが うかぶ
+  for (let i = 0; i < 6; i++) { const n = el("text", { "font-size": 52, "font-family": "Mochiy Pop One, sans-serif", fill: ["#F2C64E", "#FF8FA3", "#9AD3E6"][i % 3], stroke: EI, "stroke-width": 3, "paint-order": "stroke" }, g); n.textContent = i % 2 ? "♪" : "♫"; let t = i * .5;
+    TICK.add(dt => { t += dt; const k = (t % 3) / 3; n.setAttribute("x", (x + (i - 2.5) * 70 + Math.sin(t * 2 + i) * 20).toFixed(1)); n.setAttribute("y", (y - k * 260).toFixed(1)); n.setAttribute("opacity", (k < .8 ? 1 : (1 - k) * 5).toFixed(2)); }); }
+}
+function zen(g, x, y) { // おぜん（ごちそう）
+  const k = el("g", { transform: `translate(${x} ${y})` }, g); el("rect", { x: -70, y: -24, width: 140, height: 24, rx: 6, fill: "#B8453E", ...SK(4) }, k); el("rect", { x: -60, y: 0, width: 16, height: 26, fill: "#8A2E2A", ...SK(3) }, k); el("rect", { x: 44, y: 0, width: 16, height: 26, fill: "#8A2E2A", ...SK(3) }, k);
+  el("ellipse", { cx: -30, cy: -32, rx: 26, ry: 10, fill: "#FFFFFF", ...SK(3) }, k); el("path", { d: "M-46 -36 Q-30 -52 -14 -36", fill: "#EE7A7C", ...SK(3) }, k); el("ellipse", { cx: 26, cy: -34, rx: 22, ry: 12, fill: "#E5574E", ...SK(3) }, k); el("ellipse", { cx: 26, cy: -40, rx: 14, ry: 6, fill: "#F7F1E3" }, k); return k; }
+function tamatebako(g) { // たまてばこ（ふたが ひらく）
+  const k = el("g", {}, g), boxG = el("g", {}, k), lid = el("g", {}, k);
+  el("rect", { x: -50, y: -60, width: 100, height: 60, rx: 6, fill: "#2B2230", ...SK(4) }, boxG);
+  el("path", { d: "M-40 -40 q10 -10 20 0 q10 10 20 0 M0 -20 q10 -10 20 0", ...NOF, stroke: "#F2C64E", "stroke-width": 3 }, boxG);
+  el("path", { d: "M0 -60 V0", stroke: "#E5404F", "stroke-width": 8 }, boxG);
+  el("rect", { x: -56, y: -80, width: 112, height: 22, rx: 6, fill: "#3A2E40", ...SK(4) }, lid);
+  el("path", { d: "M0 -80 V-58", stroke: "#E5404F", "stroke-width": 8 }, lid);
+  el("path", { d: "M0 -84 Q-26 -106 -22 -82 Q-14 -76 0 -84 Q14 -76 22 -82 Q26 -106 0 -84 Z", fill: "#E5404F", ...SK(3) }, lid); // むすびめ
+  k.open = 0; k.lid = lid; k.box = boxG;
+  TICK.add(() => lid.setAttribute("transform", `translate(${(-k.open * 40).toFixed(1)} ${(-k.open * 70).toFixed(1)}) rotate(${(-k.open * 40).toFixed(1)} -56 -70)`));
+  return k;
+}
+function smokeBurst(g, x, y, big = 1) { // もくもく けむり
+  const puffs = [];
+  for (let i = 0; i < 16; i++) { const e = el("circle", { r: 10, fill: "#FFFFFF", stroke: "#DCE3EA", "stroke-width": 4, opacity: .95 }, g); puffs.push({ e, a: -Math.PI / 2 + (Math.random() - .5) * 2.2, v: (160 + Math.random() * 220) * big, r: (60 + Math.random() * 60) * big, t: -i * .04 }); }
+  TICK.add(dt => { let live = 0; puffs.forEach(p => { p.t += dt; if (p.t < 0) return; const k = Math.min(1, p.t / 1.6); live++; p.e.setAttribute("cx", (x + Math.cos(p.a) * p.v * ease.out(k)).toFixed(1)); p.e.setAttribute("cy", (y + Math.sin(p.a) * p.v * ease.out(k) - k * 60).toFixed(1)); p.e.setAttribute("r", (p.r * (.3 + ease.out(k))).toFixed(1)); p.e.setAttribute("opacity", (k < .7 ? .95 : (1 - k) * 3).toFixed(2)); }); if (puffs.every(p => p.t > 1.6)) { puffs.forEach(p => p.e.remove()); return false; } });
+}
+function thought(g, x, y) { // おもいだす ふうせん
+  const k = el("g", { opacity: 0 }, g);
+  [[x - 120, y + 170, 14], [x - 90, y + 130, 22]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r, fill: "#FFFFFF", ...SK(4) }, k));
+  el("path", { d: `M${x - 200} ${y} Q${x - 220} ${y - 110} ${x - 100} ${y - 120} Q${x} ${y - 190} ${x + 110} ${y - 120} Q${x + 230} ${y - 100} ${x + 200} ${y} Q${x + 220} ${y + 100} ${x + 60} ${y + 100} Q${x - 20} ${y + 140} ${x - 110} ${y + 96} Q${x - 230} ${y + 90} ${x - 200} ${y} Z`, fill: "#FFFFFF", ...SK(5) }, k);
+  k.inner = el("g", {}, k);
+  return k;
+}
+
 /* ================= 場面（ももたろう） =================
    SCENES[名前].build(g) で 絵を つくり、ACT[ページ番号](st) で その ページの うごきを する。
    おなじ 場面が つづく ページ（かわ・いえ）は 絵を つくりなおさず、うごきだけ つづける。
@@ -1947,7 +2165,197 @@ const ACTS2 = [
   },
 ];
 
-const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_nageru": "もらった ほしを、そらに なげよう！", "p_seiza": "ももたろう ざが できたよ！", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "p_goal2": "さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。"}, "books": [{"id": "momotaro", "series": "ももたろう", "part": "ぜんぺん", "prefix": "", "goal": "p_goal", "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]}, {"id": "momotaro2", "series": "ももたろう", "part": "こうへん", "prefix": "b_", "goal": "p_goal2", "pages": [{"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "chunks": ["ももたろうは、", "すくすく おおきく なりました。"], "keys": [["ももたろう", "桃太郎"], ["すくすく"], ["おおきく", "大きく"], ["なりました"]]}, {"scene": "yoru", "text": "あるひ、おにが むらの たからを とって いきました。", "chunks": ["あるひ、おにが", "むらの たからを", "とって いきました。"], "keys": [["あるひ", "ある日"], ["おに", "鬼"], ["むら", "村"], ["たから", "宝"], ["とって", "取って", "盗って"], ["いきました", "行きました"]]}, {"scene": "sato2", "text": "「ぼくが、おにたいじに いきます！」", "chunks": ["「ぼくが、", "おにたいじに いきます！」"], "keys": [["ぼく", "僕"], ["おにたいじ", "鬼退治", "退治"], ["いきます", "行きます"]]}, {"scene": "ie2", "text": "おばあさんは、きびだんごを つくって くれました。", "chunks": ["おばあさんは、", "きびだんごを つくって くれました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["きびだんご", "吉備団子", "黍団子", "だんご"], ["つくって", "作って"], ["くれました"]]}, {"scene": "michi2", "text": "「きびだんごを ひとつ ください。」と、いぬが いいました。", "chunks": ["「きびだんごを ひとつ ください。」と、", "いぬが いいました。"], "keys": [["きびだんご", "吉備団子", "だんご"], ["ひとつ", "一つ", "1つ"], ["ください", "下さい"], ["いぬ", "犬"], ["いいました", "言いました"]]}, {"scene": "michi2", "text": "さると きじも、なかまに なりました。", "chunks": ["さると きじも、", "なかまに なりました。"], "keys": [["さる", "猿"], ["きじ", "雉", "キジ"], ["なかま", "仲間"], ["なりました"]]}, {"scene": "umi", "text": "みんなで ふねに のって、おにがしまへ むかいました。", "chunks": ["みんなで ふねに のって、", "おにがしまへ むかいました。"], "keys": [["みんな", "皆"], ["ふね", "船", "舟"], ["のって", "乗って"], ["おにがしま", "鬼ヶ島", "鬼が島"], ["むかいました", "向かいました"]]}, {"scene": "shima", "text": "「えい！ やあ！」 おにたいじの はじまりです。", "chunks": ["「えい！ やあ！」", "おにたいじの はじまりです。"], "keys": [["えい", "エイ"], ["やあ", "やぁ", "ヤア"], ["おにたいじ", "鬼退治", "退治"], ["はじまり", "始まり"]]}, {"scene": "shima", "text": "「まいった！ もう わるさは しません。」", "chunks": ["「まいった！", "もう わるさは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるさ", "悪さ"], ["しません"]]}, {"scene": "kaeri", "text": "ももたろうは たからを もって かえりました。めでたし、めでたし。", "chunks": ["ももたろうは たからを", "もって かえりました。", "めでたし、めでたし。"], "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]}]}]};
+/* ================= 場面（うらしまたろう ぜんぺん・こうへん） ================= */
+function bgBeach(g, changed) { // はまべ（changed＝かわって しまった むら）
+  sky(g, changed ? "skyBeach2" : "skyBeach", "#B7DDF0", "#FBF1DA"); driftClouds(g, [[250, 160, .9, 12], [1000, 210, .8, 16]]); birds(g);
+  el("rect", { x: -100, y: 520, width: 1800, height: 260, fill: gradL("beachSea", [[0, "#5FA9D2"], [1, "#8FCBE3"]]) }, g);
+  const W = []; for (let r = 0; r < 4; r++) W.push({ e: el("path", { ...NOF, stroke: "#E8F7FC", "stroke-width": 5, "stroke-linecap": "round", opacity: .8 }, g), y: 560 + r * 45, r });
+  TICK.add(() => { const t = now(); W.forEach(w => { let d = ""; for (let x = -100; x < 1700; x += 140) d += `M${x + ((t * 22 * (w.r + 1)) % 140)} ${w.y + Math.sin(t + x * .01) * 5} q30 -10 60 0 `; w.e.setAttribute("d", d); }); });
+  const surf = el("path", { fill: "#F7F3E6", ...SK(4) }, g); TICK.add(() => { const t = now(); let d = "M-100 1100 L-100 720"; for (let x = -100; x <= 1700; x += 100) d += ` Q${x + 50} ${712 + Math.sin(t * 1.6 + x * .015) * 10} ${x + 100} ${720 + Math.sin(t * 1.6 + (x + 100) * .015) * 6}`; d += " L1700 1100 Z"; surf.setAttribute("d", d); });
+  el("path", { d: "M-100 760 Q400 730 800 750 Q1200 770 1700 740 L1700 1100 L-100 1100 Z", fill: "#EBD9A8", ...SK(5) }, g); // すなはま
+  [[200, 860], [520, 960], [1250, 900], [1500, 980], [880, 1000]].forEach(([x, y], i) => el("path", { d: `M${x - 10} ${y} q10 -10 20 0`, ...NOF, stroke: "#C9B07A", "stroke-width": 4, "stroke-linecap": "round" }, g));
+  if (changed) { // しらない いえが ならぶ
+    [[300, 760, .42, "#7A8088"], [620, 750, .38, "#8A7F78"], [1180, 755, .44, "#6E7680"], [1480, 760, .4, "#857A70"]].forEach(([x, y, s, c]) => { const h = house(g, x, y, s); h.querySelectorAll("path")[0] && 0; const roof = h.querySelector("path[d^='M-250']"); if (roof) roof.setAttribute("fill", c); });
+    pine(g, 900, 760, 1.4); pine(g, 60, 780, 1.3);
+  } else { pine(g, 120, 770, 1.2); pine(g, 1460, 760, 1.0); rock(g, 380, 800, 1.6, "#9E9890"); }
+}
+function bgSea(g) { // うみの なか
+  el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: gradL("deepG", [[0, "#3FA4CF"], [.6, "#2A6FA8"], [1, "#1E4E86"]]) }, g);
+  lightRays(g);
+  el("path", { d: "M-100 1100 L-100 900 Q300 860 600 900 Q1000 940 1400 880 Q1600 860 1700 900 L1700 1100 Z", fill: "#C9B888", ...SK(5) }, g);
+  [[120, 920, 300], [260, 930, 200], [1350, 900, 260], [1480, 920, 340], [700, 940, 160]].forEach(([x, y, h], i) => seaweed(g, x, y, h, i % 2 ? "#4E9A6A" : "#3F8A5E"));
+  coral(g, 480, 930, 1.3); coral(g, 1180, 910, 1.1, "#F2A0C8"); coral(g, 920, 950, .9, "#F2C64E");
+  bubbles(g, 0, 1600, 16);
+  const school = [0, 1, 2, 3, 4].map(i => makeFish(["#F2C64E", "#FFB3C1", "#9AD3E6"][i % 3], -200 - i * 70, 300 + (i % 3) * 40, .8, 1)); school.forEach(f => g.appendChild(f.root));
+  TICK.add(dt => school.forEach((f, i) => { f.x += dt * 120; if (f.x > 1800) f.x = -200 - i * 40; f.bob = Math.sin(now() * 3 + i) * 10; }));
+}
+function bgHall(g) { // りゅうぐうじょうの ひろま
+  el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#F2D28A" }, g);
+  el("rect", { x: -100, y: -100, width: 1800, height: 150, fill: "#2E7D6E" }, g);
+  for (let x = -60; x < 1700; x += 120) el("path", { d: `M${x} 50 q60 40 120 0`, ...NOF, stroke: "#F2C64E", "stroke-width": 8 }, g);
+  [100, 520, 1080, 1500].forEach(x => el("rect", { x: x - 30, y: 50, width: 60, height: 700, fill: "#D9453E", ...SK(5) }, g));
+  el("rect", { x: 620, y: 180, width: 360, height: 300, rx: 20, fill: "#9AD3E6", ...SK(5) }, g); // まど（うみが 見える）
+  makeFishSilhouettes(g);
+  el("path", { d: "M-100 740 L1700 740 L1700 1100 L-100 1100 Z", fill: "#C9453E", ...SK(5) }, g); // あかい ゆか
+  for (let x = -100; x < 1700; x += 160) el("path", { d: `M${x} 740 L${x - 60} 1100`, stroke: "#B03A34", "stroke-width": 6 }, g);
+  [[300, 260], [800, 140], [1300, 260]].forEach(([x, y]) => lantern(g, x, y));
+}
+function makeFishSilhouettes(g) { const ff = [0, 1, 2].map(i => makeFish("#5FA9D2", 600 + i * 80, 260 + i * 60, .6, 1)); ff.forEach(f => { g.appendChild(f.root); }); TICK.add(dt => ff.forEach((f, i) => { f.x += dt * 50; if (f.x > 1000) f.x = 600; })); const cp = el("clipPath", { id: "winClip" }, defs); el("rect", { x: 620, y: 180, width: 360, height: 300, rx: 20 }, cp); ff.forEach(f => f.root.setAttribute("clip-path", "url(#winClip)")); }
+
+const SCENES3 = {
+  hamabe(g) {
+    bgBeach(g, false); const mid = el("g", {}, g);
+    const ura = makeUra(); mid.appendChild(ura.root); place2(ura, 330, 880, 1.2, 1); // うみを 見て つりを する
+    const r = rod(el("g", { transform: `translate(${ura.armR.hx} ${ura.armR.hy}) rotate(50)` }, ura.armR.hand)); ura.sp.armR.t = -40; ura.swing = 0;
+    TICK.add(() => { const t = now(); r.line.setAttribute("d", `M150 -230 Q190 ${-140 + Math.sin(t * 2) * 10} ${200 + Math.sin(t) * 6} ${-30 + Math.sin(t * 2) * 6}`); });
+    basket(mid, 520, 900);
+    const kame = makeKame(); mid.appendChild(kame.root); place2(kame, 1080, 920, 1.0, -1); kame.root.setAttribute("opacity", 0);
+    const kids = [["#E5A04E", 0, 900], ["#7FC6A4", 1, 1260], ["#E86A8A", 2, 1150]].map(([c, h, x]) => { const k = makeKid(c, h); mid.appendChild(k.root); place2(k, x, x === 1150 ? 960 : 900, 1.1, x < 1080 ? 1 : -1); k.root.setAttribute("opacity", 0); stick(el("g", { transform: `translate(${k.armR.hx} ${k.armR.hy}) rotate(10)` }, k.armR.hand)); return k; });
+    return { ura, rod: r, kame, kids, fx: el("g", {}, g), cam: camera(g) };
+  },
+  umiA(g) { // もぐる
+    bgSea(g); const kame = makeKame(), ura = makeUra(); g.appendChild(kame.root); ride(kame, ura); kame.swim = 1; place2(kame, 150, 250, 1.1, 1); kame.sp.lean.t = 12;
+    return { kame, ura, fx: el("g", {}, g), cam: camera(g) };
+  },
+  umiB(g) { // うみの そこから かえる（こうへん）
+    bgSea(g); const kame = makeKame(), ura = makeUra(); g.appendChild(kame.root); ride(kame, ura); kame.swim = 1; place2(kame, 1300, 900, 1.1, -1); kame.sp.lean.t = 14;
+    tamatebako(el("g", { transform: `translate(${ura.armR.hx} ${ura.armR.hy + 10}) scale(.5)` }, ura.armR.hand));
+    return { kame, ura, fx: el("g", {}, g) };
+  },
+  ryugu(g) {
+    bgSea(g); const rayG = el("g", {}, g); const ray = rays(rayG, 900, 520, 16, "#FFF6C8");
+    const cas = el("g", {}, g); ryugu(cas, 900, 900, 1.0);
+    const kame = makeKame(), ura = makeUra(); g.appendChild(kame.root); ride(kame, ura); kame.swim = 1; place2(kame, 260, 820, .9, 1);
+    const dark = el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#0E1E3A", opacity: 0 }, g);
+    return { kame, ura, ray, dark, fx: el("g", {}, g), cam: camera(g) };
+  },
+  hiroma(g) {
+    bgHall(g); const mid = el("g", {}, g);
+    zen(mid, 560, 860); zen(mid, 1060, 860);
+    const tai = makeFish("tai", 1240, 640, 1.0, -1), hirame = makeFish("hirame", 1430, 700, .95, -1); [tai, hirame].forEach(f => mid.appendChild(f.root));
+    const oto = makeOto(), ura = makeUra(); mid.appendChild(oto.root); mid.appendChild(ura.root);
+    place2(oto, 1320, 930, 1.25, -1); place2(ura, 420, 940, 1.2, 1);
+    const box = tamatebako(el("g", { opacity: 0 }, mid)); box.parentNode.setAttribute("transform", "translate(900 820)");
+    const th = thought(mid, 470, 360); const mom = makeBaa(); th.inner.appendChild(mom.root); place2(mom, 520, 440, .55, -1); house(th.inner, 380, 430, .3);
+    const nt = el("g", { opacity: 0 }, g); notes(nt, 800, 620);
+    return { oto, ura, tai, hirame, box, th, nt, fx: el("g", {}, g), cam: camera(g) };
+  },
+  mura2(g) {
+    bgBeach(g, true); const mid = el("g", {}, g);
+    const ura = makeUra(); mid.appendChild(ura.root); place2(ura, -150, 900, 1.2, 1);
+    const box = tamatebako(el("g", { transform: `translate(${ura.armR.hx} ${ura.armR.hy + 10}) scale(.55)` }, ura.armR.hand)); ura.sp.armR.t = -30;
+    const people = [["#8A9FB8", 1, 1700], ["#B8A07A", 0, 1900]].map(([c, h, x]) => { const k = makeKid(c, h); mid.appendChild(k.root); place2(k, x, 930, 1.35, -1); return k; });
+    return { ura, box, people, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
+  },
+};
+
+const ACTS_U1 = [
+  async st => { // りょうし
+    await wait(1); st.ura.sp.armR.t = -60; await wait(.4); st.ura.sp.armR.t = -40; await wait(.8); const f = makeFish("#9AD3E6", 640, 640, .9, 1); st.fx.appendChild(f.root); let t = 0;
+    TICK.add(dt => { t += dt; f.y = 640 - Math.sin(Math.min(1, t / 1) * Math.PI) * 160; f.x = 640 + t * 90; f.rot = -40 + t * 80; if (t > 1) { f.root.remove(); return false; } }); ripple(st.fx, 640, 650); // さかなが はねる await wait(1); st.ura.happy = 1; st.ura.hop(.6);
+  },
+  async st => { // こどもが かめを いじめる
+    st.kame.root.setAttribute("opacity", 1); st.kids.forEach(k => k.root.setAttribute("opacity", 1)); st.kame.tears.setAttribute("opacity", 1); st.kame.sp.head.t = 12;
+    st.poke = true; st.kids.forEach((k, i) => { let ph = i; k.extra.push(dt => { if (!st.poke) return; ph += dt * 6; k.sp.armR.t = -60 + Math.sin(ph) * 25; }); });
+    st.kame.extra.push((dt, t) => { if (st.poke) st.kame.sp.headY.t = Math.sin(t * 6) * 4; });
+    await wait(2.4);
+  },
+  async st => { // いけないよ
+    st.rod.setAttribute("opacity", 0); // つりざおを おいて かけつける
+    st.ura.sp.armR.t = 0; st.ura.swing = 1; st.ura.face = 1; await st.ura.walkTo(780, 1.4); st.ura.face = 1;
+    st.ura.sp.armR.t = -95; st.ura.sp.armL.t = 40; st.ura.hop(.8); popWord(st.fx, 780, 520, "！", "#E5404F", 120); st.cam.shake = .3;
+    st.poke = false; st.kids.forEach(k => { k.sp.armR.t = 0; k.bigSurprise(st.fx, k.x, 640); });
+    await wait(1.2); st.kids.forEach(k => { k.sp.head.t = 14; }); await wait(.8);
+    st.kids.forEach((k, i) => k.walkTo(1900 + i * 80, 2.2)); await wait(1.2); st.ura.sp.armR.t = 0; st.ura.sp.armL.t = 0;
+  },
+  async st => { // うみへ にがす
+    const K = st.kame; K.tears.setAttribute("opacity", 0); K.sp.head.t = 0; K.happy = 1; K.face = -1; K.swim = 1;
+    st.ura.walkTo(900, 1);
+    await Promise.all([tw(K, "x", 1100, 2.4, ease.io), tw(K, "y", 760, 2.4, ease.io), tw(K, "s", .55, 2.4, ease.io)]);
+    ripple(st.fx, 1100, 760); K.sp.armL.t = 60; await wait(.4); await tw(K, "y", 790, .6); K.root.setAttribute("opacity", 0); st.ura.sp.armR.t = -150; st.ura.joy(1200);
+  },
+  async st => { // つぎの ひ、おれいに
+    const K = st.kame; K.root.setAttribute("opacity", 1); K.x = 1150; K.y = 760; K.s = .5; K.face = -1; K.happy = 0; ripple(st.fx, 1150, 760);
+    st.ura.sp.armR.t = 0; st.ura.face = 1;
+    await Promise.all([tw(K, "x", 1060, 2, ease.out), tw(K, "y", 930, 2, ease.out), tw(K, "s", 1.0, 2, ease.out)]); K.swim = 0;
+    for (let i = 0; i < 2; i++) { K.sp.head.t = 26; await wait(.4); K.sp.head.t = 0; await wait(.3); } // おじぎ
+    st.ura.happy = 1;
+  },
+  async st => { // ごあんない します
+    const K = st.kame; let t = 0; K.extra.push(dt => { t += dt; K.talk = t < 2 ? .5 + .5 * Math.sin(t * 12) : 0; });
+    sparkleBurst(st.fx, K.x, 800, 14, ["#9AD3E6", "#FFFFFF", "#FFE27A"]); await wait(.6); st.ura.bigSurprise(st.fx, st.ura.x, 560); await wait(1.6); st.ura.sp.armL.t = 0; st.ura.sp.armR.t = 0;
+  },
+  async st => { // うみの そこへ
+    const K = st.kame; st.cam.cx = 800; st.cam.cy = 500;
+    await Promise.all([tw(K, "x", 1100, 4.2, ease.io), tw(K, "y", 760, 4.2, ease.io)]);
+  },
+  async st => { // きれいな おしろ（だいじな 山場）
+    const C = st.cam; C.cx = 900; C.cy = 600; C.z = 1.5; st.dark.setAttribute("opacity", .85);
+    let t = 0; TICK.add(dt => { t += dt; st.dark.setAttribute("opacity", Math.max(0, .85 - t * .6).toFixed(3)); if (t > 1.5) return false; });
+    tw(C, "z", 1, 2.2, ease.io); await wait(1.2); flash(st.fx, .5); st.ray.op = .7; chime(); sparkleBurst(st.fx, 900, 420, 24, ["#FFE27A", "#FFFFFF", "#FFB3C1", "#9AD3E6"]);
+    st.ura.joy(1600); await wait(1.4); tw(st.ray, "op", .35, 1);
+  },
+  async st => { // おとひめさまが むかえる
+    const O = st.oto; await O.walkTo(1000, 1.4); O.face = -1;
+    O.sp.armL.t = 40; O.sp.armR.t = -40; O.happy = 1; sparkleBurst(st.fx, 1000, 640, 14, ["#FFB3C1", "#FFFFFF", "#FFE27A"]); chime();
+    await wait(.8); O.sp.lean.t = 12; st.ura.sp.lean.t = 16; await wait(.7); O.sp.lean.t = 0; st.ura.sp.lean.t = 0; st.ura.happy = 1;
+  },
+  async st => { // たいや ひらめが おどる
+    st.tai.dance = 1; st.hirame.dance = 1; st.nt.setAttribute("opacity", 1); tw(st.tai, "x", 820, 1.2); tw(st.hirame, "x", 1180, 1.4);
+    await wait(.6); st.ura.joy(1500); st.oto.happy = 1; let ph = 0; st.oto.extra.push(dt => { ph += dt; st.oto.sp.lean.t = Math.sin(ph * 3) * 5; });
+    await wait(1.6);
+  },
+];
+const ACTS_U2 = [
+  async st => { // まいにち たのしく
+    st.oto.x = 1000; st.oto.happy = 1; st.tai.dance = 1; st.hirame.dance = 1; st.tai.x = 820; st.hirame.x = 1180; st.nt.setAttribute("opacity", 1); st.ura.happy = 1;
+    for (let i = 0; i < 2; i++) { await wait(.8); st.ura.joy(900); st.oto.hop(.3); }
+  },
+  async st => { // おかあさんを おもいだす
+    st.tai.dance = 0; st.hirame.dance = 0; st.nt.setAttribute("opacity", 0); st.ura.happy = 0; st.ura.sp.head.t = 14; st.ura.sp.headY.t = 8;
+    let t = 0; TICK.add(dt => { t += dt; st.th.setAttribute("opacity", Math.min(1, t * 1.5).toFixed(2)); if (t > 1) return false; }); await wait(2.4);
+  },
+  async st => { // そろそろ かえります
+    let t = 0; TICK.add(dt => { t += dt; st.th.setAttribute("opacity", Math.max(0, 1 - t * 2).toFixed(2)); if (t > .6) return false; });
+    st.ura.sp.head.t = 0; st.ura.sp.headY.t = 0; await wait(.4); st.ura.sp.lean.t = 18; await wait(.8); st.ura.sp.lean.t = 0;
+    st.oto.sp.head.t = 10; st.oto.happy = 0; await wait(.8);
+  },
+  async st => { // たまてばこを くれる
+    const bx = st.box.parentNode; bx.setAttribute("opacity", 1); st.oto.sp.armR.t = -60; sparkleBurst(st.fx, 900, 760, 10);
+    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1); bx.setAttribute("transform", `translate(${(900 - 390 * ease.io(k)).toFixed(1)} ${(820 - Math.sin(k * Math.PI) * 120).toFixed(1)})`); if (k >= 1) { r(); return false; } }));
+    st.oto.sp.armR.t = 0; st.ura.sp.armR.t = -40; st.ura.sp.armL.t = -40; chime();
+  },
+  async st => { // けっして あけては いけません
+    st.oto.sp.armR.t = -150; st.oto.happy = 0; st.oto.hop(.3); popWord(st.fx, st.oto.x + 40, 560, "！", "#E5404F", 110);
+    const bx = st.box.box; let t = 0; TICK.add(dt => { t += dt; bx.setAttribute("opacity", (.75 + .25 * Math.sin(t * 8)).toFixed(2)); if (t > 2.5) { bx.setAttribute("opacity", 1); return false; } });
+    await wait(1); for (let i = 0; i < 2; i++) { st.ura.sp.head.t = 14; await wait(.3); st.ura.sp.head.t = 0; await wait(.3); } await wait(.4); st.oto.sp.armR.t = 0;
+  },
+  async st => { await Promise.all([tw(st.kame, "x", 420, 4.2, ease.io), tw(st.kame, "y", 650, 4.2, ease.io)]); }, // うえへ（ひかりの ほうへ）
+  async st => { // むらが かわって いる
+    const U = st.ura; await U.walkTo(760, 2.4); U.face = 1;
+    for (const h of [-14, 14, -10]) { U.sp.head.t = h; U.face *= -1; await wait(.5); } U.face = 1; U.sp.head.t = 0;
+    popWord(st.fx, 700, 520, "？", "#5B8DD6", 120); await wait(.4); popWord(st.fx, 820, 500, "？", "#5B8DD6", 100);
+  },
+  async st => { // しって いる ひとは いない
+    const [a, b] = st.people; a.walkTo(1050, 1.6); await b.walkTo(1300, 1.8);
+    st.ura.face = 1; st.ura.talk = 1; setTimeout(() => st.ura.talk = 0, 500);
+    for (const p of [a, b]) { p.face = -1; for (let i = 0; i < 2; i++) { p.sp.head.t = 12; await wait(.22); p.sp.head.t = -12; await wait(.22); } p.sp.head.t = 0; } // くびを よこに ふる
+    await wait(.3); a.walkTo(1900, 2); b.walkTo(2000, 2.2); st.ura.sp.head.t = 16; st.ura.sp.headY.t = 6; popWord(st.fx, 760, 520, "？？", "#5B8DD6", 110);
+  },
+  async st => { // たまてばこを あける（山場）
+    const U = st.ura, B = st.box; U.sp.head.t = 0; U.sp.headY.t = 0; U.sp.armR.t = -60; await wait(.5);
+    tw(B, "open", 1, .5, ease.back); await wait(.25); flash(st.top, .6); st.cam.shake = .9; boom();
+    const wx = U.x + 60, wy = U.y - 230; smokeBurst(st.top, wx, wy, 1.4); await wait(.35); smokeBurst(st.top, wx - 60, wy + 40, 1.1); await wait(.3); smokeBurst(st.top, wx + 40, wy - 40, 1.2);
+    popWord(st.top, 800, 380, "もくもく", "#8A9FB8", 100);
+  },
+  async st => { // おじいさんに なる
+    const U = st.ura; U.setOld(1); U.sp.lean.t = 8; smokeBurst(st.top, U.x + 20, U.y - 260, .8);
+    await wait(.9); U.bigSurprise(st.fx, U.x, 520); await wait(1.6); U.sp.armL.t = 0; U.sp.armR.t = -30;
+    popWord(st.top, 800, 360, "おしまい", "#E5655A", 100, true);
+  },
+];
+
+const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_nageru": "もらった ほしを、そらに なげよう！", "p_seiza": "あたらしい せいざが できたよ！", "p_intro_u": "うらしまたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_goal_u2": "さいごまで よめたね！ すごい！ うらしまたろうの おはなしは、これで おしまい。", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "p_goal2": "さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。"}, "books": [{"id": "momotaro", "series": "ももたろう", "part": "ぜんぺん", "prefix": "", "intro": "p_intro", "goal": "p_goal", "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]}, {"id": "momotaro2", "series": "ももたろう", "part": "こうへん", "prefix": "b_", "intro": "p_intro", "goal": "p_goal2", "pages": [{"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "chunks": ["ももたろうは、", "すくすく おおきく なりました。"], "keys": [["ももたろう", "桃太郎"], ["すくすく"], ["おおきく", "大きく"], ["なりました"]]}, {"scene": "yoru", "text": "あるひ、おにが むらの たからを とって いきました。", "chunks": ["あるひ、おにが", "むらの たからを", "とって いきました。"], "keys": [["あるひ", "ある日"], ["おに", "鬼"], ["むら", "村"], ["たから", "宝"], ["とって", "取って", "盗って"], ["いきました", "行きました"]]}, {"scene": "sato2", "text": "「ぼくが、おにたいじに いきます！」", "chunks": ["「ぼくが、", "おにたいじに いきます！」"], "keys": [["ぼく", "僕"], ["おにたいじ", "鬼退治", "退治"], ["いきます", "行きます"]]}, {"scene": "ie2", "text": "おばあさんは、きびだんごを つくって くれました。", "chunks": ["おばあさんは、", "きびだんごを つくって くれました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["きびだんご", "吉備団子", "黍団子", "だんご"], ["つくって", "作って"], ["くれました"]]}, {"scene": "michi2", "text": "「きびだんごを ひとつ ください。」と、いぬが いいました。", "chunks": ["「きびだんごを ひとつ ください。」と、", "いぬが いいました。"], "keys": [["きびだんご", "吉備団子", "だんご"], ["ひとつ", "一つ", "1つ"], ["ください", "下さい"], ["いぬ", "犬"], ["いいました", "言いました"]]}, {"scene": "michi2", "text": "さると きじも、なかまに なりました。", "chunks": ["さると きじも、", "なかまに なりました。"], "keys": [["さる", "猿"], ["きじ", "雉", "キジ"], ["なかま", "仲間"], ["なりました"]]}, {"scene": "umi", "text": "みんなで ふねに のって、おにがしまへ むかいました。", "chunks": ["みんなで ふねに のって、", "おにがしまへ むかいました。"], "keys": [["みんな", "皆"], ["ふね", "船", "舟"], ["のって", "乗って"], ["おにがしま", "鬼ヶ島", "鬼が島"], ["むかいました", "向かいました"]]}, {"scene": "shima", "text": "「えい！ やあ！」 おにたいじの はじまりです。", "chunks": ["「えい！ やあ！」", "おにたいじの はじまりです。"], "keys": [["えい", "エイ"], ["やあ", "やぁ", "ヤア"], ["おにたいじ", "鬼退治", "退治"], ["はじまり", "始まり"]]}, {"scene": "shima", "text": "「まいった！ もう わるさは しません。」", "chunks": ["「まいった！", "もう わるさは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるさ", "悪さ"], ["しません"]]}, {"scene": "kaeri", "text": "ももたろうは たからを もって かえりました。めでたし、めでたし。", "chunks": ["ももたろうは たからを", "もって かえりました。", "めでたし、めでたし。"], "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]}]}, {"id": "urashima", "series": "うらしまたろう", "part": "ぜんぺん", "prefix": "u_", "intro": "p_intro_u", "goal": "p_goal", "pages": [{"scene": "hamabe", "text": "むかし むかし、うらしまたろうと いう りょうしが いました。", "chunks": ["むかし むかし、", "うらしまたろうと いう", "りょうしが いました。"], "keys": [["むかし", "昔"], ["うらしまたろう", "浦島太郎", "うらしま"], ["りょうし", "漁師"], ["いました"]]}, {"scene": "hamabe", "text": "あるひ、はまべで こどもたちが かめを いじめて いました。", "chunks": ["あるひ、はまべで", "こどもたちが", "かめを いじめて いました。"], "keys": [["あるひ", "ある日"], ["はまべ", "浜辺"], ["こども", "子ども", "子供"], ["かめ", "亀", "カメ"], ["いじめて", "虐めて"]]}, {"scene": "hamabe", "text": "「かめを いじめては いけないよ。」", "chunks": ["「かめを いじめては", "いけないよ。」"], "keys": [["かめ", "亀", "カメ"], ["いじめて", "虐めて"], ["いけない"]]}, {"scene": "hamabe", "text": "うらしまたろうは、かめを うみへ にがして あげました。", "chunks": ["うらしまたろうは、", "かめを うみへ", "にがして あげました。"], "keys": [["うらしま", "浦島"], ["かめ", "亀", "カメ"], ["うみ", "海"], ["にがして", "逃がして"], ["あげました"]]}, {"scene": "hamabe", "text": "つぎの ひ、かめが おれいに やって きました。", "chunks": ["つぎの ひ、", "かめが おれいに", "やって きました。"], "keys": [["つぎ", "次"], ["かめ", "亀", "カメ"], ["おれい", "お礼"], ["やって"], ["きました", "来ました"]]}, {"scene": "hamabe", "text": "「りゅうぐうじょうへ ごあんない します。」", "chunks": ["「りゅうぐうじょうへ", "ごあんない します。」"], "keys": [["りゅうぐうじょう", "竜宮城", "龍宮城", "りゅうぐう"], ["ごあんない", "ご案内", "案内"], ["します"]]}, {"scene": "umiA", "text": "かめの せなかに のって、うみの そこへ もぐりました。", "chunks": ["かめの せなかに のって、", "うみの そこへ もぐりました。"], "keys": [["かめ", "亀", "カメ"], ["せなか", "背中"], ["のって", "乗って"], ["うみ", "海"], ["そこ", "底"], ["もぐりました", "潜りました"]]}, {"scene": "ryugu", "text": "うみの そこには、きれいな おしろが ありました。", "chunks": ["うみの そこには、", "きれいな おしろが ありました。"], "keys": [["うみ", "海"], ["そこ", "底"], ["きれい", "綺麗"], ["おしろ", "お城", "城"], ["ありました"]]}, {"scene": "hiroma", "text": "おとひめさまが、「ようこそ」と むかえて くれました。", "chunks": ["おとひめさまが、", "「ようこそ」と", "むかえて くれました。"], "keys": [["おとひめ", "乙姫"], ["ようこそ"], ["むかえて", "迎えて"], ["くれました"]]}, {"scene": "hiroma", "text": "たいや ひらめが、たのしく おどりました。", "chunks": ["たいや ひらめが、", "たのしく おどりました。"], "keys": [["たい", "鯛"], ["ひらめ", "平目", "ヒラメ"], ["たのしく", "楽しく"], ["おどりました", "踊りました"]]}]}, {"id": "urashima2", "series": "うらしまたろう", "part": "こうへん", "prefix": "v_", "intro": "p_intro_u", "goal": "p_goal_u2", "pages": [{"scene": "hiroma", "text": "うらしまたろうは、まいにち たのしく すごしました。", "chunks": ["うらしまたろうは、", "まいにち たのしく すごしました。"], "keys": [["うらしま", "浦島"], ["まいにち", "毎日"], ["たのしく", "楽しく"], ["すごしました", "過ごしました"]]}, {"scene": "hiroma", "text": "あるひ、おかあさんの ことを おもいだしました。", "chunks": ["あるひ、", "おかあさんの ことを", "おもいだしました。"], "keys": [["あるひ", "ある日"], ["おかあさん", "お母さん"], ["こと"], ["おもいだしました", "思い出しました"]]}, {"scene": "hiroma", "text": "「そろそろ、いえに かえります。」", "chunks": ["「そろそろ、", "いえに かえります。」"], "keys": [["そろそろ"], ["いえ", "家"], ["かえります", "帰ります"]]}, {"scene": "hiroma", "text": "おとひめさまは、たまてばこを くれました。", "chunks": ["おとひめさまは、", "たまてばこを くれました。"], "keys": [["おとひめ", "乙姫"], ["たまてばこ", "玉手箱", "たまて"], ["くれました"]]}, {"scene": "hiroma", "text": "「けっして、あけては いけませんよ。」", "chunks": ["「けっして、", "あけては いけませんよ。」"], "keys": [["けっして", "決して"], ["あけて", "開けて"], ["いけません"]]}, {"scene": "umiB", "text": "かめに のって、はまべへ かえりました。", "chunks": ["かめに のって、", "はまべへ かえりました。"], "keys": [["かめ", "亀", "カメ"], ["のって", "乗って"], ["はまべ", "浜辺"], ["かえりました", "帰りました"]]}, {"scene": "mura2", "text": "ところが、むらの ようすが かわって いました。", "chunks": ["ところが、", "むらの ようすが", "かわって いました。"], "keys": [["ところが"], ["むら", "村"], ["ようす", "様子"], ["かわって", "変わって"], ["いました"]]}, {"scene": "mura2", "text": "しって いる ひとは、だれも いません。", "chunks": ["しって いる ひとは、", "だれも いません。"], "keys": [["しって", "知って"], ["ひと", "人"], ["だれも", "誰も"], ["いません"]]}, {"scene": "mura2", "text": "うらしまたろうは、たまてばこを あけて しまいました。", "chunks": ["うらしまたろうは、", "たまてばこを", "あけて しまいました。"], "keys": [["うらしま", "浦島"], ["たまてばこ", "玉手箱"], ["あけて", "開けて"], ["しまいました"]]}, {"scene": "mura2", "text": "もくもく けむりが でて、おじいさんに なりました。", "chunks": ["もくもく けむりが でて、", "おじいさんに なりました。"], "keys": [["もくもく"], ["けむり", "煙"], ["でて", "出て"], ["おじいさん", "お爺さん"], ["なりました"]]}]}]};
 
 /* ================= ほしぞら（ごほうび） =================
    1ページ よむごとに ほしが 1つ。はなまる＝おおきな きんいろ・◎＝きいろ・○＝ちいさな しろ。
@@ -1961,6 +2369,10 @@ const SEIZA = { // せいざ（おはなし ごとに 10この ほしの いち 
     lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0], [0, 9]] },
   momotaro2: { name: "おに ざ", pts: [[930, 230], [985, 200], [1050, 205], [1095, 245], [1090, 320], [1040, 370], [970, 370], [920, 315], [960, 100], [1078, 112]], // おにの かお と 2ほんの つの
     lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 8], [8, 1], [2, 9], [9, 3]] },
+  urashima: { name: "かめ ざ", pts: [[150, 470], [200, 430], [280, 420], [340, 455], [330, 510], [260, 530], [180, 515], [395, 440], [335, 570], [160, 560]], // こうら・あたま・ひれ
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [3, 7], [4, 8], [6, 9]] },
+  urashima2: { name: "たまてばこ ざ", pts: [[1240, 500], [1400, 500], [1400, 590], [1240, 590], [1228, 468], [1412, 468], [1320, 468], [1285, 428], [1355, 428], [1320, 590]], // はこ・ふた・ひも
+    lines: [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [4, 0], [5, 1], [6, 7], [6, 8], [6, 9]] },
 };
 const inSeiza = (x, y) => Object.values(SEIZA).some(z => { const xs = z.pts.map(p => p[0]), ys = z.pts.map(p => p[1]); return x > Math.min(...xs) - 60 && x < Math.max(...xs) + 60 && y > Math.min(...ys) - 60 && y < Math.max(...ys) + 100; });
 let STORY = "momotaro"; // いま よんで いる おはなし（setBook で かわる）
@@ -2098,6 +2510,17 @@ function viewSky() { earned.length = 0; return openSky(true).then(() => { docume
    お話は どんどん ふえる。SCRIPT.books の じゅんに ほんだなへ ならべる（1だん 3さつ × 2だん、ふえたら ◀ ▶ で ページを めくる。スクロールは しない）。
    ほんの ひょうしは COVERS[id]（なければ ふつうの ひょうし）。よんだ ことが ある ほんには ★と よんだ かいすう。 */
 const COVERS = {
+  urashima(g) { // ぜんぺん：かめに のって うみの なかへ
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: gradL("cvU1", [[0, "#3FA4CF"], [1, "#1E4E86"]]) }, g);
+    [[60, 260, 120], [350, 270, 90]].forEach(([x, y, h]) => seaweed(g, x, y, h));
+    const k = makeKame(), u = makeUra(); g.appendChild(k.root); ride(k, u); place2(k, 190, 270, .72, 1); k.swim = 1; u.happy = 1;
+    TICK_MENU.add(() => { k.y = 270 + Math.sin(now() * 1.6) * 8; });
+  },
+  urashima2(g) { // こうへん：たまてばこ
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2D28A" }, g); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#C9453E" }, g);
+    const u = makeUra(), b = tamatebako(el("g", { transform: "translate(290 250) scale(1.1)" }, g)); g.appendChild(u.root); place2(u, 140, 290, .82, 1); u.sp.armR.t = -40;
+    TICK_MENU.add(() => { b.open = .2 + Math.sin(now() * 2) * .15; });
+  },
   momotaro(g) { // ぜんぺん：かわを ながれる もも
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g);
     el("path", { d: "M0 150 Q200 130 400 150 L400 300 L0 300 Z", fill: "#7EC1DC" }, g);
@@ -2145,7 +2568,7 @@ const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BOOKS = SCRIPT.books;
 let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
-const ALL_SCENES = { ...SCENES, ...SCENES2 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2 };
+const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2 };
 const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
@@ -2367,7 +2790,7 @@ async function readPage(i) {
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; audio();
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
-  await speak("p_intro", SCRIPT.pony.p_intro);
+  await speak(BOOK.intro, SCRIPT.pony[BOOK.intro]);
   const from = Q.has("page") ? +Q.get("page") : 0;
   for (let i = from; i < PAGES.length; i++) { loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); await readPage(i); }
   // ゴール！
