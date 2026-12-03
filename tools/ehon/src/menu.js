@@ -2,6 +2,17 @@
    お話は どんどん ふえる。SCRIPT.books の じゅんに ほんだなへ ならべる（1だん 3さつ × 2だん、ふえたら ◀ ▶ で ページを めくる。スクロールは しない）。
    ほんの ひょうしは COVERS[id]（なければ ふつうの ひょうし）。よんだ ことが ある ほんには ★と よんだ かいすう。 */
 const COVERS = {
+  urashima(g) { // ぜんぺん：かめに のって うみの なかへ
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: gradL("cvU1", [[0, "#3FA4CF"], [1, "#1E4E86"]]) }, g);
+    [[60, 260, 120], [350, 270, 90]].forEach(([x, y, h]) => seaweed(g, x, y, h));
+    const k = makeKame(), u = makeUra(); g.appendChild(k.root); ride(k, u); place2(k, 190, 270, .72, 1); k.swim = 1; u.happy = 1;
+    TICK_MENU.add(() => { k.y = 270 + Math.sin(now() * 1.6) * 8; });
+  },
+  urashima2(g) { // こうへん：たまてばこ
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2D28A" }, g); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#C9453E" }, g);
+    const u = makeUra(), b = tamatebako(el("g", { transform: "translate(290 250) scale(1.1)" }, g)); g.appendChild(u.root); place2(u, 140, 290, .82, 1); u.sp.armR.t = -40;
+    TICK_MENU.add(() => { b.open = .2 + Math.sin(now() * 2) * .15; });
+  },
   momotaro(g) { // ぜんぺん：かわを ながれる もも
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g);
     el("path", { d: "M0 150 Q200 130 400 150 L400 300 L0 300 Z", fill: "#7EC1DC" }, g);

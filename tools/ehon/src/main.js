@@ -8,7 +8,7 @@ const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BOOKS = SCRIPT.books;
 let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
-const ALL_SCENES = { ...SCENES, ...SCENES2 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2 };
+const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2 };
 const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
@@ -230,7 +230,7 @@ async function readPage(i) {
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; audio();
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
-  await speak("p_intro", SCRIPT.pony.p_intro);
+  await speak(BOOK.intro, SCRIPT.pony[BOOK.intro]);
   const from = Q.has("page") ? +Q.get("page") : 0;
   for (let i = from; i < PAGES.length; i++) { loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); await readPage(i); }
   // ゴール！
