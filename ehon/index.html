@@ -2010,6 +2010,159 @@ function rope(g) { const k = el("g", { opacity: 0 }, g); for (let i = 0; i < 3; 
 function zzz(g, x, y) { const k = el("g", {}, g); ["Z", "z", "z"].forEach((t, i) => { const e = el("text", { "font-size": 60 - i * 14, "font-family": "Mochiy Pop One, sans-serif", fill: "#9AB4E8", stroke: EI, "stroke-width": 3, "paint-order": "stroke" }, k); e.textContent = t; let ph = i * .7;
   TICK.add(dt => { if (!k.isConnected) return false; ph += dt; const q = (ph % 2.1) / 2.1; e.setAttribute("x", (x + q * 60 + i * 20).toFixed(1)); e.setAttribute("y", (y - q * 90).toFixed(1)); e.setAttribute("opacity", (q < .8 ? 1 : (1 - q) * 5).toFixed(2)); }); }); return k; }
 
+/* ================= えほんの 絵（くまの プーさん：ミルンの げんさく 1926年に もとづく） =================
+   ディズニーの すがた（あかい シャツの きいろい くま・しまの ふくの ピンクの こぶた など）には にせない。この アプリの 絵がらで オリジナルに かく。
+   プーさん（ふくは きない はちみついろの くま）・おとこのこ・こぶた（みどりの マフラー）・ウサギ（ちゃいろ）・イーヨー（はいいろの ロバ）・はち */
+
+/* ---------- プーさん ---------- */
+function makePooh() {
+  const p = new Puppet(), b = p.body; const F = "#D9A85E", FL = "#F0CD8E", FD = "#B8884A";
+  p.legL = p.part(b, -20, -46); p.legR = p.part(b, 20, -46);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 20 : -20; el("rect", { x: x - 16, y: -54, width: 32, height: 50, rx: 15, fill: F, ...SK() }, L.g); el("ellipse", { cx: x + (i ? 4 : -4), cy: -6, rx: 19, ry: 9, fill: FL, ...SK(4) }, L.g); });
+  p.armL = p.part(b, -44, -124);
+  const body = el("g", {}, b);
+  p.belly = el("g", {}, body); // おなか（たべると ふくらむ）
+  el("ellipse", { cx: 0, cy: -92, rx: 54, ry: 58, fill: F, ...SK() }, p.belly);
+  el("ellipse", { cx: 0, cy: -84, rx: 32, ry: 36, fill: FL }, p.belly);
+  p.mud = el("g", { opacity: 0 }, b); // どろんこ（くもの ふり）
+  p.armR = p.part(b, 44, -124);
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("path", { d: `M${sd * 40} -130 Q${sd * 62} -106 ${sd * 58} -78`, ...NOF, stroke: EI, "stroke-width": 30, "stroke-linecap": "round" }, A.g); el("path", { d: `M${sd * 40} -130 Q${sd * 62} -106 ${sd * 58} -78`, ...NOF, stroke: F, "stroke-width": 21, "stroke-linecap": "round" }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 58, cy: -72, r: 13, fill: F, ...SK(4) }, A.hand); A.hx = sd * 58; A.hy = -72; });
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -140);
+  const H = p.head.g, hy = -188;
+  [-1, 1].forEach(sd => { el("circle", { cx: sd * 40, cy: hy - 42, r: 17, fill: F, ...SK(4) }, H); el("circle", { cx: sd * 40, cy: hy - 42, r: 8, fill: FD }, H); });
+  el("ellipse", { cx: 0, cy: hy, rx: 54, ry: 50, fill: F, ...SK() }, H);
+  el("ellipse", { cx: 0, cy: hy + 18, rx: 24, ry: 18, fill: FL, ...SK(3.5) }, H);
+  el("ellipse", { cx: 0, cy: hy + 8, rx: 9, ry: 7, fill: EI }, H);
+  face(p, [0, hy - 8], { eyeDx: 20, eyeY: -4 });
+  p.mouthY = hy + 26; p.mouthOpen = el("path", { d: `M-9 ${hy + 22} Q0 ${hy + 34} 9 ${hy + 22} Z`, fill: "#8C4A43", ...SK(3) }, H);
+  p.mudH = el("g", { opacity: 0 }, H);
+  // どろの もよう（からだ・あたま）
+  [[-30, -110, 22], [20, -70, 26], [10, -130, 18], [-20, -60, 16]].forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "#3E2E22", opacity: .7 }, p.mud));
+  [[-30, hy - 20, 16], [26, hy - 26, 14], [-10, hy + 30, 10]].forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "#3E2E22", opacity: .7 }, p.mudH));
+  // どろんこ＝からだ じゅうが こげちゃいろ（くろい くもに みえる）。けの いろを ぬりかえる
+  const MUDC = { [F]: "#5E4A3A", [FL]: "#7A6450", [FD]: "#4A382C" }, fur = [...p.root.querySelectorAll("*")].filter(e => MUDC[e.getAttribute("fill")]).map(e => [e, e.getAttribute("fill")]);
+  fur.forEach(([e]) => { if (e.getAttribute("stroke") === F) e.setAttribute("data-s", 1); });
+  [...p.root.querySelectorAll("path")].filter(e => e.getAttribute("stroke") === F).forEach(e => fur.push([e, F, 1]));
+  p.setMud = k => { p.mud.setAttribute("opacity", k); p.mudH.setAttribute("opacity", k); fur.forEach(([e, c, st]) => e.setAttribute(st ? "stroke" : "fill", k > .5 ? MUDC[c] : c)); };
+  p.fat = 1; p.extra.push(() => p.belly.setAttribute("transform", `translate(0 -90) scale(${p.fat.toFixed(3)} ${(1 + (p.fat - 1) * .5).toFixed(3)}) translate(0 90)`));
+  return p;
+}
+function handPos(p, arm = p.armR, ang = p.sp.armR.v) { // て の せかいの いち（うでの かいてんを けいさん）
+  const a = ang * Math.PI / 180, dx = arm.hx - arm.px, dy = arm.hy - arm.py, rx = dx * Math.cos(a) - dy * Math.sin(a), ry = dx * Math.sin(a) + dy * Math.cos(a);
+  return [p.x + p.face * p.s * (arm.px + rx), p.y + p.s * (arm.py + ry + p.sp.jump.v)];
+}
+function honeyPot(g, empty) { const k = el("g", {}, g); el("path", { d: "M-30 -70 Q-46 -40 -40 -10 Q-30 6 0 6 Q30 6 40 -10 Q46 -40 30 -70 Z", fill: "#E8A54E", ...SK(4) }, k); el("rect", { x: -32, y: -80, width: 64, height: 14, rx: 5, fill: "#C9873A", ...SK(3.5) }, k); el("path", { d: "M-26 -62 Q0 -56 26 -62", ...NOF, stroke: "#FFE0A0", "stroke-width": 4 }, k);
+  k.honey = el("path", { d: "M-22 -68 Q-18 -50 -14 -66 Q-6 -46 2 -66 Q12 -50 18 -68 Z", fill: "#F7C948", ...SK(2.5), opacity: empty ? 0 : 1 }, k);
+  const t = el("text", { x: 0, y: -24, "text-anchor": "middle", "font-size": 16, "font-weight": 900, "font-family": "Zen Maru Gothic, sans-serif", fill: EI }, k); t.textContent = "はちみつ"; return k; }
+function balloon(g, col) { const k = el("g", {}, g); el("path", { d: "M0 0 Q10 -60 0 -120", ...NOF, stroke: EI, "stroke-width": 2.5 }, k); el("ellipse", { cx: 0, cy: -170, rx: 46, ry: 54, fill: col, ...SK(4) }, k); el("ellipse", { cx: -16, cy: -188, rx: 10, ry: 16, fill: "#FFFFFF", opacity: .5 }, k); el("path", { d: "M-6 -116 L6 -116 L0 -126 Z", fill: col, ...SK(3) }, k); return k; }
+function bees(g, x, y, n = 5) { // ぶんぶん とぶ はち
+  const L = []; for (let i = 0; i < n; i++) { const k = el("g", {}, g); el("ellipse", { cx: 0, cy: 0, rx: 12, ry: 9, fill: "#F7C948", ...SK(3) }, k); el("path", { d: "M-3 -8 V8 M4 -7 V7", stroke: EI, "stroke-width": 3 }, k); el("ellipse", { cx: -2, cy: -11, rx: 7, ry: 5, fill: "#FFFFFF", opacity: .8, ...SK(2) }, k); L.push({ k, ph: Math.random() * 6, r: 40 + Math.random() * 50 }); }
+  const o = { x, y, spread: 1 }; TICK.add(() => { const t = now(); L.forEach((b, i) => b.k.setAttribute("transform", `translate(${(o.x + Math.cos(t * 3 + b.ph) * b.r * o.spread).toFixed(1)} ${(o.y + Math.sin(t * 4.3 + b.ph) * b.r * .6 * o.spread).toFixed(1)})`)); }); return o;
+}
+
+/* ---------- おとこのこ（もりの ともだち） ---------- */
+function makeBoy() {
+  const p = new Puppet(), b = p.body; const SKIN = "#F6D2AE", HAIR = "#7A5232";
+  p.legL = p.part(b, -14, -42); p.legR = p.part(b, 14, -42);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 14 : -14; el("rect", { x: x - 9, y: -46, width: 18, height: 40, rx: 8, fill: SKIN, ...SK(4) }, L.g); el("ellipse", { cx: x + (i ? 5 : -5), cy: -6, rx: 14, ry: 7, fill: "#6E8AB0", ...SK(3.5) }, L.g); });
+  p.armL = p.part(b, -30, -118);
+  const body = el("g", {}, b);
+  el("path", { d: "M-32 -126 Q0 -136 32 -126 Q40 -90 38 -60 Q0 -54 -38 -60 Q-40 -90 -32 -126 Z", fill: "#F2E3A8", ...SK() }, body); // スモック
+  el("path", { d: "M-36 -64 Q0 -56 36 -64 L38 -40 Q0 -34 -38 -40 Z", fill: "#6E8AB0", ...SK(4) }, body); // はんズボン
+  el("path", { d: "M-14 -130 Q0 -118 14 -130", ...NOF, ...SK(4) }, body);
+  p.armR = p.part(b, 30, -118);
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("path", { d: `M${sd * 26} -128 Q${sd * 44} -118 ${sd * 42} -90 Q${sd * 40} -76 ${sd * 32} -76 Q${sd * 22} -80 ${sd * 24} -96 Z`, fill: "#F2E3A8", ...SK(4) }, A.g);
+    A.hand = el("g", {}, A.g); el("circle", { cx: sd * 34, cy: -68, r: 10, fill: SKIN, ...SK(3.5) }, A.hand); A.hx = sd * 34; A.hy = -68; });
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -130);
+  const H = p.head.g, hy = -176;
+  el("ellipse", { cx: 0, cy: hy, rx: 46, ry: 44, fill: SKIN, ...SK() }, H);
+  el("path", { d: `M-48 ${hy + 4} Q-50 ${hy - 50} 0 ${hy - 50} Q50 ${hy - 50} 48 ${hy + 4} Q40 ${hy - 20} 20 ${hy - 22} Q24 ${hy - 10} 12 ${hy - 6} Q4 ${hy - 24} -14 ${hy - 22} Q-30 ${hy - 20} -48 ${hy + 4} Z`, fill: HAIR, ...SK() }, H);
+  face(p, [0, hy], { eyeDx: 16, eyeY: 6 });
+  p.mouthY = hy + 24; p.mouthOpen = el("path", { d: `M-9 ${hy + 20} Q0 ${hy + 32} 9 ${hy + 20} Z`, fill: "#A4504A", ...SK(3) }, H);
+  return p;
+}
+/* ---------- こぶた ---------- */
+function makeKobuta() {
+  const p = new Puppet(), b = p.body; const P = "#F7C6C8", PD = "#E8A0A6";
+  p.legL = p.part(b, -10, -28); p.legR = p.part(b, 10, -28);
+  [p.legL, p.legR].forEach((L, i) => { const x = i ? 10 : -10; el("rect", { x: x - 7, y: -32, width: 14, height: 28, rx: 6, fill: P, ...SK(3.5) }, L.g); el("rect", { x: x - 7, y: -10, width: 14, height: 8, rx: 3, fill: PD, ...SK(3) }, L.g); });
+  p.armL = p.part(b, -22, -70);
+  const body = el("g", {}, b);
+  el("path", { d: "M-26 -40 q-16 -4 -14 -18", ...NOF, stroke: PD, "stroke-width": 5, "stroke-linecap": "round" }, body); // しっぽ
+  el("ellipse", { cx: 0, cy: -52, rx: 28, ry: 30, fill: P, ...SK() }, body);
+  el("path", { d: "M-24 -76 Q0 -64 24 -76 L28 -66 Q0 -54 -28 -66 Z", fill: "#7FB06A", ...SK(3.5) }, body); // みどりの マフラー
+  el("path", { d: "M14 -68 l10 22 l-10 -2 Z", fill: "#7FB06A", ...SK(3) }, body);
+  p.armR = p.part(b, 22, -70);
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("ellipse", { cx: sd * 26, cy: -56, rx: 8, ry: 15, fill: P, ...SK(3.5) }, A.g); A.hand = el("g", {}, A.g); A.hx = sd * 26; A.hy = -44; });
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -76);
+  const H = p.head.g, hy = -104;
+  [-1, 1].forEach(sd => el("path", { d: `M${sd * 18} ${hy - 26} L${sd * 32} ${hy - 50} L${sd * 36} ${hy - 20} Z`, fill: P, ...SK(3.5) }, H));
+  el("ellipse", { cx: 0, cy: hy, rx: 32, ry: 30, fill: P, ...SK() }, H);
+  el("ellipse", { cx: 0, cy: hy + 10, rx: 13, ry: 9, fill: PD, ...SK(3) }, H); [-4, 4].forEach(x => el("circle", { cx: x, cy: hy + 10, r: 2.5, fill: EI }, H));
+  face(p, [0, hy - 6], { eyeDx: 13, eyeY: -2 });
+  p.mouthY = hy + 22; p.mouthOpen = el("ellipse", { cx: 0, cy: hy + 22, rx: 5, ry: 4, fill: "#C9545A", ...SK(2.5) }, H);
+  return p;
+}
+/* ---------- ウサギ（ちゃいろ） ---------- */
+function makeRabbit() {
+  const p = new Puppet(), b = p.body; const C = "#C9A27A", CL = "#F2E3CC";
+  p.legL = p.part(b, -14, -36); p.legR = p.part(b, 14, -36);
+  [p.legL, p.legR].forEach((L, i) => el("ellipse", { cx: i ? 18 : -18, cy: -14, rx: 20, ry: 13, fill: C, ...SK(4) }, L.g));
+  p.armL = p.part(b, -26, -96);
+  const body = el("g", {}, b);
+  el("ellipse", { cx: 0, cy: -66, rx: 36, ry: 46, fill: C, ...SK() }, body); el("ellipse", { cx: 0, cy: -58, rx: 22, ry: 30, fill: CL }, body);
+  p.armR = p.part(b, 26, -96);
+  [p.armL, p.armR].forEach((A, i) => { const sd = i ? 1 : -1; el("ellipse", { cx: sd * 32, cy: -76, rx: 10, ry: 22, fill: C, ...SK(4) }, A.g); A.hand = el("g", {}, A.g); A.hx = sd * 32; A.hy = -58; });
+  b.insertBefore(p.armL.g, body);
+  p.head = p.part(b, 0, -104);
+  const H = p.head.g, hy = -140;
+  [-1, 1].forEach(sd => { el("ellipse", { cx: sd * 16, cy: hy - 70, rx: 13, ry: 42, fill: C, ...SK(4), transform: `rotate(${sd * 8} ${sd * 16} ${hy - 30})` }, H); el("ellipse", { cx: sd * 16, cy: hy - 68, rx: 6, ry: 28, fill: CL, transform: `rotate(${sd * 8} ${sd * 16} ${hy - 30})` }, H); });
+  el("ellipse", { cx: 0, cy: hy, rx: 40, ry: 36, fill: C, ...SK() }, H); el("ellipse", { cx: 0, cy: hy + 14, rx: 18, ry: 12, fill: CL }, H);
+  face(p, [0, hy - 2], { eyeDx: 15, eyeY: -2 });
+  el("path", { d: `M-5 ${hy + 8} L5 ${hy + 8} L0 ${hy + 13} Z`, fill: "#C9545A" }, H);
+  [-1, 1].forEach(sd => el("path", { d: `M${sd * 10} ${hy + 14} l${sd * 26} -4 M${sd * 10} ${hy + 18} l${sd * 26} 4`, stroke: EI, "stroke-width": 2 }, H)); // ひげ
+  p.mouthY = hy + 22; p.mouthOpen = el("ellipse", { cx: 0, cy: hy + 22, rx: 6, ry: 5, fill: "#C9545A", ...SK(2.5) }, H);
+  return p;
+}
+/* ---------- イーヨー（はいいろの ロバ、4本あし） ---------- */
+function makeEeyore() {
+  const p = new Puppet(), b = p.body; const C = "#9AA0A8", CL = "#C9CDD2", D = "#7A8088";
+  p.legL = p.part(b, -42, -70); p.legR = p.part(b, -28, -70); p.armL = p.part(b, 30, -72); p.armR = p.part(b, 44, -72);
+  [[p.legL, -42, 1], [p.armL, 30, 1], [p.legR, -28, 0], [p.armR, 44, 0]].forEach(([L, x, back]) => { el("rect", { x: x - 9, y: -76, width: 18, height: 72, rx: 8, fill: back ? D : C, ...SK(4) }, L.g); el("rect", { x: x - 10, y: -14, width: 20, height: 12, rx: 4, fill: "#4A4A52" }, L.g); });
+  const body = el("g", {}, b);
+  p.tail = el("g", {}, body); el("path", { d: "M-66 -96 Q-90 -80 -88 -40", ...NOF, stroke: EI, "stroke-width": 9, "stroke-linecap": "round" }, p.tail); el("path", { d: "M-94 -44 q6 14 12 0 q-6 8 -12 0 Z", fill: "#4A4A52", ...SK(2.5) }, p.tail); el("circle", { cx: -68, cy: -96, r: 5, fill: "#C9C3B8", ...SK(2) }, p.tail); // くぎで とめた しっぽ
+  el("ellipse", { cx: 0, cy: -96, rx: 68, ry: 34, fill: C, ...SK() }, body); el("path", { d: "M-30 -70 Q0 -62 40 -70 Q30 -80 0 -78 Z", fill: CL }, body);
+  b.insertBefore(p.legL.g, b.firstChild); b.insertBefore(p.armL.g, b.firstChild); b.appendChild(p.legR.g); b.appendChild(p.armR.g);
+  p.head = p.part(b, 50, -112);
+  const H = p.head.g, hx = 92, hy = -150;
+  el("path", { d: `M44 -112 Q60 -140 ${hx - 10} ${hy + 4}`, ...NOF, stroke: EI, "stroke-width": 34, "stroke-linecap": "round" }, H); el("path", { d: `M44 -112 Q60 -140 ${hx - 10} ${hy + 4}`, ...NOF, stroke: C, "stroke-width": 25, "stroke-linecap": "round" }, H);
+  el("path", { d: `M40 -120 Q56 -150 ${hx - 16} ${hy - 22}`, ...NOF, stroke: "#4A4A52", "stroke-width": 10, "stroke-linecap": "round" }, H); // たてがみ
+  [[-1, -18], [1, 10]].forEach(([sd, dx]) => el("ellipse", { cx: hx + dx - 26, cy: hy - 10, rx: 10, ry: 30, fill: C, ...SK(4), transform: `rotate(${sd * 40 - 70} ${hx + dx - 26} ${hy - 10})` }, H)); // たれた みみ
+  el("ellipse", { cx: hx, cy: hy, rx: 36, ry: 28, fill: C, ...SK() }, H); el("ellipse", { cx: hx + 22, cy: hy + 10, rx: 20, ry: 16, fill: CL, ...SK(3.5) }, H);
+  [hx + 18, hx + 30].forEach(x => el("circle", { cx: x, cy: hy + 6, r: 2.5, fill: EI }, H));
+  face(p, [hx - 6, hy - 8], { eyeDx: 11, eyeY: 0 });
+  p.lids = el("path", { d: `M${hx - 26} ${hy - 12} h12 M${hx - 6} ${hy - 12} h12`, stroke: EI, "stroke-width": 3, opacity: 1 }, H); // ねむそうな まぶた
+  p.mouthY = hy + 22; p.mouthOpen = el("ellipse", { cx: hx + 22, cy: hy + 22, rx: 6, ry: 4, fill: "#8C4A43", ...SK(2.5) }, H);
+  p.swing = 1; p.walkSpd = 5;
+  return p;
+}
+function bigTree(g, x, y, s = 1) { // はちの すの ある たかい 木
+  const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g);
+  el("path", { d: "M-50 0 Q-36 -300 -30 -620 L30 -620 Q36 -300 50 0 Z", fill: "#8B6342", ...SK(5) }, k);
+  el("path", { d: "M-30 -420 L-160 -480 M30 -500 L150 -560", stroke: "#8B6342", "stroke-width": 22, "stroke-linecap": "round" }, k);
+  [[0, -660, 140], [-140, -540, 90], [150, -600, 100], [-80, -720, 90], [90, -740, 90]].forEach(([dx, dy, r], i) => el("circle", { cx: dx, cy: dy, r, fill: ["#6AA64C", "#7DB55A", "#5E9A44"][i % 3], ...SK(5) }, k));
+  const hive = el("g", { transform: "translate(110 -480)" }, k); el("ellipse", { cx: 0, cy: 0, rx: 34, ry: 46, fill: "#E8C36A", ...SK(4) }, hive); [-24, -8, 8, 24].forEach(y => el("path", { d: `M-30 ${y} Q0 ${y + 6} 30 ${y}`, ...NOF, stroke: "#B8944E", "stroke-width": 4 }, hive)); el("circle", { cx: 0, cy: 14, r: 8, fill: "#3B2E2A" }, hive);
+  return k;
+}
+function gorse(g, x, y) { const k = el("g", { transform: `translate(${x} ${y})` }, g); [[-60, -30, 50], [0, -50, 60], [60, -30, 50]].forEach(([dx, dy, r]) => el("circle", { cx: dx, cy: dy, r, fill: "#4E7A3E", ...SK(4) }, k)); for (let i = 0; i < 14; i++) el("circle", { cx: -90 + i * 14, cy: -40 - (i % 3) * 20, r: 6, fill: "#F2C64E" }, k); for (let i = 0; i < 10; i++) el("path", { d: `M${-80 + i * 18} ${-60 - (i % 2) * 22} l-6 -12`, stroke: "#2E4A28", "stroke-width": 3 }, k); return k; } // とげの ある しげみ
+function poohHouse(g, x, y) { const k = el("g", { transform: `translate(${x} ${y})` }, g); el("path", { d: "M-110 0 Q-100 -260 -90 -360 L90 -360 Q100 -260 110 0 Z", fill: "#9A6E48", ...SK(5) }, k); el("path", { d: "M-40 0 L-40 -110 Q0 -150 40 -110 L40 0 Z", fill: "#E8C36A", ...SK(4) }, k); el("circle", { cx: 26, cy: -56, r: 5, fill: EI }, k); el("rect", { x: -60, y: -230, width: 50, height: 50, rx: 8, fill: "#FFF3C8", ...SK(4) }, k); [[0, -420, 120], [-100, -360, 80], [100, -360, 80]].forEach(([dx, dy, r], i) => el("circle", { cx: dx, cy: dy, r, fill: ["#6AA64C", "#7DB55A", "#5E9A44"][i % 3], ...SK(5) }, k)); return k; }
+function rabbitHill(g, x, y) { const k = el("g", { transform: `translate(${x} ${y})` }, g); el("path", { d: "M-420 0 Q-300 -300 0 -320 Q300 -300 420 0 Z", fill: "#9CCB78", ...SK(5) }, k); el("ellipse", { cx: 0, cy: -110, rx: 110, ry: 100, fill: "#4A3A2A", ...SK(5) }, k); el("ellipse", { cx: 0, cy: -110, rx: 92, ry: 84, fill: "#2B2018" }, k); return k; }
+function thistle(g, x, y) { const k = el("g", { transform: `translate(${x} ${y})` }, g); el("path", { d: "M0 0 V-70", stroke: "#5E8A44", "stroke-width": 6 }, k); el("circle", { cx: 0, cy: -80, r: 14, fill: "#B07AC9", ...SK(3) }, k); el("path", { d: "M-10 -30 l-16 -10 M10 -40 l16 -10", stroke: "#5E8A44", "stroke-width": 5 }, k); return k; }
+
 /* ================= 場面（ももたろう） =================
    SCENES[名前].build(g) で 絵を つくり、ACT[ページ番号](st) で その ページの うごきを する。
    おなじ 場面が つづく ページ（かわ・いえ）は 絵を つくりなおさず、うごきだけ つづける。
@@ -2832,7 +2985,236 @@ const ACTS_K3 = [
   },
 ];
 
-const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_nageru": "もらった ほしを、そらに なげよう！", "p_seiza": "あたらしい せいざが できたよ！", "p_intro_u": "うらしまたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_intro_k": "きんたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_goal_k2": "さいごまで よめたね！ すごい！ きんたろうの おはなしは、これで おしまい。", "p_goal_u2": "さいごまで よめたね！ すごい！ うらしまたろうの おはなしは、これで おしまい。", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "p_goal2": "さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。"}, "books": [{"id": "momotaro", "series": "ももたろう", "part": "ぜんぺん", "prefix": "", "intro": "p_intro", "goal": "p_goal", "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]}, {"id": "momotaro2", "series": "ももたろう", "part": "こうへん", "prefix": "b_", "intro": "p_intro", "goal": "p_goal2", "pages": [{"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "chunks": ["ももたろうは、", "すくすく おおきく なりました。"], "keys": [["ももたろう", "桃太郎"], ["すくすく"], ["おおきく", "大きく"], ["なりました"]]}, {"scene": "yoru", "text": "あるひ、おにが むらの たからを とって いきました。", "chunks": ["あるひ、おにが", "むらの たからを", "とって いきました。"], "keys": [["あるひ", "ある日"], ["おに", "鬼"], ["むら", "村"], ["たから", "宝"], ["とって", "取って", "盗って"], ["いきました", "行きました"]]}, {"scene": "sato2", "text": "「ぼくが、おにたいじに いきます！」", "chunks": ["「ぼくが、", "おにたいじに いきます！」"], "keys": [["ぼく", "僕"], ["おにたいじ", "鬼退治", "退治"], ["いきます", "行きます"]]}, {"scene": "ie2", "text": "おばあさんは、きびだんごを つくって くれました。", "chunks": ["おばあさんは、", "きびだんごを つくって くれました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["きびだんご", "吉備団子", "黍団子", "だんご"], ["つくって", "作って"], ["くれました"]]}, {"scene": "michi2", "text": "「きびだんごを ひとつ ください。」と、いぬが いいました。", "chunks": ["「きびだんごを ひとつ ください。」と、", "いぬが いいました。"], "keys": [["きびだんご", "吉備団子", "だんご"], ["ひとつ", "一つ", "1つ"], ["ください", "下さい"], ["いぬ", "犬"], ["いいました", "言いました"]]}, {"scene": "michi2", "text": "さると きじも、なかまに なりました。", "chunks": ["さると きじも、", "なかまに なりました。"], "keys": [["さる", "猿"], ["きじ", "雉", "キジ"], ["なかま", "仲間"], ["なりました"]]}, {"scene": "umi", "text": "みんなで ふねに のって、おにがしまへ むかいました。", "chunks": ["みんなで ふねに のって、", "おにがしまへ むかいました。"], "keys": [["みんな", "皆"], ["ふね", "船", "舟"], ["のって", "乗って"], ["おにがしま", "鬼ヶ島", "鬼が島"], ["むかいました", "向かいました"]]}, {"scene": "shima", "text": "「えい！ やあ！」 おにたいじの はじまりです。", "chunks": ["「えい！ やあ！」", "おにたいじの はじまりです。"], "keys": [["えい", "エイ"], ["やあ", "やぁ", "ヤア"], ["おにたいじ", "鬼退治", "退治"], ["はじまり", "始まり"]]}, {"scene": "shima", "text": "「まいった！ もう わるさは しません。」", "chunks": ["「まいった！", "もう わるさは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるさ", "悪さ"], ["しません"]]}, {"scene": "kaeri", "text": "ももたろうは たからを もって かえりました。めでたし、めでたし。", "chunks": ["ももたろうは たからを", "もって かえりました。", "めでたし、めでたし。"], "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]}]}, {"id": "urashima", "series": "うらしまたろう", "part": "ぜんぺん", "prefix": "u_", "intro": "p_intro_u", "goal": "p_goal", "pages": [{"scene": "hamabe", "text": "むかし むかし、うらしまたろうと いう りょうしが いました。", "chunks": ["むかし むかし、", "うらしまたろうと いう", "りょうしが いました。"], "keys": [["むかし", "昔"], ["うらしまたろう", "浦島太郎", "うらしま"], ["りょうし", "漁師"], ["いました"]]}, {"scene": "hamabe", "text": "あるひ、はまべで こどもたちが かめを いじめて いました。", "chunks": ["あるひ、はまべで", "こどもたちが", "かめを いじめて いました。"], "keys": [["あるひ", "ある日"], ["はまべ", "浜辺"], ["こども", "子ども", "子供"], ["かめ", "亀", "カメ"], ["いじめて", "虐めて"]]}, {"scene": "hamabe", "text": "「かめを いじめては いけないよ。」", "chunks": ["「かめを いじめては", "いけないよ。」"], "keys": [["かめ", "亀", "カメ"], ["いじめて", "虐めて"], ["いけない"]]}, {"scene": "hamabe", "text": "うらしまたろうは、かめを うみへ にがして あげました。", "chunks": ["うらしまたろうは、", "かめを うみへ", "にがして あげました。"], "keys": [["うらしま", "浦島"], ["かめ", "亀", "カメ"], ["うみ", "海"], ["にがして", "逃がして"], ["あげました"]]}, {"scene": "hamabe", "text": "つぎの ひ、かめが おれいに やって きました。", "chunks": ["つぎの ひ、", "かめが おれいに", "やって きました。"], "keys": [["つぎ", "次"], ["かめ", "亀", "カメ"], ["おれい", "お礼"], ["やって"], ["きました", "来ました"]]}, {"scene": "hamabe", "text": "「りゅうぐうじょうへ ごあんない します。」", "chunks": ["「りゅうぐうじょうへ", "ごあんない します。」"], "keys": [["りゅうぐうじょう", "竜宮城", "龍宮城", "りゅうぐう"], ["ごあんない", "ご案内", "案内"], ["します"]]}, {"scene": "umiA", "text": "かめの せなかに のって、うみの そこへ もぐりました。", "chunks": ["かめの せなかに のって、", "うみの そこへ もぐりました。"], "keys": [["かめ", "亀", "カメ"], ["せなか", "背中"], ["のって", "乗って"], ["うみ", "海"], ["そこ", "底"], ["もぐりました", "潜りました"]]}, {"scene": "ryugu", "text": "うみの そこには、きれいな おしろが ありました。", "chunks": ["うみの そこには、", "きれいな おしろが ありました。"], "keys": [["うみ", "海"], ["そこ", "底"], ["きれい", "綺麗"], ["おしろ", "お城", "城"], ["ありました"]]}, {"scene": "hiroma", "text": "おとひめさまが、「ようこそ」と むかえて くれました。", "chunks": ["おとひめさまが、", "「ようこそ」と", "むかえて くれました。"], "keys": [["おとひめ", "乙姫"], ["ようこそ"], ["むかえて", "迎えて"], ["くれました"]]}, {"scene": "hiroma", "text": "たいや ひらめが、たのしく おどりました。", "chunks": ["たいや ひらめが、", "たのしく おどりました。"], "keys": [["たい", "鯛"], ["ひらめ", "平目", "ヒラメ"], ["たのしく", "楽しく"], ["おどりました", "踊りました"]]}]}, {"id": "urashima2", "series": "うらしまたろう", "part": "こうへん", "prefix": "v_", "intro": "p_intro_u", "goal": "p_goal_u2", "pages": [{"scene": "hiroma", "text": "うらしまたろうは、まいにち たのしく すごしました。", "chunks": ["うらしまたろうは、", "まいにち たのしく すごしました。"], "keys": [["うらしま", "浦島"], ["まいにち", "毎日"], ["たのしく", "楽しく"], ["すごしました", "過ごしました"]]}, {"scene": "hiroma", "text": "あるひ、おかあさんの ことを おもいだしました。", "chunks": ["あるひ、", "おかあさんの ことを", "おもいだしました。"], "keys": [["あるひ", "ある日"], ["おかあさん", "お母さん"], ["こと"], ["おもいだしました", "思い出しました"]]}, {"scene": "hiroma", "text": "「そろそろ、いえに かえります。」", "chunks": ["「そろそろ、", "いえに かえります。」"], "keys": [["そろそろ"], ["いえ", "家"], ["かえります", "帰ります"]]}, {"scene": "hiroma", "text": "おとひめさまは、たまてばこを くれました。", "chunks": ["おとひめさまは、", "たまてばこを くれました。"], "keys": [["おとひめ", "乙姫"], ["たまてばこ", "玉手箱", "たまて"], ["くれました"]]}, {"scene": "hiroma", "text": "「けっして、あけては いけませんよ。」", "chunks": ["「けっして、", "あけては いけませんよ。」"], "keys": [["けっして", "決して"], ["あけて", "開けて"], ["いけません"]]}, {"scene": "umiB", "text": "かめに のって、はまべへ かえりました。", "chunks": ["かめに のって、", "はまべへ かえりました。"], "keys": [["かめ", "亀", "カメ"], ["のって", "乗って"], ["はまべ", "浜辺"], ["かえりました", "帰りました"]]}, {"scene": "mura2", "text": "ところが、むらの ようすが かわって いました。", "chunks": ["ところが、", "むらの ようすが", "かわって いました。"], "keys": [["ところが"], ["むら", "村"], ["ようす", "様子"], ["かわって", "変わって"], ["いました"]]}, {"scene": "mura2", "text": "しって いる ひとは、だれも いません。", "chunks": ["しって いる ひとは、", "だれも いません。"], "keys": [["しって", "知って"], ["ひと", "人"], ["だれも", "誰も"], ["いません"]]}, {"scene": "mura2", "text": "うらしまたろうは、たまてばこを あけて しまいました。", "chunks": ["うらしまたろうは、", "たまてばこを", "あけて しまいました。"], "keys": [["うらしま", "浦島"], ["たまてばこ", "玉手箱"], ["あけて", "開けて"], ["しまいました"]]}, {"scene": "mura2", "text": "もくもく けむりが でて、おじいさんに なりました。", "chunks": ["もくもく けむりが でて、", "おじいさんに なりました。"], "keys": [["もくもく"], ["けむり", "煙"], ["でて", "出て"], ["おじいさん", "お爺さん"], ["なりました"]]}]}, {"id": "kintaro", "series": "きんたろう", "part": "ぜんぺん", "prefix": "k_", "intro": "p_intro_k", "goal": "p_goal", "pages": [{"scene": "yamaie", "text": "むかし むかし、やまに きんたろうと いう おとこのこが いました。", "chunks": ["むかし むかし、やまに", "きんたろうと いう", "おとこのこが いました。"], "keys": [["むかし", "昔"], ["やま", "山"], ["きんたろう", "金太郎"], ["おとこのこ", "男の子"], ["いました"]]}, {"scene": "yamaie", "text": "きんたろうは、とても ちからもちです。", "chunks": ["きんたろうは、", "とても ちからもちです。"], "keys": [["きんたろう", "金太郎"], ["とても"], ["ちからもち", "力持ち"]]}, {"scene": "yamaie", "text": "おかあさんと、やまの いえで くらして いました。", "chunks": ["おかあさんと、", "やまの いえで", "くらして いました。"], "keys": [["おかあさん", "お母さん"], ["やま", "山"], ["いえ", "家"], ["くらして", "暮らして"]]}, {"scene": "harappa", "text": "ともだちは、やまの どうぶつたちです。", "chunks": ["ともだちは、", "やまの どうぶつたちです。"], "keys": [["ともだち", "友達"], ["やま", "山"], ["どうぶつ", "動物"]]}, {"scene": "harappa", "text": "「みんなで、すもうを とろう！」", "chunks": ["「みんなで、", "すもうを とろう！」"], "keys": [["みんな", "皆"], ["すもう", "相撲"], ["とろう", "取ろう"]]}, {"scene": "harappa", "text": "「はっけよい、のこった！」", "chunks": ["「はっけよい、", "のこった！」"], "keys": [["はっけよい", "はっけ"], ["のこった", "残った"]]}, {"scene": "harappa", "text": "きんたろうは、うさぎにも さるにも かちました。", "chunks": ["きんたろうは、", "うさぎにも さるにも", "かちました。"], "keys": [["きんたろう", "金太郎"], ["うさぎ", "兎", "ウサギ"], ["さる", "猿"], ["かちました", "勝ちました"]]}, {"scene": "harappa", "text": "さいごは、おおきな くまと すもうです。", "chunks": ["さいごは、", "おおきな くまと すもうです。"], "keys": [["さいご", "最後"], ["おおきな", "大きな"], ["くま", "熊", "クマ"], ["すもう", "相撲"]]}, {"scene": "harappa", "text": "「えいっ！」 くまを なげとばしました。", "chunks": ["「えいっ！」", "くまを なげとばしました。"], "keys": [["えい", "えいっ", "エイ"], ["くま", "熊", "クマ"], ["なげとばし", "投げ飛ばし", "なげ", "投げ"]]}, {"scene": "harappa", "text": "くまも、きんたろうの なかまに なりました。", "chunks": ["くまも、", "きんたろうの なかまに なりました。"], "keys": [["くま", "熊", "クマ"], ["きんたろう", "金太郎"], ["なかま", "仲間"], ["なりました"]]}]}, {"id": "kintaro2", "series": "きんたろう", "part": "ちゅうへん", "prefix": "l_", "intro": "p_intro_k", "goal": "p_goal", "pages": [{"scene": "tani", "text": "あるひ、みんなで やまの むこうへ でかけました。", "chunks": ["あるひ、みんなで", "やまの むこうへ", "でかけました。"], "keys": [["あるひ", "ある日"], ["みんな", "皆"], ["やま", "山"], ["むこう", "向こう"], ["でかけました", "出かけました"]]}, {"scene": "tani", "text": "ところが、かわに はしが ありません。", "chunks": ["ところが、", "かわに はしが ありません。"], "keys": [["ところが"], ["かわ", "川"], ["はし", "橋"], ["ありません"]]}, {"scene": "tani", "text": "「よし、まかせて！」", "chunks": ["「よし、", "まかせて！」"], "keys": [["よし"], ["まかせて", "任せて"]]}, {"scene": "tani", "text": "きんたろうは、おおきな きを おしました。", "chunks": ["きんたろうは、", "おおきな きを おしました。"], "keys": [["きんたろう", "金太郎"], ["おおきな", "大きな"], ["きを", "木を"], ["おしました", "押しました"]]}, {"scene": "tani", "text": "「どっこいしょ！」", "chunks": ["「どっこい", "しょ！」"], "keys": [["どっこいしょ", "どっこい"]]}, {"scene": "tani", "text": "きが たおれて、はしに なりました。", "chunks": ["きが たおれて、", "はしに なりました。"], "keys": [["たおれて", "倒れて"], ["はし", "橋"], ["なりました"]]}, {"scene": "tani", "text": "その ようすを、おさむらいが みて いました。", "chunks": ["その ようすを、", "おさむらいが みて いました。"], "keys": [["ようす", "様子"], ["さむらい", "侍"], ["みて", "見て"], ["いました"]]}, {"scene": "tani", "text": "「わたしの けらいに ならないか。」", "chunks": ["「わたしの けらいに", "ならないか。」"], "keys": [["わたし", "私"], ["けらい", "家来"], ["ならないか"]]}, {"scene": "miyako", "text": "きんたろうは、つよい おさむらいに なりました。", "chunks": ["きんたろうは、", "つよい おさむらいに なりました。"], "keys": [["きんたろう", "金太郎"], ["つよい", "強い"], ["さむらい", "侍"], ["なりました"]]}, {"scene": "miyako", "text": "なまえは、さかたの きんときです。", "chunks": ["なまえは、", "さかたの きんときです。"], "keys": [["なまえ", "名前"], ["さかた", "坂田"], ["きんとき", "金時"]]}]}, {"id": "kintaro3", "series": "きんたろう", "part": "こうへん", "prefix": "n_", "intro": "p_intro_k", "goal": "p_goal_k2", "pages": [{"scene": "oeyama", "text": "そのころ、おおえやまに わるい おにが いました。", "chunks": ["そのころ、", "おおえやまに", "わるい おにが いました。"], "keys": [["そのころ", "その頃"], ["おおえやま", "大江山"], ["わるい", "悪い"], ["おに", "鬼"], ["いました"]]}, {"scene": "oeyama", "text": "なまえは しゅてんどうじ。とても おおきな おにです。", "chunks": ["なまえは しゅてんどうじ。", "とても おおきな おにです。"], "keys": [["なまえ", "名前"], ["しゅてんどうじ", "酒呑童子", "酒天童子", "しゅてん"], ["とても"], ["おおきな", "大きな"], ["おに", "鬼"]]}, {"scene": "miyako2", "text": "みやこの ひとたちは、こまって いました。", "chunks": ["みやこの ひとたちは、", "こまって いました。"], "keys": [["みやこ", "都"], ["ひと", "人"], ["こまって", "困って"], ["いました"]]}, {"scene": "miyako2", "text": "「よし、わたしたちが いこう！」", "chunks": ["「よし、", "わたしたちが いこう！」"], "keys": [["よし"], ["わたしたち", "私たち"], ["いこう", "行こう"]]}, {"scene": "noboru", "text": "やまぶしの ふりを して、やまを のぼりました。", "chunks": ["やまぶしの ふりを して、", "やまを のぼりました。"], "keys": [["やまぶし", "山伏"], ["ふり"], ["やま", "山"], ["のぼりました", "登りました"]]}, {"scene": "yakata", "text": "おにたちは、ごちそうで おおさわぎ。", "chunks": ["おにたちは、", "ごちそうで おおさわぎ。"], "keys": [["おに", "鬼"], ["ごちそう", "ご馳走"], ["おおさわぎ", "大騒ぎ"]]}, {"scene": "yakata", "text": "やがて、ぐうぐう ねむって しまいました。", "chunks": ["やがて、", "ぐうぐう ねむって しまいました。"], "keys": [["やがて"], ["ぐうぐう"], ["ねむって", "眠って"], ["しまいました"]]}, {"scene": "yakata", "text": "「いまだ！」 きんときが おにを つかまえました。", "chunks": ["「いまだ！」", "きんときが おにを つかまえました。"], "keys": [["いまだ", "今だ"], ["きんとき", "金時"], ["おに", "鬼"], ["つかまえました", "捕まえました"]]}, {"scene": "yakata", "text": "「まいった！ もう わるい ことは しません。」", "chunks": ["「まいった！", "もう わるい ことは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるい", "悪い"], ["しません"]]}, {"scene": "miyako2", "text": "みやこに へいわが もどりました。めでたし、めでたし。", "chunks": ["みやこに へいわが", "もどりました。", "めでたし、めでたし。"], "keys": [["みやこ", "都"], ["へいわ", "平和"], ["もどりました", "戻りました"], ["めでたし"]]}]}]};
+/* ================= 場面（くまの プーさん：はちみつと ふうせん／ウサギの いえで つっかえる／イーヨーの たんじょうび） ================= */
+function bgForest(g, id) {
+  sky(g, id, "#CFE8F2", "#FBF3DD"); driftClouds(g, [[260, 170, .9, 10], [1100, 220, .7, 14]]); birds(g);
+  el("path", { d: "M-100 640 Q400 600 800 630 Q1200 660 1700 620 L1700 1100 L-100 1100 Z", fill: "#8FBF6E" }, g);
+  [[60, 700, .9], [1540, 700, .85]].forEach(([x, y, s]) => roundTree(g, x, y, s));
+  el("path", { d: "M-100 760 Q600 720 1700 750 L1700 1100 L-100 1100 Z", fill: "#A6CF7E", ...SK(5) }, g);
+}
+function stringLine(g, a, b) { const l = el("path", { ...NOF, stroke: EI, "stroke-width": 2.5 }, g); TICK.add(() => { const A = a(), B = b(); l.setAttribute("d", `M${A[0].toFixed(1)} ${A[1].toFixed(1)} Q${((A[0] + B[0]) / 2 + 10).toFixed(1)} ${((A[1] + B[1]) / 2 + 30).toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)}`); }); return l; }
+const raisedHand = p => handPos(p);
+
+const SCENES6 = {
+  mori(g) {
+    bgForest(g, "skyMo"); poohHouse(g, 1100, 800);
+    [[300, 960], [700, 1010], [1400, 980]].forEach(([x, y]) => tuft(g, x, y, 1.2)); flower(g, 520, 980, "#FFB3C1"); flower(g, 900, 1000, "#F7D25C");
+    const pooh = makePooh(); g.appendChild(pooh.root); place2(pooh, 1100, 900, 1.25, -1);
+    const pot = honeyPot(el("g", { opacity: 0 }, pooh.armR.hand)); pot.parentNode.setAttribute("transform", `translate(${pooh.armR.hx} ${pooh.armR.hy + 20}) scale(.9)`);
+    return { pooh, pot, fx: el("g", {}, g), cam: camera(g) };
+  },
+  taiki(g) {
+    bgForest(g, "skyTk"); bigTree(g, 1050, 880, 1.0);
+    const bush = el("g", {}, g); const pud = el("ellipse", { cx: 420, cy: 960, rx: 130, ry: 28, fill: "#7A5A3E", ...SK(4) }, g); // どろの みずたまり
+    const pooh = makePooh(), boy = makeBoy(); g.appendChild(boy.root); g.appendChild(pooh.root);
+    place2(pooh, 700, 920, 1.15, 1); place2(boy, -200, 930, 1.15, 1);
+    gorse(g, 760, 930); // まえの とげの しげみ（おちる ところ）
+    const bl = el("g", { opacity: 0 }, g); balloon(bl, "#5B8DD6"); TICK.add(() => { const [x, y] = handPos(pooh); bl.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); }); // ふうせんは いつも うえむき
+    const hb = bees(g, 1160, 400, 5); hb.spread = .6;
+    const str = el("g", {}, g);
+    return { pooh, boy, bl, hb, str, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
+  },
+  oka(g) { // ウサギの いえ（そと）
+    bgForest(g, "skyOk"); rabbitHill(g, 800, 900);
+    const pooh = makePooh(), rab = makeRabbit(), boy = makeBoy(), kob = makeKobuta();
+    const holeL = el("g", {}, g); // あなの なか（てまえの くさで したが かくれる）
+    el("path", { d: "M640 900 L640 826 Q800 806 960 826 L960 900 Z", fill: "#9CCB78" }, g); // あなの てまえ（プーさんの おしりが かくれる）
+    el("path", { d: "M640 826 Q800 806 960 826", ...NOF, ...SK(5) }, g);
+    el("path", { d: "M-100 900 L1700 900 L1700 1100 L-100 1100 Z", fill: "#A6CF7E", ...SK(5) }, g);
+    [[300, 1000], [1300, 1000]].forEach(([x, y]) => tuft(g, x, y, 1.2));
+    const front = el("g", {}, g); [rab, boy, kob, pooh].forEach(c => front.appendChild(c.root));
+    place2(pooh, -200, 960, 1.1, 1); place2(rab, 1060, 960, 1.05, -1); place2(boy, 1900, 960, 1.15, -1); place2(kob, 1950, 960, 1.0, -1);
+    return { pooh, rab, boy, kob, front, holeL, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
+  },
+  usagiie(g) { // ウサギの いえ（なか）
+    el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#C9A27A" }, g);
+    for (let i = 0; i < 14; i++) el("circle", { cx: (i * 173) % 1600, cy: 120 + (i * 97) % 500, r: 14 + (i % 3) * 6, fill: "#B8916A" }, g); // つちの かべ
+    el("circle", { cx: 800, cy: 330, r: 110, fill: "#BFE1EE", ...SK(6) }, g); el("path", { d: "M690 330 H910 M800 220 V440", stroke: "#8B6342", "stroke-width": 8 }, g); // まるい まど
+    el("path", { d: "M-100 760 L1700 760 L1700 1100 L-100 1100 Z", fill: "#9A7A58", ...SK(5) }, g);
+    el("rect", { x: 560, y: 790, width: 480, height: 36, rx: 8, fill: "#B5733C", ...SK(5) }, g); el("rect", { x: 590, y: 824, width: 26, height: 90, fill: "#8B5E34", ...SK(4) }, g); el("rect", { x: 984, y: 824, width: 26, height: 90, fill: "#8B5E34", ...SK(4) }, g); // テーブル
+    const pots = [640, 760, 880, 980].map(x => honeyPot(el("g", { transform: `translate(${x} 800) scale(.8)` }, g)));
+    const pooh = makePooh(), rab = makeRabbit(); g.appendChild(rab.root); g.appendChild(pooh.root);
+    place2(pooh, 460, 960, 1.15, 1); place2(rab, 1200, 960, 1.05, -1);
+    return { pooh, rab, pots, fx: el("g", {}, g), cam: camera(g) };
+  },
+  kawabe(g) { // イーヨーの いる おがわ
+    bgForest(g, "skyKw"); const rv = el("g", {}, g); river(rv, 700, 800);
+    el("path", { d: "M-100 800 Q600 790 1700 805 L1700 1100 L-100 1100 Z", fill: "#A6CF7E", ...SK(5) }, g);
+    [[200, 900], [1460, 920], [1300, 880]].forEach(([x, y]) => thistle(g, x, y)); [[500, 1000], [1100, 1010]].forEach(([x, y]) => tuft(g, x, y, 1.2));
+    const mid = el("g", {}, g);
+    const eey = makeEeyore(), pooh = makePooh(), kob = makeKobuta(); [eey, pooh, kob].forEach(c => mid.appendChild(c.root));
+    place2(eey, 1130, 930, 1.5, -1); place2(pooh, -200, 940, 1.1, 1); place2(kob, -350, 950, 1.0, 1);
+    eey.sp.head.t = 16; eey.sp.headY.t = 10;
+    const pot = honeyPot(el("g", { opacity: 0 }, mid), true); const potG = pot.parentNode;
+    const bl = el("g", { opacity: 0 }, mid); const blIn = el("g", {}, bl); el("path", { d: "M-30 0 Q-10 -26 10 -8 Q30 -20 34 2 Q10 10 -30 0 Z", fill: "#E5404F", ...SK(3.5) }, blIn); // われた ふうせん
+    return { eey, pooh, kob, potG, pot, bl, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
+  },
+  michi3(g) { // もりの みち
+    bgForest(g, "skyMc"); el("path", { d: "M-100 900 Q600 860 1700 890 L1700 1000 Q600 960 -100 1010 Z", fill: "#EAD2A3", ...SK(4) }, g);
+    [[300, 760, 1], [900, 740, .8], [1250, 760, 1.1]].forEach(([x, y, s], i) => roundTree(g, x, y, s, i % 2 ? ["#9CC86A", "#86B95A", "#B0D57C"] : undefined));
+    const stone = rock(g, 1060, 955, .9); // こぶたが つまずく いし
+    const mid = el("g", {}, g); const pooh = makePooh(), kob = makeKobuta(); mid.appendChild(pooh.root); mid.appendChild(kob.root);
+    place2(pooh, -200, 940, 1.1, 1); place2(kob, -300, 950, 1.0, 1); kob.root.setAttribute("opacity", 0);
+    const pot = honeyPot(el("g", {}, pooh.armR.hand)); pot.parentNode.setAttribute("transform", `translate(${pooh.armR.hx} ${pooh.armR.hy + 20}) scale(.9)`);
+    const blG = el("g", { opacity: 0 }, g); balloon(el("g", { transform: "scale(.8)" }, blG), "#E5404F"); TICK.add(() => { const [x, y] = handPos(kob); blG.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); }); // ふうせんは いつも うえむき
+    return { pooh, kob, pot, blG, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
+  },
+};
+
+const ACTS_P1 = [
+  async st => { await st.pooh.walkTo(760, 2); st.pooh.face = 1; st.pooh.joy(1000); }, // もりの おくに すむ
+  async st => { // はちみつが だいすき
+    const P = st.pooh; P.x = 760; st.pot.parentNode.setAttribute("opacity", 1); P.sp.armR.t = -70; await wait(.4);
+    P.sp.head.t = 10; for (let i = 0; i < 3; i++) { P.talk = 1; await wait(.15); P.talk = 0; await wait(.15); } P.happy = 1; P.hop(.5); hearts(st.fx);
+  },
+  async st => { // はちの すを みつける
+    const P = st.pooh; P.face = 1; await P.walkTo(900, 1); P.sp.head.t = -16; P.sp.headY.t = -6; popWord(st.fx, P.x, 520, "！", "#E5404F", 110); P.hop(.5); blip(800, 1200, .15, "triangle", .05);
+  },
+  async st => { // のぼって みよう
+    const P = st.pooh; P.sp.head.t = 0; P.sp.headY.t = 0; await P.walkTo(990, .5); P.face = 1; P.sp.armL.t = 150; P.sp.armR.t = -150;
+    let ph = 0; P.extra.push(dt => { if (!st.climb) return; ph += dt * 8; P.sp.armL.t = 150 + Math.sin(ph) * 20; P.sp.armR.t = -150 - Math.sin(ph) * 20; P.sp.legL.t = Math.sin(ph) * 20; P.sp.legR.t = -Math.sin(ph) * 20; });
+    st.climb = true; await tw(P, "y", 620, 3, ease.lin); st.climb = false;
+  },
+  async st => { // えだが おれて しげみに おちる（山場）
+    const P = st.pooh, C = st.cam; await wait(.3); popWord(st.top, 1060, 480, "ぽきっ！", "#8B6342", 110); blip(300, 120, .15, "square", .08); await wait(.3);
+    P.bigSurprise(null); P.sp.armL.t = 160; P.sp.armR.t = -160; tw(P, "x", 780, 1, ease.io); await tw(P, "y", 900, 1, t => t * t);
+    C.shake = 1; boom(); sparkleBurst(st.top, 780, 840, 14, ["#F2C64E", "#4E7A3E", "#FFFFFF"]); popWord(st.top, 780, 560, "いたた！", "#E5404F", 90);
+    P.happy = 0; P.sp.armL.t = 0; P.sp.armR.t = 0; P.sp.eye.t = 1; P.y = 900; await wait(.6); P.hop(.6); await P.walkTo(640, .8); P.face = 1;
+  },
+  async st => { // あおい ふうせんを かりる
+    const B = st.boy, P = st.pooh; P.x = 640; P.y = 920; await B.walkTo(420, 1.6); B.face = 1; B.sp.armR.t = -80; st.bl.setAttribute("opacity", 1); P.sp.armR.t = -40;
+    sparkleBurst(st.fx, 560, 700, 8); P.joy(1000); await wait(1);
+  },
+  async st => { // どろんこに なって くもの ふり（ふくそう：どろで くろく なる）
+    const P = st.pooh; P.x = 640; P.y = 920; st.bl.setAttribute("opacity", 1); await P.walkTo(420, .9); P.face = 1;
+    for (let i = 0; i < 3; i++) { P.sp.lean.t = 70 * (i % 2 ? -1 : 1); P.hop(.3); sparkleBurst(st.fx, 420, 920, 6, ["#7A5A3E", "#5A4232"]); await wait(.35); }
+    P.sp.lean.t = 0; P.setMud(1); popWord(st.fx, 420, 560, "どろんこ！", "#7A5A3E", 90); P.happy = 1; await wait(.8);
+  },
+  async st => { // ふうせんで ふわふわ
+    const P = st.pooh; P.x = 420; P.y = 920; P.setMud(1); st.bl.setAttribute("opacity", 1); P.sp.armR.t = -160; P.sp.armL.t = 20; P.swing = 0;
+    let t = 0; TICK.add(dt => { t += dt; P.sp.legL.t = Math.sin(t * 3) * 14; P.sp.legR.t = -Math.sin(t * 3) * 14; });
+    await Promise.all([tw(P, "x", 1260, 4, ease.io), tw(P, "y", 720, 4, ease.io)]);
+  },
+  async st => { // はちは だまされない
+    const P = st.pooh, H = st.hb; P.setMud(1); st.bl.setAttribute("opacity", 1); P.sp.armR.t = -160; P.x = 1260; P.y = 720;
+    popWord(st.top, 1160, 440, "ぶんぶんぶん！", "#B8944E", 90); await Promise.all([tw(H, "x", P.x, .8), tw(H, "y", P.y - 200, .8), tw(H, "spread", 1.6, .8)]);
+    P.bigSurprise(null); st.cam.shake = .3; let t = 0; P.extra.push(dt => { t += dt; if (t < 2.5) P.sp.armL.t = 120 + Math.sin(t * 20) * 30; });
+    await wait(1.8);
+  },
+  async st => { // おとこのこが いとを ひっぱって おろす
+    const P = st.pooh, B = st.boy; P.setMud(1); st.bl.setAttribute("opacity", 1); P.sp.armR.t = -160; P.x = 1260; P.y = 720; B.x = 420; B.face = 1;
+    await B.walkTo(1140, 1.4); B.face = 1; B.sp.armR.t = -150; B.sp.armL.t = 150; stringLine(st.str, () => handPos(B), () => raisedHand(P));
+    let ph = 0; B.extra.push(dt => { ph += dt * 6; B.sp.lean.t = -10 + Math.sin(ph) * 6; });
+    tw(st.hb, "x", 1160, 1.5); tw(st.hb, "y", 400, 1.5); tw(st.hb, "spread", .6, 1.5);
+    await Promise.all([tw(P, "x", 1330, 2.2, ease.io), tw(P, "y", 930, 2.2, ease.io)]); P.sp.legL.t = 0; P.sp.legR.t = 0; P.hop(.4);
+  },
+  async st => { // はちみつは また こんど
+    const P = st.pooh, B = st.boy; P.setMud(1); P.x = 1330; P.y = 930; B.x = 1140; B.sp.armR.t = 0; B.sp.armL.t = 0; B.sp.lean.t = 0;
+    P.sp.armR.t = -60; P.happy = 1; P.face = -1; B.face = 1; P.joy(1500); B.joy(1500); let t = 0; P.extra.push(dt => { t += dt; P.talk = t < 1.6 ? .5 + .5 * Math.sin(t * 12) : 0; }); hearts(st.fx);
+  },
+];
+const ACTS_P2 = [
+  async st => { // ウサギの いえへ
+    const P = st.pooh; await P.walkTo(560, 2.4); P.face = 1; st.rab.face = -1; st.rab.joy(1200); P.joy(1200); P.talk = 1; await wait(.3); P.talk = 0; // こんにちは
+  },
+  async st => { // ごちそう
+    const R = st.rab, P = st.pooh; R.sp.armR.t = -60; R.hop(.4); await wait(.5); P.joy(1200); popWord(st.fx, 800, 560, "わあ！", "#E5655A", 90); R.sp.armR.t = 0;
+  },
+  async st => { // たくさん たくさん たべる
+    const P = st.pooh; await P.walkTo(620, .6); P.face = 1; let ph = 0; st.eat = true; P.swing = 0;
+    P.extra.push(dt => { if (!st.eat) return; ph += dt * 9; P.sp.armR.t = -70 + Math.sin(ph) * 30; P.talk = .5 + .5 * Math.sin(ph); });
+    for (let i = 0; i < st.pots.length; i++) { await wait(.55); st.pots[i].honey.setAttribute("opacity", 0); P.fat = 1 + (i + 1) * .1; blip(500 + i * 80, 700 + i * 80, .1, "sine", .05); }
+    st.eat = false; P.talk = 0; P.sp.armR.t = 0; P.happy = 1; st.rab.sp.head.t = 10; st.rab.bigSurprise(st.fx, st.rab.x, 600);
+  },
+  async st => { // ごちそうさま、かえろうと する（そとへ）
+    const P = st.pooh; st.holeL.appendChild(P.root); P.fat = 1.4; P.x = 800; P.y = 860; P.s = .8; P.face = 1; P.happy = 1;
+    st.rab.x = 1060; await Promise.all([tw(P, "y", 900, .6), tw(P, "s", 1.1, .6)]); P.sp.armR.t = -150; P.hop(.2);
+  },
+  async st => { // おなかが つっかえる（山場）
+    const P = st.pooh, C = st.cam; st.holeL.appendChild(P.root); P.fat = 1.4; P.x = 800; P.y = 900; P.s = 1.1; P.happy = 0;
+    C.cx = 800; C.cy = 760; tw(C, "z", 1.25, .6); P.sp.armL.t = 120; P.sp.armR.t = -120;
+    for (let i = 0; i < 4; i++) { await tw(P, "y", 880, .15); await tw(P, "y", 900, .15); C.shake = .3; } popWord(st.top, 800, 470, "ぎゅう！", "#E5404F", 100); boom(); await wait(.6); await tw(C, "z", 1, .8);
+  },
+  async st => { // うごけない！
+    const P = st.pooh; P.fat = 1.4; P.x = 800; P.y = 900; P.s = 1.1; P.bigSurprise(st.fx, 800, 520); sweat(st.fx, 880, 600);
+    let t = 0; P.extra.push(dt => { t += dt; if (t < 2) { P.sp.armL.t = 130 + Math.sin(t * 18) * 25; P.sp.armR.t = -130 - Math.sin(t * 18) * 25; } }); await wait(2);
+  },
+  async st => { // やせるまで まつ
+    const P = st.pooh, B = st.boy; P.fat = 1.4; P.x = 800; P.y = 900; P.s = 1.1; P.sp.armL.t = 0; P.sp.armR.t = 0;
+    st.rab.walkTo(1250, 1); await B.walkTo(1060, 1.2); B.face = -1; st.rab.face = 1; st.rab.sp.head.t = 8; B.sp.head.t = -8; await wait(.5); B.sp.armR.t = -40; await wait(.6); P.sp.head.t = 14; P.sp.headY.t = 6;
+  },
+  async st => { // まいにち ほんを よむ（ひが すぎる）
+    const P = st.pooh, B = st.boy; P.fat = 1.4; P.x = 800; P.y = 900; P.s = 1.1; B.face = -1;
+    const book = st.book = el("g", {}, B.armR.hand); el("path", { d: "M-30 -20 L0 -10 L30 -20 L30 20 L0 30 L-30 20 Z", fill: "#E5655A", ...SK(4) }, book); el("path", { d: "M0 -10 V30", stroke: EI, "stroke-width": 3 }, book); book.setAttribute("transform", `translate(${B.armR.hx} ${B.armR.hy - 20})`);
+    B.face = -1; st.rab.x = 1250; B.sp.armR.t = -60; P.happy = 1; P.sp.head.t = 0; P.sp.headY.t = 0;
+    const night = el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#1E2850", opacity: 0 }, st.top); // ひと ばん ずつ すぎる
+    for (let d = 0; d < 3; d++) { const o = { v: 0 }; TICK.add(() => night.setAttribute("opacity", o.v.toFixed(3))); await tw(o, "v", .5, .35); await tw(o, "v", 0, .35); }
+  },
+  async st => { // おなかが へこむ
+    const P = st.pooh; P.x = 800; P.y = 900; P.s = 1.1; P.fat = 1.4; popWord(st.fx, 800, 480, "いっしゅうかん…", "#5B8DD6", 80); await wait(.6); await tw(P, "fat", 1, 1.4, ease.io); P.joy(1200); sparkleBurst(st.fx, 800, 760, 10);
+  },
+  async st => { // せーの！で ひっぱる
+    const P = st.pooh, B = st.boy, R = st.rab, K = st.kob; P.fat = 1; P.x = 800; P.y = 900; P.s = 1.1; P.sp.armL.t = 100; P.sp.armR.t = 100;
+    if (st.book) st.book.remove(); B.face = -1; R.face = -1; K.face = -1; await Promise.all([B.walkTo(905, .8), R.walkTo(1040, .9), K.walkTo(1160, 1.1)]); [B, R, K].forEach(c => { c.face = -1; c.sp.lean.t = -18; c.sp.armL.t = -90; c.sp.armR.t = -90; });
+    popWord(st.top, 1050, 480, "せーの！", "#E5655A", 100);
+    let ph = 0; st.pull = true; [B, R, K].forEach(c => c.extra.push(dt => { if (!st.pull) return; ph += dt; c.sp.lean.t = -18 - Math.abs(Math.sin(ph * 5)) * 10; })); await wait(2);
+  },
+  async st => { // ぽんっ！ ぬけた（山場）
+    const P = st.pooh, B = st.boy, R = st.rab, K = st.kob, C = st.cam; st.pull = false; P.x = 800; P.y = 900; P.fat = 1;
+    st.front.appendChild(P.root); flash(st.top, .5); C.shake = 1; boom(); popWord(st.top, 800, 470, "ぽんっ！", "#E5655A", 130); sparkleBurst(st.top, 800, 800, 18);
+    tw(P, "x", 790, .5, ease.out); tw(P, "y", 960, .5, ease.out); [B, R, K].forEach((c, i) => { c.sp.lean.t = -70; tw(c, "x", c.x + 60 + i * 20, .4); }); // みんな しりもち
+    await wait(.9); [P, B, R, K].forEach(c => { c.sp.lean.t = 0; c.sp.armL.t = 0; c.sp.armR.t = 0; c.joy(1600); }); P.face = 1; chime(); hearts(st.fx);
+  },
+];
+const ACTS_P3 = [
+  async st => { st.eey.sp.head.t = 18; st.eey.sp.headY.t = 12; await wait(.6); st.eey.tail.setAttribute("transform", "rotate(10 -66 -96)"); await wait(1.4); }, // さみしそう
+  async st => { // きょうは たんじょうびなのに
+    const E = st.eey, P = st.pooh; P.walkTo(640, 1.8).then(() => P.face = 1); await wait(.4); let t = 0; E.extra.push(dt => { t += dt; E.talk = t < 1.8 ? .4 + .4 * Math.sin(t * 10) : 0; }); await wait(1.6); P.bigSurprise(st.fx, 640, 560);
+  },
+  async st => { // プレゼントを とりに いく
+    const P = st.pooh; P.x = 640; P.sp.armL.t = 0; P.sp.armR.t = -150; P.hop(.6); popWord(st.fx, 640, 520, "そうだ！", "#E5655A", 90); await wait(.8); P.sp.armR.t = 0; P.walkSpd = 13; await P.walkTo(-250, 1.6);
+  },
+  async st => { // はちみつの つぼを あげよう
+    const P = st.pooh; await P.walkTo(760, 1); P.face = 1; st.pot.parentNode.setAttribute("opacity", 1); st.pot.honey.setAttribute("opacity", 1); P.sp.armR.t = -70; P.happy = 1; P.hop(.6); sparkleBurst(st.fx, 840, 700, 10); await wait(1);
+  },
+  async st => { // とちゅうで おなかが すく
+    const P = st.pooh; await P.walkTo(420, 2.2); P.face = 1; popWord(st.fx, 460, 640, "ぐう〜", "#8B6342", 80); P.sp.head.t = 14; P.sp.headY.t = 6; await wait(1); P.sp.jump.t = 30; // すわりこむ
+  },
+  async st => { // ぜんぶ たべて しまう
+    const P = st.pooh; P.x = 420; P.sp.jump.t = 30; P.sp.head.t = 0; P.sp.headY.t = 0; let ph = 0; st.eat = true;
+    P.extra.push(dt => { if (!st.eat) return; ph += dt * 9; P.sp.armR.t = -90 + Math.sin(ph) * 25; P.talk = .5 + .5 * Math.sin(ph); }); // つぼを くちへ
+    await wait(1.6); st.pot.honey.setAttribute("opacity", 0); st.eat = false; P.talk = 0; P.sp.armR.t = -40; P.fat = 1.15; P.bigSurprise(st.fx, 420, 600); popWord(st.fx, 620, 560, "からっぽ！", "#5B8DD6", 80);
+  },
+  async st => { // こぶたが あかい ふうせんを もって はしる
+    const P = st.pooh, K = st.kob; P.x = 420; st.pot.honey.setAttribute("opacity", 0); P.fat = 1.15; K.root.setAttribute("opacity", 1); st.blG.setAttribute("opacity", 1); K.x = -150; K.walkSpd = 14; K.happy = 1; K.sp.armR.t = -150;
+    await K.walkTo(860, 2);
+  },
+  async st => { // ころん！ ぱーん！（山場）
+    const K = st.kob, C = st.cam; K.root.setAttribute("opacity", 1); st.blG.setAttribute("opacity", 1); K.x = 860; K.sp.armR.t = -150; await K.walkTo(1010, .6);
+    K.sp.lean.t = 70; K.hop(.6); popWord(st.top, K.x, 600, "ころん！", "#8B6342", 90); await wait(.4);
+    st.blG.setAttribute("opacity", 0); flash(st.top, .5); C.shake = .9; boom(); sparkleBurst(st.top, K.x + 40, 700, 18, ["#E5404F", "#FFFFFF", "#FFB3C1"]); popWord(st.top, 1000, 470, "ぱーん！", "#E5404F", 120);
+    await wait(.6); K.sp.lean.t = 0; K.bigSurprise(st.fx, K.x, 700); st.pooh.bigSurprise(st.fx, st.pooh.x, 600);
+    const pop = el("path", { d: "M-30 0 Q-10 -26 10 -8 Q30 -20 34 2 Q10 10 -30 0 Z", fill: "#E5404F", ...SK(3.5) }, st.fx); pop.setAttribute("transform", `translate(${K.x + 40} ${K.y - 60})`);
+  },
+  async st => { // からっぽの つぼと われた ふうせんを わたす
+    const P = st.pooh, K = st.kob, E = st.eey; await Promise.all([P.walkTo(680, 1.6), K.walkTo(540, 1.6)]); P.face = 1; K.face = 1;
+    st.potG.setAttribute("opacity", 1); st.potG.setAttribute("transform", "translate(970 950) scale(.8)"); st.bl.setAttribute("opacity", 1); st.bl.setAttribute("transform", "translate(900 960)");
+    P.sp.head.t = 10; K.sp.head.t = 10; await wait(.8); E.sp.head.t = 0; E.sp.headY.t = 0; E.happy = 1; E.lids.setAttribute("opacity", 0); E.hop(.4);
+  },
+  async st => { // つぼに ふうせんを いれたり だしたり
+    const E = st.eey; E.happy = 1; E.lids.setAttribute("opacity", 0); st.potG.setAttribute("opacity", 1); st.bl.setAttribute("opacity", 1); st.potG.setAttribute("transform", "translate(970 950) scale(.8)");
+    for (let i = 0; i < 3; i++) { await tw({ v: 0 }, "v", 1, .01); const b = { y: 960 }; TICK.add(() => st.bl.setAttribute("transform", `translate(970 ${b.y.toFixed(1)})`)); await tw(b, "y", 900, .35); blip(500, 300, .12, "sine", .06); await tw(b, "y", 960, .35); blip(400, 700, .12, "sine", .06); }
+    E.joy(1500); st.pooh.happy = 1; st.kob.happy = 1;
+  },
+  async st => { // こんなに うれしい たんじょうびは はじめて
+    const E = st.eey; E.happy = 1; E.lids.setAttribute("opacity", 0); st.potG.setAttribute("opacity", 1); st.bl.setAttribute("opacity", 1); st.potG.setAttribute("transform", "translate(970 950) scale(.8)"); st.bl.setAttribute("transform", "translate(970 905)");
+    let t = 0; E.extra.push(dt => { t += dt; E.talk = t < 2 ? .5 + .5 * Math.sin(t * 12) : 0; E.tail.setAttribute("transform", `rotate(${(Math.sin(t * 10) * 14).toFixed(1)} -66 -96)`); });
+    [E, st.pooh, st.kob].forEach(c => c.joy(1800)); chime(); hearts(st.fx); fireworks(4);
+    await wait(1.4); popWord(st.top, 800, 460, "おめでとう！", "#E5655A", 100, true);
+  },
+];
+
+const SCRIPT = {"pony": {"p_intro": "ももたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_yonde": "よんで みて！", "p_close": "おしい！", "p_slow": "ゆっくり よむね。", "p_kugiri": "くぎって よむね。", "p_good1": "よめたね！", "p_good2": "じょうず！", "p_good3": "ばっちり！", "p_ganba": "さいごまで がんばったね！", "p_nageru": "もらった ほしを、そらに なげよう！", "p_seiza": "あたらしい せいざが できたよ！", "p_intro_u": "うらしまたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_intro_k": "きんたろうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_intro_w": "くまの プーさんの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "p_goal_w3": "さいごまで よめたね！ すごい！ プーさんの おはなしは、これで おしまい。", "p_goal_k2": "さいごまで よめたね！ すごい！ きんたろうの おはなしは、これで おしまい。", "p_goal_u2": "さいごまで よめたね！ すごい！ うらしまたろうの おはなしは、これで おしまい。", "p_hoshi": "よぞらに、ほしが ふえたね！", "p_tsuki": "おつきさまが、おおきく なったね！", "p_goal": "さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "p_goal2": "さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。"}, "books": [{"id": "momotaro", "series": "ももたろう", "part": "ぜんぺん", "prefix": "", "intro": "p_intro", "goal": "p_goal", "pages": [{"scene": "sato", "text": "むかし むかし、ある ところに、おじいさんと おばあさんが いました。", "chunks": ["むかし むかし、", "ある ところに、", "おじいさんと おばあさんが いました。"], "keys": [["むかし", "昔"], ["ところ", "所"], ["おじいさん", "お爺さん", "じいさん", "おじいちゃん"], ["おばあさん", "お婆さん", "ばあさん", "おばあちゃん"], ["いました", "居ました"]]}, {"scene": "yama", "text": "おじいさんは やまへ しばかりに いきました。", "chunks": ["おじいさんは やまへ", "しばかりに いきました。"], "keys": [["おじいさん", "お爺さん", "じいさん"], ["やま", "山"], ["しばかり", "芝刈り", "柴刈り", "しば"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "おばあさんは かわへ せんたくに いきました。", "chunks": ["おばあさんは かわへ", "せんたくに いきました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["かわ", "川", "河"], ["せんたく", "洗濯"], ["いきました", "行きました"]]}, {"scene": "kawa", "text": "すると、おおきな ももが ながれて きました。", "chunks": ["すると、おおきな ももが", "ながれて きました。"], "keys": [["すると"], ["おおきな", "大きな"], ["もも", "桃", "モモ"], ["ながれて", "流れて"], ["きました", "来ました"]]}, {"scene": "kawa", "text": "どんぶらこ、どんぶらこ。", "chunks": ["どんぶらこ、", "どんぶらこ。"], "keys": [["どんぶらこ", "どんぶら", "ドンブラコ", "どんぶりこ"]]}, {"scene": "kawa", "text": "「まあ、なんて おおきな もも！」", "chunks": ["「まあ、なんて", "おおきな もも！」"], "keys": [["まあ", "まぁ", "マア"], ["なんて", "何て"], ["おおきな", "大きな"], ["もも", "桃", "モモ"]]}, {"scene": "michi", "text": "おばあさんは ももを もって かえりました。", "chunks": ["おばあさんは ももを", "もって かえりました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["もも", "桃", "モモ"], ["もって", "持って"], ["かえりました", "帰りました"]]}, {"scene": "ie", "text": "ももを きろうと すると、ぱかっと われて……", "chunks": ["ももを きろうと すると、", "ぱかっと われて……"], "keys": [["もも", "桃", "モモ"], ["きろう", "切ろう"], ["すると"], ["ぱかっ", "パカッ", "ぱか"], ["われて", "割れて"]]}, {"scene": "ie", "text": "げんきな あかちゃんが うまれました。", "chunks": ["げんきな あかちゃんが", "うまれました。"], "keys": [["げんき", "元気"], ["あかちゃん", "赤ちゃん"], ["うまれました", "生まれました", "産まれました"]]}, {"scene": "ie", "text": "ふたりは、ももたろうと なまえを つけました。", "chunks": ["ふたりは、ももたろうと", "なまえを つけました。"], "keys": [["ふたり", "二人", "2人"], ["ももたろう", "桃太郎"], ["なまえ", "名前"], ["つけました", "付けました", "着けました"]]}]}, {"id": "momotaro2", "series": "ももたろう", "part": "こうへん", "prefix": "b_", "intro": "p_intro", "goal": "p_goal2", "pages": [{"scene": "sato2", "text": "ももたろうは、すくすく おおきく なりました。", "chunks": ["ももたろうは、", "すくすく おおきく なりました。"], "keys": [["ももたろう", "桃太郎"], ["すくすく"], ["おおきく", "大きく"], ["なりました"]]}, {"scene": "yoru", "text": "あるひ、おにが むらの たからを とって いきました。", "chunks": ["あるひ、おにが", "むらの たからを", "とって いきました。"], "keys": [["あるひ", "ある日"], ["おに", "鬼"], ["むら", "村"], ["たから", "宝"], ["とって", "取って", "盗って"], ["いきました", "行きました"]]}, {"scene": "sato2", "text": "「ぼくが、おにたいじに いきます！」", "chunks": ["「ぼくが、", "おにたいじに いきます！」"], "keys": [["ぼく", "僕"], ["おにたいじ", "鬼退治", "退治"], ["いきます", "行きます"]]}, {"scene": "ie2", "text": "おばあさんは、きびだんごを つくって くれました。", "chunks": ["おばあさんは、", "きびだんごを つくって くれました。"], "keys": [["おばあさん", "お婆さん", "ばあさん"], ["きびだんご", "吉備団子", "黍団子", "だんご"], ["つくって", "作って"], ["くれました"]]}, {"scene": "michi2", "text": "「きびだんごを ひとつ ください。」と、いぬが いいました。", "chunks": ["「きびだんごを ひとつ ください。」と、", "いぬが いいました。"], "keys": [["きびだんご", "吉備団子", "だんご"], ["ひとつ", "一つ", "1つ"], ["ください", "下さい"], ["いぬ", "犬"], ["いいました", "言いました"]]}, {"scene": "michi2", "text": "さると きじも、なかまに なりました。", "chunks": ["さると きじも、", "なかまに なりました。"], "keys": [["さる", "猿"], ["きじ", "雉", "キジ"], ["なかま", "仲間"], ["なりました"]]}, {"scene": "umi", "text": "みんなで ふねに のって、おにがしまへ むかいました。", "chunks": ["みんなで ふねに のって、", "おにがしまへ むかいました。"], "keys": [["みんな", "皆"], ["ふね", "船", "舟"], ["のって", "乗って"], ["おにがしま", "鬼ヶ島", "鬼が島"], ["むかいました", "向かいました"]]}, {"scene": "shima", "text": "「えい！ やあ！」 おにたいじの はじまりです。", "chunks": ["「えい！ やあ！」", "おにたいじの はじまりです。"], "keys": [["えい", "エイ"], ["やあ", "やぁ", "ヤア"], ["おにたいじ", "鬼退治", "退治"], ["はじまり", "始まり"]]}, {"scene": "shima", "text": "「まいった！ もう わるさは しません。」", "chunks": ["「まいった！", "もう わるさは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるさ", "悪さ"], ["しません"]]}, {"scene": "kaeri", "text": "ももたろうは たからを もって かえりました。めでたし、めでたし。", "chunks": ["ももたろうは たからを", "もって かえりました。", "めでたし、めでたし。"], "keys": [["ももたろう", "桃太郎"], ["たから", "宝"], ["もって", "持って"], ["かえりました", "帰りました"], ["めでたし"]]}]}, {"id": "urashima", "series": "うらしまたろう", "part": "ぜんぺん", "prefix": "u_", "intro": "p_intro_u", "goal": "p_goal", "pages": [{"scene": "hamabe", "text": "むかし むかし、うらしまたろうと いう りょうしが いました。", "chunks": ["むかし むかし、", "うらしまたろうと いう", "りょうしが いました。"], "keys": [["むかし", "昔"], ["うらしまたろう", "浦島太郎", "うらしま"], ["りょうし", "漁師"], ["いました"]]}, {"scene": "hamabe", "text": "あるひ、はまべで こどもたちが かめを いじめて いました。", "chunks": ["あるひ、はまべで", "こどもたちが", "かめを いじめて いました。"], "keys": [["あるひ", "ある日"], ["はまべ", "浜辺"], ["こども", "子ども", "子供"], ["かめ", "亀", "カメ"], ["いじめて", "虐めて"]]}, {"scene": "hamabe", "text": "「かめを いじめては いけないよ。」", "chunks": ["「かめを いじめては", "いけないよ。」"], "keys": [["かめ", "亀", "カメ"], ["いじめて", "虐めて"], ["いけない"]]}, {"scene": "hamabe", "text": "うらしまたろうは、かめを うみへ にがして あげました。", "chunks": ["うらしまたろうは、", "かめを うみへ", "にがして あげました。"], "keys": [["うらしま", "浦島"], ["かめ", "亀", "カメ"], ["うみ", "海"], ["にがして", "逃がして"], ["あげました"]]}, {"scene": "hamabe", "text": "つぎの ひ、かめが おれいに やって きました。", "chunks": ["つぎの ひ、", "かめが おれいに", "やって きました。"], "keys": [["つぎ", "次"], ["かめ", "亀", "カメ"], ["おれい", "お礼"], ["やって"], ["きました", "来ました"]]}, {"scene": "hamabe", "text": "「りゅうぐうじょうへ ごあんない します。」", "chunks": ["「りゅうぐうじょうへ", "ごあんない します。」"], "keys": [["りゅうぐうじょう", "竜宮城", "龍宮城", "りゅうぐう"], ["ごあんない", "ご案内", "案内"], ["します"]]}, {"scene": "umiA", "text": "かめの せなかに のって、うみの そこへ もぐりました。", "chunks": ["かめの せなかに のって、", "うみの そこへ もぐりました。"], "keys": [["かめ", "亀", "カメ"], ["せなか", "背中"], ["のって", "乗って"], ["うみ", "海"], ["そこ", "底"], ["もぐりました", "潜りました"]]}, {"scene": "ryugu", "text": "うみの そこには、きれいな おしろが ありました。", "chunks": ["うみの そこには、", "きれいな おしろが ありました。"], "keys": [["うみ", "海"], ["そこ", "底"], ["きれい", "綺麗"], ["おしろ", "お城", "城"], ["ありました"]]}, {"scene": "hiroma", "text": "おとひめさまが、「ようこそ」と むかえて くれました。", "chunks": ["おとひめさまが、", "「ようこそ」と", "むかえて くれました。"], "keys": [["おとひめ", "乙姫"], ["ようこそ"], ["むかえて", "迎えて"], ["くれました"]]}, {"scene": "hiroma", "text": "たいや ひらめが、たのしく おどりました。", "chunks": ["たいや ひらめが、", "たのしく おどりました。"], "keys": [["たい", "鯛"], ["ひらめ", "平目", "ヒラメ"], ["たのしく", "楽しく"], ["おどりました", "踊りました"]]}]}, {"id": "urashima2", "series": "うらしまたろう", "part": "こうへん", "prefix": "v_", "intro": "p_intro_u", "goal": "p_goal_u2", "pages": [{"scene": "hiroma", "text": "うらしまたろうは、まいにち たのしく すごしました。", "chunks": ["うらしまたろうは、", "まいにち たのしく すごしました。"], "keys": [["うらしま", "浦島"], ["まいにち", "毎日"], ["たのしく", "楽しく"], ["すごしました", "過ごしました"]]}, {"scene": "hiroma", "text": "あるひ、おかあさんの ことを おもいだしました。", "chunks": ["あるひ、", "おかあさんの ことを", "おもいだしました。"], "keys": [["あるひ", "ある日"], ["おかあさん", "お母さん"], ["こと"], ["おもいだしました", "思い出しました"]]}, {"scene": "hiroma", "text": "「そろそろ、いえに かえります。」", "chunks": ["「そろそろ、", "いえに かえります。」"], "keys": [["そろそろ"], ["いえ", "家"], ["かえります", "帰ります"]]}, {"scene": "hiroma", "text": "おとひめさまは、たまてばこを くれました。", "chunks": ["おとひめさまは、", "たまてばこを くれました。"], "keys": [["おとひめ", "乙姫"], ["たまてばこ", "玉手箱", "たまて"], ["くれました"]]}, {"scene": "hiroma", "text": "「けっして、あけては いけませんよ。」", "chunks": ["「けっして、", "あけては いけませんよ。」"], "keys": [["けっして", "決して"], ["あけて", "開けて"], ["いけません"]]}, {"scene": "umiB", "text": "かめに のって、はまべへ かえりました。", "chunks": ["かめに のって、", "はまべへ かえりました。"], "keys": [["かめ", "亀", "カメ"], ["のって", "乗って"], ["はまべ", "浜辺"], ["かえりました", "帰りました"]]}, {"scene": "mura2", "text": "ところが、むらの ようすが かわって いました。", "chunks": ["ところが、", "むらの ようすが", "かわって いました。"], "keys": [["ところが"], ["むら", "村"], ["ようす", "様子"], ["かわって", "変わって"], ["いました"]]}, {"scene": "mura2", "text": "しって いる ひとは、だれも いません。", "chunks": ["しって いる ひとは、", "だれも いません。"], "keys": [["しって", "知って"], ["ひと", "人"], ["だれも", "誰も"], ["いません"]]}, {"scene": "mura2", "text": "うらしまたろうは、たまてばこを あけて しまいました。", "chunks": ["うらしまたろうは、", "たまてばこを", "あけて しまいました。"], "keys": [["うらしま", "浦島"], ["たまてばこ", "玉手箱"], ["あけて", "開けて"], ["しまいました"]]}, {"scene": "mura2", "text": "もくもく けむりが でて、おじいさんに なりました。", "chunks": ["もくもく けむりが でて、", "おじいさんに なりました。"], "keys": [["もくもく"], ["けむり", "煙"], ["でて", "出て"], ["おじいさん", "お爺さん"], ["なりました"]]}]}, {"id": "kintaro", "series": "きんたろう", "part": "ぜんぺん", "prefix": "k_", "intro": "p_intro_k", "goal": "p_goal", "pages": [{"scene": "yamaie", "text": "むかし むかし、やまに きんたろうと いう おとこのこが いました。", "chunks": ["むかし むかし、やまに", "きんたろうと いう", "おとこのこが いました。"], "keys": [["むかし", "昔"], ["やま", "山"], ["きんたろう", "金太郎"], ["おとこのこ", "男の子"], ["いました"]]}, {"scene": "yamaie", "text": "きんたろうは、とても ちからもちです。", "chunks": ["きんたろうは、", "とても ちからもちです。"], "keys": [["きんたろう", "金太郎"], ["とても"], ["ちからもち", "力持ち"]]}, {"scene": "yamaie", "text": "おかあさんと、やまの いえで くらして いました。", "chunks": ["おかあさんと、", "やまの いえで", "くらして いました。"], "keys": [["おかあさん", "お母さん"], ["やま", "山"], ["いえ", "家"], ["くらして", "暮らして"]]}, {"scene": "harappa", "text": "ともだちは、やまの どうぶつたちです。", "chunks": ["ともだちは、", "やまの どうぶつたちです。"], "keys": [["ともだち", "友達"], ["やま", "山"], ["どうぶつ", "動物"]]}, {"scene": "harappa", "text": "「みんなで、すもうを とろう！」", "chunks": ["「みんなで、", "すもうを とろう！」"], "keys": [["みんな", "皆"], ["すもう", "相撲"], ["とろう", "取ろう"]]}, {"scene": "harappa", "text": "「はっけよい、のこった！」", "chunks": ["「はっけよい、", "のこった！」"], "keys": [["はっけよい", "はっけ"], ["のこった", "残った"]]}, {"scene": "harappa", "text": "きんたろうは、うさぎにも さるにも かちました。", "chunks": ["きんたろうは、", "うさぎにも さるにも", "かちました。"], "keys": [["きんたろう", "金太郎"], ["うさぎ", "兎", "ウサギ"], ["さる", "猿"], ["かちました", "勝ちました"]]}, {"scene": "harappa", "text": "さいごは、おおきな くまと すもうです。", "chunks": ["さいごは、", "おおきな くまと すもうです。"], "keys": [["さいご", "最後"], ["おおきな", "大きな"], ["くま", "熊", "クマ"], ["すもう", "相撲"]]}, {"scene": "harappa", "text": "「えいっ！」 くまを なげとばしました。", "chunks": ["「えいっ！」", "くまを なげとばしました。"], "keys": [["えい", "えいっ", "エイ"], ["くま", "熊", "クマ"], ["なげとばし", "投げ飛ばし", "なげ", "投げ"]]}, {"scene": "harappa", "text": "くまも、きんたろうの なかまに なりました。", "chunks": ["くまも、", "きんたろうの なかまに なりました。"], "keys": [["くま", "熊", "クマ"], ["きんたろう", "金太郎"], ["なかま", "仲間"], ["なりました"]]}]}, {"id": "kintaro2", "series": "きんたろう", "part": "ちゅうへん", "prefix": "l_", "intro": "p_intro_k", "goal": "p_goal", "pages": [{"scene": "tani", "text": "あるひ、みんなで やまの むこうへ でかけました。", "chunks": ["あるひ、みんなで", "やまの むこうへ", "でかけました。"], "keys": [["あるひ", "ある日"], ["みんな", "皆"], ["やま", "山"], ["むこう", "向こう"], ["でかけました", "出かけました"]]}, {"scene": "tani", "text": "ところが、かわに はしが ありません。", "chunks": ["ところが、", "かわに はしが ありません。"], "keys": [["ところが"], ["かわ", "川"], ["はし", "橋"], ["ありません"]]}, {"scene": "tani", "text": "「よし、まかせて！」", "chunks": ["「よし、", "まかせて！」"], "keys": [["よし"], ["まかせて", "任せて"]]}, {"scene": "tani", "text": "きんたろうは、おおきな きを おしました。", "chunks": ["きんたろうは、", "おおきな きを おしました。"], "keys": [["きんたろう", "金太郎"], ["おおきな", "大きな"], ["きを", "木を"], ["おしました", "押しました"]]}, {"scene": "tani", "text": "「どっこいしょ！」", "chunks": ["「どっこい", "しょ！」"], "keys": [["どっこいしょ", "どっこい"]]}, {"scene": "tani", "text": "きが たおれて、はしに なりました。", "chunks": ["きが たおれて、", "はしに なりました。"], "keys": [["たおれて", "倒れて"], ["はし", "橋"], ["なりました"]]}, {"scene": "tani", "text": "その ようすを、おさむらいが みて いました。", "chunks": ["その ようすを、", "おさむらいが みて いました。"], "keys": [["ようす", "様子"], ["さむらい", "侍"], ["みて", "見て"], ["いました"]]}, {"scene": "tani", "text": "「わたしの けらいに ならないか。」", "chunks": ["「わたしの けらいに", "ならないか。」"], "keys": [["わたし", "私"], ["けらい", "家来"], ["ならないか"]]}, {"scene": "miyako", "text": "きんたろうは、つよい おさむらいに なりました。", "chunks": ["きんたろうは、", "つよい おさむらいに なりました。"], "keys": [["きんたろう", "金太郎"], ["つよい", "強い"], ["さむらい", "侍"], ["なりました"]]}, {"scene": "miyako", "text": "なまえは、さかたの きんときです。", "chunks": ["なまえは、", "さかたの きんときです。"], "keys": [["なまえ", "名前"], ["さかた", "坂田"], ["きんとき", "金時"]]}]}, {"id": "kintaro3", "series": "きんたろう", "part": "こうへん", "prefix": "n_", "intro": "p_intro_k", "goal": "p_goal_k2", "pages": [{"scene": "oeyama", "text": "そのころ、おおえやまに わるい おにが いました。", "chunks": ["そのころ、", "おおえやまに", "わるい おにが いました。"], "keys": [["そのころ", "その頃"], ["おおえやま", "大江山"], ["わるい", "悪い"], ["おに", "鬼"], ["いました"]]}, {"scene": "oeyama", "text": "なまえは しゅてんどうじ。とても おおきな おにです。", "chunks": ["なまえは しゅてんどうじ。", "とても おおきな おにです。"], "keys": [["なまえ", "名前"], ["しゅてんどうじ", "酒呑童子", "酒天童子", "しゅてん"], ["とても"], ["おおきな", "大きな"], ["おに", "鬼"]]}, {"scene": "miyako2", "text": "みやこの ひとたちは、こまって いました。", "chunks": ["みやこの ひとたちは、", "こまって いました。"], "keys": [["みやこ", "都"], ["ひと", "人"], ["こまって", "困って"], ["いました"]]}, {"scene": "miyako2", "text": "「よし、わたしたちが いこう！」", "chunks": ["「よし、", "わたしたちが いこう！」"], "keys": [["よし"], ["わたしたち", "私たち"], ["いこう", "行こう"]]}, {"scene": "noboru", "text": "やまぶしの ふりを して、やまを のぼりました。", "chunks": ["やまぶしの ふりを して、", "やまを のぼりました。"], "keys": [["やまぶし", "山伏"], ["ふり"], ["やま", "山"], ["のぼりました", "登りました"]]}, {"scene": "yakata", "text": "おにたちは、ごちそうで おおさわぎ。", "chunks": ["おにたちは、", "ごちそうで おおさわぎ。"], "keys": [["おに", "鬼"], ["ごちそう", "ご馳走"], ["おおさわぎ", "大騒ぎ"]]}, {"scene": "yakata", "text": "やがて、ぐうぐう ねむって しまいました。", "chunks": ["やがて、", "ぐうぐう ねむって しまいました。"], "keys": [["やがて"], ["ぐうぐう"], ["ねむって", "眠って"], ["しまいました"]]}, {"scene": "yakata", "text": "「いまだ！」 きんときが おにを つかまえました。", "chunks": ["「いまだ！」", "きんときが おにを つかまえました。"], "keys": [["いまだ", "今だ"], ["きんとき", "金時"], ["おに", "鬼"], ["つかまえました", "捕まえました"]]}, {"scene": "yakata", "text": "「まいった！ もう わるい ことは しません。」", "chunks": ["「まいった！", "もう わるい ことは しません。」"], "keys": [["まいった", "参った"], ["もう"], ["わるい", "悪い"], ["しません"]]}, {"scene": "miyako2", "text": "みやこに へいわが もどりました。めでたし、めでたし。", "chunks": ["みやこに へいわが", "もどりました。", "めでたし、めでたし。"], "keys": [["みやこ", "都"], ["へいわ", "平和"], ["もどりました", "戻りました"], ["めでたし"]]}]}, {"id": "pooh", "series": "くまの プーさん", "part": "ぜんぺん", "prefix": "w_", "intro": "p_intro_w", "goal": "p_goal", "pages": [{"scene": "mori", "text": "もりの おくに、くまの プーさんが すんで いました。", "chunks": ["もりの おくに、", "くまの プーさんが", "すんで いました。"], "keys": [["もり", "森"], ["おく", "奥"], ["くま", "熊", "クマ"], ["プー", "ぷー"], ["すんで", "住んで"]]}, {"scene": "mori", "text": "プーさんは、はちみつが だいすきです。", "chunks": ["プーさんは、", "はちみつが だいすきです。"], "keys": [["プー", "ぷー"], ["はちみつ", "蜂蜜", "ハチミツ"], ["だいすき", "大好き"]]}, {"scene": "taiki", "text": "あるひ、たかい きの うえに はちの すを みつけました。", "chunks": ["あるひ、", "たかい きの うえに", "はちの すを みつけました。"], "keys": [["あるひ", "ある日"], ["たかい", "高い"], ["うえ", "上"], ["はちのす", "蜂の巣", "はちの巣", "蜂のす"], ["みつけました", "見つけました"]]}, {"scene": "taiki", "text": "「よし、のぼって みよう！」", "chunks": ["「よし、", "のぼって みよう！」"], "keys": [["よし"], ["のぼって", "登って"], ["みよう", "見よう"]]}, {"scene": "taiki", "text": "ところが、えだが ぽきっと おれて……", "chunks": ["ところが、", "えだが ぽきっと おれて……"], "keys": [["ところが"], ["えだ", "枝"], ["ぽきっ", "ポキッ"], ["おれて", "折れて"]]}, {"scene": "taiki", "text": "プーさんは、あおい ふうせんを かりて きました。", "chunks": ["プーさんは、", "あおい ふうせんを", "かりて きました。"], "keys": [["プー", "ぷー"], ["あおい", "青い"], ["ふうせん", "風船"], ["かりて", "借りて"]]}, {"scene": "taiki", "text": "どろんこに なって、くもの ふりを しました。", "chunks": ["どろんこに なって、", "くもの ふりを しました。"], "keys": [["どろんこ", "泥んこ"], ["くも", "雲"], ["ふり"], ["しました"]]}, {"scene": "taiki", "text": "ふうせんに つかまって、ふわふわ ふわふわ。", "chunks": ["ふうせんに つかまって、", "ふわふわ ふわふわ。"], "keys": [["ふうせん", "風船"], ["つかまって", "捕まって", "掴まって"], ["ふわふわ"]]}, {"scene": "taiki", "text": "ぶんぶんぶん！ はちたちは だまされません。", "chunks": ["ぶんぶんぶん！", "はちたちは だまされません。"], "keys": [["ぶんぶん"], ["はち", "蜂"], ["だまされません", "騙されません"]]}, {"scene": "taiki", "text": "おとこのこが いとを ひっぱって、おろして くれました。", "chunks": ["おとこのこが いとを ひっぱって、", "おろして くれました。"], "keys": [["おとこのこ", "男の子"], ["いと", "糸"], ["ひっぱって", "引っ張って"], ["おろして", "下ろして", "降ろして"]]}, {"scene": "taiki", "text": "「はちみつは、また こんど！」", "chunks": ["「はちみつは、", "また こんど！」"], "keys": [["はちみつ", "蜂蜜", "ハチミツ"], ["また"], ["こんど", "今度"]]}]}, {"id": "pooh2", "series": "くまの プーさん", "part": "ちゅうへん", "prefix": "x_", "intro": "p_intro_w", "goal": "p_goal", "pages": [{"scene": "oka", "text": "あるひ、プーさんは ウサギの いえに あそびに いきました。", "chunks": ["あるひ、プーさんは", "ウサギの いえに", "あそびに いきました。"], "keys": [["あるひ", "ある日"], ["プー", "ぷー"], ["うさぎ", "ウサギ", "兎"], ["いえ", "家"], ["あそび", "遊び"], ["いきました", "行きました"]]}, {"scene": "usagiie", "text": "ウサギは、はちみつを ごちそう して くれました。", "chunks": ["ウサギは、", "はちみつを ごちそう して くれました。"], "keys": [["うさぎ", "ウサギ", "兎"], ["はちみつ", "蜂蜜", "ハチミツ"], ["ごちそう", "ご馳走"], ["くれました"]]}, {"scene": "usagiie", "text": "プーさんは、たくさん たくさん たべました。", "chunks": ["プーさんは、", "たくさん たくさん たべました。"], "keys": [["プー", "ぷー"], ["たくさん", "沢山"], ["たべました", "食べました"]]}, {"scene": "oka", "text": "「ごちそうさま。」 プーさんは かえろうと しました。", "chunks": ["「ごちそうさま。」", "プーさんは かえろうと しました。"], "keys": [["ごちそうさま", "ご馳走様", "ごちそう様"], ["プー", "ぷー"], ["かえろう", "帰ろう"], ["しました"]]}, {"scene": "oka", "text": "ところが、あなに おなかが つっかえて……", "chunks": ["ところが、", "あなに おなかが つっかえて……"], "keys": [["ところが"], ["あな", "穴"], ["おなか", "お腹"], ["つっかえて", "突っかえて"]]}, {"scene": "oka", "text": "「たいへんだ！ うごけない！」", "chunks": ["「たいへんだ！", "うごけない！」"], "keys": [["たいへん", "大変"], ["うごけない", "動けない"]]}, {"scene": "oka", "text": "おなかが へこむまで、まつ ことに なりました。", "chunks": ["おなかが へこむまで、", "まつ ことに なりました。"], "keys": [["おなか", "お腹"], ["へこむ", "凹む"], ["まつ", "待つ"], ["なりました"]]}, {"scene": "oka", "text": "おとこのこが、まいにち ほんを よんで くれました。", "chunks": ["おとこのこが、", "まいにち ほんを", "よんで くれました。"], "keys": [["おとこのこ", "男の子"], ["まいにち", "毎日"], ["ほん", "本"], ["よんで", "読んで"]]}, {"scene": "oka", "text": "いっしゅうかん たって、おなかが へこみました。", "chunks": ["いっしゅうかん たって、", "おなかが へこみました。"], "keys": [["いっしゅうかん", "一週間", "1週間"], ["たって", "経って"], ["おなか", "お腹"], ["へこみました", "凹みました"]]}, {"scene": "oka", "text": "みんなで「せーの！」と ひっぱりました。", "chunks": ["みんなで「せーの！」と", "ひっぱりました。"], "keys": [["みんな", "皆"], ["せーの", "せえの"], ["ひっぱりました", "引っ張りました"]]}, {"scene": "oka", "text": "ぽんっ！ プーさんは ぬけました。", "chunks": ["ぽんっ！", "プーさんは ぬけました。"], "keys": [["ぽん", "ポン"], ["プー", "ぷー"], ["ぬけました", "抜けました"]]}]}, {"id": "pooh3", "series": "くまの プーさん", "part": "こうへん", "prefix": "y_", "intro": "p_intro_w", "goal": "p_goal_w3", "pages": [{"scene": "kawabe", "text": "ロバの イーヨーは、なんだか さみしそう。", "chunks": ["ロバの イーヨーは、", "なんだか さみしそう。"], "keys": [["ろば", "ロバ"], ["イーヨー", "いーよー", "いいよ", "イーヨ"], ["なんだか", "何だか"], ["さみしそう", "寂しそう", "淋しそう"]]}, {"scene": "kawabe", "text": "「きょうは ぼくの たんじょうびなのに……」", "chunks": ["「きょうは", "ぼくの たんじょうびなのに……」"], "keys": [["きょう", "今日"], ["ぼく", "僕"], ["たんじょうび", "誕生日"]]}, {"scene": "kawabe", "text": "それを きいて、プーさんは いそいで かえりました。", "chunks": ["それを きいて、", "プーさんは いそいで", "かえりました。"], "keys": [["きいて", "聞いて"], ["プー", "ぷー"], ["いそいで", "急いで"], ["かえりました", "帰りました"]]}, {"scene": "mori", "text": "「はちみつの つぼを プレゼントしよう！」", "chunks": ["「はちみつの つぼを", "プレゼントしよう！」"], "keys": [["はちみつ", "蜂蜜", "ハチミツ"], ["つぼ", "壺"], ["プレゼント", "ぷれぜんと"]]}, {"scene": "michi3", "text": "ところが、とちゅうで おなかが すいて……", "chunks": ["ところが、", "とちゅうで おなかが すいて……"], "keys": [["ところが"], ["とちゅう", "途中"], ["おなか", "お腹"], ["すいて", "空いて"]]}, {"scene": "michi3", "text": "ぺろり。ぜんぶ たべて しまいました。", "chunks": ["ぺろり。", "ぜんぶ たべて しまいました。"], "keys": [["ぺろり"], ["ぜんぶ", "全部"], ["たべて", "食べて"], ["しまいました"]]}, {"scene": "michi3", "text": "こぶたは、あかい ふうせんを もって はしりました。", "chunks": ["こぶたは、", "あかい ふうせんを", "もって はしりました。"], "keys": [["こぶた", "子豚", "コブタ"], ["あかい", "赤い"], ["ふうせん", "風船"], ["はしりました", "走りました"]]}, {"scene": "michi3", "text": "ころん！ ぱーん！ ふうせんが われて しまいました。", "chunks": ["ころん！ ぱーん！", "ふうせんが われて しまいました。"], "keys": [["ころん"], ["ぱーん", "パーン"], ["ふうせん", "風船"], ["われて", "割れて"]]}, {"scene": "kawabe", "text": "からっぽの つぼと、われた ふうせん。それでも イーヨーは よろこびました。", "chunks": ["からっぽの つぼと、", "われた ふうせん。", "それでも イーヨーは", "よろこびました。"], "keys": [["からっぽ", "空っぽ"], ["つぼ", "壺"], ["ふうせん", "風船"], ["イーヨー", "いーよー", "いいよ", "イーヨ"], ["よろこびました", "喜びました"]]}, {"scene": "kawabe", "text": "つぼに ふうせんを、いれたり だしたり。", "chunks": ["つぼに ふうせんを、", "いれたり だしたり。"], "keys": [["つぼ", "壺"], ["ふうせん", "風船"], ["いれたり", "入れたり"], ["だしたり", "出したり"]]}, {"scene": "kawabe", "text": "「こんなに うれしい たんじょうびは、はじめてだ！」", "chunks": ["「こんなに うれしい", "たんじょうびは、", "はじめてだ！」"], "keys": [["こんなに"], ["うれしい", "嬉しい"], ["たんじょうび", "誕生日"], ["はじめて", "初めて"]]}]}]};
 
 /* ================= ほしぞら（ごほうび） =================
    1ページ よむごとに ほしが 1つ。はなまる＝おおきな きんいろ・◎＝きいろ・○＝ちいさな しろ。
@@ -2856,6 +3238,13 @@ const SEIZA = { // せいざ（おはなし ごとに 10この ほしの いち 
     lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [1, 7], [7, 0], [2, 8], [8, 3], [9, 5]] },
   kintaro3: { name: "かぶと ざ", pts: [[470, 590], [490, 520], [540, 480], [600, 480], [650, 520], [670, 590], [520, 560], [620, 560], [500, 440], [640, 440]], // かぶと と 2ほんの つの
     lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [0, 6], [6, 7], [7, 5], [2, 8], [3, 9]] },
+  pooh: { name: "はちみつ ざ", pts: [[980, 430], [1120, 430], [995, 465], [1105, 465], [968, 535], [1132, 535], [1000, 605], [1100, 605], [1050, 620], [1050, 395]], // つぼ
+    lines: [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 7], [6, 8], [8, 7], [0, 9], [9, 1]] },
+  // ここから さきの せいざは、ほしが ふえて そらが ひろがった ところ（はじめの がめんの そと）に おく
+  pooh2: { name: "ほん ざ", pts: [[1650, 330], [1760, 360], [1870, 330], [1870, 470], [1760, 500], [1650, 470], [1680, 385], [1735, 400], [1785, 400], [1840, 385]], // ひらいた ほん
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [1, 4], [6, 7], [8, 9]] },
+  pooh3: { name: "ふうせん ざ", pts: [[785, 110], [835, 140], [850, 200], [830, 260], [785, 285], [740, 260], [720, 200], [735, 140], [785, 305], [770, 380]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [4, 8], [8, 9]] },
 };
 const inSeiza = (x, y) => Object.values(SEIZA).some(z => { const xs = z.pts.map(p => p[0]), ys = z.pts.map(p => p[1]); return x > Math.min(...xs) - 60 && x < Math.max(...xs) + 60 && y > Math.min(...ys) - 60 && y < Math.max(...ys) + 100; });
 let STORY = "momotaro"; // いま よんで いる おはなし（setBook で かわる）
@@ -2993,6 +3382,23 @@ function viewSky() { earned.length = 0; return openSky(true).then(() => { docume
    お話は どんどん ふえる。SCRIPT.books の じゅんに ほんだなへ ならべる（1だん 3さつ × 2だん、ふえたら ◀ ▶ で ページを めくる。スクロールは しない）。
    ほんの ひょうしは COVERS[id]（なければ ふつうの ひょうし）。よんだ ことが ある ほんには ★と よんだ かいすう。 */
 const COVERS = {
+  pooh(g) { // ぜんぺん：ふうせんで ふわふわ
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("rect", { x: 0, y: 240, width: 400, height: 60, fill: "#8FBF6E" }, g);
+    const p = makePooh(); g.appendChild(p.root); place2(p, 200, 270, .62, 1); p.setMud(1); p.sp.armR.t = -160; p.happy = 1; p.swing = 0;
+    const b = el("g", {}, p.armR.hand); b.setAttribute("transform", `translate(${p.armR.hx} ${p.armR.hy})`); balloon(b, "#5B8DD6");
+    TICK_MENU.add(() => { p.y = 260 + Math.sin(now() * 1.5) * 10; });
+  },
+  pooh2(g) { // ちゅうへん：あなに つっかえる
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("path", { d: "M0 300 Q60 80 200 70 Q340 80 400 300 Z", fill: "#9CCB78" }, g);
+    el("ellipse", { cx: 200, cy: 200, rx: 70, ry: 62, fill: "#2B2018" }, g);
+    const p = makePooh(); g.appendChild(p.root); place2(p, 200, 280, .62, 1); p.fat = 1.4; p.sp.armL.t = 130; p.sp.armR.t = -130;
+    el("path", { d: "M110 300 L110 232 Q200 220 290 232 L290 300 Z", fill: "#9CCB78" }, g);
+  },
+  pooh3(g) { // こうへん：イーヨーの たんじょうび
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#FBF3DD" }, g); el("rect", { x: 0, y: 240, width: 400, height: 60, fill: "#A6CF7E" }, g);
+    const e = makeEeyore(); g.appendChild(e.root); place2(e, 250, 285, .9, -1); e.happy = 1; e.lids.setAttribute("opacity", 0);
+    honeyPot(el("g", { transform: "translate(120 285) scale(.9)" }, g), true); el("path", { d: "M-30 0 Q-10 -26 10 -8 Q30 -20 34 2 Q10 10 -30 0 Z", fill: "#E5404F", stroke: "#3B2E2A", "stroke-width": 3, transform: "translate(120 228)" }, g);
+  },
   kintaro(g) { // ぜんぺん：きんたろうと くまの すもう
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("rect", { x: 0, y: 220, width: 400, height: 80, fill: "#9CCB78" }, g);
     const k = makeKin(), b = makeKuma(); g.appendChild(b.root); g.appendChild(k.root); place2(b, 280, 290, .78, -1); place2(k, 120, 290, .9, 1); k.happy = 1; k.sp.armR.t = -150;
@@ -3064,7 +3470,7 @@ const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BOOKS = SCRIPT.books;
 let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
-const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3 };
+const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5, ...SCENES6 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3, pooh: ACTS_P1, pooh2: ACTS_P2, pooh3: ACTS_P3 };
 const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
