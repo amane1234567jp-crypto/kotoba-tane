@@ -2,6 +2,23 @@
    お話は どんどん ふえる。SCRIPT.books の じゅんに ほんだなへ ならべる（1だん 3さつ × 2だん、ふえたら ◀ ▶ で ページを めくる。スクロールは しない）。
    ほんの ひょうしは COVERS[id]（なければ ふつうの ひょうし）。よんだ ことが ある ほんには ★と よんだ かいすう。 */
 const COVERS = {
+  pooh(g) { // ぜんぺん：ふうせんで ふわふわ
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("rect", { x: 0, y: 240, width: 400, height: 60, fill: "#8FBF6E" }, g);
+    const p = makePooh(); g.appendChild(p.root); place2(p, 200, 270, .62, 1); p.setMud(1); p.sp.armR.t = -160; p.happy = 1; p.swing = 0;
+    const b = el("g", {}, p.armR.hand); b.setAttribute("transform", `translate(${p.armR.hx} ${p.armR.hy})`); balloon(b, "#5B8DD6");
+    TICK_MENU.add(() => { p.y = 260 + Math.sin(now() * 1.5) * 10; });
+  },
+  pooh2(g) { // ちゅうへん：あなに つっかえる
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("path", { d: "M0 300 Q60 80 200 70 Q340 80 400 300 Z", fill: "#9CCB78" }, g);
+    el("ellipse", { cx: 200, cy: 200, rx: 70, ry: 62, fill: "#2B2018" }, g);
+    const p = makePooh(); g.appendChild(p.root); place2(p, 200, 280, .62, 1); p.fat = 1.4; p.sp.armL.t = 130; p.sp.armR.t = -130;
+    el("path", { d: "M110 300 L110 232 Q200 220 290 232 L290 300 Z", fill: "#9CCB78" }, g);
+  },
+  pooh3(g) { // こうへん：イーヨーの たんじょうび
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#FBF3DD" }, g); el("rect", { x: 0, y: 240, width: 400, height: 60, fill: "#A6CF7E" }, g);
+    const e = makeEeyore(); g.appendChild(e.root); place2(e, 250, 285, .9, -1); e.happy = 1; e.lids.setAttribute("opacity", 0);
+    honeyPot(el("g", { transform: "translate(120 285) scale(.9)" }, g), true); el("path", { d: "M-30 0 Q-10 -26 10 -8 Q30 -20 34 2 Q10 10 -30 0 Z", fill: "#E5404F", stroke: "#3B2E2A", "stroke-width": 3, transform: "translate(120 228)" }, g);
+  },
   kintaro(g) { // ぜんぺん：きんたろうと くまの すもう
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("rect", { x: 0, y: 220, width: 400, height: 80, fill: "#9CCB78" }, g);
     const k = makeKin(), b = makeKuma(); g.appendChild(b.root); g.appendChild(k.root); place2(b, 280, 290, .78, -1); place2(k, 120, 290, .9, 1); k.happy = 1; k.sp.armR.t = -150;
