@@ -39,8 +39,8 @@ const SCENES4 = {
     pine(g, 1480, 770, 1.1); const bsh = bush(g, 250, 800, 1.3); // おさむらいは ひだりの しげみに かくれて 見て いる
     // たおす 木（ねもとが じく）
     const treeG = el("g", {}, g), tr = { rot: 0, wob: 0 };
-    el("path", { d: "M-24 0 L-16 -400 L16 -400 L24 0 Z", fill: "#8B6342", ...SK(5) }, treeG);
-    [[0, -420, 70], [-50, -380, 52], [50, -372, 54], [-26, -462, 48], [30, -458, 46]].forEach(([dx, dy, r], i) => el("circle", { cx: dx, cy: dy, r, fill: ["#7DB55A", "#6AA64C", "#8CC266"][i % 3], ...SK(4) }, treeG));
+    el("path", { d: "M-24 0 L-16 -380 L16 -380 L24 0 Z", fill: "#8B6342", ...SK(5) }, treeG);
+    [[0, -400, 62], [-46, -364, 48], [46, -356, 50], [-22, -424, 40], [26, -420, 40]].forEach(([dx, dy, r], i) => el("circle", { cx: dx, cy: dy, r, fill: ["#7DB55A", "#6AA64C", "#8CC266"][i % 3], ...SK(4) }, treeG));
     TICK.add(() => treeG.setAttribute("transform", `translate(640 770) rotate(${(tr.rot + Math.sin(now() * 30) * tr.wob).toFixed(2)})`));
     [[200, 960], [420, 1010], [1400, 980]].forEach(([x, y]) => tuft(g, x, y, 1.2));
     const mid = el("g", {}, g);
@@ -109,12 +109,12 @@ const ACTS_K1 = [
     tw(B, "x", 940, .4); await tw(K, "x", 760, .4); K.face = 1; B.face = -1; K.sp.lean.t = 24; B.sp.lean.t = 16; K.sp.armL.t = -70; K.sp.armR.t = -70; B.sp.armL.t = -70; B.sp.armR.t = -70; tw(C, "z", 1.15, .6);
     await wait(.7); K.sp.lean.t = -14; K.sp.armL.t = 170; K.sp.armR.t = -170; K.hop(1.2); flash(st.top, .5);
     popWord(st.top, 800, 430, "えいっ！", "#E5404F", 130); B.happy = 0;
-    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1.1); B.x = 940 + 420 * k; B.y = 880 - Math.sin(k * Math.PI) * 420; B.sp.lean.t = 0; B.root.setAttribute("transform", `translate(${B.x} ${B.y}) rotate(${(k * 360).toFixed(0)} 0 -120) scale(${B.s * B.face} ${B.s})`); if (k >= 1) { r(); return false; } }));
-    B.extra.push(() => { }); C.shake = 1.2; boom(); tw(C, "z", 1, .8); sparkleBurst(st.top, 1360, 860, 16, ["#C9B888", "#FFFFFF", "#FFE27A"]);
+    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1.1); B.x = 940 + 300 * k; B.y = 880 - Math.sin(k * Math.PI) * 420; B.sp.lean.t = 0; B.root.setAttribute("transform", `translate(${B.x} ${B.y}) rotate(${(k * 360).toFixed(0)} 0 -120) scale(${B.s * B.face} ${B.s})`); if (k >= 1) { r(); return false; } }));
+    B.sp.lean.t = -80; B.happy = 1; C.shake = 1.2; boom(); // あおむけに ころがる tw(C, "z", 1, .8); sparkleBurst(st.top, 1240, 860, 16, ["#C9B888", "#FFFFFF", "#FFE27A"]);
     [st.usagi, st.saru, st.shika].forEach(c => c.bigSurprise(st.fx, c.x, 580)); await wait(.4); K.sp.lean.t = 0; K.sp.armL.t = 0; K.sp.armR.t = 0; K.joy(1500);
   },
   async st => { // くまも なかまに
-    const B = st.kuma, K = st.kin; B.x = 1360; B.y = 880; B.happy = 1; await B.walkTo(960, 1.4); B.face = -1;
+    const B = st.kuma, K = st.kin; B.x = 1240; B.y = 880; B.happy = 1; B.sp.lean.t = 0; await wait(.6); B.hop(.6); await B.walkTo(960, 1.4); // おきあがって くる B.face = -1;
     B.sp.armL.t = 60; B.sp.armR.t = -60; K.happy = 1; K.joy(1500); B.hop(.5); [st.usagi, st.saru, st.shika].forEach(c => c.joy(1500));
     chime(); sparkleBurst(st.fx, 860, 640, 16); hearts(st.fx);
   },
