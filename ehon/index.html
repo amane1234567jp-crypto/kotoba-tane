@@ -1084,7 +1084,7 @@ class Puppet {
   bigSurprise(fxG, wx, wy) { // おおきく びっくり：とびあがって め を まるく、あたまの うえに「！」
     this.happy = 0; this.blink = 1; this.nextBlink = 3; this.sp.eye.t = 2.1; this.hop(1.7); this.sp.sq.vel -= 3.5; this.sp.armL.t = 165; this.sp.armR.t = -165; this.sp.headY.vel -= 500;
     if (fxG) { const o = -this.face; popWord(fxG, wx + o * 95, wy + 40, "！", "#E5404F", 110); setTimeout(() => popWord(fxG, wx + o * 140, wy + 10, "！", "#E5404F", 90), 120); sweat(fxG, wx - o * 70, wy + 80); } // そとがわに だす
-    setTimeout(() => { this.sp.eye.t = 1; }, 1600);
+    setTimeout(() => { this.sp.eye.t = 1; if (this.sp.armL.t === 165) this.sp.armL.t = 0; if (this.sp.armR.t === -165) this.sp.armR.t = 0; }, 1600); /* びっくりの あとは うでを おろす */
   }
   async shirimochi(ms = 1400) { // しりもち
     this.sp.lean.t = -22; this.sp.jump.t = 34; this.sp.armL.t = 60; this.sp.armR.t = -100; this.sp.legL.t = -30; this.sp.legR.t = -50;
@@ -2309,6 +2309,7 @@ function carriage(g, x, y, s = 1) { // ばしゃ（しろい うま 2とう）
   const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); k.wheels = [];
   const horse = dx => { const h = el("g", { transform: `translate(${dx} 0)` }, k); el("ellipse", { cx: 0, cy: -110, rx: 70, ry: 34, fill: "#F4F1EA", ...SK() }, h); [-44, -26, 30, 48].forEach(lx => el("rect", { x: lx - 7, y: -90, width: 14, height: 88, rx: 6, fill: "#F4F1EA", ...SK(4) }, h)); el("path", { d: "M50 -126 Q78 -170 96 -176 L118 -150 Q104 -140 84 -118 Z", fill: "#F4F1EA", ...SK() }, h); el("path", { d: "M60 -150 Q80 -186 96 -180", ...NOF, stroke: "#C9B27A", "stroke-width": 10, "stroke-linecap": "round" }, h); el("circle", { cx: 100, cy: -164, r: 4, fill: EI }, h); el("path", { d: "M-70 -116 q-24 10 -20 40", ...NOF, stroke: "#C9B27A", "stroke-width": 10, "stroke-linecap": "round" }, h); el("path", { d: "M-20 -140 H40", stroke: "#C9353E", "stroke-width": 8 }, h); return h; };
   k.horse = horse(360);
+  el("path", { d: "M150 -60 L150 -150 L240 -150 L250 -60 Z", fill: "#B8892E", ...SK(4) }, k); el("rect", { x: 140, y: -160, width: 110, height: 16, rx: 6, fill: "#8B5E34", ...SK(3.5) }, k); /* ぎょしゃだい */
   el("path", { d: "M180 -110 H290", stroke: "#5A3A2A", "stroke-width": 8 }, k);
   el("path", { d: "M-150 -60 Q-160 -200 -110 -230 L110 -230 Q160 -200 150 -60 Z", fill: "#E2B84E", ...SK() }, k);
   el("path", { d: "M-80 -200 L-20 -200 L-20 -120 L-80 -120 Z M20 -200 L80 -200 L80 -120 L20 -120 Z", fill: "#FFF3C8", ...SK(4) }, k);
@@ -2381,7 +2382,7 @@ function mastodon(g, x, y, s = 1) { // マストドン（けの はえた ぞう
   const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); [-80, -40, 50, 90].forEach(lx => el("rect", { x: lx - 18, y: -110, width: 36, height: 110, rx: 12, fill: "#7A5232", ...SK(4) }, k)); el("ellipse", { cx: 0, cy: -150, rx: 140, ry: 90, fill: "#8A5E3A", ...SK() }, k); el("circle", { cx: 120, cy: -190, r: 66, fill: "#8A5E3A", ...SK() }, k); el("path", { d: "M160 -170 Q200 -100 170 -20", ...NOF, stroke: EI, "stroke-width": 34, "stroke-linecap": "round" }, k); el("path", { d: "M160 -170 Q200 -100 170 -20", ...NOF, stroke: "#8A5E3A", "stroke-width": 24, "stroke-linecap": "round" }, k); el("path", { d: "M150 -150 Q230 -130 230 -200", ...NOF, stroke: "#F4EEE2", "stroke-width": 14, "stroke-linecap": "round" }, k); el("circle", { cx: 130, cy: -210, r: 6, fill: EI }, k); for (let i = 0; i < 8; i++) el("path", { d: `M${-120 + i * 30} -90 l6 18`, stroke: "#5A3A22", "stroke-width": 4 }, k); return k;
 }
 function lava(g, y) { el("rect", { x: -200, y, width: 2000, height: 1300 - y, fill: "#E5655A" }, g); const w = el("g", {}, g); TICK.add(() => { const t = now(); w.innerHTML = ""; for (let i = 0; i < 10; i++) { const x = (i * 197 + t * 60) % 1900 - 150, yy = y + 20 + (i * 71) % (1000 - y); el("ellipse", { cx: x, cy: yy, rx: 50, ry: 14, fill: "#F2C64E", opacity: .8 }, w); } }); }
-function runeAS(g, x, y, s = 1) { const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); el("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 80, "font-family": "serif", "font-weight": 900, fill: "none", stroke: "#3B2E2A", "stroke-width": 6 }, k).textContent = "ᚨ ᛋ"; return k; } // かべに きざまれた A・S
+function runeAS(g, x, y, s = 1) { const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); el("text", { x: 0, y: 0, "text-anchor": "middle", "font-size": 80, "font-family": "serif", "font-weight": 900, fill: "#FFE27A", stroke: "#3B2E2A", "stroke-width": 5, "paint-order": "stroke" }, k).textContent = "ᚨ ᛋ"; return k; } // かべに きざまれた A・S
 
 /* ================= 場面（ももたろう） =================
    SCENES[名前].build(g) で 絵を つくり、ACT[ページ番号](st) で その ページの うごきを する。
@@ -2806,7 +2807,7 @@ const SCENES3 = {
     const oto = makeOto(), ura = makeUra(); mid.appendChild(oto.root); mid.appendChild(ura.root);
     place2(oto, 1320, 930, 1.25, -1); place2(ura, 420, 940, 1.2, 1);
     const box = tamatebako(el("g", { opacity: 0 }, mid)); box.parentNode.setAttribute("transform", "translate(900 820)");
-    const th = thought(mid, 470, 360); const mom = makeBaa(); th.inner.appendChild(mom.root); place2(mom, 520, 440, .55, -1); house(th.inner, 380, 430, .3);
+    const th = thought(mid, 470, 470); const mom = makeBaa(); th.inner.appendChild(mom.root); place2(mom, 520, 550, .55, -1); house(th.inner, 380, 540, .3);
     const nt = el("g", { opacity: 0 }, g); notes(nt, 800, 620);
     return { oto, ura, tai, hirame, box, th, nt, fx: el("g", {}, g), cam: camera(g) };
   },
@@ -2822,7 +2823,7 @@ const SCENES3 = {
 const ACTS_U1 = [
   async st => { // りょうし
     await wait(1); st.ura.sp.armR.t = -60; await wait(.4); st.ura.sp.armR.t = -40; await wait(.8); const f = makeFish("#9AD3E6", 640, 640, .9, 1); st.fx.appendChild(f.root); let t = 0;
-    TICK.add(dt => { t += dt; f.y = 640 - Math.sin(Math.min(1, t / 1) * Math.PI) * 160; f.x = 640 + t * 90; f.rot = -40 + t * 80; if (t > 1) { f.root.remove(); return false; } }); ripple(st.fx, 640, 650); // さかなが はねる await wait(1); st.ura.happy = 1; st.ura.hop(.6);
+    TICK.add(dt => { t += dt; f.y = 640 - Math.sin(Math.min(1, t / 1) * Math.PI) * 160; f.x = 640 + t * 90; f.rot = -40 + t * 80; if (t > 1) { f.root.remove(); return false; } }); ripple(st.fx, 640, 650); /* さかなが はねる */ await wait(1); st.ura.happy = 1; st.ura.hop(.6);
   },
   async st => { // こどもが かめを いじめる
     st.kame.root.setAttribute("opacity", 1); st.kids.forEach(k => k.root.setAttribute("opacity", 1)); st.kame.tears.setAttribute("opacity", 1); st.kame.sp.head.t = 12;
@@ -2905,7 +2906,7 @@ const ACTS_U2 = [
   },
   async st => { // はまべへ かえる：うえへ のぼり、うみの おもてが あかるく なる
     const sun = el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#FFF6DC", opacity: 0 }, st.fx);
-    tw(st.kame, "x", 420, 4.2, ease.io); await tw(st.kame, "y", 650, 4.2, ease.io); const o = { v: 0 }; TICK.add(() => sun.setAttribute("opacity", o.v.toFixed(3))); await tw(o, "v", .85, .8); },
+    tw(st.kame, "x", 420, 4.2, ease.io); await tw(st.kame, "y", 650, 4.2, ease.io); const o = { v: 0 }; TICK.add(() => sun.setAttribute("opacity", o.v.toFixed(3))); await tw(o, "v", .5, .8); },
   async st => { // むらが かわって いる
     const U = st.ura; await U.walkTo(760, 2.4); U.face = 1;
     for (const h of [-14, 14, -10]) { U.sp.head.t = h; U.face *= -1; await wait(.5); } U.face = 1; U.sp.head.t = 0;
@@ -3041,18 +3042,18 @@ const ACTS_K1 = [
     tw(B, "x", 940, .4); await tw(K, "x", 760, .4); K.face = 1; B.face = -1; K.sp.lean.t = 24; B.sp.lean.t = 16; K.sp.armL.t = -70; K.sp.armR.t = -70; B.sp.armL.t = -70; B.sp.armR.t = -70; tw(C, "z", 1.15, .6);
     await wait(.7); K.sp.lean.t = -14; K.sp.armL.t = 170; K.sp.armR.t = -170; K.hop(1.2); flash(st.top, .5);
     popWord(st.top, 800, 430, "えいっ！", "#E5404F", 130); B.happy = 0;
-    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1.1); B.x = 940 + 300 * k; B.y = 880 - Math.sin(k * Math.PI) * 420; B.sp.lean.t = 0; B.root.setAttribute("transform", `translate(${B.x} ${B.y}) rotate(${(k * 360).toFixed(0)} 0 -120) scale(${B.s * B.face} ${B.s})`); if (k >= 1) { r(); return false; } }));
-    B.sp.lean.t = -80; B.happy = 1; C.shake = 1.2; boom(); // あおむけに ころがる tw(C, "z", 1, .8); sparkleBurst(st.top, 1240, 860, 16, ["#C9B888", "#FFFFFF", "#FFE27A"]);
+    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1.1); B.x = 940 + 240 * k; B.y = 880 - Math.sin(k * Math.PI) * 300; B.sp.lean.t = 0; B.root.setAttribute("transform", `translate(${B.x} ${B.y}) rotate(${(k * 360).toFixed(0)} 0 -120) scale(${B.s * B.face} ${B.s})`); if (k >= 1) { r(); return false; } }));
+    B.sp.lean.t = -80; B.happy = 1; C.shake = 1.2; boom(); /* あおむけに ころがる */ tw(C, "z", 1, .8); sparkleBurst(st.top, 1180, 860, 16, ["#C9B888", "#FFFFFF", "#FFE27A"]);
     [st.usagi, st.saru, st.shika].forEach(c => c.bigSurprise(st.fx, c.x, 580)); await wait(.4); K.sp.lean.t = 0; K.sp.armL.t = 0; K.sp.armR.t = 0; K.joy(1500);
   },
   async st => { // くまも なかまに
-    const B = st.kuma, K = st.kin; B.x = 1240; B.y = 880; B.happy = 1; B.sp.lean.t = 0; await wait(.6); B.hop(.6); await B.walkTo(960, 1.4); // おきあがって くる B.face = -1;
+    const B = st.kuma, K = st.kin; B.x = 1180; B.y = 880; B.happy = 1; B.sp.lean.t = 0; await wait(.6); B.hop(.6); await B.walkTo(960, 1.4); /* おきあがって くる */ B.face = -1;
     B.sp.armL.t = 60; B.sp.armR.t = -60; K.happy = 1; K.joy(1500); B.hop(.5); [st.usagi, st.saru, st.shika].forEach(c => c.joy(1500));
     chime(); sparkleBurst(st.fx, 860, 640, 16); hearts(st.fx);
   },
 ];
 const ACTS_K2 = [
-  async st => { await Promise.all(st.party.map((c, i) => c.walkTo([420, 220, 90, -10][i], 2.4))); st.party.forEach(c => c.face = 1); st.kin.joy(900); }, // でかける
+  async st => { await Promise.all(st.party.map((c, i) => c.walkTo([480, 330, 230, 150][i], 2.4))); st.party.forEach(c => c.face = 1); st.kin.joy(900); }, // でかける
   async st => { // はしが ない
     const K = st.kin; await K.walkTo(540, 1); K.face = 1; K.bigSurprise(st.fx, K.x, 560);
     popWord(st.fx, 840, 700, "？", "#5B8DD6", 120); await wait(.5); [st.kuma, st.saru, st.usagi].forEach(c => { c.sp.head.t = 10; }); await wait(1.2); K.sp.armL.t = 0; K.sp.armR.t = 0;
@@ -3436,7 +3437,7 @@ const ACTS_P3 = [
 
 /* ================= 場面（ゼンダじょうの とりこ その1〜その5） ================= */
 function talk(c, sec = 1.4) { let t = 0; c.extra.push(dt => { t += dt; if (t < sec) c.talk = .5 + .5 * Math.sin(t * 12); else if (t < sec + .2) c.talk = 0; }); }
-function think(g, x, y, draw) { const off = Math.max(0, 470 - y), w = el("g", { transform: `translate(0 ${off})`, class: "thinkB" }, g); const k = thought(w, x, y); /* がめんの うえが きれない ように さげる */ draw(k.inner); const o = { v: 0 }; TICK.add(() => k.setAttribute("opacity", o.v.toFixed(2))); tw(o, "v", 1, .5); k.o = o; return k; }
+function think(g, x, y, draw) { const off = Math.max(0, 520 - y), w = el("g", { transform: `translate(0 ${off})`, class: "thinkB" }, g); const k = thought(w, x, y); /* がめんの うえが きれない ように さげる */ draw(k.inner); const o = { v: 0 }; TICK.add(() => k.setAttribute("opacity", o.v.toFixed(2))); tw(o, "v", 1, .5); k.o = o; return k; }
 function pup(parent, make, x, y, s, face = 1) { const c = make(); parent.appendChild(c.root); place2(c, x, y, s, face); return c; }
 function fadeRect(g, col, v0 = 0) { const r = el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: col, opacity: v0 }, g); const o = { v: v0 }; TICK.add(() => r.setAttribute("opacity", o.v.toFixed(3))); return o; }
 function walkIn(c, x, dur) { return c.walkTo(x, dur); }
@@ -3515,7 +3516,7 @@ function bgTrain(g) { // きしゃの はしる のはら
 }
 function makeTrain(g, riders = []) { // きしゃ（まどに のって いる ひと）
   const k = el("g", {}, g); const o = { x: 0, y: 0 }; TICK.add(() => k.setAttribute("transform", `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)})`)); o.g = k; o.wheels = [];
-  const car = (x, col) => { const c = el("g", { transform: `translate(${x} 0)` }, k); const inside = el("g", {}, c); el("rect", { x: -150, y: -260, width: 300, height: 170, fill: "#2B2020" }, inside); const body = el("path", { d: "M-160 -280 L160 -280 L160 -90 L-160 -90 Z M-110 -250 L-30 -250 L-30 -160 L-110 -160 Z M30 -250 L110 -250 L110 -160 L30 -160 Z", fill: col, "fill-rule": "evenodd", ...SK(5) }, c); el("path", { d: "M-170 -280 Q0 -320 170 -280 Z", fill: "#5A4A5A", ...SK(4) }, c); [-100, 100].forEach(wx => { el("circle", { cx: wx, cy: -60, r: 30, fill: "#3B2E2A", ...SK(4) }, c); o.wheels.push(el("path", { d: `M${wx - 22} -60 H${wx + 22} M${wx} -82 V-38`, stroke: "#9E968A", "stroke-width": 4 }, c)); }); return { c, inside, body }; };
+  const car = (x, col) => { const c = el("g", { transform: `translate(${x} 0)` }, k); const cid = "cc" + Math.random().toString(36).slice(2, 7); const cp = el("clipPath", { id: cid }, c); el("rect", { x: -150, y: -262, width: 300, height: 164 }, cp); const inside = el("g", { "clip-path": `url(#${cid})` }, c); /* まどの なかの ひとは しゃたいから はみださない */ el("rect", { x: -150, y: -260, width: 300, height: 170, fill: "#2B2020" }, inside); const body = el("path", { d: "M-160 -280 L160 -280 L160 -90 L-160 -90 Z M-110 -250 L-30 -250 L-30 -160 L-110 -160 Z M30 -250 L110 -250 L110 -160 L30 -160 Z", fill: col, "fill-rule": "evenodd", ...SK(5) }, c); el("path", { d: "M-170 -280 Q0 -320 170 -280 Z", fill: "#5A4A5A", ...SK(4) }, c); [-100, 100].forEach(wx => { el("circle", { cx: wx, cy: -60, r: 30, fill: "#3B2E2A", ...SK(4) }, c); o.wheels.push(el("path", { d: `M${wx - 22} -60 H${wx + 22} M${wx} -82 V-38`, stroke: "#9E968A", "stroke-width": 4 }, c)); }); return { c, inside, body }; };
   const eng = el("g", { transform: "translate(380 0)" }, k); el("path", { d: "M-150 -90 L-150 -260 L-30 -260 L-30 -200 L160 -200 L160 -90 Z", fill: "#2E4A3A", ...SK(5) }, eng); el("rect", { x: 80, y: -280, width: 40, height: 80, fill: "#2B2730", ...SK(4) }, eng); el("circle", { cx: 160, cy: -150, r: 18, fill: "#FFE08A", ...SK(4) }, eng); el("rect", { x: -130, y: -240, width: 70, height: 60, fill: "#FFF3C8", ...SK(4) }, eng); [-90, 20, 110].forEach(wx => el("circle", { cx: wx, cy: -60, r: wx < 0 ? 40 : 30, fill: "#C9353E", ...SK(4) }, eng)); o.chimney = [380 + 100, -290];
   const c1 = car(0, "#A8453E"), c2 = car(-340, "#A8453E");
   o.cars = [c1, c2];
@@ -3547,7 +3548,7 @@ const SCENES7 = {
   /* ---------- その3 ---------- */
   michi4(g) { // みやこへの みち
     bgRuriForest(g, "skyM4"); const ca = carriage(g, -700, 1010, 1.15); const o = { x: -700 }; TICK.add(() => { ca.setAttribute("transform", `translate(${o.x.toFixed(1)} 1010) scale(1.15)`); ca.wheels.forEach((w, i) => w.setAttribute("transform", `rotate(${(o.x * 1.2) % 360})`)); });
-    const ru = pup(ca.win, () => makeRudolf("king"), -50, -110, .5, 1); ru.swing = 0; const sa = pup(ca, makeSapt, 170, -200, .55, 1); sa.sp.jump.t = 30; sa.swing = 0; sa.sp.armL.t = -60; sa.sp.armR.t = -60; // ぎょしゃせきに サプト
+    const ru = pup(ca.win, () => makeRudolf("king"), -50, -110, .5, 1); ru.swing = 0; const sa = pup(ca, makeSapt, 195, -105, .55, 1); ca.insertBefore(sa.root, ca.horse.nextSibling); sa.sp.jump.t = 0; sa.swing = 0; sa.sp.armL.t = -60; sa.sp.armR.t = -60; // ぎょしゃせきに サプト
     const fr = pup(g, makeFritz, -300, 1000, .95, 1); g.insertBefore(fr.root, ca);
     return { ca, o, ru, sa, fr, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
@@ -3597,7 +3598,7 @@ Object.assign(SCENES7, {
 const ACTS_Z1 = [
   async st => { await st.ru.walkTo(700, 2.2); st.ru.face = 1; st.ru.joy(1200); }, // イギリスに ルドルフ
   async st => { // もえるような あかい かみ
-    const R = st.ru, C = st.cam; R.x = 700; C.cx = 700; C.cy = 660; await tw(C, "z", 2, .9); sparkleBurst(st.fx, 700, 640, 14, ["#E5655A", "#F2A93B", "#FFE27A"]); popWord(st.top, 700, 470, "まっか！", "#E5655A", 70); R.happy = 1; await wait(1.2); await tw(C, "z", 1, .8);
+    const R = st.ru, C = st.cam; R.x = 700; C.cx = 700; C.cy = 660; await tw(C, "z", 2, .9); sparkleBurst(st.fx, 700, 640, 14, ["#E5655A", "#F2A93B", "#FFE27A"]); popWord(st.top, 860, 620, "まっか！", "#E5655A", 50); R.happy = 1; await wait(1.2); await tw(C, "z", 1, .8);
   },
   async st => { await tw(st.tr, "x", 600, 3.2, ease.out); }, // たびに でる（きしゃ）
   async st => { // もうすぐ おまつり
@@ -3723,7 +3724,7 @@ const ACTS_Z4 = [
   },
   async st => { await Promise.all([st.ru.walkTo(500, 2), st.sa.walkTo(330, 2)]); st.sa.face = 1; st.ru.face = 1; st.sa.sp.armR.t = -100; talk(st.sa, 1.4); }, // ゼンダじょうに いる
   async st => { // ほりに かこまれた おしろ
-    const C = st.cam; st.ru.x = 500; st.sa.x = 330; st.sa.sp.armR.t = -100; C.cx = 1150; C.cy = 560; await tw(C, "z", 2, 1.4); sparkleBurst(st.fx, 1150, 660, 10, ["#BFE1EE", "#FFFFFF"]); popWord(st.top, 1150, 420, "ゼンダじょう", "#5A4A6A", 50); await wait(1.4); await tw(C, "z", 1, 1);
+    const C = st.cam; st.ru.x = 500; st.sa.x = 330; st.sa.sp.armR.t = -100; C.cx = 1150; C.cy = 560; await tw(C, "z", 2, 1.4); sparkleBurst(st.fx, 1150, 660, 10, ["#BFE1EE", "#FFFFFF"]); popWord(st.top, 1150, 500, "ゼンダじょう", "#5A4A6A", 40); await wait(1.4); await tw(C, "z", 1, 1);
   },
   async st => { const R = st.ru; R.crownG.setAttribute("opacity", 0); await R.walkTo(800, 0); R.sp.armR.t = -150; await wait(.4); R.crown(1); R.sp.armR.t = 0; sparkleBurst(st.fx, 800, 640, 10); st.sa.sp.head.t = 10; st.fr.sp.head.t = 10; }, // もうすこし ふりを つづける
   async st => { // かならず たすけだす
@@ -3737,23 +3738,23 @@ const ACTS_Z5 = [
     R.sp.armR.t = -40; let ph = 0; st.write = 1; R.extra.push(dt => { if (!st.write) return; ph += dt * 10; R.sp.armR.t = -40 + Math.sin(ph) * 10; }); await wait(1.6); st.write = 0; R.sp.armR.t = 0; R.happy = 1;
   },
   async st => { // こまって いる ひとを たすける
-    const R = st.ru; R.crown(1); if (st.desk) st.desk.remove(); st.fr.walkTo(1420, 1); const old = pup(st.fx, () => makeTown(1, "#D9D6D2"), 1900, 980, .95, -1); st.old = old; await old.walkTo(1060, 1.4); old.face = -1; old.sp.head.t = 14; sweat(st.fx, 1120, 620); talk(old, 1);
+    const R = st.ru; R.crown(1); if (st.desk) st.desk.remove(); st.fr.walkTo(1480, 1); const old = pup(st.fx, () => makeTown(1, "#D9D6D2"), 1900, 980, .95, -1); st.old = old; await old.walkTo(1060, 1.4); old.face = -1; old.sp.head.t = 14; sweat(st.fx, 1120, 620); talk(old, 1);
     await wait(1); R.sp.armR.t = -70; const bag = el("g", {}, st.fx); el("path", { d: "M-24 0 Q-30 -40 0 -44 Q30 -40 24 0 Z", fill: "#C9A27A", ...SK(3.5) }, bag); el("path", { d: "M-12 -40 L12 -40", stroke: "#8B6342", "stroke-width": 5 }, bag); const b = { x: 880, y: 880 }; TICK.add(() => bag.setAttribute("transform", `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)})`)); await tw(b, "x", 1010, .6); old.sp.head.t = 0; old.happy = 1; old.hop(.5); R.sp.armR.t = 0;
   },
   async st => { // まちの ひとは だいよろこび
     const R = st.ru; R.crown(1); if (st.desk) st.desk.remove(); const ppl = [[1900, () => makeLadyE({ hair: "#8A5A3A", dress: "#E8C46A" })], [2050, () => makeTown(2, "#3B2E2A")], [-300, () => makeTown(1)], [-450, () => makeLadyE({ hair: "#C8502E", dress: "#9CCB78" })]].map(([x, mk]) => pup(st.fx, mk, x, 1000, .9, x > 800 ? -1 : 1));
-    await Promise.all(ppl.map((c, i) => c.walkTo([1250, 1420, 250, 100][i], 1.4))); ppl.forEach(c => { c.face = c.x > 800 ? -1 : 1; c.joy(1500); }); hearts(st.top); popWord(st.top, 800, 440, "ばんざい！", "#C9353E", 90); R.happy = 1;
+    await Promise.all(ppl.map((c, i) => c.walkTo([1210, 1345, 300, 160][i], 1.4))); ppl.forEach(c => { c.face = c.x > 800 ? -1 : 1; c.joy(1500); }); hearts(st.top); popWord(st.top, 800, 440, "ばんざい！", "#C9353E", 90); R.happy = 1;
   },
-  async st => { const R = st.ru, F = st.fl; R.sp.armR.t = -70; F.sp.armL.t = 70; notes(st.fx, 800, 520); st.pairs.forEach(([m, l]) => { m.happy = 1; l.happy = 1; }); await wait(.4); R.happy = 1; F.happy = 1; }, // ぶとうかいで おどる
+  async st => { const R = st.ru, F = st.fl; R.sp.armR.t = -70; F.sp.armL.t = 70; st.notesG = el("g", {}, st.fx); notes(st.notesG, 800, 520); st.pairs.forEach(([m, l]) => { m.happy = 1; l.happy = 1; }); await wait(.4); R.happy = 1; F.happy = 1; }, // ぶとうかいで おどる
   async st => { // くるくる
-    const R = st.ru, F = st.fl; notes(st.fx, 800, 520); const o = { a: 0 }; TICK.add(() => { if (!st.spin) return; R.x = 800 - Math.cos(o.a) * 110; F.x = 800 + Math.cos(o.a) * 110; R.face = Math.sin(o.a) > 0 ? 1 : 1; F.face = -1; R.y = 980 + Math.sin(o.a) * 14; F.y = 980 - Math.sin(o.a) * 14; });
+    const R = st.ru, F = st.fl; const o = { a: 0 }; TICK.add(() => { if (!st.spin) return; R.x = 800 - Math.cos(o.a) * 110; F.x = 800 + Math.cos(o.a) * 110; R.face = Math.sin(o.a) > 0 ? 1 : 1; F.face = -1; R.y = 980 + Math.sin(o.a) * 14; F.y = 980 - Math.sin(o.a) * 14; });
     st.spin = 1; let t = 0; st.pairs.forEach(([m, l, x]) => { m.extra.push(dt => { t += dt / 4; m.x = x - 50 + Math.sin(t * 5) * 20; l.x = x + 50 - Math.sin(t * 5) * 20; }); });
     await tw(o, "a", Math.PI * 4, 3, ease.io); st.spin = 0; R.x = 690; F.x = 910; R.y = 980; F.y = 980; R.face = 1; F.face = -1; sparkleBurst(st.top, 800, 640, 14, ["#FFB3C1", "#FFFFFF", "#FFE27A"]);
   },
   async st => { const F = st.fl; st.ru.x = 690; F.x = 910; F.happy = 1; talk(F, 1.8); hearts(st.fx); popWord(st.top, 1000, 460, "すてき", "#E8869A", 70); }, // やさしくて すてき
   async st => { const R = st.ru; R.x = 690; st.fl.x = 910; R.happy = 1; const h = st.heart = el("path", { d: "M0 0 Q-40 -40 -20 -60 Q0 -70 0 -46 Q0 -70 20 -60 Q40 -40 0 0 Z", fill: "#E5404F", ...SK(4) }, st.top); let t = 0; TICK.add(dt => { t += dt; const s = 1.4 + Math.sin(t * 8) * .25; h.setAttribute("transform", `translate(690 560) scale(${s.toFixed(2)})`); }); blip(500, 800, .2, "sine", .06); }, // だいすきに なる
   async st => { // ほんとうの ことは いえない
-    const R = st.ru; if (st.heart) st.heart.remove(); R.x = 690; st.fl.x = 910; R.happy = 0; R.sp.head.t = 12; R.sp.headY.t = 6; sweat(st.fx, 620, 600);
+    const R = st.ru; if (st.heart) st.heart.remove(); if (st.notesG) st.notesG.remove(); R.sp.armR.t = 0; st.fl.sp.armL.t = 0; st.fl.happy = 0; R.x = 690; st.fl.x = 910; R.happy = 0; /* おんがくが とまる */ R.sp.head.t = 12; R.sp.headY.t = 6; sweat(st.fx, 620, 600);
     think(st.top, 420, 330, inner => { const k = pup(inner, () => makeKing("ragged"), 420, 470, .48, 1); k.sp.jump.t = 30; k.sp.head.t = 14; el("path", { d: "M300 400 V490 M330 400 V490 M510 400 V490 M540 400 V490", stroke: "#6E6470", "stroke-width": 6 }, inner); });
   },
   async st => { // わたしは ほんものでは ない
@@ -3850,7 +3851,7 @@ const SCENES8 = {
   },
   zendaAsa(g) {
     const Z = bgZenda(g, 0); const sun = rays(g, 1500, 200, 16, "#FFE9A8"); sun.op = .18; const far = el("g", {}, g);
-    const mi = pup(far, makeMichael, 1120, 920, .75, -1), g1 = pup(far, makeGuard, 920, 920, .75, -1), g2 = pup(far, makeGuard, 1320, 920, .75, -1);
+    const mi = pup(far, makeMichael, 1180, 930, .75, -1), g1 = pup(far, makeGuard, 895, 930, .75, -1), g2 = pup(far, makeGuard, 1340, 930, .75, -1);
     const sa = pup(g, makeSapt, -200, 1010, 1.05, 1), fr = pup(g, makeFritz, -380, 1010, 1, 1), s1 = pup(g, makeFritz, -540, 1010, .95, 1), s2 = pup(g, makeFritz, -700, 1010, .95, 1);
     const ki = pup(far, () => makeKing("ragged"), 1000, 760, .45, 1), ru = pup(far, () => makeRudolf("night"), 1000, 760, .45, 1); ki.root.setAttribute("opacity", 0); ru.root.setAttribute("opacity", 0);
     const r1 = rope(far), r2 = rope(far), r3 = rope(far);
@@ -3870,16 +3871,16 @@ const SCENES8 = {
 const ACTS_Z6 = [
   async st => { await Promise.all([st.ru.walkTo(560, 2.2), st.sa.walkTo(380, 2.2), st.fr.walkTo(220, 2.2)]); [st.ru, st.sa, st.fr].forEach(c => c.face = 1); }, // ゼンダじょうの ちかくへ
   async st => { // たかい かべ ふかい ほり はねばし
-    const C = st.cam; st.ru.x = 560; st.sa.x = 380; st.fr.x = 220; C.cx = 1000; C.cy = 640; await tw(C, "z", 1.5, 1); popWord(st.top, 1000, 470, "たかい かべ", "#5A4A6A", 46); await wait(.7); popWord(st.top, 1000, 830, "ふかい ほり", "#3E6A9A", 46); await wait(.7); await tw(st.bo, "k", -1, 1.2); popWord(st.top, 1000, 650, "ギギギ…", "#8B6342", 50); await tw(C, "z", 1, .8);
+    const C = st.cam; st.ru.x = 560; st.sa.x = 380; st.fr.x = 220; const trio = [st.ru, st.sa, st.fr], to = { v: 1 }; TICK.add(() => trio.forEach(c => c.root.setAttribute("opacity", to.v.toFixed(2)))); st.trioO = to; tw(to, "v", 0, .4); C.cx = 1000; C.cy = 640; await tw(C, "z", 1.5, 1); popWord(st.top, 1000, 470, "たかい かべ", "#5A4A6A", 46); await wait(.7); popWord(st.top, 1000, 830, "ふかい ほり", "#3E6A9A", 46); await wait(.7); await tw(st.bo, "k", -1, 1.2); popWord(st.top, 1000, 650, "ギギギ…", "#8B6342", 50); await tw(C, "z", 1, .8); tw(to, "v", 1, .4);
   },
   async st => { // ルパートが あらわれる
-    st.bo.k = -1; st.ru.x = 560; st.sa.x = 380; st.fr.x = 220; await tw(st.bo, "k", 1, 1.2); st.rp.root.setAttribute("opacity", 1); st.rp.y = 750; await tw(st.rp, "y", 850, 1.2); st.rp.face = -1; [st.ru, st.sa, st.fr].forEach(c => c.surprise());
+    st.bo.k = -1; st.ru.x = 560; st.sa.x = 380; st.fr.x = 220; await tw(st.bo, "k", 1, 1.2); st.rp.root.setAttribute("opacity", 1); st.rp.y = 750; await tw(st.rp, "y", 850, 1.2); st.rp.face = -1; [st.ru, st.sa, st.fr].forEach(c => c.surprise()); const C = st.cam; C.cx = 1000; C.cy = 800; await wait(.5); const to = st.trioO || { v: 1 }; if (!st.trioO) { const trio = [st.ru, st.sa, st.fr]; TICK.add(() => trio.forEach(c => c.root.setAttribute("opacity", to.v.toFixed(2)))); st.trioO = to; } tw(to, "v", 0, .4); await tw(C, "z", 1.7, 1);
   },
   async st => { // ここまで おいで
-    const P = st.rp; st.bo.k = 1; P.root.setAttribute("opacity", 1); P.y = 850; P.face = -1; P.sp.armR.t = -150; talk(P, 2); popWord(st.top, 1000, 640, "ここまで おいで！", "#8A2E3A", 60);
+    const P = st.rp; st.cam.cx = 1000; st.cam.cy = 800; st.cam.z = 1.7; if (st.trioO) st.trioO.v = 0; st.bo.k = 1; P.root.setAttribute("opacity", 1); P.y = 850; P.face = -1; P.sp.armR.t = -150; talk(P, 2); popWord(st.top, 1000, 660, "ここまで おいで！", "#8A2E3A", 44);
   },
   async st => { // にやにや
-    const P = st.rp; st.bo.k = 1; P.root.setAttribute("opacity", 1); P.y = 850; P.face = -1; P.sp.armR.t = 0; P.happy = 1; let t = 0; P.extra.push(dt => { t += dt; P.sp.lean.t = Math.sin(t * 10) * 6; }); popWord(st.top, 1060, 660, "ふふふ", "#8A2E3A", 60); await wait(1.2); await tw(P, "y", 750, 1); P.root.setAttribute("opacity", 0); await tw(st.bo, "k", -1, 1); st.ru.sp.head.t = 8;
+    const P = st.rp; st.cam.cx = 1000; st.cam.cy = 800; st.cam.z = 1.7; if (st.trioO) st.trioO.v = 0; st.bo.k = 1; P.root.setAttribute("opacity", 1); P.y = 850; P.face = -1; P.sp.armR.t = 0; P.happy = 1; let t = 0; P.extra.push(dt => { t += dt; P.sp.lean.t = Math.sin(t * 10) * 6; }); popWord(st.top, 1090, 700, "ふふふ", "#8A2E3A", 40); await wait(1.2); await tw(P, "y", 750, 1); P.root.setAttribute("opacity", 0); await tw(st.bo, "k", -1, 1); await tw(st.cam, "z", 1, .8); if (st.trioO) tw(st.trioO, "v", 1, .4); st.ru.sp.head.t = 8;
   },
   async st => { // よる、てがみが とどく
     const L = st.lo; st.letG.setAttribute("opacity", 1); await Promise.all([tw(L, "x", 820, 1.2, ease.out), tw(L, "y", 760, 1.2, ease.out), tw(L, "r", 360, 1.2)]); L.r = 0; blip(700, 400, .15, "triangle", .05); st.ru.surprise(); st.sa.surprise();
@@ -3924,7 +3925,7 @@ const ACTS_Z7 = [
 ];
 const ACTS_Z8 = [
   async st => { // さくせん（ちず）
-    const m = el("g", {}, st.fx); el("rect", { x: 560, y: 770, width: 200, height: 40, fill: "#F2E6C8", ...SK(3.5), transform: "skewX(-20)" }, m); el("path", { d: "M600 790 h60 M680 784 l20 12", stroke: "#C9353E", "stroke-width": 4 }, m);
+    const m = el("g", {}, st.fx); el("path", { d: "M600 800 L620 762 L800 762 L790 800 Z", fill: "#F2E6C8", ...SK(3.5) }, m); el("path", { d: "M640 786 h60 M720 776 l24 12", stroke: "#C9353E", "stroke-width": 4 }, m); /* つくえの うえの ちず */
     st.ru.sp.armR.t = -40; st.sa.sp.armL.t = 40; talk(st.sa, 1.2); await wait(1.2); talk(st.ru, 1.2);
   },
   async st => { think(st.top, 1000, 330, inner => { el("rect", { x: 860, y: 230, width: 280, height: 220, fill: "#5A5E78", ...SK(4) }, inner); ropeLadder(inner, 1000, 260, 450); pup(inner, makeAntoinette, 1060, 300, .32, -1); }); }, // アントワネットが はしごを おろす
@@ -3938,7 +3939,7 @@ const ACTS_Z8 = [
   async st => { await wait(.6); st.ki.sp.head.t = 20; popWord(st.fx, 960, 560, "しょんぼり", "#7A8BB0", 50); }, // やつれた おうさま
   async st => { const R = st.ru; await R.walkTo(1180, 1.4); R.face = -1; talk(R, 1.6); popWord(st.top, 1180, 460, "おうさま！", "#C9353E", 70); st.ki.sp.head.t = -10; st.ki.surprise(); }, // たすけに きました
   async st => { // ああ ルドルフ
-    const K = st.ki, R = st.ru; R.x = 1180; K.sp.jump.t = 0; K.sp.head.t = 0; K.sp.headY.t = 0; K.face = 1; K.happy = 1; await tw(R, "x", 1080, .5); K.sp.armR.t = -100; R.sp.armL.t = 100; hearts(st.fx); [-14, 14].forEach(dx => { const d = el("path", { d: "M0 0 q-7 12 0 16 q7 -4 0 -16 Z", fill: "#9AD3E6", ...SK(2.5) }, st.fx); let t = 0; TICK.add(dt => { t = (t + dt) % 1.2; d.setAttribute("transform", `translate(${K.x + dx} ${K.y - 245 + t * 40})`); d.setAttribute("opacity", (1 - t / 1.2).toFixed(2)); }); }); // なみだ popWord(st.top, 1010, 460, "ルドルフ……！", "#E8869A", 60);
+    const K = st.ki, R = st.ru; R.x = 1180; K.sp.jump.t = 0; K.sp.head.t = 0; K.sp.headY.t = 0; K.face = 1; K.happy = 1; await tw(R, "x", 1080, .5); K.sp.armR.t = -100; R.sp.armL.t = 100; hearts(st.fx); [-14, 14].forEach(dx => { const d = el("path", { d: "M0 0 q-7 12 0 16 q7 -4 0 -16 Z", fill: "#9AD3E6", ...SK(2.5) }, st.fx); let t = 0; TICK.add(dt => { t = (t + dt) % 1.2; d.setAttribute("transform", `translate(${K.x + dx} ${K.y - 245 + t * 40})`); d.setAttribute("opacity", (1 - t / 1.2).toFixed(2)); }); }); /* なみだ */ popWord(st.top, 1010, 460, "ルドルフ……！", "#E8869A", 60);
   },
   async st => { // うしろで ドアが ひらく
     const K = st.ki, R = st.ru; R.x = 1080; K.sp.jump.t = 0; K.face = 1; K.sp.armR.t = 0; R.sp.armL.t = 0; await wait(.4); popWord(st.top, 260, 380, "ギィ……", "#8B6342", 70); await tw(st.dO, "a", 1.3, 1.2); R.face = -1; K.face = -1; R.bigSurprise(st.fx, 1080, 560); K.bigSurprise(null); st.cam.shake = .4;
@@ -3952,7 +3953,7 @@ const ACTS_Z9 = [
   },
   async st => { // カキン！
     const P = st.rp, R = st.ru; st.dO.a = 1.3; P.root.setAttribute("opacity", 1); st.swP.setAttribute("opacity", 1); st.swR.setAttribute("opacity", 1); R.x = 940; P.x = 660;
-    for (let i = 0; i < 4; i++) { const a = i % 2 ? R : P; a.sp.armR.t = -60; tw(a, "x", a.x + (a === R ? -40 : 40), .15); await wait(.18); sparkleBurst(st.top, 800, 680, 8, ["#FFFFFF", "#FFE27A"]); popWord(st.top, 800 + (i % 2 ? 60 : -60), 520, "カキン！", "#5B8DD6", 60); blip(1800, 1200, .08, "square", .05); st.cam.shake = .25; a.sp.armR.t = -100; tw(a, "x", a.x + (a === R ? 40 : -40), .2); await wait(.3); }
+    for (let i = 0; i < 4; i++) { const a = i % 2 ? R : P; a.sp.armR.t = -60; tw(a, "x", a.x + (a === R ? -40 : 40), .15); await wait(.18); sparkleBurst(st.top, 800, 680, 8, ["#FFFFFF", "#FFE27A"]); popWord(st.top, 800 + (i % 2 ? 230 : -230), 470 + (i > 1 ? 80 : 0), i === 3 ? "カキーン！" : "カキン！", "#5B8DD6", 60); blip(1800, 1200, .08, "square", .05); st.cam.shake = .25; a.sp.armR.t = -100; tw(a, "x", a.x + (a === R ? 40 : -40), .2); await wait(.3); }
   },
   async st => { // けんを はじきとばす（山場）
     const P = st.rp, R = st.ru, C = st.cam; st.dO.a = 1.3; P.root.setAttribute("opacity", 1); st.swR.setAttribute("opacity", 1); R.x = 940; P.x = 660; R.sp.armR.t = -150; await wait(.3);
@@ -3967,14 +3968,14 @@ const ACTS_Z9 = [
     st.bo.k = 1; await Promise.all([st.sa.walkTo(700, 2), st.fr.walkTo(540, 2), st.s1.walkTo(380, 2), st.s2.walkTo(220, 2)]); st.sa.sp.armR.t = -150; popWord(st.top, 700, 470, "それっ！", "#3E5A8A", 80); [st.g1, st.g2, st.mi].forEach(c => c.surprise());
   },
   async st => { // けらいが つかまる
-    st.sa.x = 700; st.fr.x = 540; st.s1.x = 380; st.s2.x = 220; [st.g1, st.g2].forEach((c, i) => { c.sp.armL.t = 160; c.sp.armR.t = -160; const r = st.ropes[i]; r.setAttribute("opacity", 1); r.setAttribute("transform", `translate(${c.x} 920) scale(.55)`); }); popWord(st.top, 1100, 640, "まいった！", "#5A5E78", 60);
+    st.sa.x = 700; st.fr.x = 540; st.s1.x = 380; st.s2.x = 220; [st.g1, st.g2].forEach((c, i) => { c.sp.armL.t = 160; c.sp.armR.t = -160; const r = st.ropes[i]; r.setAttribute("opacity", 1); r.setAttribute("transform", `translate(${c.x} 930) scale(.55)`); }); popWord(st.top, 1100, 660, "まいった！", "#5A5E78", 60);
   },
   async st => { // ミヒャエルも
-    st.sa.x = 700; st.fr.x = 540; [st.g1, st.g2].forEach((c, i) => { c.sp.armL.t = 160; c.sp.armR.t = -160; st.ropes[i].setAttribute("opacity", 1); st.ropes[i].setAttribute("transform", `translate(${c.x} 920) scale(.55)`); }); const M = st.mi; M.sp.head.t = 14; M.sp.headY.t = 6; const r = st.ropes[2]; r.setAttribute("opacity", 1); r.setAttribute("transform", "translate(1120 920) scale(.6)"); sweat(st.fx, 1170, 700); popWord(st.top, 1120, 640, "くっ……", "#8E5AA8", 60);
+    st.sa.x = 700; st.fr.x = 540; [st.g1, st.g2].forEach((c, i) => { c.sp.armL.t = 160; c.sp.armR.t = -160; st.ropes[i].setAttribute("opacity", 1); st.ropes[i].setAttribute("transform", `translate(${c.x} 930) scale(.55)`); }); const M = st.mi; M.sp.head.t = 14; M.sp.headY.t = 6; const r = st.ropes[2]; r.setAttribute("opacity", 1); r.setAttribute("transform", "translate(1180 930) scale(.6)"); sweat(st.fx, 1230, 700); popWord(st.top, 1180, 640, "くっ……", "#8E5AA8", 60);
   },
   async st => { // おうさまは ぶじに たすけだされた
-    st.sa.x = 700; st.fr.x = 540; [st.g1, st.g2].forEach((c, i) => { st.ropes[i].setAttribute("opacity", 1); st.ropes[i].setAttribute("transform", `translate(${c.x} 920) scale(.55)`); }); st.ropes[2].setAttribute("opacity", 1); st.ropes[2].setAttribute("transform", "translate(1120 920) scale(.6)");
-    const K = st.ki, R = st.ru; [K, R].forEach(c => c.root.setAttribute("opacity", 1)); K.x = 980; R.x = 1020; await Promise.all([tw(K, "y", 990, 1.4), tw(R, "y", 990, 1.4), tw(K, "s", .95, 1.4), tw(R, "s", .95, 1.4), tw(K, "x", 860, 1.4), tw(R, "x", 1000, 1.4)]);
+    st.sa.x = 700; st.fr.x = 540; [st.g1, st.g2].forEach((c, i) => { st.ropes[i].setAttribute("opacity", 1); st.ropes[i].setAttribute("transform", `translate(${c.x} 930) scale(.55)`); }); st.ropes[2].setAttribute("opacity", 1); st.ropes[2].setAttribute("transform", "translate(1180 930) scale(.6)");
+    const K = st.ki, R = st.ru; [K, R].forEach(c => c.root.setAttribute("opacity", 1)); K.x = 980; R.x = 1020; await Promise.all([tw(K, "y", 872, 1.2), tw(R, "y", 872, 1.2), tw(K, "s", .62, 1.2), tw(R, "s", .62, 1.2), tw(K, "x", 968, 1.2), tw(R, "x", 1040, 1.2)]); /* はねばしの うえに ならぶ */
     [st.sa, st.fr, st.s1, st.s2, K, R].forEach(c => c.joy(1800)); tw(st.sun, "op", .4, .6); chime(); hearts(st.top); fireworks(4); popWord(st.top, 1000, 480, "ばんざい！", "#C9353E", 110);
   },
 ];
@@ -4064,15 +4065,15 @@ const SCENES9 = {
     const sh = el("path", { fill: "#1E1820", opacity: 0 }, g); const so = { a: 0, v: 0 }; TICK.add(() => { const ex = 1250 - 320 * so.a; sh.setAttribute("d", `M1350 770 L1410 770 L${(ex + 80).toFixed(0)} 905 L${(ex - 80).toFixed(0)} 905 Z`); sh.setAttribute("opacity", so.v.toFixed(2)); });
     return { ...C, pr, ax, ha, sh, so, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
-  tate(g) { bgShaft(g); const pr = pup(g, () => makeProf("profG"), 800, 400, .85, 1), ax = pup(g, () => makeAxel("axelG"), 800, 120, .8, 1), ha = pup(g, () => makeHans("hansG"), 800, 680, .9, 1);
+  tate(g) { bgShaft(g); const pr = pup(g, () => makeProf("profG"), 800, 400, .62, 1), ax = pup(g, () => makeAxel("axelG"), 800, 120, .58, 1), ha = pup(g, () => makeHans("hansG"), 800, 680, .66, 1);
     [pr, ax, ha].forEach(c => { c.swing = 0; c.sp.armL.t = 160; c.sp.armR.t = -160; c.root.setAttribute("opacity", 0); }); const lt = [pr, ax, ha].map(c => glowAt(g, 0, 0, 200));
-    TICK.add(() => [pr, ax, ha].forEach((c, i) => { lt[i].setAttribute("cx", c.x); lt[i].setAttribute("cy", c.y - 150 * c.s); lt[i].setAttribute("opacity", c.root.getAttribute("opacity")); }));
+    TICK.add(() => [pr, ax, ha].forEach((c, i) => { lt[i].setAttribute("cx", c.x); lt[i].setAttribute("cy", c.y - 150 * c.s); lt[i].setAttribute("r", 150); lt[i].setAttribute("opacity", c.root.getAttribute("opacity")); }));
     return { pr, ax, ha, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
-  tonneru(g) { const T = bgTunnel(g, .3); const crys = el("g", { opacity: 0 }, g); crystals(crys, 300, 880, 1.2); crystals(crys, 1250, 880, 1); crystals(crys, 760, 300, -1); const mid = el("g", {}, g); const glows = el("g", {}, g);
+  tonneru(g) { const T = bgTunnel(g, .3); const crys = el("g", { opacity: 0 }, g); crystals(crys, 300, 880, 1.2); crystals(crys, 1250, 880, 1); crystals(crys, 760, 300, -1); const back = el("g", {}, g); const mid = el("g", {}, g); const glows = el("g", {}, g);
     const ha = pup(mid, () => makeHans("hansG"), -200, 980, 1.05, 1), pr = pup(mid, () => makeProf("profG"), -380, 980, 1, 1), ax = pup(mid, () => makeAxel("axelG"), -540, 980, .92, 1);
     const lamps = [ha, pr].map(c => lampMan(c)); const gl = [ha, pr, ax].map(() => glowAt(glows, 0, 0, 280)); TICK.add(() => [ha, pr, ax].forEach((c, i) => { gl[i].setAttribute("cx", c.x); gl[i].setAttribute("cy", c.y - 140); gl[i].setAttribute("opacity", c.root.getAttribute("opacity") || 1); }));
-    return { ...T, mid, ha, pr, ax, lamps, gl, crys, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
+    return { ...T, back, mid, ha, pr, ax, lamps, gl, crys, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
 };
 const st_walk = o => o.walk; // こうまが あるいて いるか
@@ -4114,7 +4115,7 @@ const ACTS_T2 = [
     const P = st.pr, A = st.ax; P.x = 640; A.x = 1080; P.sp.armR.t = -150; talk(P, 1); await wait(.8); [P, A].forEach(c => smokeBurst(st.fx, c.x, 820, .5)); await wait(.5); P.setOutfit("profG"); A.setOutfit("axelG"); sparkleBurst(st.top, 640, 700, 12); sparkleBurst(st.top, 1080, 700, 12); popWord(st.top, 860, 470, "したく かんりょう！", "#5E7A4E", 64); P.joy(1200); A.joy(1200);
   },
   async st => { await tw(st.o, "x", 700, 3.6, ease.out); }, // ふねで アイスランドへ
-  async st => { st.o.x = 700; for (let i = 0; i < 4; i++) { await tw(st.o, "r", i % 2 ? -8 : 8, .5); popWord(st.top, 500 + i * 220, 620, i % 2 ? "ざぶん" : "ざぶーん", "#3E6E8A", 56); } await tw(st.o, "r", 0, .5); st.ax.sp.head.t = 14; }, // おおなみ
+  async st => { st.o.x = 700; for (let i = 0; i < 4; i++) { await tw(st.o, "r", i % 2 ? -8 : 8, .5); popWord(st.top, i % 2 ? 1150 : 350, 560 + (i > 1 ? 80 : 0), i % 2 ? "ざぶん" : "ざぶーん", "#3E6E8A", 56); } await tw(st.o, "r", 0, .5); st.ax.sp.head.t = 14; }, // おおなみ
   async st => { const H = st.ha; await H.walkTo(900, 2); H.face = -1; st.pr.sp.armR.t = -80; talk(st.pr, 1.2); await wait(.8); H.sp.head.t = 10; await wait(.4); H.sp.head.t = 0; }, // ハンスに あう
   async st => { // しずかで ちからもち
     const H = st.ha; H.x = 900; st.bag.setAttribute("opacity", 1); const b = { y: 980 }; TICK.add(() => st.bag.setAttribute("transform", `translate(${(H.x + 10).toFixed(1)} ${b.y.toFixed(1)})`)); await wait(.5); H.sp.armL.t = 160; H.sp.armR.t = -160; await tw(b, "y", 640, .8, ease.out); popWord(st.top, 900, 470, "ひょい", "#5E7A4E", 70); st.ax.bigSurprise(null); st.pr.bigSurprise(null);
@@ -4122,7 +4123,7 @@ const ACTS_T2 = [
   async st => { // こうまに のって
     [st.pr, st.ax, st.ha].forEach(c => c.root.setAttribute("opacity", 0)); st.bag.setAttribute("opacity", 0); st.pg.setAttribute("opacity", 1); st.po.walk = 1; await tw(st.po, "x", 1200, 4, ease.lin); st.po.walk = 0;
   },
-  async st => { [st.pr, st.ax, st.ha].forEach(c => c.root.setAttribute("opacity", 0)); st.pg.setAttribute("opacity", 1); st.po.x = 1200; const C = st.cam; C.cx = 1100; C.cy = 500; await tw(C, "z", 1.6, 1.2); sparkleBurst(st.fx, 1100, 380, 10, ["#FFFFFF", "#DCE8F2"]); popWord(st.top, 1100, 300, "ゆき", "#7FA8C2", 50); await wait(1); await tw(C, "z", 1, .8); }, // ゆきの やま
+  async st => { [st.pr, st.ax, st.ha].forEach(c => c.root.setAttribute("opacity", 0)); st.pg.setAttribute("opacity", 1); st.po.x = 1200; const C = st.cam; C.cx = 1100; C.cy = 760; await tw(C, "z", 1.15, 1.2); sparkleBurst(st.fx, 1100, 420, 12, ["#FFFFFF", "#DCE8F2"]); popWord(st.top, 1100, 520, "ゆき", "#7FA8C2", 56); await wait(1); await tw(C, "z", 1, .8); }, // ゆきの やま
   async st => { [st.pr, st.ax, st.ha].forEach(c => c.root.setAttribute("opacity", 0)); st.pg.setAttribute("opacity", 1); st.po.x = 1200; const P = st.ponies[1].r; P.sp.armR.t = -150; talk(P, 1.8); popWord(st.top, 1100, 340, "あの やま！", "#C9353E", 60); }, // あの やまの あなから
   async st => { await Promise.all([st.pr.walkTo(470, 2), st.ax.walkTo(330, 2), st.ha.walkTo(190, 2)]); [st.pr, st.ax, st.ha].forEach(c => c.face = 1); st.pr.surprise(); }, // かざんの くち
   async st => { st.pr.x = 470; st.ax.x = 330; st.ha.x = 190; for (const h of st.holes) { sparkleBurst(st.fx, h.x, h.y - 30, 6, ["#FFFFFF"]); popWord(st.top, h.x, h.y - 120, "？", "#5B8DD6", 70); await wait(.4); } st.pr.sp.head.t = -10; st.ax.sp.head.t = 10; }, // あなは みっつ
@@ -4133,42 +4134,42 @@ const ACTS_T3 = [
     st.pr.x = 470; st.ax.x = 330; st.ha.x = 190; st.pr.sp.armR.t = 0; st.pr.sp.head.t = 0; const so = st.so; await tw(so, "v", .75, .6); await tw(so, "a", 1, 2.4, ease.io); const h = st.holes[1]; const r = el("ellipse", { cx: h.x, cy: h.y, rx: 120, ry: 46, ...NOF, stroke: "#FFE27A", "stroke-width": 8 }, st.fx); sparkleBurst(st.top, h.x, h.y - 20, 12); chime();
   },
   async st => { st.so.a = 1; st.so.v = .75; const P = st.pr; await P.walkTo(800, .8); P.face = 1; P.sp.armR.t = -60; P.hop(.7); popWord(st.top, 930, 720, "この あなだ！", "#E5655A", 80); }, // この あなだ
-  async st => { [st.pr, st.ax, st.ha].forEach(c => c.root.setAttribute("opacity", 1)); const ys = [[st.ax, 380, 560], [st.pr, 560, 760], [st.ha, 760, 960]]; let t = 0; [st.pr, st.ax, st.ha].forEach((c, i) => c.extra.push(dt => { t += dt / 3; c.sp.armL.t = 160 + Math.sin(t * 6 + i) * 10; c.sp.armR.t = -160 - Math.sin(t * 6 + i) * 10; })); await Promise.all(ys.map(([c, a, b]) => { c.y = a; return tw(c, "y", b, 3, ease.lin); })); }, // ロープで おりる
-  async st => { [st.pr, st.ax, st.ha].forEach(c => c.root.setAttribute("opacity", 1)); const ys = [[st.ax, 560], [st.pr, 760], [st.ha, 960]]; await Promise.all(ys.map(([c, a]) => { c.y = a; return tw(c, "y", a + 260, 2.4, ease.in || (t => t * t)); })); popWord(st.top, 800, 520, "どんどん", "#C9A060", 70); }, // どんどん ふかく
+  async st => { [st.pr, st.ax, st.ha].forEach(c => c.root.setAttribute("opacity", 1)); const ys = [[st.ax, 300, 520], [st.pr, 530, 750], [st.ha, 770, 990]]; let t = 0; [st.pr, st.ax, st.ha].forEach((c, i) => c.extra.push(dt => { t += dt / 3; c.sp.armL.t = 160 + Math.sin(t * 6 + i) * 10; c.sp.armR.t = -160 - Math.sin(t * 6 + i) * 10; })); await Promise.all(ys.map(([c, a, b]) => { c.y = a; return tw(c, "y", b, 3, ease.lin); })); }, // ロープで おりる
+  async st => { [st.pr, st.ax, st.ha].forEach(c => c.root.setAttribute("opacity", 1)); const ys = [[st.ax, 520], [st.pr, 750], [st.ha, 990]]; await Promise.all(ys.map(([c, a]) => { c.y = a - 120; return tw(c, "y", a + 40, 2.4, ease.lin); })); popWord(st.top, 800, 520, "どんどん", "#C9A060", 70); }, // どんどん ふかく
   async st => { const L = st.crys; await Promise.all([st.ha.walkTo(900, 1.8), st.pr.walkTo(700, 1.8), st.ax.walkTo(520, 1.8)]); L.setAttribute("opacity", 1); sparkleBurst(st.top, 300, 800, 12, ["#B8E6F2", "#FFFFFF"]); sparkleBurst(st.top, 1250, 800, 12, ["#B8E6F2", "#FFFFFF"]); tw({ v: .45 }, "v", .2, .4); st.dk.setAttribute("opacity", .25); [st.ax, st.pr].forEach(c => c.bigSurprise(null)); popWord(st.top, 800, 470, "きらきら！", "#9AD3E6", 80); }, // かべが きらきら
   async st => { st.crys.setAttribute("opacity", 1); st.dk.setAttribute("opacity", .25); await Promise.all([st.ha.walkTo(1300, 3), st.pr.walkTo(1120, 3), st.ax.walkTo(940, 3)]); }, // ながい トンネル
   async st => { st.crys.setAttribute("opacity", 1); st.dk.setAttribute("opacity", .25); const P = st.pr; P.x = 1120; st.ha.x = 1300; st.ax.x = 940; P.face = -1; talk(P, 2); P.sp.armR.t = -60; popWord(st.top, 1120, 520, "すずしいぞ", "#3E6E8A", 56); }, // そうでも ないな
-  async st => { st.crys.setAttribute("opacity", 1); const d = { v: .25 }; TICK.add(() => st.dk.setAttribute("opacity", d.v.toFixed(2))); [st.pr, st.ax, st.ha].forEach(c => { c.sp.jump.t = 60; c.sp.lean.t = 0; c.sp.eye.t = .1; c.sp.head.t = 16; }); st.lamps.forEach(l => l.setAttribute("opacity", .3)); await tw(d, "v", .6, 1); zzz(st.fx, 1000, 760); zzz(st.fx, 1320, 760); }, // よるは ねむる
-  async st => { st.crys.setAttribute("opacity", 1); const d = { v: .6 }; TICK.add(() => st.dk.setAttribute("opacity", d.v.toFixed(2))); await tw(d, "v", .3, .8); st.lamps.forEach(l => l.setAttribute("opacity", 1)); [st.pr, st.ax, st.ha].forEach(c => { c.sp.jump.t = 0; c.sp.eye.t = 1; c.sp.head.t = 0; c.hop(.5); }); st.pr.sp.armR.t = -150; popWord(st.top, 1100, 520, "しゅっぱつ！", "#E5655A", 70); await Promise.all([st.ha.walkTo(1900, 2.4), st.pr.walkTo(1750, 2.6), st.ax.walkTo(1600, 2.8)]); }, // あしたも ふかくへ
+  async st => { st.crys.setAttribute("opacity", 1); const d = { v: .25 }; TICK.add(() => st.dk.setAttribute("opacity", d.v.toFixed(2))); [st.pr, st.ax, st.ha].forEach(c => { c.sp.jump.t = 60; c.sp.lean.t = 0; c.sp.eye.t = .1; c.sp.head.t = 16; }); st.lamps.forEach(l => l.setAttribute("opacity", .3)); await tw(d, "v", .6, 1); st.zz = el("g", {}, st.fx); zzz(st.zz, 1000, 760); zzz(st.zz, 1320, 760); }, // よるは ねむる
+  async st => { st.crys.setAttribute("opacity", 1); const d = { v: .6 }; TICK.add(() => st.dk.setAttribute("opacity", d.v.toFixed(2))); if (st.zz) st.zz.remove(); await tw(d, "v", .3, .8); st.lamps.forEach(l => l.setAttribute("opacity", 1)); [st.pr, st.ax, st.ha].forEach(c => { c.sp.jump.t = 0; c.sp.eye.t = 1; c.sp.head.t = 0; c.hop(.5); }); st.pr.sp.armR.t = -150; st.ha.x = 1300; st.pr.x = 1120; st.ax.x = 940; popWord(st.top, 1100, 520, "しゅっぱつ！", "#E5655A", 70); await wait(.8); st.pr.sp.armR.t = 0; await Promise.all([st.ha.walkTo(1420, 1.6), st.pr.walkTo(1250, 1.6), st.ax.walkTo(1090, 1.6)]); }, // あしたも ふかくへ
 ];
 const ACTS_T4 = [
-  async st => { const wall = el("g", {}, st.mid.parentNode); st.mid.parentNode.insertBefore(wall, st.mid); el("path", { d: "M1460 -100 Q1420 400 1440 600 Q1480 760 1450 880 L1800 880 L1800 -100 Z", fill: "#4A3C3A", ...SK(6) }, wall); // みずの おとが する かべ
-    const W = el("g", {}, st.fx); st.ha.x = 1100; st.pr.x = 900; st.ax.x = 700; [st.ha, st.pr, st.ax].forEach(c => c.face = 1); const bottle = el("g", {}, W); el("path", { d: "M-20 0 L-20 -60 Q-20 -76 -8 -80 L-8 -96 L8 -96 L8 -80 Q20 -76 20 -60 L20 0 Z", fill: "#DCE8F2", ...SK(4) }, bottle); bottle.setAttribute("transform", "translate(780 840)"); st.pr.sp.armR.t = -80; await wait(.6); popWord(st.top, 780, 600, "からっぽ…", "#7A8BB0", 60); sweat(st.fx, 960, 640); }, // みずが なくなる
-  async st => { const A = st.ax; st.ha.x = 1100; st.pr.x = 900; A.x = 700; A.sp.head.t = 20; A.sp.headY.t = 10; await wait(.6); A.sp.jump.t = 70; A.sp.lean.t = -20; popWord(st.top, 700, 560, "のどが からから", "#C9853A", 56); sweat(st.fx, 760, 700); }, // のどが からから
-  async st => { const H = st.ha; st.ax.sp.jump.t = 70; H.x = 1100; await H.walkTo(1300, .8); H.face = 1; H.sp.lean.t = 16; H.sp.head.t = 20; H.sp.armR.t = -120; }, // かべに みみを あてる
-  async st => { const H = st.ha; st.ax.sp.jump.t = 70; H.x = 1300; H.face = 1; H.sp.lean.t = 16; H.sp.head.t = 20; for (let i = 0; i < 3; i++) { popWord(st.top, 1450, 560 + i * 60, "ごうごう", "#5B8DD6", 56); await wait(.5); } st.pr.surprise(); }, // ごうごう
-  async st => { const H = st.ha; st.ax.sp.jump.t = 70; H.x = 1300; H.sp.lean.t = 0; H.sp.head.t = 0; const pk = el("g", {}, H.armR.hand); el("path", { d: "M0 0 V-120", stroke: "#8B5E34", "stroke-width": 10 }, pk); el("path", { d: "M-50 -110 Q0 -140 50 -110 L40 -100 Q0 -124 -40 -100 Z", fill: "#9EA6B0", ...SK(3) }, pk); pk.setAttribute("transform", `translate(${H.armR.hx} ${H.armR.hy})`); st.pick = pk; H.sp.armR.t = -170; await wait(.6); }, // つるはしで たたく
-  async st => { const H = st.ha; st.ax.sp.jump.t = 70; H.x = 1300; H.face = 1; if (!st.pick) { st.pick = 1; } for (let i = 0; i < 3; i++) { H.sp.armR.t = -170; await wait(.25); H.sp.armR.t = -40; await wait(.12); sparkleBurst(st.top, 1420, 760, 8, ["#FFE27A", "#FFFFFF"]); popWord(st.top, 1420, 600 - i * 40, i < 2 ? "カン！" : "カーン！", "#9EA6B0", 70); blip(1500, 900, .08, "square", .06); st.cam.shake = .3; await wait(.25); } }, // カン カン カーン
+  async st => { const wall = st.back; el("path", { d: "M1460 -100 Q1420 400 1440 600 Q1480 760 1450 880 L1800 880 L1800 -100 Z", fill: "#4A3C3A", ...SK(6) }, wall); /* みずの おとが する かべ */
+    const W = el("g", {}, st.fx); st.ha.x = 1100; st.pr.x = 900; st.ax.x = 700; [st.ha, st.pr, st.ax].forEach(c => c.face = 1); const P0 = st.pr, bottle = st.bottle = el("g", {}, P0.armR.hand); el("path", { d: "M-14 0 L-14 -44 Q-14 -56 -6 -60 L-6 -72 L6 -72 L6 -60 Q14 -56 14 -44 L14 0 Z", fill: "#DCE8F2", ...SK(3.5) }, bottle); bottle.setAttribute("transform", `translate(${P0.armR.hx} ${P0.armR.hy}) rotate(180)`); P0.sp.armR.t = -80; /* さかさに しても でない */ await wait(.6); popWord(st.top, 900, 560, "からっぽ…", "#7A8BB0", 60); sweat(st.fx, 960, 640); }, // みずが なくなる
+  async st => { const A = st.ax; if (st.bottle) st.bottle.remove(); st.pr.sp.armR.t = 0; st.ha.x = 1100; st.pr.x = 900; A.x = 700; A.sp.head.t = 20; A.sp.headY.t = 10; await wait(.6); A.sp.jump.t = 70; A.sp.lean.t = -20; popWord(st.top, 700, 560, "のどが からから", "#C9853A", 56); sweat(st.fx, 760, 700); }, // のどが からから
+  async st => { const H = st.ha; st.ax.sp.jump.t = 70; H.x = 1100; await H.walkTo(1350, .8); H.face = 1; H.sp.lean.t = 7; H.sp.head.t = 22; H.sp.armR.t = -90; }, // かべに みみを あてる
+  async st => { const H = st.ha; st.ax.sp.jump.t = 70; H.x = 1350; H.face = 1; H.sp.lean.t = 7; H.sp.head.t = 22; for (let i = 0; i < 3; i++) { popWord(st.top, 1380, 470 + i * 50, "ごうごう", "#5B8DD6", 56); await wait(.5); } st.pr.surprise(); }, // ごうごう
+  async st => { const H = st.ha; st.ax.sp.jump.t = 70; H.x = 1350; H.sp.lean.t = 0; H.sp.head.t = 0; const pk = el("g", {}, H.armR.hand); el("path", { d: "M0 0 V-120", stroke: "#8B5E34", "stroke-width": 10 }, pk); el("path", { d: "M-50 -110 Q0 -140 50 -110 L40 -100 Q0 -124 -40 -100 Z", fill: "#9EA6B0", ...SK(3) }, pk); pk.setAttribute("transform", `translate(${H.armR.hx} ${H.armR.hy})`); st.pick = pk; H.sp.armR.t = -170; await wait(.6); }, // つるはしで たたく
+  async st => { const H = st.ha; st.ax.sp.jump.t = 70; H.x = 1350; H.face = 1; if (!st.pick) { st.pick = 1; } for (let i = 0; i < 3; i++) { H.sp.armR.t = -170; await wait(.25); H.sp.armR.t = -40; await wait(.12); sparkleBurst(st.top, 1420, 760, 8, ["#FFE27A", "#FFFFFF"]); popWord(st.top, 1420, 600 - i * 40, i < 2 ? "カン！" : "カーン！", "#9EA6B0", 70); blip(1500, 900, .08, "square", .06); st.cam.shake = .3; await wait(.25); } }, // カン カン カーン
   async st => { // おゆが ふきだす（山場）
-    const H = st.ha, C = st.cam; st.ax.sp.jump.t = 70; H.x = 1300; flash(st.top, .6); C.shake = 1; boom(); popWord(st.top, 1300, 470, "ぶしゅーっ！", "#5B8DD6", 110);
-    const jet = el("path", { fill: "#9AD3E6", opacity: .9, ...SK(4) }, st.fx); const o = { k: 0 }; TICK.add(() => { const t = now(); const ex = 1450 - o.k * 500; jet.setAttribute("d", `M1450 760 Q${(1450 + ex) / 2} ${700 + Math.sin(t * 20) * 8} ${ex} ${900 + Math.sin(t * 16) * 6} L${ex + 40} 905 Q${(1450 + ex) / 2 + 30} 760 1450 800 Z`); });
-    H.bigSurprise(null); tw(H, "x", 1250, .5); await tw(o, "k", 1, .8, ease.out); sparkleBurst(st.top, 900, 860, 16, ["#9AD3E6", "#FFFFFF"]); st.jet = o;
+    const H = st.ha, C = st.cam; st.ax.sp.jump.t = 70; H.x = 1350; flash(st.top, .6); C.shake = 1; boom(); popWord(st.top, 1250, 470, "ぶしゅーっ！", "#5B8DD6", 110);
+    const jet = el("path", { fill: "#9AD3E6", opacity: .9, ...SK(4) }, st.back); const o = { k: 0 }; TICK.add(() => { const t = now(); const ex = 1450 - o.k * 250; jet.setAttribute("d", `M1450 760 Q${(1450 + ex) / 2} ${700 + Math.sin(t * 20) * 8} ${ex} ${900 + Math.sin(t * 16) * 6} L${ex + 40} 905 Q${(1450 + ex) / 2 + 30} 760 1450 800 Z`); });
+    H.bigSurprise(null); H.face = 1; tw(H, "x", 1080, .5); await tw(o, "k", 1, .8, ease.out); sparkleBurst(st.top, 1200, 880, 16, ["#9AD3E6", "#FFFFFF"]); st.jet = o;
   },
-  async st => { const A = st.ax, P = st.pr; A.sp.jump.t = 0; A.sp.lean.t = 0; A.sp.head.t = 0; A.sp.headY.t = 0; const s = el("path", { d: "M1450 770 Q1200 700 950 900 L1000 905 Q1200 760 1450 800 Z M600 905 Q800 890 1000 900 L1000 918 Q800 912 600 920 Z", fill: "#9AD3E6", opacity: .9 }, st.fx); A.x = 700; st.ha.x = 1250; await A.walkTo(900, .6); A.sp.jump.t = 40; A.joy(1600); P.joy(1600); popWord(st.top, 800, 520, "みずだ！", "#5B8DD6", 90); notes(st.fx, 800, 640); }, // みずだ
-  async st => { const P = st.pr; el("path", { d: "M1450 770 Q1200 700 950 900 L1000 905 Q1200 760 1450 800 Z M600 905 Q800 890 1000 900 L1000 918 Q800 912 600 920 Z", fill: "#9AD3E6", opacity: .9 }, st.fx); P.sp.armR.t = -150; talk(P, 1.8); popWord(st.top, 1100, 560, "ハンスの かわ", "#5B8DD6", 64); st.ha.happy = 1; st.ha.sp.head.t = 10; }, // ハンスの かわ
-  async st => { await Promise.all([st.ha.walkTo(1900, 2.6), st.pr.walkTo(1750, 2.8), st.ax.walkTo(1600, 3)]); }, // さらに ふかくへ
+  async st => { const A = st.ax, P = st.pr; A.sp.jump.t = 0; A.sp.lean.t = 0; A.sp.head.t = 0; A.sp.headY.t = 0; const s = el("path", { d: "M1450 760 Q1325 700 1200 900 L1240 905 Q1340 760 1450 800 Z M300 912 Q800 896 1240 904 L1240 926 Q800 920 300 934 Z", fill: "#9AD3E6", opacity: .9 }, st.back); A.x = 700; st.ha.x = 1080; await A.walkTo(760, .4); A.joy(1600); P.joy(1600); popWord(st.top, 800, 520, "みずだ！", "#5B8DD6", 90); st.notesG = el("g", {}, st.fx); notes(st.notesG, 800, 640); }, // みずだ
+  async st => { const P = st.pr; el("path", { d: "M1450 760 Q1325 700 1200 900 L1240 905 Q1340 760 1450 800 Z M300 912 Q800 896 1240 904 L1240 926 Q800 920 300 934 Z", fill: "#9AD3E6", opacity: .9 }, st.back); P.sp.armR.t = -150; talk(P, 1.8); st.ha.x = 1080; popWord(st.top, 1100, 520, "ハンスの かわ", "#5B8DD6", 64); st.ha.happy = 1; st.ha.sp.head.t = 10; }, // ハンスの かわ
+  async st => { if (st.notesG) st.notesG.remove(); st.ha.x = 1080; st.pr.x = 900; st.ax.x = 760; [st.ha, st.pr, st.ax].forEach(c => { c.face = -1; c.happy = 0; }); await Promise.all([st.ha.walkTo(700, 2.2), st.pr.walkTo(520, 2.2), st.ax.walkTo(360, 2.2)]); }, // みずを くんで、ながれに そって さらに ふかくへ
 ];
 const ACTS_T5 = [
   async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = -200; await A.walkTo(800, 3); A.face = 1; }, // ひとりで さきに
   async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; A.sp.head.t = -14; await wait(.5); A.face = -1; await wait(.5); A.face = 1; A.sp.head.t = 14; await wait(.4); A.bigSurprise(st.fx, 800, 600); }, // だれも いない
-  async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; A.sp.head.t = 0; A.sp.armL.t = 120; A.sp.armR.t = -120; talk(A, 1.6); for (let i = 0; i < 3; i++) { popWord(st.top, 800 + (i - 1) * 300, 520 + i * 30, i ? "……ー" : "おじさーん！", i ? "#8A7A88" : "#4E6E9A", 70 - i * 14); await wait(.5); } }, // よびかける
+  async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; A.sp.head.t = 0; A.sp.armL.t = 120; A.sp.armR.t = -120; talk(A, 1.6); for (let i = 0; i < 3; i++) { popWord(st.top, 800 + (i - 1) * 330, 500 + i * 40, i === 0 ? "おじさーん！" : i === 1 ? "ハンスー！" : "……", i === 2 ? "#8A7A88" : "#4E6E9A", 64); await wait(.5); } }, // よびかける
   async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; A.sp.armL.t = 0; A.sp.armR.t = 0; const d = { v: .45 }; TICK.add(() => st.dk.setAttribute("opacity", d.v.toFixed(2))); await tw(d, "v", .7, 1.2); A.sp.head.t = 16; A.sp.headY.t = 8; popWord(st.top, 800, 560, "まいご……", "#7A8BB0", 60); }, // まいご
   async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; st.dk.setAttribute("opacity", .7); A.sp.jump.t = 70; A.sp.head.t = 20; [-14, 14].forEach(dx => { const d = el("path", { d: "M0 0 q-7 12 0 16 q7 -4 0 -16 Z", fill: "#9AD3E6", ...SK(2.5) }, st.fx); let t = 0; TICK.add(dt => { t = (t + dt) % 1.2; d.setAttribute("transform", `translate(${A.x + dx} ${A.y - 180 + t * 40})`); d.setAttribute("opacity", (1 - t / 1.2).toFixed(2)); }); }); }, // なきそう
-  async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; st.dk.setAttribute("opacity", .7); A.sp.jump.t = 0; A.sp.head.t = 0; A.surprise(); const w = el("g", { opacity: .8 }, st.fx); for (let i = 0; i < 4; i++) el("path", { d: `M${1200 + i * 30} ${520 + i * 10} q20 40 0 80`, ...NOF, stroke: "#FFE27A", "stroke-width": 6 }, w); popWord(st.top, 1260, 470, "……ル……", "#FFE27A", 56); A.face = 1; A.sp.head.t = -10; }, // かべの なかから こえ
+  async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; st.dk.setAttribute("opacity", .7); A.sp.jump.t = 0; A.sp.head.t = 0; A.surprise(); const w = st.wave = el("g", { opacity: .8 }, st.fx); for (let i = 0; i < 4; i++) el("path", { d: `M${1200 + i * 30} ${520 + i * 10} q20 40 0 80`, ...NOF, stroke: "#FFE27A", "stroke-width": 6 }, w); popWord(st.top, 1260, 470, "……ル……", "#FFE27A", 56); A.face = 1; A.sp.head.t = -10; }, // かべの なかから こえ
   async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; st.dk.setAttribute("opacity", .6); popWord(st.top, 1200, 470, "アクセル！", "#FFE27A", 80); await wait(.4); A.bigSurprise(null); A.happy = 1; think(st.top, 1250, 470, inner => pup(inner, () => makeProf("profG"), 1250, 590, .45, -1)); }, // きょうじゅの こえ
   async st => { const A = st.ax; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; st.dk.setAttribute("opacity", .6); popWord(st.top, 1200, 470, "はしって こい！", "#FFE27A", 70); A.sp.armR.t = -150; A.hop(.6); talk(A, 1); }, // はしって こい
   async st => { // ころがり おちる（山場）
-    const A = st.ax, C = st.cam; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; st.dk.setAttribute("opacity", .6); A.walkSpd = 14; await A.walkTo(1150, .8); A.sp.lean.t = 70; popWord(st.top, 1150, 520, "あっ！", "#E5404F", 90);
+    const A = st.ax, C = st.cam; [st.ha, st.pr].forEach(c => c.root.setAttribute("opacity", 0)); A.x = 800; if (st.wave) st.wave.remove(); st.dk.setAttribute("opacity", .6); A.walkSpd = 14; await A.walkTo(1150, .8); A.sp.lean.t = 70; popWord(st.top, 1150, 520, "あっ！", "#E5404F", 90);
     C.shake = .8; boom(); let r = 0; A.extra.push(dt => { if (!st.roll) return; r += dt * 600; A.sp.lean.t = r; }); st.roll = 1; await Promise.all([tw(A, "x", 1500, 1.2), tw(A, "y", 1150, 1.2, t => t * t)]); st.roll = 0; A.root.setAttribute("opacity", 0); popWord(st.top, 1400, 700, "ゴロゴロ……", "#8B6342", 60);
   },
   async st => { [st.ha, st.pr, st.ax].forEach(c => c.root.setAttribute("opacity", 0)); const d = { v: .6 }; TICK.add(() => st.dk.setAttribute("opacity", d.v.toFixed(2))); await tw(d, "v", .97, 2.4); }, // きを うしなう
@@ -4207,6 +4208,7 @@ const SCENES10 = {
   },
   ikada(g) { // いかだで うみを ゆく
     bgUnderSea(g, "usI"); const far = el("g", {}, g); seaWaves(g, 700, "#3E6E8A", "#9CC2D6"); const mon = el("g", {}, g);
+    el("rect", { x: -200, y: 742, width: 2000, height: 260, fill: "#3E6E8A", opacity: .93 }, g); /* かいじゅうの したはんぶんは みずの なか */
     const rG = el("g", {}, g); const crew = el("g", {}, rG); const rf = raft(rG); rG.insertBefore(crew, rG.firstChild);
     const pr = pup(crew, () => makeProf("profG"), -90, -16, .7, 1), ax = pup(crew, () => makeAxel("axelG"), -170, -16, .66, 1), ha = pup(crew, () => makeHans("hansG"), 110, -16, .74, -1);
     const ro = { x: 700, y: 950, r: 0, bob: 1 }; TICK.add(() => { const t = now(); rG.setAttribute("transform", `translate(${ro.x.toFixed(1)} ${(ro.y + Math.sin(t * 1.8) * 8 * ro.bob).toFixed(1)}) rotate(${(Math.sin(t * 1.4) * 2 * ro.bob + ro.r).toFixed(2)})`); });
@@ -4220,7 +4222,8 @@ const SCENES10 = {
     const pr = pup(crew, () => makeProf("profG"), -90, -16, .7, 1), ax = pup(crew, () => makeAxel("axelG"), -170, -16, .66, 1), ha = pup(crew, () => makeHans("hansG"), 110, -16, .74, -1); [pr, ax, ha].forEach(c => { c.sp.armL.t = 120; c.sp.armR.t = -120; });
     const ro = { x: 700, y: 950, amp: 1 }; TICK.add(() => { const t = now(); rG.setAttribute("transform", `translate(${ro.x.toFixed(1)} ${(ro.y + Math.sin(t * 3) * 30 * ro.amp).toFixed(1)}) rotate(${(Math.sin(t * 2.4) * 12 * ro.amp).toFixed(2)})`); });
     const front = el("g", {}, g); seaWaves(front, 980, "#2B3C56", "#7F96C9");
-    return { rG, ro, pr, ax, ha, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
+    const beach = el("path", { d: "M-200 1300 L-200 900 Q200 860 520 930 Q760 990 900 1300 Z", fill: "#B8A88C", opacity: 0, ...SK(5) }, g); g.appendChild(rG); /* はまべ（うちあげられる ところ） */
+    return { beach, rain, rG, ro, pr, ax, ha, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
   mori3(g) { // マストドンの もり
     bgUnderSea(g, "usM"); el("path", { d: "M-200 780 L1800 780 L1800 1300 L-200 1300 Z", fill: "#7E9A5A", ...SK(5) }, g);
@@ -4251,7 +4254,7 @@ const SCENES10 = {
     const rG = el("g", {}, g); const crew = el("g", {}, rG); const rf = raft(rG); rf.sail.setAttribute("opacity", 0); rG.insertBefore(crew, rG.firstChild);
     const pr = pup(crew, () => makeProf("profG"), -90, -16, .7, 1), ax = pup(crew, () => makeAxel("axelG"), -170, -16, .66, 1), ha = pup(crew, () => makeHans("hansG"), 110, -16, .74, -1); [pr, ax, ha].forEach(c => { c.sp.jump.t = 50; c.sp.armL.t = 60; c.sp.armR.t = -60; });
     const ro = { x: 800, y: 1000 }; TICK.add(() => { const t = now(); rG.setAttribute("transform", `translate(${(ro.x + Math.sin(t * 9) * 6).toFixed(1)} ${ro.y.toFixed(1)}) scale(.8)`); });
-    const lv = el("g", {}, g); lava(lv, 0); TICK.add(() => lv.setAttribute("transform", `translate(0 ${(ro.y + 110).toFixed(1)})`)); // ようがんが いかだを おしあげる
+    const lv = el("g", {}, g); lava(lv, 0); TICK.add(() => lv.setAttribute("transform", `translate(0 ${Math.max(620, ro.y + 110).toFixed(1)})`)); /* ようがんが いかだを おしあげる */
     return { rG, ro, pr, ax, ha, lv, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
   stromboli(g) { // イタリアの しま ストロンボリ
@@ -4273,9 +4276,9 @@ const SCENES10 = {
 const ACTS_T6 = [
   async st => { const A = st.ax; A.sp.lean.t = -80; A.sp.eye.t = .1; await wait(.8); A.sp.eye.t = 1; A.blink = 0; await wait(.6); A.sp.lean.t = -40; }, // めを さます
   async st => { const A = st.ax; A.sp.lean.t = 0; A.y = 990; A.hop(.5); st.pr.joy(1500); st.ha.happy = 1; hearts(st.fx); popWord(st.top, 1000, 520, "よかった！", "#E5655A", 80); }, // よかった
-  async st => { await Promise.all([st.ax.walkTo(1900, 2.4), st.pr.walkTo(2000, 2.4), st.ha.walkTo(2100, 2.4)]); }, // どうくつの そとへ
+  async st => { const lt = glowAt(st.fx, 1500, 760, 520); st.ax.sp.lean.t = 0; st.ax.y = 990; await Promise.all([st.ax.walkTo(1060, 2), st.pr.walkTo(1230, 2), st.ha.walkTo(1400, 2)]); [st.ax, st.pr, st.ha].forEach(c => c.face = 1); popWord(st.top, 1400, 520, "あかるい！", "#C9A060", 60); }, // どうくつの そとへ（みぎから ひかり）
   async st => { // ひろい うみ（山場）
-    const C = st.cam; C.cx = 800; C.cy = 700; C.z = 1.5; await Promise.all([st.ax.walkTo(520, 1.8), st.pr.walkTo(680, 1.8), st.ha.walkTo(360, 1.8)]); [st.ax, st.pr, st.ha].forEach(c => c.face = 1); await tw(C, "z", 1, 1.6, ease.out); const ry = rays(st.fx, 800, 380, 18, "#FFF8DC"); tw(ry, "op", .3, .6).then(() => tw(ry, "op", .08, 1.6)); [st.ax, st.pr].forEach(c => c.bigSurprise(null)); popWord(st.top, 800, 480, "うみだ！", "#3E6E8A", 110); chime();
+    const C = st.cam; C.cx = 800; C.cy = 900; C.z = 1.3; await Promise.all([st.ax.walkTo(520, 1.8), st.pr.walkTo(680, 1.8), st.ha.walkTo(360, 1.8)]); [st.ax, st.pr, st.ha].forEach(c => c.face = 1); await tw(C, "z", 1, 1.6, ease.out); const ry = rays(st.fx, 800, 380, 18, "#FFF8DC"); tw(ry, "op", .3, .6).then(() => tw(ry, "op", .08, 1.6)); [st.ax, st.pr].forEach(c => c.bigSurprise(null)); popWord(st.top, 800, 480, "うみだ！", "#3E6E8A", 110); chime();
   },
   async st => { st.ax.x = 520; st.pr.x = 680; st.ha.x = 360; [st.ax, st.pr, st.ha].forEach(c => { c.face = 1; c.sp.head.t = -20; c.sp.headY.t = -6; }); sparkleBurst(st.top, 800, 380, 14, ["#FFF8DC", "#FFFFFF"]); popWord(st.top, 800, 470, "ぴかぴか", "#C9A060", 64); }, // てんじょうが ひかる
   async st => { st.ax.x = 520; st.pr.x = 680; st.ha.x = 360; [st.ax, st.pr, st.ha].forEach(c => { c.face = 1; c.sp.head.t = 0; c.sp.headY.t = 0; }); for (let i = 0; i < 2; i++) { popWord(st.top, 600 + i * 400, 640, "ざざーん", "#5B8DD6", 64); ripple(st.fx, 600 + i * 400, 800); await wait(.8); } }, // なみの おと
@@ -4287,7 +4290,7 @@ const ACTS_T6 = [
 const ACTS_T7 = [
   async st => { const H = st.ha; H.x = 1100; H.face = 1; H.sp.armL.t = 120; H.sp.armR.t = -120; for (let i = 0; i < 3; i++) { popWord(st.top, 1300, 640 - i * 30, "トントン", "#8B6342", 50); blip(800, 600, .08, "square", .05); await wait(.4); } st.logs.setAttribute("opacity", 0); st.rG.setAttribute("opacity", 1); st.ro.x = 780; H.sp.armL.t = 0; H.sp.armR.t = 0; sparkleBurst(st.fx, 780, 880, 12); }, // いかだを つくる
   async st => { st.logs.setAttribute("opacity", 0); st.rG.setAttribute("opacity", 1); st.ro.x = 780; st.mast.setAttribute("opacity", 1); await wait(.5); const o = { v: 0 }; TICK.add(() => st.rf.sail.setAttribute("opacity", o.v.toFixed(2))); await tw(o, "v", 1, .6); popWord(st.top, 780, 520, "できた！", "#E5655A", 80); st.ax.joy(1200); st.pr.joy(1200); }, // ほを はる
-  async st => { st.logs.setAttribute("opacity", 0); st.rG.setAttribute("opacity", 1); st.mast.setAttribute("opacity", 1); st.rf.sail.setAttribute("opacity", 1); [st.ax, st.pr, st.ha].forEach(c => c.root.setAttribute("opacity", 0)); [[makeAxel, "axelG", -170, .66], [makeProf, "profG", -90, .7], [makeHans, "hansG", 110, .74]].forEach(([mk, of, x, s]) => pup(st.riders, () => mk(of), x, -16, s, 1)); st.ro.x = 780; st.ro.y = 900; popWord(st.top, 780, 470, "しゅっぱつ！", "#E5655A", 80); await Promise.all([tw(st.ro, "y", 760, 2.4, ease.io), tw(st.ro, "x", 1300, 2.4)]); }, // しゅっぱつ
+  async st => { st.logs.setAttribute("opacity", 0); st.rG.setAttribute("opacity", 1); st.mast.setAttribute("opacity", 1); st.rf.sail.setAttribute("opacity", 1); [st.ax, st.pr, st.ha].forEach(c => c.root.setAttribute("opacity", 0)); [[makeAxel, "axelG", -170, .66], [makeProf, "profG", -90, .7], [makeHans, "hansG", 110, .74]].forEach(([mk, of, x, s]) => pup(st.riders, () => mk(of), x, -16, s, 1)); st.ro.x = 780; st.ro.y = 900; popWord(st.top, 780, 470, "しゅっぱつ！", "#E5655A", 80); await Promise.all([tw(st.ro, "y", 830, 2.4, ease.io), tw(st.ro, "x", 1150, 2.4)]); }, // しゅっぱつ
   async st => { const o = { s: 1 }; let t = 0; TICK.add(dt => { t += dt; st.rf.sail.setAttribute("transform", `scale(${(1 + Math.sin(t * 3) * .08).toFixed(3)} 1)`); }); for (let i = 0; i < 3; i++) { popWord(st.top, 300 + i * 200, 560, "ひゅう", "#9CC2D6", 50); await wait(.4); } await tw(st.ro, "x", 900, 2.4); }, // すいすい
   async st => { const H = st.ha; const ln = st.line = el("path", { d: "M0 0", ...NOF, stroke: EI, "stroke-width": 2.5 }, st.fx); TICK.add(() => { const rx = st.ro.x + 110, ry = st.ro.y - 16; ln.setAttribute("d", `M${rx + 120} ${ry - 160} Q${rx + 200} ${ry - 60} ${rx + 220} ${ry + 80}`); }); const rod = el("path", { d: "M0 0 L120 -110", stroke: "#8B5E34", "stroke-width": 6 }, H.armR.hand); rod.setAttribute("transform", `translate(${H.armR.hx} ${H.armR.hy})`); H.sp.armR.t = -40; await wait(1.4); }, // つりいとを たらす
   async st => { // めの ない さかな
@@ -4300,26 +4303,26 @@ const ACTS_T7 = [
 ];
 const ACTS_T8 = [
   async st => { // ぎょりゅうが あらわれる
-    st.ro.x = 420; const ic = makeIchthyo(st.mon); const o = { x: 900, y: 900, r: 10 }; TICK.add(() => ic.setAttribute("transform", `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${o.r.toFixed(1)}) scale(.8)`)); st.ic = o; await tw(o, "y", 650, 1, ease.out); smokeBurst(st.fx, 900, 720, .5); popWord(st.top, 950, 430, "ざばあっ！", "#3E6E8A", 90); st.cam.shake = .5; [st.ax, st.pr].forEach(c => c.bigSurprise(null));
+    st.ro.x = 420; const ic = makeIchthyo(st.mon); const o = { x: 900, y: 900, r: 10 }; TICK.add(() => ic.setAttribute("transform", `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${o.r.toFixed(1)}) scale(.8)`)); st.ic = o; await tw(o, "y", 725, 1, ease.out); smokeBurst(st.fx, 900, 720, .5); popWord(st.top, 950, 430, "ざばあっ！", "#3E6E8A", 90); st.cam.shake = .5; [st.ax, st.pr].forEach(c => c.bigSurprise(null));
   },
   async st => { const C = st.cam; if (!st.ic) return; st.ro.x = 420; C.cx = 1050; C.cy = 620; await tw(C, "z", 1.5, .8); popWord(st.top, 1050, 480, "おおきな め！", "#C9853A", 60); await wait(1); await tw(C, "z", 1, .6); }, // めが おおきい
-  async st => { st.ro.x = 420; const pl = makePlesio(st.mon); const o = { x: 1500, y: 980, r: 0 }; TICK.add(() => pl.setAttribute("transform", `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) scale(-.7 .7)`)); st.pl = o; st.plG = pl; await tw(o, "y", 770, 1, ease.out); smokeBurst(st.fx, 1450, 760, .5); popWord(st.top, 1400, 430, "くびが ながい！", "#7A6A9A", 64); }, // くびながりゅう
-  async st => { if (!st.ic || !st.pl) return; await Promise.all([tw(st.ic, "x", 960, 1), tw(st.pl, "x", 1400, 1)]); popWord(st.top, 1150, 470, "たたかいだ！", "#E5404F", 80); }, // たたかい はじめる
+  async st => { st.ro.x = 420; const pl = makePlesio(st.mon); const o = { x: 1400, y: 1100, r: 0 }; TICK.add(() => pl.setAttribute("transform", `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) scale(-.7 .7)`)); st.pl = o; st.plG = pl; await tw(o, "y", 800, 1, ease.out); smokeBurst(st.fx, 1380, 760, .5); popWord(st.top, 1250, 430, "くびが ながい！", "#7A6A9A", 64); }, // くびながりゅう
+  async st => { if (!st.ic || !st.pl) return; await Promise.all([tw(st.ic, "x", 960, 1), tw(st.pl, "x", 1380, 1)]); popWord(st.top, 1150, 470, "たたかいだ！", "#E5404F", 80); }, // たたかい はじめる
   async st => { // ざぶーん ばしゃーん（山場）
-    if (!st.ic || !st.pl) return; const C = st.cam; for (let i = 0; i < 3; i++) { await Promise.all([tw(st.ic, "x", 1060, .25), tw(st.pl, "x", 1300, .25)]); flash(st.top, .4); C.shake = .8; boom(); smokeBurst(st.fx, 1180, 720, .8); popWord(st.top, 1050 + (i - 1) * 180, 450, i % 2 ? "ばしゃーん！" : "ざぶーん！", "#3E6E8A", 90); sparkleBurst(st.top, 1180, 660, 14, ["#9AD3E6", "#FFFFFF"]); await Promise.all([tw(st.ic, "x", 920, .3), tw(st.pl, "x", 1440, .3)]); }
+    if (!st.ic || !st.pl) return; const C = st.cam; for (let i = 0; i < 3; i++) { await Promise.all([tw(st.ic, "x", 1060, .25), tw(st.pl, "x", 1300, .25)]); flash(st.top, .4); C.shake = .8; boom(); smokeBurst(st.fx, 1180, 720, .8); popWord(st.top, i % 2 ? 1300 : 850, i % 2 ? 540 : 440, i % 2 ? "ばしゃーん！" : "ざぶーん！", "#3E6E8A", 80); sparkleBurst(st.top, 1180, 660, 14, ["#9AD3E6", "#FFFFFF"]); await Promise.all([tw(st.ic, "x", 920, .3), tw(st.pl, "x", 1400, .3)]); }
   },
   async st => { st.ro.x = 420; st.ro.bob = 4; popWord(st.top, 420, 600, "ぐらぐら", "#8B6342", 64); await wait(1.6); }, // ゆられて ぐらぐら
   async st => { st.ro.x = 420; st.ro.bob = 3; [st.ax, st.pr, st.ha].forEach(c => { c.sp.jump.t = 50; c.sp.armL.t = 60; c.sp.armR.t = -60; c.sp.lean.t = 20; }); sweat(st.fx, 420, 700); }, // しがみつく
-  async st => { st.ro.bob = 2; if (st.ic) await Promise.all([tw(st.ic, "y", 1200, 1.4), st.pl ? tw(st.pl, "y", 1200, 1.4) : 0]); ripple(st.fx, 1000, 800); ripple(st.fx, 1400, 820); }, // うみの そこへ きえる
-  async st => { if (st.ic) st.ic.y = 1300; if (st.pl) st.pl.y = 1300; await tw(st.ro, "bob", 1, 1.4); [st.ax, st.pr, st.ha].forEach(c => { c.sp.jump.t = 0; c.sp.armL.t = 0; c.sp.armR.t = 0; c.sp.lean.t = 0; }); }, // しずかに なる
-  async st => { if (st.ic) st.ic.y = 1300; if (st.pl) st.pl.y = 1300; st.ro.bob = 1; popWord(st.top, 420, 600, "ふう……", "#7A8BB0", 70); [st.ax, st.pr].forEach(c => c.happy = 1); st.ha.sp.head.t = 10; }, // たすかった
+  async st => { st.ro.bob = 2; if (st.ic) await Promise.all([tw(st.ic, "y", 1500, 1.4), st.pl ? tw(st.pl, "y", 1500, 1.4) : 0]); ripple(st.fx, 1000, 800); ripple(st.fx, 1400, 820); }, // うみの そこへ きえる
+  async st => { if (st.ic) st.ic.y = 1500; if (st.pl) st.pl.y = 1500; await tw(st.ro, "bob", 1, 1.4); [st.ax, st.pr, st.ha].forEach(c => { c.sp.jump.t = 0; c.sp.armL.t = 0; c.sp.armR.t = 0; c.sp.lean.t = 0; }); }, // しずかに なる
+  async st => { if (st.ic) st.ic.y = 1500; if (st.pl) st.pl.y = 1500; st.ro.bob = 1; popWord(st.top, 420, 600, "ふう……", "#7A8BB0", 70); [st.ax, st.pr].forEach(c => c.happy = 1); st.ha.sp.head.t = 10; }, // たすかった
 ];
 const ACTS_T9 = [
   async st => { st.ro.amp = 1.4; popWord(st.top, 800, 470, "あらしだ！", "#7F96C9", 90); await wait(1.4); }, // あらし
   async st => { // かみなり（山場）
-    st.ro.amp = 1.6; for (let i = 0; i < 3; i++) { const b = el("path", { d: `M${500 + i * 300} 330 l-40 140 l50 0 l-60 180`, ...NOF, stroke: "#FFE27A", "stroke-width": 12, "stroke-linejoin": "round" }, st.top); flash(st.top, .9); boom(); st.cam.shake = 1; popWord(st.top, 500 + i * 300, 520, i < 2 ? "ゴロゴロ" : "ピカッ！", "#FFE27A", 80); await wait(.35); b.remove(); await wait(.25); }
+    st.ro.amp = 1.6; for (let i = 0; i < 3; i++) { const b = el("path", { d: `M${500 + i * 300} 330 l-40 140 l50 0 l-60 180`, ...NOF, stroke: "#FFE27A", "stroke-width": 12, "stroke-linejoin": "round" }, st.top); flash(st.top, .9); boom(); st.cam.shake = 1; popWord(st.top, [450, 1150, 800][i], [470, 470, 600][i], i < 2 ? "ゴロゴロ" : "ピカッ！", "#FFE27A", 80); await wait(.35); b.remove(); await wait(.25); }
   },
-  async st => { const o = st.ro; await Promise.all([tw(o, "amp", .1, 1.4), tw(o, "y", 1080, 1.4), tw(o, "x", 300, 1.4)]); popWord(st.top, 400, 700, "ザザーッ", "#7F96C9", 70); }, // はまべに うちあげられる
+  async st => { const o = st.ro; st.beach.setAttribute("opacity", 1); await Promise.all([tw(o, "amp", 0, 1.6), tw(o, "y", 985, 1.6), tw(o, "x", 380, 1.6)]); st.rain.setAttribute("opacity", .3); popWord(st.top, 500, 700, "ザザーッ", "#7F96C9", 70); [st.pr, st.ax, st.ha].forEach(c => { c.sp.armL.t = 0; c.sp.armR.t = 0; c.sp.head.t = 12; }); }, // はまべに うちあげられる
   async st => { await Promise.all([st.pr.walkTo(560, 1.6), st.ax.walkTo(400, 1.6), st.ha.walkTo(720, 1.6)]); [st.pr, st.ax, st.ha].forEach(c => c.face = 1); st.pr.sp.head.t = -10; await wait(.4); popWord(st.top, 1100, 520, "？", "#5B8DD6", 80); }, // もりで ふしぎな もの
   async st => { st.pr.x = 560; st.ax.x = 400; st.ha.x = 720; const o = { v: 0 }; TICK.add(() => st.herd.setAttribute("opacity", o.v.toFixed(2))); await tw(o, "v", 1, .8); popWord(st.top, 1150, 470, "マストドン！", "#8A5E3A", 70); [st.pr, st.ax].forEach(c => c.bigSurprise(null)); }, // マストドンの むれ
   async st => { // おおきな ひと
@@ -4328,7 +4331,7 @@ const ACTS_T9 = [
   async st => { st.herd.setAttribute("opacity", 1); st.gi.root.setAttribute("opacity", 1); st.gi.x = 1180; [st.pr, st.ax, st.ha].forEach(c => { c.sp.head.t = 0; c.sp.headY.t = 0; c.face = -1; c.walkSpd = 13; }); await Promise.all([st.pr.walkTo(-200, 1.8), st.ax.walkTo(-350, 1.8), st.ha.walkTo(-100, 1.8)]); }, // そっと にげだす
   async st => { await Promise.all([st.pr.walkTo(560, 2), st.ax.walkTo(400, 2), st.ha.walkTo(240, 2)]); [st.pr, st.ax, st.ha].forEach(c => c.face = 1); const o = { v: 0 }; TICK.add(() => st.as.setAttribute("opacity", o.v.toFixed(2))); await tw(o, "v", 1, .6); sparkleBurst(st.top, 600, 500, 12); popWord(st.top, 600, 380, "A・S の しるし！", "#C9853A", 56); st.pr.bigSurprise(null); }, // むかしの たんけんかの しるし
   async st => { st.as.setAttribute("opacity", 1); st.pr.x = 560; st.ax.x = 400; st.ha.x = 240; st.pr.sp.armR.t = -150; popWord(st.top, 700, 470, "この みちだ！", "#E5655A", 70); await wait(.8); await st.pr.walkTo(880, .8); st.pr.face = 1; st.pr.bigSurprise(st.fx, 880, 560); popWord(st.top, 1250, 420, "いわが！", "#8B6342", 70); }, // いわが ふさぐ
-  async st => { st.as.setAttribute("opacity", 1); st.pr.x = 880; const H = st.ha; await H.walkTo(980, 1.2); H.face = 1; const bx = el("g", {}, st.fx); el("rect", { x: 1010, y: 930, width: 70, height: 50, rx: 6, fill: "#B8453E", ...SK(4) }, bx); el("path", { d: "M1045 930 q10 -30 30 -40", ...NOF, stroke: EI, "stroke-width": 4 }, bx); talk(st.pr, 1.6); popWord(st.top, 900, 470, "かやくで ドカン！", "#C9353E", 64); }, // かやくで ふきとばそう
+  async st => { st.as.setAttribute("opacity", 1); st.pr.x = 880; st.pr.face = -1; tw(st.pr, "x", 700, .8).then(() => st.pr.face = 1); st.ax.walkTo(520, .8); const H = st.ha; await H.walkTo(940, 1.4); H.face = 1; const bx = el("g", {}, st.fx); el("rect", { x: 1010, y: 930, width: 70, height: 50, rx: 6, fill: "#B8453E", ...SK(4) }, bx); el("path", { d: "M1045 930 q10 -30 30 -40", ...NOF, stroke: EI, "stroke-width": 4 }, bx); talk(st.pr, 1.6); popWord(st.top, 800, 470, "かやくで ドカン！", "#C9353E", 64); }, // かやくで ふきとばそう
 ];
 const ACTS_T10 = [
   async st => { // ドッカーン（山場）
@@ -4346,7 +4349,7 @@ const ACTS_T10 = [
     const C = st.cam; let t = 0; const sp = el("g", {}, st.smoke); TICK.add(dt => { t += dt; if (Math.random() < .5) { const c = el("circle", { cx: 800 + (Math.random() - .5) * 60, cy: 450, r: 12, fill: Math.random() < .5 ? "#E5655A" : "#F2C64E" }, sp); const p = { vx: (Math.random() - .5) * 400, vy: -300 - Math.random() * 300, a: 0 }; TICK.add(d2 => { p.a += d2; p.vy += 600 * d2; c.setAttribute("cx", (+c.getAttribute("cx") + p.vx * d2).toFixed(0)); c.setAttribute("cy", (+c.getAttribute("cy") + p.vy * d2).toFixed(0)); if (p.a > 1.5) { c.remove(); return false; } }); } });
     st.ppl.forEach((c, i) => { c.root.setAttribute("opacity", 1); c.x = 800; c.y = 460; }); flash(st.top, .6); boom(); C.shake = .8;
     await Promise.all(st.ppl.map((c, i) => Promise.all([tw(c, "x", [330, 470, 190][i], 1.6, ease.out), tw(c, "y", [960, 980, 950][i], 1.6, t => t < .4 ? -Math.sin(t / .4 * Math.PI / 2) * .5 : -.5 + (t - .4) / .6 * 1.5), tw(c, "s", [1, .95, 1.05][i], 1.6)])));
-    st.ppl.forEach(c => { c.sp.lean.t = 0; c.hop(.6); }); popWord(st.top, 400, 700, "どすん！", "#8B6342", 70);
+    st.ppl.forEach(c => { c.sp.lean.t = 0; c.hop(.6); }); popWord(st.top, 760, 660, "どすん！", "#8B6342", 70);
   },
   async st => { st.ppl.forEach((c, i) => { c.root.setAttribute("opacity", 1); c.x = [330, 470, 190][i]; c.y = [960, 980, 950][i]; c.s = [1, .95, 1.05][i]; }); const K = st.kid; await K.walkTo(760, 1.4); K.face = -1; talk(K, 1.4); popWord(st.top, 900, 520, "ストロンボリ だよ", "#3E8EBE", 56); st.ppl[0].bigSurprise(null); }, // イタリアの ストロンボリ
   async st => { await Promise.all([st.pr.walkTo(700, 2), st.ax.walkTo(540, 2), st.ha.walkTo(380, 2)]); [st.pr, st.ax, st.ha].forEach(c => c.face = 1); let t = 0; st.crowd.forEach((c, i) => c.extra.push(dt => { t += dt / 3; c.sp.armR.t = -140 + Math.sin(t * 8 + i) * 30; })); popWord(st.top, 1100, 470, "おかえり！", "#E5655A", 90); hearts(st.top); }, // ハンブルクで おおよろこび

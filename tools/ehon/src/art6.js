@@ -143,6 +143,7 @@ function carriage(g, x, y, s = 1) { // ばしゃ（しろい うま 2とう）
   const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); k.wheels = [];
   const horse = dx => { const h = el("g", { transform: `translate(${dx} 0)` }, k); el("ellipse", { cx: 0, cy: -110, rx: 70, ry: 34, fill: "#F4F1EA", ...SK() }, h); [-44, -26, 30, 48].forEach(lx => el("rect", { x: lx - 7, y: -90, width: 14, height: 88, rx: 6, fill: "#F4F1EA", ...SK(4) }, h)); el("path", { d: "M50 -126 Q78 -170 96 -176 L118 -150 Q104 -140 84 -118 Z", fill: "#F4F1EA", ...SK() }, h); el("path", { d: "M60 -150 Q80 -186 96 -180", ...NOF, stroke: "#C9B27A", "stroke-width": 10, "stroke-linecap": "round" }, h); el("circle", { cx: 100, cy: -164, r: 4, fill: EI }, h); el("path", { d: "M-70 -116 q-24 10 -20 40", ...NOF, stroke: "#C9B27A", "stroke-width": 10, "stroke-linecap": "round" }, h); el("path", { d: "M-20 -140 H40", stroke: "#C9353E", "stroke-width": 8 }, h); return h; };
   k.horse = horse(360);
+  el("path", { d: "M150 -60 L150 -150 L240 -150 L250 -60 Z", fill: "#B8892E", ...SK(4) }, k); el("rect", { x: 140, y: -160, width: 110, height: 16, rx: 6, fill: "#8B5E34", ...SK(3.5) }, k); /* ぎょしゃだい */
   el("path", { d: "M180 -110 H290", stroke: "#5A3A2A", "stroke-width": 8 }, k);
   el("path", { d: "M-150 -60 Q-160 -200 -110 -230 L110 -230 Q160 -200 150 -60 Z", fill: "#E2B84E", ...SK() }, k);
   el("path", { d: "M-80 -200 L-20 -200 L-20 -120 L-80 -120 Z M20 -200 L80 -200 L80 -120 L20 -120 Z", fill: "#FFF3C8", ...SK(4) }, k);
