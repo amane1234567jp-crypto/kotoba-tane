@@ -101,14 +101,17 @@ const ACTS_U1 = [
     await wait(1.2); st.kids.forEach(k => { k.sp.head.t = 14; }); await wait(.8);
     st.kids.forEach((k, i) => k.walkTo(1900 + i * 80, 2.2)); await wait(1.2); st.ura.sp.armR.t = 0; st.ura.sp.armL.t = 0;
   },
-  async st => { // うみへ にがす
-    const K = st.kame; K.tears.setAttribute("opacity", 0); K.sp.head.t = 0; K.happy = 1; K.face = -1; K.swim = 1;
-    st.ura.walkTo(900, 1);
-    await Promise.all([tw(K, "x", 1100, 2.4, ease.io), tw(K, "y", 760, 2.4, ease.io), tw(K, "s", .55, 2.4, ease.io)]);
-    ripple(st.fx, 1100, 760); K.sp.armL.t = 60; await wait(.4); await tw(K, "y", 790, .6); K.root.setAttribute("opacity", 0); st.ura.sp.armR.t = -150; st.ura.joy(1200);
+  async st => { // うみへ にがす（うらしまたろうが かめを だいて うみへ はこぶ）
+    const K = st.kame, U = st.ura; K.tears.setAttribute("opacity", 0); K.sp.head.t = 0; K.happy = 1;
+    await U.walkTo(K.x - 90, .6); U.face = 1; U.sp.armL.t = -60; U.sp.armR.t = -60; U.swing = 0; U.sp.lean.t = 6;
+    let carry = true; K.face = 1; TICK.add(() => { if (!carry) return false; K.x = U.x + 70; K.y = U.y - 70; K.s = .7; }); // だいて はこぶ
+    await Promise.all([U.walkTo(1180, 1.6), tw(U, "y", 790, 1.6, ease.lin)]); U.sp.lean.t = 16; carry = false; K.swim = 1; K.face = 1;
+    await Promise.all([tw(K, "x", 1300, .9, ease.out), tw(K, "y", 760, .9, ease.out), tw(K, "s", .5, .9)]); ripple(st.fx, 1300, 760); K.sp.armL.t = 60;
+    await wait(.3); await tw(K, "y", 790, .5); K.root.setAttribute("opacity", 0); U.sp.lean.t = 0; U.sp.armL.t = 0; U.sp.armR.t = -150; U.joy(1200);
+    await tw(U, "y", 940, .8); U.x = Math.min(U.x, 1100);
   },
   async st => { // つぎの ひ、おれいに
-    const K = st.kame; K.root.setAttribute("opacity", 1); K.x = 1150; K.y = 760; K.s = .5; K.face = -1; K.happy = 0; ripple(st.fx, 1150, 760);
+    const K = st.kame; K.root.setAttribute("opacity", 1); K.x = 1150; K.y = 760; K.s = .5; K.face = -1; K.happy = 0; ripple(st.fx, 1150, 760); st.ura.x = 900; st.ura.y = 940;
     st.ura.sp.armR.t = 0; st.ura.face = 1;
     await Promise.all([tw(K, "x", 1060, 2, ease.out), tw(K, "y", 930, 2, ease.out), tw(K, "s", 1.0, 2, ease.out)]); K.swim = 0;
     for (let i = 0; i < 2; i++) { K.sp.head.t = 26; await wait(.4); K.sp.head.t = 0; await wait(.3); } // おじぎ
@@ -163,7 +166,9 @@ const ACTS_U2 = [
     const bx = st.box.box; let t = 0; TICK.add(dt => { t += dt; bx.setAttribute("opacity", (.75 + .25 * Math.sin(t * 8)).toFixed(2)); if (t > 2.5) { bx.setAttribute("opacity", 1); return false; } });
     await wait(1); for (let i = 0; i < 2; i++) { st.ura.sp.head.t = 14; await wait(.3); st.ura.sp.head.t = 0; await wait(.3); } await wait(.4); st.oto.sp.armR.t = 0;
   },
-  async st => { await Promise.all([tw(st.kame, "x", 420, 4.2, ease.io), tw(st.kame, "y", 650, 4.2, ease.io)]); }, // うえへ（ひかりの ほうへ）
+  async st => { // はまべへ かえる：うえへ のぼり、うみの おもてが あかるく なる
+    const sun = el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#FFF6DC", opacity: 0 }, st.fx);
+    tw(st.kame, "x", 420, 4.2, ease.io); await tw(st.kame, "y", 650, 4.2, ease.io); const o = { v: 0 }; TICK.add(() => sun.setAttribute("opacity", o.v.toFixed(3))); await tw(o, "v", .85, .8); },
   async st => { // むらが かわって いる
     const U = st.ura; await U.walkTo(760, 2.4); U.face = 1;
     for (const h of [-14, 14, -10]) { U.sp.head.t = h; U.face *= -1; await wait(.5); } U.face = 1; U.sp.head.t = 0;

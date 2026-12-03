@@ -1389,20 +1389,24 @@ function makeMomo() {
   p.armL = p.part(b, -36, -138);
   const body = el("g", {}, b);
   el("path", { d: "M-40 -146 Q0 -158 40 -146 Q50 -104 46 -60 Q0 -52 -46 -60 Q-50 -104 -40 -146 Z", fill: HAORI, ...SK() }, body); // じんばおり
+  const plainT = el("path", { d: "M-40 -146 Q0 -158 40 -146 Q50 -104 46 -60 Q0 -52 -46 -60 Q-50 -104 -40 -146 Z", fill: "#7FA0C2", ...SK(), opacity: 0 }, body); // ふだんぎ（たびだつ まえ）
   el("path", { d: "M-18 -150 L2 -110 L20 -148", fill: "#F7F1E3", ...SK(4) }, body);
   el("path", { d: "M-26 -148 L2 -100 M26 -148 L2 -100", ...NOF, stroke: HAORID, "stroke-width": 7, "stroke-linecap": "round" }, body);
   el("path", { d: "M-46 -74 Q0 -66 46 -74 L46 -60 Q0 -52 -46 -60 Z", fill: "#F2D06B", ...SK(4) }, body); // おび
   // むねの もものの もん
-  el("circle", { cx: -22, cy: -112, r: 13, fill: "#FFF3E6", ...SK(3) }, body);
-  el("path", { d: "M-22 -120 Q-31 -118 -31 -110 Q-29 -102 -22 -102 Q-15 -102 -13 -110 Q-13 -118 -22 -120 Z", fill: "#FF9EA6", ...SK(2.5) }, body);
-  el("path", { d: "M-22 -120 l4 -5", stroke: "#5E9443", "stroke-width": 3, "stroke-linecap": "round" }, body);
+  const crest = el("g", {}, body);
+  el("circle", { cx: -22, cy: -112, r: 13, fill: "#FFF3E6", ...SK(3) }, crest);
+  el("path", { d: "M-22 -120 Q-31 -118 -31 -110 Q-29 -102 -22 -102 Q-15 -102 -13 -110 Q-13 -118 -22 -120 Z", fill: "#FF9EA6", ...SK(2.5) }, crest);
+  el("path", { d: "M-22 -120 l4 -5", stroke: "#5E9443", "stroke-width": 3, "stroke-linecap": "round" }, crest);
   // こしの きびだんごの ふくろ
   p.bag = el("g", { opacity: 0 }, body);
   el("path", { d: "M30 -66 Q48 -66 50 -46 Q48 -30 32 -30 Q20 -32 22 -48 Z", fill: "#D9A65A", ...SK(4) }, p.bag);
   el("path", { d: "M26 -62 Q36 -56 46 -62", ...NOF, stroke: "#8B5E34", "stroke-width": 3 }, p.bag);
   p.armR = p.part(b, 36, -138);
+  const plainS = [];
   const sleeve = (A, sd) => {
     el("path", { d: `M${sd * 30} -148 Q${sd * 52} -138 ${sd * 52} -104 Q${sd * 52} -80 ${sd * 40} -78 Q${sd * 26} -80 ${sd * 28} -104 Z`, fill: HAORI, ...SK() }, A.g);
+    plainS.push(el("path", { d: `M${sd * 30} -148 Q${sd * 52} -138 ${sd * 52} -104 Q${sd * 52} -80 ${sd * 40} -78 Q${sd * 26} -80 ${sd * 28} -104 Z`, fill: "#7FA0C2", ...SK(), opacity: 0 }, A.g));
     A.hand = el("g", {}, A.g); el("circle", { cx: sd * 40, cy: -70, r: 11, fill: SKIN, ...SK(4) }, A.hand); A.hx = sd * 40; A.hy = -70; };
   sleeve(p.armL, -1); sleeve(p.armR, 1);
   b.insertBefore(p.armL.g, body);
@@ -1414,13 +1418,16 @@ function makeMomo() {
   el("ellipse", { cx: 0, cy: hy, rx: 54, ry: 52, fill: SKIN, ...SK() }, H);
   el("path", { d: `M-56 ${hy + 2} Q-60 ${hy - 54} 0 ${hy - 56} Q60 ${hy - 54} 56 ${hy + 2} Q46 ${hy - 20} 30 ${hy - 26} Q34 ${hy - 14} 22 ${hy - 6} Q16 ${hy - 26} 0 ${hy - 30} Q-14 ${hy - 26} -22 ${hy - 8} Q-32 ${hy - 16} -30 ${hy - 26} Q-48 ${hy - 20} -56 ${hy + 2} Z`, fill: HAIR, ...SK() }, H);
   // はちまき（もも の しるし）
-  el("path", { d: `M-56 ${hy - 20} Q0 ${hy - 40} 56 ${hy - 20} L55 ${hy - 6} Q0 ${hy - 26} -55 ${hy - 6} Z`, fill: "#FFFFFF", ...SK(4) }, H);
-  el("path", { d: `M0 ${hy - 34} Q-8 ${hy - 33} -8 ${hy - 26} Q-6 ${hy - 19} 0 ${hy - 19} Q6 ${hy - 19} 8 ${hy - 26} Q8 ${hy - 33} 0 ${hy - 34} Z`, fill: "#FF8F9A", ...SK(2.5) }, H);
-  p.tie = el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: "#FFFFFF", "stroke-width": 9, "stroke-linecap": "round" }, H);
-  el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: EI, "stroke-width": 2, opacity: .5 }, H);
+  const band = el("g", {}, H);
+  el("path", { d: `M-56 ${hy - 20} Q0 ${hy - 40} 56 ${hy - 20} L55 ${hy - 6} Q0 ${hy - 26} -55 ${hy - 6} Z`, fill: "#FFFFFF", ...SK(4) }, band);
+  el("path", { d: `M0 ${hy - 34} Q-8 ${hy - 33} -8 ${hy - 26} Q-6 ${hy - 19} 0 ${hy - 19} Q6 ${hy - 19} 8 ${hy - 26} Q8 ${hy - 33} 0 ${hy - 34} Z`, fill: "#FF8F9A", ...SK(2.5) }, band);
+  p.tie = el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: "#FFFFFF", "stroke-width": 9, "stroke-linecap": "round" }, band);
+  el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: EI, "stroke-width": 2, opacity: .5 }, band);
   face(p, [0, hy], { eyeDx: 19, eyeY: 6 });
   el("path", { d: `M-32 ${hy - 6} Q-21 ${hy - 11} -10 ${hy - 6} M32 ${hy - 6} Q21 ${hy - 11} 10 ${hy - 6}`, ...NOF, ...SK(5) }, H); // まゆ（げんきに）
   p.mouthY = hy + 28; p.mouthOpen = el("path", { d: `M-12 ${hy + 24} Q0 ${hy + 40} 12 ${hy + 24} Z`, fill: "#A4504A", ...SK(3.5) }, H);
+  p.setGear = on => { // たびの したく（はちまき・じんばおり・もんの もも）。たびだつ まえは ふだんぎ
+    [crest, band].forEach(e => e.setAttribute("opacity", on ? 1 : 0)); [plainT, ...plainS].forEach(e => e.setAttribute("opacity", on ? 0 : 1)); };
   return p;
 }
 function nobori(g) { // のぼり「にっぽんいち」（せなかに さす）
@@ -2069,9 +2076,10 @@ const SCENES = {
     roundTree(g, 160, 730, 1.0, ["#9FBF5C", "#8AAE4E", "#B4CC6E"]); pine(g, 760, 690, .8);
     [[420, 1000], [1100, 980], [1500, 940]].forEach(([x, y]) => tuft(g, x, y, 1.2, "#7FA84E"));
     const baa = makeBaa(); g.appendChild(baa.root);
-    const peach = makePeach(); baa.body.appendChild(peach.root); peach.x = 64; peach.y = -36; peach.s = .48; TICK.add(() => peach.update(now()));
-    baa.sp.armL.t = -40; baa.sp.armR.t = -55; baa.swing = 0; baa.sp.lean.t = -4;
-    place2(baa, -150, 980, 1.2, 1);
+    const peach = makePeach(); baa.body.insertBefore(peach.root, baa.body.firstChild); peach.x = -86; peach.y = -30; peach.s = .72; TICK.add(() => peach.update(now())); // おおきな ももを せなかに しょって かえる（からだが かくれない ように）
+    const strap = el("path", { d: "M-30 -150 Q10 -110 30 -60", fill: "none", stroke: "#C9A060", "stroke-width": 8, "stroke-linecap": "round" }, baa.body); // しょいひも
+    baa.sp.armL.t = -10; baa.sp.armR.t = -30; baa.swing = .5; baa.sp.lean.t = 6; // まえかがみで せおう
+    place2(baa, -150, 920, 1.15, 1);
     return { baa, peach };
   },
   ie(g) {
@@ -2196,7 +2204,7 @@ const SCENES2 = {
   sato2(g) {
     bgVillage(g, false); flower(g, 300, 950, "#FFB3C1"); flower(g, 1330, 960, "#FFFFFF");
     const jii = makeJii(), baa = makeBaa(), momo = makeMomo(); [jii, baa, momo].forEach(c => g.appendChild(c.root));
-    place2(jii, 420, 880, 1.2, 1); place2(baa, 1160, 890, 1.2, -1); place2(momo, 790, 900, 1.25, 1);
+    place2(jii, 420, 880, 1.2, 1); place2(baa, 1160, 890, 1.2, -1); place2(momo, 790, 900, 1.25, 1); momo.setGear(false); // まだ ふだんぎ
     return { jii, baa, momo, fx: el("g", {}, g), cam: camera(g) };
   },
   yoru(g) {
@@ -2216,7 +2224,7 @@ const SCENES2 = {
     el("rect", { x: 640, y: 800, width: 320, height: 40, rx: 8, fill: "#9A6E48", ...SK(5) }, g); el("rect", { x: 670, y: 836, width: 30, height: 60, fill: "#7A5230", ...SK(4) }, g); el("rect", { x: 900, y: 836, width: 30, height: 60, fill: "#7A5230", ...SK(4) }, g); // ちゃぶだい
     const plate = dangoPlate(g, 800, 796);
     const baa = makeBaa(), momo = makeMomo(); [baa, momo].forEach(c => g.appendChild(c.root));
-    place2(baa, 1080, 930, 1.25, -1); place2(momo, 500, 940, 1.25, 1);
+    place2(baa, 1080, 930, 1.25, -1); place2(momo, 500, 940, 1.25, 1); momo.setGear(false);
     const bag = dangoBag(el("g", { opacity: 0 }, g)); bag.parentNode.setAttribute("transform", "translate(1020 760)");
     return { baa, momo, plate, bag: bag.parentNode, fx: el("g", {}, g) };
   },
@@ -2302,6 +2310,7 @@ const ACTS2 = [
     st.bag.setAttribute("opacity", 1); await M.walkTo(700, 1.1); M.face = 1;
     let t = 0; const bag = st.bag; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / .6); bag.setAttribute("transform", `translate(${(1020 - 300 * k).toFixed(1)} ${(760 - Math.sin(k * Math.PI) * 120).toFixed(1)})`); if (k >= 1) { r(); return false; } }));
     bag.setAttribute("opacity", 0); M.bag.setAttribute("opacity", 1); M.joy(1400); chime(); sparkleBurst(st.fx, 720, 820, 10);
+    await wait(.6); M.setGear(true); sparkleBurst(st.fx, 700, 700, 14); blip(600, 1200, .2, "triangle", .06); // たびの したく（はちまき・じんばおり）
   },
   async st => { // いぬ
     const M = st.momo, I = st.inu; await M.walkTo(520, 2); M.face = 1;
@@ -2456,14 +2465,17 @@ const ACTS_U1 = [
     await wait(1.2); st.kids.forEach(k => { k.sp.head.t = 14; }); await wait(.8);
     st.kids.forEach((k, i) => k.walkTo(1900 + i * 80, 2.2)); await wait(1.2); st.ura.sp.armR.t = 0; st.ura.sp.armL.t = 0;
   },
-  async st => { // うみへ にがす
-    const K = st.kame; K.tears.setAttribute("opacity", 0); K.sp.head.t = 0; K.happy = 1; K.face = -1; K.swim = 1;
-    st.ura.walkTo(900, 1);
-    await Promise.all([tw(K, "x", 1100, 2.4, ease.io), tw(K, "y", 760, 2.4, ease.io), tw(K, "s", .55, 2.4, ease.io)]);
-    ripple(st.fx, 1100, 760); K.sp.armL.t = 60; await wait(.4); await tw(K, "y", 790, .6); K.root.setAttribute("opacity", 0); st.ura.sp.armR.t = -150; st.ura.joy(1200);
+  async st => { // うみへ にがす（うらしまたろうが かめを だいて うみへ はこぶ）
+    const K = st.kame, U = st.ura; K.tears.setAttribute("opacity", 0); K.sp.head.t = 0; K.happy = 1;
+    await U.walkTo(K.x - 90, .6); U.face = 1; U.sp.armL.t = -60; U.sp.armR.t = -60; U.swing = 0; U.sp.lean.t = 6;
+    let carry = true; K.face = 1; TICK.add(() => { if (!carry) return false; K.x = U.x + 70; K.y = U.y - 70; K.s = .7; }); // だいて はこぶ
+    await Promise.all([U.walkTo(1180, 1.6), tw(U, "y", 790, 1.6, ease.lin)]); U.sp.lean.t = 16; carry = false; K.swim = 1; K.face = 1;
+    await Promise.all([tw(K, "x", 1300, .9, ease.out), tw(K, "y", 760, .9, ease.out), tw(K, "s", .5, .9)]); ripple(st.fx, 1300, 760); K.sp.armL.t = 60;
+    await wait(.3); await tw(K, "y", 790, .5); K.root.setAttribute("opacity", 0); U.sp.lean.t = 0; U.sp.armL.t = 0; U.sp.armR.t = -150; U.joy(1200);
+    await tw(U, "y", 940, .8); U.x = Math.min(U.x, 1100);
   },
   async st => { // つぎの ひ、おれいに
-    const K = st.kame; K.root.setAttribute("opacity", 1); K.x = 1150; K.y = 760; K.s = .5; K.face = -1; K.happy = 0; ripple(st.fx, 1150, 760);
+    const K = st.kame; K.root.setAttribute("opacity", 1); K.x = 1150; K.y = 760; K.s = .5; K.face = -1; K.happy = 0; ripple(st.fx, 1150, 760); st.ura.x = 900; st.ura.y = 940;
     st.ura.sp.armR.t = 0; st.ura.face = 1;
     await Promise.all([tw(K, "x", 1060, 2, ease.out), tw(K, "y", 930, 2, ease.out), tw(K, "s", 1.0, 2, ease.out)]); K.swim = 0;
     for (let i = 0; i < 2; i++) { K.sp.head.t = 26; await wait(.4); K.sp.head.t = 0; await wait(.3); } // おじぎ
@@ -2518,7 +2530,9 @@ const ACTS_U2 = [
     const bx = st.box.box; let t = 0; TICK.add(dt => { t += dt; bx.setAttribute("opacity", (.75 + .25 * Math.sin(t * 8)).toFixed(2)); if (t > 2.5) { bx.setAttribute("opacity", 1); return false; } });
     await wait(1); for (let i = 0; i < 2; i++) { st.ura.sp.head.t = 14; await wait(.3); st.ura.sp.head.t = 0; await wait(.3); } await wait(.4); st.oto.sp.armR.t = 0;
   },
-  async st => { await Promise.all([tw(st.kame, "x", 420, 4.2, ease.io), tw(st.kame, "y", 650, 4.2, ease.io)]); }, // うえへ（ひかりの ほうへ）
+  async st => { // はまべへ かえる：うえへ のぼり、うみの おもてが あかるく なる
+    const sun = el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: "#FFF6DC", opacity: 0 }, st.fx);
+    tw(st.kame, "x", 420, 4.2, ease.io); await tw(st.kame, "y", 650, 4.2, ease.io); const o = { v: 0 }; TICK.add(() => sun.setAttribute("opacity", o.v.toFixed(3))); await tw(o, "v", .85, .8); },
   async st => { // むらが かわって いる
     const U = st.ura; await U.walkTo(760, 2.4); U.face = 1;
     for (const h of [-14, 14, -10]) { U.sp.head.t = h; U.face *= -1; await wait(.5); } U.face = 1; U.sp.head.t = 0;
@@ -2584,8 +2598,8 @@ const SCENES4 = {
     pine(g, 1480, 770, 1.1); const bsh = bush(g, 250, 800, 1.3); // おさむらいは ひだりの しげみに かくれて 見て いる
     // たおす 木（ねもとが じく）
     const treeG = el("g", {}, g), tr = { rot: 0, wob: 0 };
-    el("path", { d: "M-24 0 L-16 -400 L16 -400 L24 0 Z", fill: "#8B6342", ...SK(5) }, treeG);
-    [[0, -420, 70], [-50, -380, 52], [50, -372, 54], [-26, -462, 48], [30, -458, 46]].forEach(([dx, dy, r], i) => el("circle", { cx: dx, cy: dy, r, fill: ["#7DB55A", "#6AA64C", "#8CC266"][i % 3], ...SK(4) }, treeG));
+    el("path", { d: "M-24 0 L-16 -380 L16 -380 L24 0 Z", fill: "#8B6342", ...SK(5) }, treeG);
+    [[0, -400, 62], [-46, -364, 48], [46, -356, 50], [-22, -424, 40], [26, -420, 40]].forEach(([dx, dy, r], i) => el("circle", { cx: dx, cy: dy, r, fill: ["#7DB55A", "#6AA64C", "#8CC266"][i % 3], ...SK(4) }, treeG));
     TICK.add(() => treeG.setAttribute("transform", `translate(640 770) rotate(${(tr.rot + Math.sin(now() * 30) * tr.wob).toFixed(2)})`));
     [[200, 960], [420, 1010], [1400, 980]].forEach(([x, y]) => tuft(g, x, y, 1.2));
     const mid = el("g", {}, g);
@@ -2654,12 +2668,12 @@ const ACTS_K1 = [
     tw(B, "x", 940, .4); await tw(K, "x", 760, .4); K.face = 1; B.face = -1; K.sp.lean.t = 24; B.sp.lean.t = 16; K.sp.armL.t = -70; K.sp.armR.t = -70; B.sp.armL.t = -70; B.sp.armR.t = -70; tw(C, "z", 1.15, .6);
     await wait(.7); K.sp.lean.t = -14; K.sp.armL.t = 170; K.sp.armR.t = -170; K.hop(1.2); flash(st.top, .5);
     popWord(st.top, 800, 430, "えいっ！", "#E5404F", 130); B.happy = 0;
-    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1.1); B.x = 940 + 420 * k; B.y = 880 - Math.sin(k * Math.PI) * 420; B.sp.lean.t = 0; B.root.setAttribute("transform", `translate(${B.x} ${B.y}) rotate(${(k * 360).toFixed(0)} 0 -120) scale(${B.s * B.face} ${B.s})`); if (k >= 1) { r(); return false; } }));
-    B.extra.push(() => { }); C.shake = 1.2; boom(); tw(C, "z", 1, .8); sparkleBurst(st.top, 1360, 860, 16, ["#C9B888", "#FFFFFF", "#FFE27A"]);
+    let t = 0; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / 1.1); B.x = 940 + 300 * k; B.y = 880 - Math.sin(k * Math.PI) * 420; B.sp.lean.t = 0; B.root.setAttribute("transform", `translate(${B.x} ${B.y}) rotate(${(k * 360).toFixed(0)} 0 -120) scale(${B.s * B.face} ${B.s})`); if (k >= 1) { r(); return false; } }));
+    B.sp.lean.t = -80; B.happy = 1; C.shake = 1.2; boom(); // あおむけに ころがる tw(C, "z", 1, .8); sparkleBurst(st.top, 1240, 860, 16, ["#C9B888", "#FFFFFF", "#FFE27A"]);
     [st.usagi, st.saru, st.shika].forEach(c => c.bigSurprise(st.fx, c.x, 580)); await wait(.4); K.sp.lean.t = 0; K.sp.armL.t = 0; K.sp.armR.t = 0; K.joy(1500);
   },
   async st => { // くまも なかまに
-    const B = st.kuma, K = st.kin; B.x = 1360; B.y = 880; B.happy = 1; await B.walkTo(960, 1.4); B.face = -1;
+    const B = st.kuma, K = st.kin; B.x = 1240; B.y = 880; B.happy = 1; B.sp.lean.t = 0; await wait(.6); B.hop(.6); await B.walkTo(960, 1.4); // おきあがって くる B.face = -1;
     B.sp.armL.t = 60; B.sp.armR.t = -60; K.happy = 1; K.joy(1500); B.hop(.5); [st.usagi, st.saru, st.shika].forEach(c => c.joy(1500));
     chime(); sparkleBurst(st.fx, 860, 640, 16); hearts(st.fx);
   },

@@ -13,20 +13,24 @@ function makeMomo() {
   p.armL = p.part(b, -36, -138);
   const body = el("g", {}, b);
   el("path", { d: "M-40 -146 Q0 -158 40 -146 Q50 -104 46 -60 Q0 -52 -46 -60 Q-50 -104 -40 -146 Z", fill: HAORI, ...SK() }, body); // じんばおり
+  const plainT = el("path", { d: "M-40 -146 Q0 -158 40 -146 Q50 -104 46 -60 Q0 -52 -46 -60 Q-50 -104 -40 -146 Z", fill: "#7FA0C2", ...SK(), opacity: 0 }, body); // ふだんぎ（たびだつ まえ）
   el("path", { d: "M-18 -150 L2 -110 L20 -148", fill: "#F7F1E3", ...SK(4) }, body);
   el("path", { d: "M-26 -148 L2 -100 M26 -148 L2 -100", ...NOF, stroke: HAORID, "stroke-width": 7, "stroke-linecap": "round" }, body);
   el("path", { d: "M-46 -74 Q0 -66 46 -74 L46 -60 Q0 -52 -46 -60 Z", fill: "#F2D06B", ...SK(4) }, body); // おび
   // むねの もものの もん
-  el("circle", { cx: -22, cy: -112, r: 13, fill: "#FFF3E6", ...SK(3) }, body);
-  el("path", { d: "M-22 -120 Q-31 -118 -31 -110 Q-29 -102 -22 -102 Q-15 -102 -13 -110 Q-13 -118 -22 -120 Z", fill: "#FF9EA6", ...SK(2.5) }, body);
-  el("path", { d: "M-22 -120 l4 -5", stroke: "#5E9443", "stroke-width": 3, "stroke-linecap": "round" }, body);
+  const crest = el("g", {}, body);
+  el("circle", { cx: -22, cy: -112, r: 13, fill: "#FFF3E6", ...SK(3) }, crest);
+  el("path", { d: "M-22 -120 Q-31 -118 -31 -110 Q-29 -102 -22 -102 Q-15 -102 -13 -110 Q-13 -118 -22 -120 Z", fill: "#FF9EA6", ...SK(2.5) }, crest);
+  el("path", { d: "M-22 -120 l4 -5", stroke: "#5E9443", "stroke-width": 3, "stroke-linecap": "round" }, crest);
   // こしの きびだんごの ふくろ
   p.bag = el("g", { opacity: 0 }, body);
   el("path", { d: "M30 -66 Q48 -66 50 -46 Q48 -30 32 -30 Q20 -32 22 -48 Z", fill: "#D9A65A", ...SK(4) }, p.bag);
   el("path", { d: "M26 -62 Q36 -56 46 -62", ...NOF, stroke: "#8B5E34", "stroke-width": 3 }, p.bag);
   p.armR = p.part(b, 36, -138);
+  const plainS = [];
   const sleeve = (A, sd) => {
     el("path", { d: `M${sd * 30} -148 Q${sd * 52} -138 ${sd * 52} -104 Q${sd * 52} -80 ${sd * 40} -78 Q${sd * 26} -80 ${sd * 28} -104 Z`, fill: HAORI, ...SK() }, A.g);
+    plainS.push(el("path", { d: `M${sd * 30} -148 Q${sd * 52} -138 ${sd * 52} -104 Q${sd * 52} -80 ${sd * 40} -78 Q${sd * 26} -80 ${sd * 28} -104 Z`, fill: "#7FA0C2", ...SK(), opacity: 0 }, A.g));
     A.hand = el("g", {}, A.g); el("circle", { cx: sd * 40, cy: -70, r: 11, fill: SKIN, ...SK(4) }, A.hand); A.hx = sd * 40; A.hy = -70; };
   sleeve(p.armL, -1); sleeve(p.armR, 1);
   b.insertBefore(p.armL.g, body);
@@ -38,13 +42,16 @@ function makeMomo() {
   el("ellipse", { cx: 0, cy: hy, rx: 54, ry: 52, fill: SKIN, ...SK() }, H);
   el("path", { d: `M-56 ${hy + 2} Q-60 ${hy - 54} 0 ${hy - 56} Q60 ${hy - 54} 56 ${hy + 2} Q46 ${hy - 20} 30 ${hy - 26} Q34 ${hy - 14} 22 ${hy - 6} Q16 ${hy - 26} 0 ${hy - 30} Q-14 ${hy - 26} -22 ${hy - 8} Q-32 ${hy - 16} -30 ${hy - 26} Q-48 ${hy - 20} -56 ${hy + 2} Z`, fill: HAIR, ...SK() }, H);
   // はちまき（もも の しるし）
-  el("path", { d: `M-56 ${hy - 20} Q0 ${hy - 40} 56 ${hy - 20} L55 ${hy - 6} Q0 ${hy - 26} -55 ${hy - 6} Z`, fill: "#FFFFFF", ...SK(4) }, H);
-  el("path", { d: `M0 ${hy - 34} Q-8 ${hy - 33} -8 ${hy - 26} Q-6 ${hy - 19} 0 ${hy - 19} Q6 ${hy - 19} 8 ${hy - 26} Q8 ${hy - 33} 0 ${hy - 34} Z`, fill: "#FF8F9A", ...SK(2.5) }, H);
-  p.tie = el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: "#FFFFFF", "stroke-width": 9, "stroke-linecap": "round" }, H);
-  el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: EI, "stroke-width": 2, opacity: .5 }, H);
+  const band = el("g", {}, H);
+  el("path", { d: `M-56 ${hy - 20} Q0 ${hy - 40} 56 ${hy - 20} L55 ${hy - 6} Q0 ${hy - 26} -55 ${hy - 6} Z`, fill: "#FFFFFF", ...SK(4) }, band);
+  el("path", { d: `M0 ${hy - 34} Q-8 ${hy - 33} -8 ${hy - 26} Q-6 ${hy - 19} 0 ${hy - 19} Q6 ${hy - 19} 8 ${hy - 26} Q8 ${hy - 33} 0 ${hy - 34} Z`, fill: "#FF8F9A", ...SK(2.5) }, band);
+  p.tie = el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: "#FFFFFF", "stroke-width": 9, "stroke-linecap": "round" }, band);
+  el("path", { d: `M-54 ${hy - 14} Q-80 ${hy - 26} -90 ${hy - 6} M-54 ${hy - 12} Q-76 ${hy} -84 ${hy + 18}`, ...NOF, stroke: EI, "stroke-width": 2, opacity: .5 }, band);
   face(p, [0, hy], { eyeDx: 19, eyeY: 6 });
   el("path", { d: `M-32 ${hy - 6} Q-21 ${hy - 11} -10 ${hy - 6} M32 ${hy - 6} Q21 ${hy - 11} 10 ${hy - 6}`, ...NOF, ...SK(5) }, H); // まゆ（げんきに）
   p.mouthY = hy + 28; p.mouthOpen = el("path", { d: `M-12 ${hy + 24} Q0 ${hy + 40} 12 ${hy + 24} Z`, fill: "#A4504A", ...SK(3.5) }, H);
+  p.setGear = on => { // たびの したく（はちまき・じんばおり・もんの もも）。たびだつ まえは ふだんぎ
+    [crest, band].forEach(e => e.setAttribute("opacity", on ? 1 : 0)); [plainT, ...plainS].forEach(e => e.setAttribute("opacity", on ? 0 : 1)); };
   return p;
 }
 function nobori(g) { // のぼり「にっぽんいち」（せなかに さす）

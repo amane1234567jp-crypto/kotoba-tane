@@ -64,9 +64,10 @@ const SCENES = {
     roundTree(g, 160, 730, 1.0, ["#9FBF5C", "#8AAE4E", "#B4CC6E"]); pine(g, 760, 690, .8);
     [[420, 1000], [1100, 980], [1500, 940]].forEach(([x, y]) => tuft(g, x, y, 1.2, "#7FA84E"));
     const baa = makeBaa(); g.appendChild(baa.root);
-    const peach = makePeach(); baa.body.appendChild(peach.root); peach.x = 64; peach.y = -36; peach.s = .48; TICK.add(() => peach.update(now()));
-    baa.sp.armL.t = -40; baa.sp.armR.t = -55; baa.swing = 0; baa.sp.lean.t = -4;
-    place2(baa, -150, 980, 1.2, 1);
+    const peach = makePeach(); baa.body.insertBefore(peach.root, baa.body.firstChild); peach.x = -86; peach.y = -30; peach.s = .72; TICK.add(() => peach.update(now())); // おおきな ももを せなかに しょって かえる（からだが かくれない ように）
+    const strap = el("path", { d: "M-30 -150 Q10 -110 30 -60", fill: "none", stroke: "#C9A060", "stroke-width": 8, "stroke-linecap": "round" }, baa.body); // しょいひも
+    baa.sp.armL.t = -10; baa.sp.armR.t = -30; baa.swing = .5; baa.sp.lean.t = 6; // まえかがみで せおう
+    place2(baa, -150, 920, 1.15, 1);
     return { baa, peach };
   },
   ie(g) {

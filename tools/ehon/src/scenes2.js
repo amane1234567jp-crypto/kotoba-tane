@@ -14,7 +14,7 @@ const SCENES2 = {
   sato2(g) {
     bgVillage(g, false); flower(g, 300, 950, "#FFB3C1"); flower(g, 1330, 960, "#FFFFFF");
     const jii = makeJii(), baa = makeBaa(), momo = makeMomo(); [jii, baa, momo].forEach(c => g.appendChild(c.root));
-    place2(jii, 420, 880, 1.2, 1); place2(baa, 1160, 890, 1.2, -1); place2(momo, 790, 900, 1.25, 1);
+    place2(jii, 420, 880, 1.2, 1); place2(baa, 1160, 890, 1.2, -1); place2(momo, 790, 900, 1.25, 1); momo.setGear(false); // まだ ふだんぎ
     return { jii, baa, momo, fx: el("g", {}, g), cam: camera(g) };
   },
   yoru(g) {
@@ -34,7 +34,7 @@ const SCENES2 = {
     el("rect", { x: 640, y: 800, width: 320, height: 40, rx: 8, fill: "#9A6E48", ...SK(5) }, g); el("rect", { x: 670, y: 836, width: 30, height: 60, fill: "#7A5230", ...SK(4) }, g); el("rect", { x: 900, y: 836, width: 30, height: 60, fill: "#7A5230", ...SK(4) }, g); // ちゃぶだい
     const plate = dangoPlate(g, 800, 796);
     const baa = makeBaa(), momo = makeMomo(); [baa, momo].forEach(c => g.appendChild(c.root));
-    place2(baa, 1080, 930, 1.25, -1); place2(momo, 500, 940, 1.25, 1);
+    place2(baa, 1080, 930, 1.25, -1); place2(momo, 500, 940, 1.25, 1); momo.setGear(false);
     const bag = dangoBag(el("g", { opacity: 0 }, g)); bag.parentNode.setAttribute("transform", "translate(1020 760)");
     return { baa, momo, plate, bag: bag.parentNode, fx: el("g", {}, g) };
   },
@@ -120,6 +120,7 @@ const ACTS2 = [
     st.bag.setAttribute("opacity", 1); await M.walkTo(700, 1.1); M.face = 1;
     let t = 0; const bag = st.bag; await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / .6); bag.setAttribute("transform", `translate(${(1020 - 300 * k).toFixed(1)} ${(760 - Math.sin(k * Math.PI) * 120).toFixed(1)})`); if (k >= 1) { r(); return false; } }));
     bag.setAttribute("opacity", 0); M.bag.setAttribute("opacity", 1); M.joy(1400); chime(); sparkleBurst(st.fx, 720, 820, 10);
+    await wait(.6); M.setGear(true); sparkleBurst(st.fx, 700, 700, 14); blip(600, 1200, .2, "triangle", .06); // たびの したく（はちまき・じんばおり）
   },
   async st => { // いぬ
     const M = st.momo, I = st.inu; await M.walkTo(520, 2); M.face = 1;
