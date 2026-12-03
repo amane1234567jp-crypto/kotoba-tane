@@ -8,7 +8,7 @@ const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BOOKS = SCRIPT.books;
 let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
-const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5, ...SCENES6, ...SCENES7, ...SCENES8 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3, pooh: ACTS_P1, pooh2: ACTS_P2, pooh3: ACTS_P3, zenda1: ACTS_Z1, zenda2: ACTS_Z2, zenda3: ACTS_Z3, zenda4: ACTS_Z4, zenda5: ACTS_Z5, zenda6: ACTS_Z6, zenda7: ACTS_Z7, zenda8: ACTS_Z8, zenda9: ACTS_Z9, zenda10: ACTS_Z10 };
+const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5, ...SCENES6, ...SCENES7, ...SCENES8, ...SCENES9, ...SCENES10 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3, pooh: ACTS_P1, pooh2: ACTS_P2, pooh3: ACTS_P3, zenda1: ACTS_Z1, zenda2: ACTS_Z2, zenda3: ACTS_Z3, zenda4: ACTS_Z4, zenda5: ACTS_Z5, zenda6: ACTS_Z6, zenda7: ACTS_Z7, zenda8: ACTS_Z8, zenda9: ACTS_Z9, zenda10: ACTS_Z10, chitei1: ACTS_T1, chitei2: ACTS_T2, chitei3: ACTS_T3, chitei4: ACTS_T4, chitei5: ACTS_T5, chitei6: ACTS_T6, chitei7: ACTS_T7, chitei8: ACTS_T8, chitei9: ACTS_T9, chitei10: ACTS_T10 };
 const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
