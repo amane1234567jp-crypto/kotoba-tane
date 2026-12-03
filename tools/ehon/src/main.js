@@ -183,7 +183,7 @@ function stepFw(dt) {
 
 /* ---------- まいフレーム ---------- */
 let last = performance.now(), simT = 0;
-function stepWorld(dt) { simT += dt; _now = simT; TICK.forEach(f => { if (f(dt) === false) TICK.delete(f); }); }
+function stepWorld(dt) { simT += dt; _now = simT; if (window.__TQ) { const due = window.__TQ.filter(q => q.t <= simT); window.__TQ = window.__TQ.filter(q => q.t > simT); due.forEach(q => { try { q.f(); } catch (e) { } }); } TICK.forEach(f => { if (f(dt) === false) TICK.delete(f); }); }
 function frame(t) {
   const dt = Math.min(.05, (t - last) / 1000); last = t;
   stepWorld(dt); lipSync(); stepFw(dt);
@@ -252,6 +252,7 @@ document.getElementById("skyClose").addEventListener("click", () => location.rel
 /* ---------- しらべ用（?still=ページ&t=秒）：その ページまでの うごきを はやおくりして 絵を 止める ---------- */
 async function still(n, tSec) {
   document.getElementById("start").style.display = "none";
+  window.__TQ = []; window.setTimeout = (f, ms) => { window.__TQ.push({ t: simT + (ms || 0) / 1000, f }); return 0; }; // しらべ用：タイマーも はやおくりの じかんで うごかす
   const ff = async (pr, max) => { let done = false; pr.then(() => done = true); for (let k = 0; k < max * 60 && !done; k++) { stepWorld(1 / 60); if (k % 10 === 0) await null; } };
   setBook(BOOKS.indexOf(BOOK));
   for (let i = 0; i <= n; i++) {

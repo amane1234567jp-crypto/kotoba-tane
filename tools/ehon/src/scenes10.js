@@ -11,7 +11,7 @@ const SCENES10 = {
     const ax = pup(g, () => makeAxel("axelG"), 760, 990, .95, 1), pr = pup(g, () => makeProf("profG"), 1000, 990, 1, -1), ha = pup(g, () => makeHans("hansG"), 1180, 990, 1.05, -1); ax.sp.lean.t = -80; ax.sp.eye.t = .1; ax.y = 1010;
     return { ...T, ax, pr, ha, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
-  umi(g) { bgUnderSea(g); seaWaves(g, 740, "#3E6E8A", "#9CC2D6");
+  chiteiumi(g) { bgUnderSea(g); seaWaves(g, 740, "#3E6E8A", "#9CC2D6");
     el("path", { d: "M-200 880 Q400 840 900 880 Q1300 910 1800 870 L1800 1300 L-200 1300 Z", fill: "#C9B89C", ...SK(5) }, g); // はまべ
     const kin = el("g", { opacity: 0 }, g); mushroom(kin, 1350, 900, 1.2); mushroom(kin, 1560, 920, .9, "#F2D8C8"); treeFern(kin, 1180, 900, 1);
     const ax = pup(g, () => makeAxel("axelG"), -200, 1000, .95, 1), pr = pup(g, () => makeProf("profG"), -360, 1000, 1, 1), ha = pup(g, () => makeHans("hansG"), -520, 1000, 1.05, 1);
@@ -69,7 +69,7 @@ const SCENES10 = {
     const ro = { x: 500, y: 960, r: 0 }; TICK.add(() => rG.setAttribute("transform", `translate(${ro.x.toFixed(1)} ${ro.y.toFixed(1)}) rotate(${ro.r.toFixed(2)})`));
     return { ...T, water, wo, rk, rG, ro, pr, ax, ha, fx: el("g", {}, g), top: el("g", {}, g), cam: camera(g) };
   },
-  noboru(g) { // ようがんに おしあげられる
+  yogan(g) { // ようがんに おしあげられる
     el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: "#5A3A32" }, g); el("path", { d: "M-200 -200 L480 -200 Q440 400 500 1300 L-200 1300 Z M1800 -200 L1120 -200 Q1160 400 1100 1300 L1800 1300 Z", fill: "#3E2826", ...SK(5) }, g);
     const lines = el("g", { stroke: "#F2C64E", "stroke-width": 5, opacity: .6 }, g); TICK.add(() => { const t = now(); lines.innerHTML = ""; for (let i = 0; i < 10; i++) { const x = 540 + (i * 53) % 520, y = (i * 113 + t * 900) % 1300 - 200; el("path", { d: `M${x} ${y.toFixed(0)} v-80` }, lines); } });
     const rG = el("g", {}, g); const crew = el("g", {}, rG); const rf = raft(rG); rf.sail.setAttribute("opacity", 0); rG.insertBefore(crew, rG.firstChild);
