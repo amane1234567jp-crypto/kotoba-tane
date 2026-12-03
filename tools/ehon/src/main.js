@@ -8,7 +8,7 @@ const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BOOKS = SCRIPT.books;
 let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
-const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2 };
+const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3 };
 const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */

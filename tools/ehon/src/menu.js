@@ -2,6 +2,19 @@
    お話は どんどん ふえる。SCRIPT.books の じゅんに ほんだなへ ならべる（1だん 3さつ × 2だん、ふえたら ◀ ▶ で ページを めくる。スクロールは しない）。
    ほんの ひょうしは COVERS[id]（なければ ふつうの ひょうし）。よんだ ことが ある ほんには ★と よんだ かいすう。 */
 const COVERS = {
+  kintaro(g) { // ぜんぺん：きんたろうと くまの すもう
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g); el("rect", { x: 0, y: 220, width: 400, height: 80, fill: "#9CCB78" }, g);
+    const k = makeKin(), b = makeKuma(); g.appendChild(b.root); g.appendChild(k.root); place2(b, 280, 290, .78, -1); place2(k, 120, 290, .9, 1); k.happy = 1; k.sp.armR.t = -150;
+    masakari(el("g", { transform: `translate(${k.armL.hx} ${k.armL.hy}) rotate(20)` }, k.armL.hand));
+  },
+  kintaro3(g) { // こうへん：おおえやまの おにたいじ
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#6A5A88" }, g); el("path", { d: "M0 230 L80 120 L150 190 L240 90 L330 180 L400 120 L400 300 L0 300 Z", fill: "#3B3550" }, g);
+    const o = makeOni("#D9453E"), s = makeSamurai(true); g.appendChild(o.root); g.appendChild(s.root); place2(o, 290, 292, .62, -1); place2(s, 120, 292, .72, 1); s.happy = 1; s.sp.armR.t = -150; o.sad(1);
+  },
+  kintaro2(g) { // ちゅうへん：さかたの きんとき
+    el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#FBEFE6" }, g); castle(g, 300, 230, .35); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#E9DCC0" }, g);
+    const s = makeSamurai(true); g.appendChild(s.root); place2(s, 150, 292, .82, 1); s.happy = 1; s.sp.armR.t = -150;
+  },
   urashima(g) { // ぜんぺん：かめに のって うみの なかへ
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: gradL("cvU1", [[0, "#3FA4CF"], [1, "#1E4E86"]]) }, g);
     [[60, 260, 120], [350, 270, 90]].forEach(([x, y, h]) => seaweed(g, x, y, h));
