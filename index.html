@@ -60894,8 +60894,9 @@ function listen(groups, ms = 7000) {
     const h = hear(texts => {
       for (const t of texts) { groups.forEach((g, i) => { if (g.some(v => norm(t).includes(norm(v)) || t.includes(v) || fuzzyIn(norm(t), norm(v)))) got.add(i); }); const n = countMatch(t, groups); if (n >= best || !heard) heard = t; }
       best = got.size;
-      heardEl.textContent = heard; if (best === groups.length && !LISTEN_TAIL) end("ok");
-      else if (best >= need) { clearTimeout(soon); soon = setTimeout(() => end("ok"), LISTEN_TAIL ? 1200 : 700); } // LISTEN_TAIL：いいおわるまで まつ（つっこみ など） // ほぼ言えたら、少し待って「言えた」
+      // 2026-12-04 あまねさん「見本より長く言うパターンは気にしないでいい。即座に正解を出していい」→ そろったら すぐ（つっこみも またない）
+      heardEl.textContent = heard; if (best >= need) end("ok");
+      else if (false) { clearTimeout(soon); soon = setTimeout(() => end("ok"), LISTEN_TAIL ? 1200 : 700); } // LISTEN_TAIL：いいおわるまで まつ（つっこみ など） // ほぼ言えたら、少し待って「言えた」
       else if (heard && !/^[えあうんーっとまそのおぇぁ]*$/.test(norm(heard))) { clearTimeout(idle); idle = setTimeout(() => end(verdict()), 2800); } // なにか きこえて、そのあと しずかに なったら きめる（まちすぎない）
     }, ms);
     h.done.then(() => { if (srUsable) end(verdict()); });
