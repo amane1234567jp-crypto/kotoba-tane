@@ -1,1 +1,1 @@
-production yes diag # build17 メニュー画面でスリープから戻ったらメニューを読み直す（案B）。TestFlight 確認用・くわしい記録つき。審査には出さない
+production yes diag # build18 開発者の端末の記録を詳しく（スリープ前後・ひとやすみ・つづけるの前後の音の状態）。直しは入れていない。TestFlight 確認用

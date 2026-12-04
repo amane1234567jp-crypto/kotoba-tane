@@ -172,6 +172,7 @@ export default function App() {
         onContentProcessDidTerminate={() => web.current && web.current.reload()} onRenderProcessGone={() => web.current && web.current.reload()} />}
       {DBG.on && dbg && <View style={S.dbg} pointerEvents="box-none"><ScrollView style={S.dbgBox}><Text style={S.dbgT}>{`音の状態（おとな用）  perm=${PERM_OK} session=${sessionInfo()}\n` + dbg.slice(-40).reverse().join("\n")}</Text></ScrollView>
         <Text style={S.dbgBtn} onPress={() => { web.current && web.current.injectJavaScript(`window.ReactNativeWebView.postMessage(JSON.stringify({t:"state",a:window.__ktState()}));true;`); }}>いまの状態をとる</Text>
+        <Text style={S.dbgBtn} onPress={() => { web.current && web.current.injectJavaScript(`(function(){if(window.__ktSendNow){window.__ktSendNow();window.ReactNativeWebView.postMessage(JSON.stringify({t:"state",a:"記録を おくった"}));}})();true;`); }}>いまの 記録を 開発者に おくる</Text>
         <Text style={S.dbgBtn} onPress={() => { web.current && web.current.injectJavaScript(`(function(){var on=localStorage.getItem("kt-dev")!=="1";localStorage.setItem("kt-dev",on?"1":"0");window.ReactNativeWebView.postMessage(JSON.stringify({t:"state",a:on?"開発者の端末：オン（つぎに ひらいた ときから くわしい 記録を おくる）":"開発者の端末：オフ"}));if(on&&window.__ktReport)window.__ktReport("開発者の端末に した","");})();true;`); }}>開発者の端末に する／やめる</Text>
         <Text style={S.dbgBtn} onPress={() => { DBG.on = false; setDbg(null); }}>とじる</Text></View>}
     </View>); }
