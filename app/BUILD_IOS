@@ -1,1 +1,1 @@
-production yes diag # build16 スリープから戻ったら「ひとやすみ」を出し「つづける」で音を戻す（案2）。TestFlight 確認用・くわしい記録つき。審査には出さない
+production yes diag # build17 メニュー画面でスリープから戻ったらメニューを読み直す（案B）。TestFlight 確認用・くわしい記録つき。審査には出さない

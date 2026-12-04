@@ -37,7 +37,11 @@ const whenShown = () => new Promise(r => { if (!HIDE.off) return r(); const t = 
 /* 2026-12-04 あまねさん（案2）：ゲーム中に スリープ・ほかの アプリから もどったら「ひとやすみ」を だす。
    iPhone は タッチが ないと 音の 出口（マナーモード用の かくれた 再生）を 再開できず、無音の まま すすんで いた → 「つづける」の タッチで 音を もどす */
 const inGame = () => typeof ctx !== "undefined" && !!ctx && !document.getElementById("startBox");
+/* 2026-12-05 あまねさん（案B）：アプリで メニュー画面の ときに スリープ・ほかの アプリから もどると、タッチなしの 再開では iPhone が 音を ださない（無音だと こわれたと おもわれる）
+   →「メニューに もどる」と おなじ ように、音の 出口を かたづけて メニューを よみなおす */
 document.addEventListener("visibilitychange", () => { if (document.hidden) { pauseAll(); return; }
+  if (window.KT_APP && typeof ctx !== "undefined" && ctx && document.getElementById("startBox") && !document.getElementById("pauseBox")) {
+    try { localStorage.setItem("kotoba-tane-skipresume", "1"); } catch (e) { } audioTeardown().then(() => location.reload()); return; }
   if (HIDE.off && !HIDE.soft && inGame() && typeof window.showPauseBox === "function") { HIDE.soft = true; window.showPauseBox(); } else resumeAll(); });
 /* 2026-10-31：iPhone を スリープ → もどすと 音が きえて いた（課題が でるまで もどらない）。
    iOS は スリープで AudioContext が "interrupted" に なり、さいせいの 再開には タッチが いる ことが ある。

@@ -46,6 +46,8 @@
   document.addEventListener("pointerdown", ev => {
     const box = document.getElementById("startBox"); if (!box || !box.contains(ev.target)) return;
     try { audio(); } catch (e) { }
+    // 2026-12-05：さいしょの タッチで、音の 出口（かくれた 再生）を タッチつきで やりなおす（タッチなしの 再開では 音が でない ことが ある iPhone の 予備の 対策）
+    if (!MS.kicked && typeof ROUTE !== "undefined" && ROUTE.el) { MS.kicked = true; try { ROUTE.el.pause(); ROUTE.el.play().catch(() => { }); } catch (e) { } }
     const btn = ev.target.closest("button, [role=button], .m2gi, .mst"); if (btn && !btn.disabled) pon(btn.matches(".mbig, .mst, .m2gi") ? 784 : 659);
     setTimeout(start, 50);
   }, { capture: true, passive: true });
