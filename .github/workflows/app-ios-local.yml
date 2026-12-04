@@ -48,7 +48,7 @@ jobs:
         env:
           ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
         run: |
-          npm ci --no-audit --no-fund 2>&1 | tail -2 && node scripts/copy-web.js
+          npm ci --no-audit --no-fund 2>&1 | tail -2 && KT_BUILD_FILE=BUILD_IOS node scripts/copy-web.js
           mkdir -p /tmp/out
           printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > asc.p8
           if ! head -1 asc.p8 | grep -q BEGIN; then B=$(tr -d ' \n' < asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$B" | fold -w 64)" > asc.p8; fi
