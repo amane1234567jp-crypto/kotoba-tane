@@ -1,11 +1,9 @@
+# 2026-12-04：ソースは 非公開の tv-reversi に うつした。ここ（公開）には 手順だけ。手動（workflow_dispatch）で うごかし、出力は tv-reversi の ブランチへ
 name: reversi-app-eas
 # まるシマリバーシ アプリ版の ストア向けビルド（EAS）。ことばのたね の app.yml と同じ仕組み。
 # reversi/app/BUILD に「ios production no」などを書いて push すると動く。結果は reversi-eas-out ブランチへ。
 # 鍵は ことばのたね と共通（EXPO_TOKEN・ASC_API_KEY_P8）。テスト配布用の APK は reversi-app-android.yml（GitHub 上で作る）
 on:
-  push:
-    branches: [main]
-    paths: ["reversi/app/BUILD"]
   workflow_dispatch:
     inputs:
       platform: { description: "android / ios", default: "ios" }
@@ -24,7 +22,7 @@ jobs:
       EAS_NO_VCS: "1"
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ secrets.RV_SRC_KEY }}", fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: settings

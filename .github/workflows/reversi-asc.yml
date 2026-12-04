@@ -1,10 +1,8 @@
+# 2026-12-04：ソースは 非公開の tv-reversi に うつした。ここ（公開）には 手順だけ。手動（workflow_dispatch）で うごかし、出力は tv-reversi の ブランチへ
 # まるシマリバーシ：App Store の掲載情報を API で入れる。reversi/app/ASC に inspect / apply / submit を書いて push で動く
 # 結果は reversi-asc-out ブランチの asc.txt（公開リポジトリなので 個人の連絡先は ここでは扱わない）
 name: reversi-asc
 on:
-  push:
-    branches: [main]
-    paths: ["reversi/app/ASC"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ secrets.RV_SRC_KEY }}" }
       - name: run
         env:
           ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
