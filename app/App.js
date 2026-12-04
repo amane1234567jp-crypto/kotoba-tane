@@ -72,7 +72,7 @@ const BRIDGE = `(function(){
   window.__ktLog = st;
   if (${JSON.stringify(Platform.OS)} === "ios") window.KT_IN_APP = false; // ゲーム本体も ウェブ版（Safari）と おなじ 音の 出し方に する
   try { var R = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (R) { var s0 = R.prototype.start; R.prototype.start = function(){ var me = this; if (!me.__kl) { me.__kl = 1;
+    if (R) { var s0 = R.prototype.start; R.prototype.start = function(){ var me = this; if (!me.__kl && me.addEventListener) { me.__kl = 1;
         me.addEventListener("start", function(){ st("sr start"); }); me.addEventListener("end", function(){ st("sr end"); });
         me.addEventListener("error", function(e){ st("sr error " + e.error + " " + (e.message || "")); }); }
       return s0.apply(this, arguments); }; } else post({ t: "state", a: "SpeechRecognition なし" }); } catch (e) {}
