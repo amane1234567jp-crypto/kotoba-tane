@@ -1,19 +1,17 @@
 // ことばのたね アプリ：ゲーム本体（index.html）を WebView で うごかし、ブラウザに ない ものを アプリ側で てつだう。
 //   ・音声認識（ブラウザの SpeechRecognition の かわりに iOS / Android の 音声認識）
 //   ・100円の「ぜんぶ ひらく」の 購入・復元
-//   ・声の パック（packs/*.json）：はじめて あそぶ コースの ときに 公開ページから とりよせて 保存（2かいめからは ネットなしで）
+//   ・声の パック（packs/*.json）：アプリの 中に 入って いる（2026-12-04〜。公開ページからは とりよせない）
 //   ・「おわる」ボタン（Android は アプリを とじる。iOS は とじない きまりなので「またね」の 画面）
 import { useEffect, useRef, useState } from "react";
 import { View, Text, ScrollView, Image, Pressable, BackHandler, Platform, StyleSheet, AppState } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { WebView } from "react-native-webview";
-import { Asset } from "expo-asset";
 import * as FS from "expo-file-system/legacy";
 import { activateKeepAwakeAsync } from "expo-keep-awake";
 import * as SplashScreen from "expo-splash-screen";
 import { ExpoSpeechRecognitionModule as SR } from "expo-speech-recognition";
 import * as IAP from "expo-iap";
-import WEB_VER from "./assets/web/version.json";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 // iPhone：音は 下の スピーカーから。マナーモードでも 鳴らす（子どもが 声を 聞けない と すすめない ため）
@@ -24,9 +22,10 @@ let PERM_OK = false;
 // 2026-11-03（ビルド10）：アプリ側では 音の 設定を さわらない（WebView が きめる）
 function sessionOn(why = "") { dlog("(no-touch) " + why + " " + sessionInfo()); }
 function sessionInfo() { try { const c = SR.getAudioSessionCategoryAndOptionsIOS(); return `${c.category}/${c.mode}/${(c.categoryOptions || []).join("+")}`; } catch (e) { return "?"; } }
-const PAGES = "https://amane1234567jp-crypto.github.io/kotoba-tane/";
+// 2026-12-04：ゲーム本体と 声の パックは アプリの 中（plugins/withKtAssets.js が 入れる）。ウェブ版を 閉じても うごく
+//   Android：assets/kt/（パックは インストール時の アセットパック）／iOS：アプリ本体の kt/ フォルダ
+const KT = Platform.OS === "android" ? "file:///android_asset/kt/" : FS.bundleDirectory + "kt/";
 const SKU = "kotoba_tane_all";
-const WEB = FS.documentDirectory + "web/";
 
 // WebView の 中で ページより 先に うごく しかけ
 const BRIDGE = `(function(){
@@ -82,26 +81,8 @@ const BRIDGE = `(function(){
   setInterval(function(){ try { if (typeof ctx !== "undefined" && ctx && hooked !== ctx) { hooked = ctx; var c0 = ctx; st("ctx " + c0.state); c0.addEventListener("statechange", function(){ st("ctx→" + c0.state); }); } } catch (e) {} }, 1000);
   true; })();`;
 
-// ゲーム本体を 書きこみできる 場所へ（パックと おなじ フォルダに おくと、ページから ファイルとして よめる）
-async function prepareWeb() {
-  await FS.makeDirectoryAsync(WEB + "packs/", { intermediates: true }).catch(() => {});
-  const vf = WEB + "version.txt"; const have = await FS.readAsStringAsync(vf).catch(() => "");
-  if (have !== WEB_VER.ver || !(await FS.getInfoAsync(WEB + "index.html")).exists) {
-    const a = Asset.fromModule(require("./assets/web/index.html")); await a.downloadAsync();
-    await FS.deleteAsync(WEB + "index.html", { idempotent: true }); await FS.copyAsync({ from: a.localUri, to: WEB + "index.html" });
-    await FS.writeAsStringAsync(vf, WEB_VER.ver); }
-  return WEB + "index.html"; }
-
-const packJobs = {};
-function getPack({ name, v }) { const key = name + "@" + v; return packJobs[key] || (packJobs[key] = loadPack(name, v).finally(() => delete packJobs[key])); }
-async function loadPack(name, v) {
-  const file = WEB + "packs/" + name + ".json", meta = WEB + "packs/" + name + ".ver";
-  const has = (await FS.getInfoAsync(file)).exists, ver = has ? await FS.readAsStringAsync(meta).catch(() => "") : "";
-  if (has && (!v || ver === v)) return file;
-  try { const tmp = file + ".dl"; const r = await FS.downloadAsync(PAGES + "packs/" + name + ".json?v=" + v, tmp);
-    if (r.status !== 200) throw new Error("http " + r.status);
-    await FS.deleteAsync(file, { idempotent: true }); await FS.moveAsync({ from: tmp, to: file }); await FS.writeAsStringAsync(meta, v); return file;
-  } catch (e) { return has ? file : null; } } // ネットが ない ときは ふるい 版でも つかう
+// 声の パック：アプリの 中の ファイルを そのまま よむ（ない ときは ページが 504 として あつかう）
+const getPack = ({ name }) => /^[\w-]+$/.test(name) ? KT + "packs/" + name + ".json" : null;
 
 // 購入
 let iapReady = null;
@@ -142,7 +123,7 @@ export default function App() {
   // 2026-11-02：ゲームの 音が うまれる まえに、マイクの 許可と 音の 出口（マナーモードでも 鳴る 設定）を きめて おく。
   // まだ 許可が ない ときは、さいしょに おとな むけの「はじめる」画面を 出し、ボタンを おした ときに 許可を きく（アプリが 前に ある ときに きくので すぐ 出る）。
   const [ready, setReady] = useState(false), [gate, setGate] = useState(false);
-  useEffect(() => { dlog("mount " + sessionInfo()); prepareWeb().then(setUri).catch(() => setUri(null)); activateKeepAwakeAsync().catch(() => {});
+  useEffect(() => { dlog("mount " + sessionInfo()); setUri(KT + "index.html"); activateKeepAwakeAsync().catch(() => {});
     (async () => { let g = false; try { const r = await SR.getPermissionsAsync(); g = r.granted; dlog("perm now " + r.status); } catch (e) { dlog("perm check err " + e.message); }
       if (g) { sr.perm = true; sr.permP = Promise.resolve(true); PERM_OK = true; sessionOn("start"); setReady(true); } else { SplashScreen.hideAsync().catch(() => {}); setGate(true); } })(); }, []);
   const startGame = async () => { setGate(false); await askPerm(); setReady(true); };
@@ -175,7 +156,7 @@ export default function App() {
         <Text style={S.gateT}>ことばのたね は、お子さんが 言った ことばを 聞きとるために、マイクと 音声認識を つかいます。</Text>
         <Pressable onPress={startGame} style={S.gateBtn}><Text style={S.gateBtnT}>▶ はじめる</Text></Pressable></View>}
       {ready && uri && <WebView ref={web} source={{ uri }} originWhitelist={["*"]} style={S.root}
-        allowFileAccess allowFileAccessFromFileURLs allowUniversalAccessFromFileURLs allowingReadAccessToURL={WEB}
+        allowFileAccess allowFileAccessFromFileURLs allowUniversalAccessFromFileURLs allowingReadAccessToURL={KT}
         javaScriptEnabled domStorageEnabled mediaPlaybackRequiresUserAction={false} allowsInlineMediaPlayback mediaCapturePermissionGrantType="grant"
         injectedJavaScriptBeforeContentLoaded={BRIDGE} onMessage={onMessage}
         bounces={false} overScrollMode="never" setSupportMultipleWindows={false} textZoom={100}

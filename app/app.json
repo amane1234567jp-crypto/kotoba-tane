@@ -8,9 +8,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FFF8E8",
-    "assetBundlePatterns": [
-      "assets/web/*"
-    ],
+    "assetBundlePatterns": [],
     "ios": {
       "bundleIdentifier": "com.uchinoaji.kotobatane",
       "buildNumber": "12",
@@ -85,7 +83,8 @@
             "minSdkVersion": 26
           }
         }
-      ]
+      ],
+      "./plugins/withKtAssets"
     ],
     "extra": {
       "eas": {

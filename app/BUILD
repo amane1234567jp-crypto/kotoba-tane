@@ -1,1 +1,1 @@
-android production no # vc5 ふぐあい報告フォーム
+android preview no # パック同梱テスト（ゲーム本体・コースをアプリ内に）

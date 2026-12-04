@@ -34,3 +34,13 @@ fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "index.h
 const ver = require("crypto").createHash("sha1").update(html).digest("hex").slice(0, 12);
 fs.writeFileSync(path.join(OUT, "version.json"), JSON.stringify({ ver }));
 console.log("index.html", (before / 1e6).toFixed(1), "→", (html.length / 1e6).toFixed(1), "MB  ver", ver);
+// 2026-12-04 あまねさん：ウェブ版は アプリ公開と 同時に 閉じる・ほかの 人に まねされない ように ぜんぶ アプリに 入れる。
+// → ゲーム本体と 声の パックを app/kt/ に 出す。設定プラグイン（plugins/withKtAssets.js）が アプリの 中に 入れる
+//   （Android は インストール時の アセットパック、iOS は アプリ本体）。パックも web_commit.txt の 版に そろえる。
+const KT = path.resolve(__dirname, "../kt"); fs.rmSync(KT, { recursive: true, force: true }); fs.mkdirSync(path.join(KT, "packs"), { recursive: true });
+fs.writeFileSync(path.join(KT, "index.html"), html);
+const packNames = pin ? require("child_process").execSync(`git ls-tree --name-only ${pin} packs/`, { cwd: ROOT }).toString().split("\n").filter(f => f.endsWith(".json"))
+  : fs.readdirSync(path.join(ROOT, "packs")).filter(f => f.endsWith(".json")).map(f => "packs/" + f);
+let pb = 0; for (const f of packNames) { const b = pin ? require("child_process").execSync(`git show ${pin}:${f}`, { cwd: ROOT, maxBuffer: 1 << 30 }) : fs.readFileSync(path.join(ROOT, f));
+  fs.writeFileSync(path.join(KT, f), b); pb += b.length; }
+console.log("packs", packNames.length, "files", (pb / 1e6).toFixed(1), "MB → app/kt/packs");
