@@ -59,6 +59,9 @@ jobs:
         run: |
           npx eas-cli upload -p android --build-path /tmp/out/kotoba-tane.apk --json --non-interactive 2>/tmp/out/upload_err.txt | tee /tmp/out/upload.json
           tail -5 /tmp/out/upload_err.txt || true
+          ID=$(sed -n 's#.*/builds/\([0-9a-f-]*\).*#\1#p' /tmp/out/upload.json | head -1)
+          [ -n "$ID" ] && npx eas-cli build:view "$ID" --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).artifacts.buildUrl)}catch(e){}})' > /tmp/out/link.txt || true
+          cat /tmp/out/link.txt || true
       - name: submit
         if: steps.s.outputs.submit == 'yes' && steps.s.outputs.ext == 'aab'
         working-directory: /tmp/b
