@@ -1,1 +1,1 @@
-android preview no # 音声認識のピコン音を消す（continuous）
+android preview no # 聞き取りの時間を測る

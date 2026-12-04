@@ -17,7 +17,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 // iPhone：音は 下の スピーカーから。マナーモードでも 鳴らす（子どもが 声を 聞けない と すすめない ため）
 // 2026-11-02：マイクの 許可が おりる まえは さわらない（許可の ない まま 録音できる 設定に すると、音が 出なく なる・許可の 確認が おくれる うたがい）
 const DBG = { log: [], t0: Date.now(), on: false, set: null };
-function dlog(s) { DBG.log.push(`${((Date.now() - DBG.t0) / 1000).toFixed(1)}s ${s}`); if (DBG.log.length > 60) DBG.log.shift(); if (DBG.set) DBG.set([...DBG.log]); }
+function dlog(s) { DBG.log.push(`${((Date.now() - DBG.t0) / 1000).toFixed(2)}s ${s}`); if (DBG.log.length > 60) DBG.log.shift(); if (DBG.set) DBG.set([...DBG.log]); }
 let PERM_OK = false;
 // 2026-11-03（ビルド10）：アプリ側では 音の 設定を さわらない（WebView が きめる）
 function sessionOn(why = "") { dlog("(no-touch) " + why + " " + sessionInfo()); }
