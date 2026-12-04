@@ -1,3 +1,10 @@
+# ★2026-12-04 履歴を書きかえた（テレビ電話リバーシを 非公開へ）
+- テレビ電話リバーシの ソース（reversi/）は 非公開リポジトリ **amane1234567jp-crypto/tv-reversi** に 履歴ごと うつし、このリポジトリの 全履歴から けした（git filter-repo）。
+- **このリポジトリの コミット番号は 2026-12-04 より前の ものが ぜんぶ かわった。** 古い クローンで 作業していたら、**merge しないで** `git fetch` → `git reset --hard origin/main`（自分の 未 push の 変更が あれば 先に 退避）か、clone し直すこと。古い 履歴を 押しもどすと リバーシの ソースが また 公開されて しまう。
+- app/web_commit.txt（アプリに 入れる ゲーム本体の 版）は 新しい 番号に 置きかえた（41e5ce7 → 5a5849b、中身は 同じ）。
+- reversi/ に のこしたのは 公開して よい ものだけ：招待リンクの 案内（index.html・landing.html・app-dl/）、icons/、legal/（プライバシー・サポート）、sw.js（古い Web 版の 後かたづけ）、ota/latest.json（アプリの「新しく しよう」案内。ゲームの 荷物は もう 出さない）、play.html（Web 版の 終了案内）。
+- .github/workflows/reversi-*.yml は 非公開の tv-reversi を 読んで ビルドする（シークレット RV_SRC_KEY）。手動（workflow_dispatch）で うごかす。
+
 # ことばのたね 作業記録
 
 最終更新：2026-10-28（アプリ化に向けたスマホのレイアウト直し・2段メニュー。くわしくは tools/CHAT_2026-10-26_28.md）

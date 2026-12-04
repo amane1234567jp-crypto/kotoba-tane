@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>テレビ電話リバーシ</title>
+<meta name="description" content="はなれて暮らす家族と、テレビ電話で顔を見ながらリバーシ。">
+<meta property="og:title" content="テレビ電話リバーシ">
+<meta property="og:description" content="はなれて暮らす家族と、テレビ電話で顔を見ながらリバーシ。">
+<meta property="og:image" content="https://amane1234567jp-crypto.github.io/kotoba-tane/reversi/icons/icon-512.png">
+<meta name="theme-color" content="#1E8A52">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- 招待リンクの案内ページ（2026-11-15 Web 版を閉じて アプリだけに）。リンク ?r=部屋&n=名前 を アプリに渡す -->
+<style>
+:root { --bg: #F7F1E6; --ink: #2B2A33; --sub: #5d5a66; --green: #1E8A52; --glow: #FFD45C; --card: #FFFDF8; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.7; }
+main { max-width: 520px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) 16px 48px; text-align: center; }
+.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 0 rgba(0,0,0,.12); }
+h1 { font-size: 28px; margin: 12px 0 4px; letter-spacing: .02em; }
+.tag { margin: 0 0 20px; color: var(--sub); font-size: 15px; }
+.from { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; padding: 14px 16px; margin: 0 0 22px; font-size: 19px; font-weight: 700; }
+.from:empty { display: none; }
+ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; text-align: left; }
+li { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; padding: 16px; }
+.num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-right: 8px; }
+.step { font-weight: 700; font-size: 18px; }
+.btn { display: block; margin-top: 12px; padding: 15px 12px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); font-weight: 700; font-size: 18px; text-align: center; text-decoration: none; }
+.btn.primary { background: var(--glow); }
+.note { color: var(--sub); font-size: 14px; margin: 8px 0 0; }
+footer { margin-top: 28px; font-size: 13px; color: var(--sub); }
+footer a { color: var(--sub); }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1d1c22; --ink: #eeeae2; --sub: #b5b0a6; --card: #26252c; }
+  .btn { background: #2f2e36; } .btn.primary { background: var(--glow); color: #2B2A33; }
+  .num { background: #eeeae2; color: #1d1c22; }
+}
+.code { margin: 8px 0 14px; padding: 10px 14px; border: 3px dashed #222; border-radius: 14px; background: #fff; text-align: center; font-weight: 700; }
+.code b { display: block; font-size: 32px; letter-spacing: .2em; margin: 2px 0; }
+.code small { display: block; font-weight: 500; }
+</style>
+</head><body>
+<main>
+  <img class="icon" src="icons/icon-192.png" alt="">
+  <h1>テレビ電話リバーシ</h1>
+  <p class="tag">はなれて暮らす家族と、顔を見ながらリバーシ</p>
+  <p class="from" id="from"></p>
+  <p class="code" id="codeBox" hidden>お誘いの番号<b id="codeNum"></b><small>アプリを開いて「お誘いの番号を入れる」が出たら、この番号を入れてください</small></p>
+  <!-- 大人が読む ページなので ふつうの漢字かなまじり。「まだ入れていない」「もう入っている」を はっきり分ける（2026-11-22 けい の件） -->
+  <ol>
+    <li><span class="step">まだアプリを入れていない方</span>
+      <a class="btn primary" id="ios" href="https://apps.apple.com/jp/app/id6832225234">App Storeで入れる（無料）</a>
+      <a class="btn primary" id="android" href="https://play.google.com/store/apps/details?id=com.uchinoaji.marushima.reversi">Google Playで入れる（無料）</a>
+      <p class="note" id="had">入れ終わったら、App Storeの「開く」を押してください。そのまま相手とつながります。</p></li>
+    <li id="openStep"><span class="step">もうアプリを入れている方</span>
+      <a class="btn" id="open" href="#">アプリで開く</a>
+      <p class="note">相手とつながって、テレビ電話で遊べます。</p></li>
+  </ol>
+  <p class="note" id="lineNote" hidden>LINEの中で開いています。うまくいかないときは、右上の「…」から「ブラウザで開く」を選んでください。</p>
+  <p class="note" id="androidNote" hidden>Android版は準備中です。もうしばらくお待ちください。</p>
+  <footer><a href="legal/support.html">サポート</a>　<a href="legal/privacy.html">プライバシーポリシー</a></footer>
+</main>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const r = q.get("r"), n = (q.get("n") || "").slice(0, 20);
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  // Web 版は 2026-11-24 に なくした（あまねさん）。Google Play に出るまでは Android の人には「準備中」と出す（出たら true に）
+  const PLAY_LIVE = true; // 2026-11-26 Google Play で公開
+  if (isAndroid && !PLAY_LIVE) { document.getElementById("android").hidden = true; document.getElementById("openStep").hidden = true; document.getElementById("had").hidden = true; document.getElementById("androidNote").hidden = false; }
+  if (isIOS) document.getElementById("android").hidden = true;
+  if (isAndroid) { document.getElementById("ios").hidden = true; const h = document.getElementById("had"); h.textContent = h.textContent.replace("App Store", "Google Play"); }
+  // さそい（とうろくだけ。2026-11-19）：?m=reg&n=名前&fd=端末番号（部屋なし）
+  const fdOk = /^[A-Za-z0-9_-]{16,64}$/.test(q.get("fd") || "");
+  const reg = !r && q.get("m") === "reg" && fdOk;
+  if (!r && !reg) { document.getElementById("openStep").hidden = true; document.getElementById("had").hidden = true; return; }
+  // お誘いの番号（2026-11-26）：アプリが うまく引きつげなかったときに 入れてもらう
+  const code = (q.get("c") || "").replace(/\D/g, "");
+  if (/^\d{6}$/.test(code) && q.get("m") === "reg") { document.getElementById("codeNum").textContent = code; document.getElementById("codeBox").hidden = false; }
+  const fromEl = document.getElementById("from");
+  fromEl.textContent = (n ? n + "さんから、" : "") + "テレビ電話リバーシへのお誘いです";
+  if (/ Line\//i.test(ua)) document.getElementById("lineNote").hidden = false;
+  if (reg) {
+    const who = n ? n + "さん" : "相手";
+    document.getElementById("had").textContent = "入れ終わったら、" + (isAndroid ? "Google Play" : "App Store") + "の「開く」を押して、お名前を入れてください。" + who + "とお互いに登録されます。";
+    document.querySelector("#openStep .note").textContent = "開いてお名前を入れると、" + who + "とお互いに登録されます。遊ぶときは、アプリの「とおくの ひとと あそぶ」から相手を選びます。";
+  }
+  const pass = new URLSearchParams(); if (reg) pass.set("m", "reg"); else pass.set("r", r); if (n) pass.set("n", n);
+  for (const k of ["ring", "fd", "m"]) if (q.get(k) && !pass.has(k)) pass.set(k, q.get(k));
+  // アプリを入れて はじめて開いたときに この招待へ つなげるよう、中継に「この端末で 入れに行った」と残す（1時間で消える）
+  const ua2 = navigator.userAgent; let os = "";
+  let m = ua2.match(/OS (\d+)_(\d+)/); if (m && /iPhone|iPad|iPod|Macintosh/.test(ua2)) os = "iOS " + m[1] + "." + m[2];
+  m = ua2.match(/Android (\d+)/); if (m) os = "Android " + m[1];
+  let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { }
+  const fp = { os, w: String(screen.width), h: String(screen.height), dpr: String(window.devicePixelRatio || 1), tz, lang: (navigator.language || "").slice(0, 2) };
+  const hint = () => { try { fetch("https://rlqeoyvevaglwngxtvrw.supabase.co/functions/v1/rv-push", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "hint", r: reg ? "reg" : r, n, fd: q.get("fd") || "", fp }) }).catch(() => { }); } catch (e) { } };
+  hint();
+  for (const id of ["ios", "android"]) document.getElementById(id).addEventListener("click", hint);
+  // Android（2026-11-29）：Google Play の リンクに お誘いを のせる（インストールリファラー）。アプリを 入れて ひらくと そのまま つながる
+  const refQ = new URLSearchParams("rv=1&" + pass.toString());
+  const playUrl = "https://play.google.com/store/apps/details?id=com.uchinoaji.marushima.reversi&referrer=" + encodeURIComponent(refQ.toString());
+  document.getElementById("android").href = playUrl;
+  const open = document.getElementById("open");
+  // Android は intent:（入っていなければ Google Play へ）、iPhone・iPad は アプリの URL（marushima://）
+  open.href = isAndroid
+    ? "intent://join?" + pass + "#Intent;scheme=marushima;package=com.uchinoaji.marushima.reversi;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end"
+    : "marushima://join?" + pass;
+  // あそぶ リンク（2026-11-26）：受けとるのは 登録ずみ＝アプリが入っている人。案内を見せずに すぐ アプリを ひらく。
+  // ひらけなかったとき（LINE の中で止められた・アプリを消した）のために、「アプリで開く」を いちばん上に出しておく
+  if (q.get("m") === "play" && r && (isIOS || isAndroid)) {
+    fromEl.textContent = (n ? n + "さんが" : "相手が") + "テレビ電話リバーシで待っています";
+    const ol = document.querySelector("ol"), step = document.getElementById("openStep");
+    ol.insertBefore(step, ol.firstElementChild);
+    step.querySelector(".step").textContent = "アプリが開かないときは";
+    step.nextElementSibling.querySelector(".step").textContent = "まだアプリを入れていない方";
+    setTimeout(() => { location.href = open.href; }, 200);
+  }
+})();
+</script>
+</body></html>

@@ -1,9 +1,7 @@
+# 2026-12-04：ソースは 非公開の tv-reversi に うつした。ここ（公開）には 手順だけ。手動（workflow_dispatch）で うごかし、出力は tv-reversi の ブランチへ
 # 招待の引きつぎの通し確認（公開ページ＋中継）。reversi/tests/RUN を push で動く。結果は reversi-e2e-out ブランチ
 name: reversi-e2e
 on:
-  push:
-    branches: [main, "rv-test/**"]
-    paths: ["reversi/tests/RUN"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ secrets.RV_SRC_KEY }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: run

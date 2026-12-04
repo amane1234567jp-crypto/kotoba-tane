@@ -1,12 +1,10 @@
+# 2026-12-04：ソースは 非公開の tv-reversi に うつした。ここ（公開）には 手順だけ。手動（workflow_dispatch）で うごかし、出力は tv-reversi の ブランチへ
 # まるシマリバーシ アプリ版（iOS）を GitHub の Mac で作る（EAS の「ローカルビルド」）
 # EAS の無料枠（iOS のビルド回数）を使わずに済む。署名の証明書・プロファイルは EAS に保存したものを使う。
 # reversi/app/BUILD_IOS に「production」などを書いて push すると動く。できた .ipa は reversi-ios-out ブランチへ。
 # TestFlight へ送るには App Store Connect に アプリの枠が要る（ascAppId を eas.json に書いたら submit=yes で送る）
 name: reversi-app-ios
 on:
-  push:
-    branches: [main]
-    paths: ["reversi/app/BUILD_IOS"]
   workflow_dispatch:
     inputs:
       profile: { description: "preview / production", default: "production" }
@@ -27,6 +25,7 @@ jobs:
       run: { working-directory: reversi/app }
     steps:
       - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ secrets.RV_SRC_KEY }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: xcode 26

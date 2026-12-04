@@ -1,9 +1,7 @@
+# 2026-12-04：ソースは 非公開の tv-reversi に うつした。ここ（公開）には 手順だけ。手動（workflow_dispatch）で うごかし、出力は tv-reversi の ブランチへ
 # まるシマリバーシ：TestFlight の内部テスト（グループとテスター）を API で整える。手動（workflow_dispatch）か、reversi/app/TESTFLIGHT を push で動く
 name: reversi-testflight
 on:
-  push:
-    branches: [main]
-    paths: ["reversi/app/TESTFLIGHT"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ secrets.RV_SRC_KEY }}" }
       - name: run
         env:
           ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}

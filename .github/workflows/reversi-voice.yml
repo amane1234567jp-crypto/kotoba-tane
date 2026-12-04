@@ -1,11 +1,9 @@
+# 2026-12-04：ソースは 非公開の tv-reversi に うつした。ここ（公開）には 手順だけ。手動（workflow_dispatch）で うごかし、出力は tv-reversi の ブランチへ
 # まるシマリバーシの声を作る（reversi/voice を push すると動く）
 # ぽにー＝VOICEVOX 調整版（tools/listen/pony_gen.py）、かめじい＝AivisSpeech（tools/aivis/synth.py）
 # できた mp3 は reversi-voice-out ブランチに置く
 name: reversi-voice
 on:
-  push:
-    branches: [main]
-    paths: ["reversi/voice/**", ".github/workflows/reversi-voice.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,6 +13,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ secrets.RV_SRC_KEY }}" }
       - name: tools
         run: |
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
