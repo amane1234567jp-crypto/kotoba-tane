@@ -60,6 +60,10 @@ var tag="[開発者の端末] "+kind;W().then(function(){try{window.KT_APP.dbg()
 addEventListener("error",function(e){if(!e||!e.message)return;window.__ktReport("エラー",e.message,(e.error&&e.error.stack)||(e.filename+":"+e.lineno));});
 addEventListener("unhandledrejection",function(e){var r=(e&&e.reason)||{};window.__ktReport("エラー（約束）",r.message||String(r),r.stack||"");});
 if(FULL)addEventListener("load",function(){window.__ktReport("起動","");});
+var RK=function(why){var n=0;(function k(){n++;try{var el=(typeof ROUTE!=="undefined")&&ROUTE.el;if(el&&!document.hidden){if(n===1||n===5)L("route "+why+" paused="+el.paused+" rs="+el.readyState+" ctx="+((typeof ctx!=="undefined"&&ctx)?ctx.state:"-"));
+if(el.paused){if(n>=3){try{var st=el.srcObject;el.srcObject=null;el.srcObject=st;}catch(e){}}var p=el.play();if(p&&p.then)p.then(function(){L("route play ok #"+n);},function(e){L("route play ng #"+n+" "+(e&&e.name));});}else if(n>1)return;}}catch(e){}if(n<12)setTimeout(k,500);})();};
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){RK("visible");},200);});
+document.addEventListener("pointerdown",function(){try{if(typeof ROUTE!=="undefined"&&ROUTE.el&&ROUTE.el.paused)ROUTE.el.play().catch(function(){});}catch(e){}},true);
 if(!A)return;
 if(!window.__KT_SREC){var S=function(){var R=window.__KT_SREC;if(!R)throw new Error("sr not ready");return new R();};window.SpeechRecognition=window.webkitSpeechRecognition=S;}
 if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.resolve(new MediaStream());};})();</script>`);

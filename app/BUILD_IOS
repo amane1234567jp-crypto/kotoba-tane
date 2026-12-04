@@ -1,1 +1,1 @@
-production yes diag # build14 スリープ中の音声認識エラーで判定ボタンが出る不具合の修正（TestFlight 確認用・くわしい記録つき。審査には出さない）
+production yes diag # build15 スリープから戻ると無音になる不具合の修正（TestFlight 確認用・くわしい記録つき。審査には出さない）
