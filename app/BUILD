@@ -1,1 +1,1 @@
-android preview no # 自動の不具合報告（本番はエラーだけ）・開発者の端末スイッチ
+android preview no # 聞き取りの記録を詳しく

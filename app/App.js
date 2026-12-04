@@ -115,11 +115,12 @@ export default function App() {
     } catch (e) { sr.busy = false; js(`window.__ktSR(${o.sid},"end",{})`); } };
   useEffect(() => {
     const L = [
-      SR.addListener("start", () => js(`window.__ktSR(${sr.cur},"start",{})`)),
+      SR.addListener("start", () => { dlog("sr ev start"); js(`window.__ktSR(${sr.cur},"start",{})`); }),
+      SR.addListener("result", e => { dlog("sr ev result " + ((e.results || [])[0] || {}).transcript + (e.isFinal ? " (final)" : "")); }),
       SR.addListener("result", e => js(`window.__ktSR(${sr.cur},"result",${JSON.stringify({ results: (e.results || []).map(r => ({ transcript: r.transcript, confidence: r.confidence })), isFinal: e.isFinal })})`)),
       // 「きこえなかった」以外の まちがいで ゲームが 音声認識を あきらめない ように、こまかい ものは「no-speech」に まとめる
-      SR.addListener("error", e => { const real = ["not-allowed", "service-not-allowed", "language-not-supported"].includes(e.error); js(`window.__ktSR(${sr.cur},"error",${JSON.stringify({ error: real ? e.error : (e.error === "aborted" ? "aborted" : "no-speech"), message: e.message })})`); }),
-      SR.addListener("end", () => { const s = sr.cur; sr.busy = false; js(`window.__ktSR(${s},"end",{})`); if (sr.next) { const o = sr.next; sr.next = null; srStart(o); } else sessionOn("sr end"); }),
+      SR.addListener("error", e => { dlog("sr ev error " + e.error + " " + (e.message || "")); const real = ["not-allowed", "service-not-allowed", "language-not-supported"].includes(e.error); js(`window.__ktSR(${sr.cur},"error",${JSON.stringify({ error: real ? e.error : (e.error === "aborted" ? "aborted" : "no-speech"), message: e.message })})`); }),
+      SR.addListener("end", () => { dlog("sr ev end"); const s = sr.cur; sr.busy = false; js(`window.__ktSR(${s},"end",{})`); if (sr.next) { const o = sr.next; sr.next = null; srStart(o); } else sessionOn("sr end"); }),
     ];
     return () => L.forEach(l => l.remove()); }, []);
   // 2026-11-02：ゲームの 音が うまれる まえに、マイクの 許可と 音の 出口（マナーモードでも 鳴る 設定）を きめて おく。
