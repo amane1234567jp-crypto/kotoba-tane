@@ -69366,7 +69366,11 @@ const whenShown = () => new Promise(r => { if (!HIDE.off) return r(); const t = 
 /* 2026-12-04 あまねさん（案2）：ゲーム中に スリープ・ほかの アプリから もどったら「ひとやすみ」を だす。
    iPhone は タッチが ないと 音の 出口（マナーモード用の かくれた 再生）を 再開できず、無音の まま すすんで いた → 「つづける」の タッチで 音を もどす */
 const inGame = () => typeof ctx !== "undefined" && !!ctx && !document.getElementById("startBox");
+/* 2026-12-05 あまねさん（案B）：アプリで メニュー画面の ときに スリープ・ほかの アプリから もどると、タッチなしの 再開では iPhone が 音を ださない（無音だと こわれたと おもわれる）
+   →「メニューに もどる」と おなじ ように、音の 出口を かたづけて メニューを よみなおす */
 document.addEventListener("visibilitychange", () => { if (document.hidden) { pauseAll(); return; }
+  if (window.KT_APP && typeof ctx !== "undefined" && ctx && document.getElementById("startBox") && !document.getElementById("pauseBox")) {
+    try { localStorage.setItem("kotoba-tane-skipresume", "1"); } catch (e) { } audioTeardown().then(() => location.reload()); return; }
   if (HIDE.off && !HIDE.soft && inGame() && typeof window.showPauseBox === "function") { HIDE.soft = true; window.showPauseBox(); } else resumeAll(); });
 /* 2026-10-31：iPhone を スリープ → もどすと 音が きえて いた（課題が でるまで もどらない）。
    iOS は スリープで AudioContext が "interrupted" に なり、さいせいの 再開には タッチが いる ことが ある。
@@ -71653,6 +71657,8 @@ const MENU_BGM_LEN = 32.72727;
   document.addEventListener("pointerdown", ev => {
     const box = document.getElementById("startBox"); if (!box || !box.contains(ev.target)) return;
     try { audio(); } catch (e) { }
+    // 2026-12-05：さいしょの タッチで、音の 出口（かくれた 再生）を タッチつきで やりなおす（タッチなしの 再開では 音が でない ことが ある iPhone の 予備の 対策）
+    if (!MS.kicked && typeof ROUTE !== "undefined" && ROUTE.el) { MS.kicked = true; try { ROUTE.el.pause(); ROUTE.el.play().catch(() => { }); } catch (e) { } }
     const btn = ev.target.closest("button, [role=button], .m2gi, .mst"); if (btn && !btn.disabled) pon(btn.matches(".mbig, .mst, .m2gi") ? 784 : 659);
     setTimeout(start, 50);
   }, { capture: true, passive: true });
