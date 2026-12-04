@@ -1,1 +1,1 @@
-android production no # パック同梱テスト（AAB に ktpacks が入るか確認、提出しない）
+android preview no # メニューの BGM と 操作音（新コースなし）
