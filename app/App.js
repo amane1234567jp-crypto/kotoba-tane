@@ -80,6 +80,7 @@ const BRIDGE = `(function(){
       navigator.mediaDevices.getUserMedia = function(c){ return g0(c).then(function(m){ st("mic ok"); return m; }, function(e){ st("mic ng " + e.name); throw e; }); }; } else post({ t: "state", a: "getUserMedia なし" }); } catch (e) {}
   var hooked = null;
   setInterval(function(){ try { if (typeof ctx !== "undefined" && ctx && hooked !== ctx) { hooked = ctx; var c0 = ctx; st("ctx " + c0.state); c0.addEventListener("statechange", function(){ st("ctx→" + c0.state); }); } } catch (e) {} }, 1000);
+  window.__KT_READY = true; // ページの はじめに おいた 入口（copy-web.js）が これを まって つながる
   true; })();`;
 
 // 声の パック：アプリの 中の ファイルを そのまま よむ（ない ときは ページが 504 として あつかう）
@@ -124,7 +125,8 @@ export default function App() {
   // 2026-11-02：ゲームの 音が うまれる まえに、マイクの 許可と 音の 出口（マナーモードでも 鳴る 設定）を きめて おく。
   // まだ 許可が ない ときは、さいしょに おとな むけの「はじめる」画面を 出し、ボタンを おした ときに 許可を きく（アプリが 前に ある ときに きくので すぐ 出る）。
   const [ready, setReady] = useState(false), [gate, setGate] = useState(false);
-  useEffect(() => { dlog("mount " + sessionInfo()); setUri(KT + "index.html"); activateKeepAwakeAsync().catch(() => {});
+  useEffect(() => { dlog("mount " + sessionInfo()); setUri(KT + "index.html");
+    FS.deleteAsync(FS.documentDirectory + "web/", { idempotent: true }).catch(() => {}); // まえの 版が 書きだした ゲーム本体と パック（300MBほど）を かたづける activateKeepAwakeAsync().catch(() => {});
     (async () => { let g = false; try { const r = await SR.getPermissionsAsync(); g = r.granted; dlog("perm now " + r.status); } catch (e) { dlog("perm check err " + e.message); }
       if (g) { sr.perm = true; sr.permP = Promise.resolve(true); PERM_OK = true; sessionOn("start"); setReady(true); } else { SplashScreen.hideAsync().catch(() => {}); setGate(true); } })(); }, []);
   const startGame = async () => { setGate(false); await askPerm(); setReady(true); };

@@ -31,7 +31,12 @@ html = html.replace("</head>", `<style>${css}</style>\n<script>window.KT_IN_APP 
 // 2026-12-04：ゲーム本体を アプリの 中（file://）から よむと、よみこみが はやすぎて、アプリが さしこむ しくみ（音声認識・マイクの さしかえ）より
 //   さきに ゲームが うごきだし、「音声認識なし」と きめて しまって いた（おとなが ボタンで 判定する 画面が でた）。
 //   → ページの いちばん はじめで、Android なら 音声認識の 入口（あとで アプリの ものに つながる）と マイクの さしかえを して おく。
-html = html.replace("<head>", `<head><script>(function(){var A=/Android/i.test(navigator.userAgent);window.KT_IN_APP=A;if(!A)return;
+//   アプリの 窓口（KT_APP：買いもの・おわる など）と 声の パックの よみこみも、しくみが そろうまで まって から つなぐ（起動時の 購入確認が ぬけない ように）。
+html = html.replace("<head>", `<head><script>(function(){var A=/Android/i.test(navigator.userAgent);window.KT_IN_APP=A;
+var W=function(){return new Promise(function(r){(function c(){if(window.__KT_READY)r();else setTimeout(c,40);})();});};
+if(!window.KT_APP){window.KT_APP={platform:A?"android":"ios"};["buy","restore","owned","exit","audioReset"].forEach(function(k){window.KT_APP[k]=function(){return W().then(function(){return window.KT_APP[k]();});};});}
+var f0=window.fetch;window.fetch=function(u){if(!window.__KT_READY&&typeof u==="string"&&/(^|\\/)packs\\//.test(u)){var me=this,a=arguments;return W().then(function(){return window.fetch.apply(me,a);});}return f0.apply(this,arguments);};
+if(!A)return;
 if(!window.__KT_SREC){var S=function(){var R=window.__KT_SREC;if(!R)throw new Error("sr not ready");return new R();};window.SpeechRecognition=window.webkitSpeechRecognition=S;}
 if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.resolve(new MediaStream());};})();</script>`);
 html = html.replace(/navigator\.serviceWorker\.register\([^)]*\)/g, "Promise.resolve()");
