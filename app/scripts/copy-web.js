@@ -7,6 +7,10 @@ const ROOT = path.resolve(__dirname, "../.."), OUT = path.resolve(__dirname, "..
 // 公開ページの 最新版を そのまま アプリに 入れない。新しい 版を 入れる ときは web_commit.txt を かきかえる。
 // テスト版（app/BUILD が preview）だけ、音声認識の 記録を 開発用の データベースに 自動で おくる（2026-12-04）
 const DIAG = (() => { try { return /preview/.test(fs.readFileSync(path.resolve(__dirname, "../BUILD"), "utf8").replace(/#.*/, "")); } catch (e) { return false; } })();
+// アプリの 版（自動の 不具合報告に そえる）
+const VER = (() => { try { const e = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../app.json"), "utf8")).expo; return `${e.version} a${(e.android || {}).versionCode} i${(e.ios || {}).buildNumber}`; } catch (x) { return ""; } })();
+// 2026-12-04 あまねさん「本番版にも入れて」：本番は エラーが おきた ときだけ（エラーの 中身・コース・機種・版）を おくる。
+//   テスト版と「開発者の 端末」（localStorage kt-dev=1。おとな用の 記録画面の ボタンで 切りかえ）は、くわしい 記録（ページ・アプリの 記録・遊んだ 記録）も おくる
 const pin = (() => { try { return fs.readFileSync(path.resolve(__dirname, "../web_commit.txt"), "utf8").trim(); } catch (e) { return ""; } })();
 // 2026-11-04 から ゲーム本体は game.html（index.html は ウェブ版の ロードがめん）。古い 版は index.html が 本体
 const gitShow = f => require("child_process").execSync(`git show ${pin}:${f}`, { cwd: ROOT, maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
@@ -40,11 +44,21 @@ if(!window.KT_APP){window.KT_APP={platform:A?"android":"ios"};["buy","restore","
 var f0=window.fetch;window.fetch=function(u){if(!window.__KT_READY&&typeof u==="string"&&/(^|\\/)packs\\//.test(u)){var me=this,a=arguments;return W().then(function(){return window.fetch.apply(me,a);});}return f0.apply(this,arguments);};
 var LG=[];var L=function(m){LG.push(new Date().toISOString().slice(11,19)+" "+m);if(LG.length>40)LG.shift();(function c(n){if(window.__ktLog)window.__ktLog(m);else if(n<100)setTimeout(function(){c(n+1);},100);})(0);};
 addEventListener("load",function(){try{L("srinit SRC="+(typeof SRC==="function"?(SRC===window.__KT_SREC?"app":(SRC.toString().indexOf("__KT_SREC")>=0?"stub":"native")):typeof SRC)+" usable="+srUsable+" fail="+document.body.classList.contains("srfail"));
-var s0=srStatus;srStatus=function(x){if(x==="off"){if(window.__ktDiagSend)setTimeout(function(){window.__ktDiagSend("音声認識が止まった");},0);}if(x==="off")L("srStatus off "+String(new Error().stack||"").split("\\n").slice(1,4).join(" | ").slice(0,300));return s0.apply(this,arguments);};}catch(e){L("srinit err "+e.message);}});
-${DIAG ? `var DS={};window.__ktDiagSend=function(why){if(DS[why])return;DS[why]=1;setTimeout(function(){var go=function(nat){try{var pl=[];try{pl=JSON.parse(localStorage.getItem(LOG_KEY)||"[]").slice(-25);}catch(e){}
-fetch("https://rlqeoyvevaglwngxtvrw.supabase.co/rest/v1/kt_reports",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_y30RlP3UI_NVyH8RRfydHA_UFDIMaRv",Prefer:"return=minimal"},body:JSON.stringify({body:"[自動・テスト版] "+why,ctx:{auto:1,ua:navigator.userAgent.slice(0,200),stage:(typeof curStage!=="undefined"?curStage:""),srUsable:(typeof srUsable!=="undefined"?srUsable:null),fail:document.body.classList.contains("srfail"),page:LG,native:nat||null,log:pl,at:new Date().toISOString()}})}).catch(function(){});}catch(e){}};
-W().then(function(){try{window.KT_APP.dbg().then(go,function(){go(null);});}catch(e){go(null);}});},why==="起動"?6000:1500);};
-addEventListener("load",function(){window.__ktDiagSend("起動");});` : ""}
+var s0=srStatus;srStatus=function(x){if(x==="off"){var st=String(new Error().stack||"").split("\\n").slice(1,4).join(" | ").slice(0,300);L("srStatus off "+st);window.__ktReport("音声認識が止まった","srStatus off",st);}return s0.apply(this,arguments);};}catch(e){L("srinit err "+e.message);}});
+var FULL=${DIAG ? "true" : "false"};try{if(localStorage.getItem("kt-dev")==="1")FULL=true;}catch(e){}
+var SENT={},NS=0,VER=${JSON.stringify(VER)};
+var PO=function(body,c){try{f0.call(window,"https://rlqeoyvevaglwngxtvrw.supabase.co/rest/v1/kt_reports",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_y30RlP3UI_NVyH8RRfydHA_UFDIMaRv",Prefer:"return=minimal"},body:JSON.stringify({body:body,ctx:c})}).catch(function(){});}catch(e){}};
+window.__ktReport=function(kind,msg,stack){var k=kind+"|"+String(msg||"").slice(0,120);if(SENT[k]||NS>=6)return;SENT[k]=1;NS++;
+setTimeout(function(){var c={auto:FULL?3:2,kind:kind,msg:String(msg||"").slice(0,300),stack:String(stack||"").slice(0,600),ua:navigator.userAgent.slice(0,200),ver:VER,stage:(typeof curStage!=="undefined"?curStage:""),at:new Date().toISOString()};
+var lg=[];try{lg=JSON.parse(localStorage.getItem("kotoba-tane-log")||"[]");}catch(x){}
+var se=lg.filter(function(x){return x&&x.type==="srerr";}).slice(-1)[0];if(se)c.srerr=se.error;
+if(!FULL){PO("[自動] "+kind,c);return;}
+c.srUsable=(typeof srUsable!=="undefined"?srUsable:null);c.fail=document.body.classList.contains("srfail");c.page=LG;c.log=lg.slice(-25);
+var tag="[開発者の端末] "+kind;W().then(function(){try{window.KT_APP.dbg().then(function(n){c.native=n;PO(tag,c);},function(){PO(tag,c);});}catch(x){PO(tag,c);}});
+},kind==="起動"?6000:1500);};
+addEventListener("error",function(e){if(!e||!e.message)return;window.__ktReport("エラー",e.message,(e.error&&e.error.stack)||(e.filename+":"+e.lineno));});
+addEventListener("unhandledrejection",function(e){var r=(e&&e.reason)||{};window.__ktReport("エラー（約束）",r.message||String(r),r.stack||"");});
+if(FULL)addEventListener("load",function(){window.__ktReport("起動","");});
 if(!A)return;
 if(!window.__KT_SREC){var S=function(){var R=window.__KT_SREC;if(!R)throw new Error("sr not ready");return new R();};window.SpeechRecognition=window.webkitSpeechRecognition=S;}
 if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.resolve(new MediaStream());};})();</script>`);
