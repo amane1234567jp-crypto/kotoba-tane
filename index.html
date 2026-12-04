@@ -69363,7 +69363,11 @@ function resumeAll() {
   try { if (HIDE.bgmEl) { BGM.el.play().catch(() => { }); HIDE.bgmEl = false; } } catch (e) { }
 }
 const whenShown = () => new Promise(r => { if (!HIDE.off) return r(); const t = setInterval(() => { if (!HIDE.off) { clearInterval(t); r(); } }, 200); });
-document.addEventListener("visibilitychange", () => document.hidden ? pauseAll() : resumeAll());
+/* 2026-12-04 あまねさん（案2）：ゲーム中に スリープ・ほかの アプリから もどったら「ひとやすみ」を だす。
+   iPhone は タッチが ないと 音の 出口（マナーモード用の かくれた 再生）を 再開できず、無音の まま すすんで いた → 「つづける」の タッチで 音を もどす */
+const inGame = () => typeof ctx !== "undefined" && !!ctx && !document.getElementById("startBox");
+document.addEventListener("visibilitychange", () => { if (document.hidden) { pauseAll(); return; }
+  if (HIDE.off && !HIDE.soft && inGame() && typeof window.showPauseBox === "function") { HIDE.soft = true; window.showPauseBox(); } else resumeAll(); });
 /* 2026-10-31：iPhone を スリープ → もどすと 音が きえて いた（課題が でるまで もどらない）。
    iOS は スリープで AudioContext が "interrupted" に なり、さいせいの 再開には タッチが いる ことが ある。
    → もどった とき・フォーカス・タッチの たびに、とまって いたら もう いちど ならす。1びょう ごとにも みる */
@@ -69403,8 +69407,9 @@ window.addEventListener("pagehide", pauseAll); window.addEventListener("pageshow
   document.head.appendChild(css);
   const b = document.createElement("button"); b.id = "pauseBtn"; b.type = "button"; b.textContent = "⏸"; b.setAttribute("aria-label", "とめる"); st.appendChild(b);
   setInterval(() => { b.style.display = document.getElementById("startBox") || document.getElementById("pauseBox") ? "none" : ""; }, 400);
-  b.onclick = () => {
-    if (document.getElementById("pauseBox")) return; pauseSoft();
+  b.onclick = () => { if (document.getElementById("pauseBox")) return; pauseSoft(); window.showPauseBox(); };
+  window.showPauseBox = () => {
+    if (document.getElementById("pauseBox")) return;
     const box = document.createElement("div"); box.id = "pauseBox";
     box.innerHTML = '<div class="pcard"><b>ひとやすみ</b><button type="button" class="pgo" style="background:#7BD389">つづける</button><button type="button" class="pmenu" style="background:#FFD25E">メニューに もどる</button></div>';
     st.appendChild(box);
