@@ -110,9 +110,8 @@ export default function App() {
     if (!sr.perm) { js(`window.__ktSR(${o.sid},"error",{error:"not-allowed"});window.__ktSR(${o.sid},"end",{})`); return; }
     sr.cur = o.sid; sr.busy = true; dlog("sr start " + sessionInfo());
     try { SR.start({ lang: o.lang || "ja-JP", interimResults: o.interim, maxAlternatives: o.maxAlt, continuous: false, iosTaskHint: "confirmation",
-        iosCategory: REC,
         androidIntentOptions: { EXTRA_LANGUAGE_MODEL: "web_search" } });
-    } catch (e) { sr.busy = false; js(`window.__ktSR(${o.sid},"end",{})`); } };
+    } catch (e) { dlog("sr start err " + (e && e.message)); sr.busy = false; js(`window.__ktSR(${o.sid},"end",{})`); } };
   useEffect(() => {
     const L = [
       SR.addListener("start", () => { dlog("sr ev start"); js(`window.__ktSR(${sr.cur},"start",{})`); }),
