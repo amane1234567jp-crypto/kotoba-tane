@@ -33,7 +33,7 @@ const BRIDGE = `(function(){
   function post(o){ RN.postMessage(JSON.stringify(o)); }
   function call(t, a){ return new Promise(function(r){ var id = ++n; cb[id] = r; post({ t: t, id: id, a: a || null }); }); }
   window.__ktReply = function(id, v){ var f = cb[id]; delete cb[id]; if (f) f(v); };
-  window.KT_APP = { platform: ${JSON.stringify(Platform.OS)}, buy: function(){ return call("buy"); }, restore: function(){ return call("restore"); }, owned: function(){ return call("owned"); }, exit: function(){ return call("exit"); }, audioReset: function(){ return call("audioReset"); } };
+  window.KT_APP = { platform: ${JSON.stringify(Platform.OS)}, buy: function(){ return call("buy"); }, restore: function(){ return call("restore"); }, owned: function(){ return call("owned"); }, exit: function(){ return call("exit"); }, audioReset: function(){ return call("audioReset"); }, dbg: function(){ return call("dbglog"); } };
   // おとなの かくにん用：タイトル「ことばのたね」を 5かい つづけて タップすると、音の 状態の 画面が ひらく
   var taps = 0, tapT = 0;
   document.addEventListener("pointerdown", function(e){ var el = e.target.closest && e.target.closest(".m3head, .mhero, .mtitle"); if (!el) { return; } var now = Date.now(); taps = now - tapT < 1500 ? taps + 1 : 1; tapT = now; if (taps >= 5) { taps = 0; post({ t: "debug" }); } }, true);
@@ -143,6 +143,7 @@ export default function App() {
     else if (m.t === "buy") reply(m.id, await buy());
     else if (m.t === "restore" || m.t === "owned") reply(m.id, await owned());
     else if (m.t === "pageload") { dlog("page load " + sessionInfo()); sessionOn("pageload"); }
+    else if (m.t === "dbglog") reply(m.id, DBG.log.slice(-60));
     else if (m.t === "audioReset") { dlog("audioReset"); reply(m.id, true); }
     else if (m.t === "debug") { DBG.on = !DBG.on; setDbg([...DBG.log]); if (DBG.on) { web.current && web.current.injectJavaScript(`window.ReactNativeWebView.postMessage(JSON.stringify({t:"state",a:window.__ktState()}));true;`); } }
     else if (m.t === "state") { dlog("page " + m.a); }
