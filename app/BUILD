@@ -1,1 +1,1 @@
-android preview no # 答えがそろったらすぐ正解
+android preview no # スリープ中の音声認識エラーの修正

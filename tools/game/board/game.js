@@ -408,7 +408,8 @@ let srUsable = !!SRC;
 const srEl = document.getElementById("srState"), heardEl = document.getElementById("heard"), engEl = document.getElementById("engine");
 const devB = { ok: document.getElementById("d-ok"), part: document.getElementById("d-part"), none: document.getElementById("d-none") };
 const fbB = { ok: document.getElementById("f-ok"), part: document.getElementById("f-part"), none: document.getElementById("f-none") };
-function srStatus(s) { if (s === "off") document.body.classList.add("srfail"); srEl.textContent = "音声認識: " + ({ ready: "つかえます（はじめるとマイクの許可を聞かれます）", on: "きいています", idle: "まっています", off: "このページでは使えません。判定は下のボタンで行います" }[s] || s); }
+let SR_CAP = 0;
+function srStatus(s) { if (s === "off") document.body.classList.add("srfail"); else if (srUsable) document.body.classList.remove("srfail"); /* もどったら おとな用の ボタンを けす */ srEl.textContent = "音声認識: " + ({ ready: "つかえます（はじめるとマイクの許可を聞かれます）", on: "きいています", idle: "まっています", off: "このページでは使えません。判定は下のボタンで行います" }[s] || s); }
 srStatus(SRC ? "ready" : "off");
 const kata2hira = s => s.replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
 const norm = s => kata2hira(s).replace(/[\s、。！？!?,.・「」]/g, "");
@@ -426,7 +427,11 @@ function hear(onText, ms) {
     try {
       rec = new SRC(); rec.lang = "ja-JP"; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = false;
       rec.onresult = e => { const out = []; for (let i = 0; i < e.results.length; i++) for (let j = 0; j < e.results[i].length; j++) out.push(e.results[i][j].transcript); onText(out); };
-      rec.onerror = e => { if (e.error !== "no-speech" && e.error !== "aborted") { srUsable = false; srStatus("off"); playLog({ type: "srerr", error: e.error }); } };
+      // 2026-12-04：聞いて いる とちゅうで スリープ・ほかの アプリへ いくと、iPhone は「audio-capture（Source is muted）」を かえす。
+      //   これで 音声認識を あきらめると、もどっても おとな用の ボタンが でた まま だった → かくれた ときと audio-capture（3回まで）は いちじてきな ものと して あつかう
+      rec.onerror = e => { if (e.error === "no-speech" || e.error === "aborted") return;
+        if (document.hidden || (e.error === "audio-capture" && (SR_CAP = (SR_CAP || 0) + 1) <= 3)) { playLog({ type: "srerr", error: e.error, soft: true }); return; }
+        srUsable = false; srStatus("off"); playLog({ type: "srerr", error: e.error }); };
       rec.onend = () => { rec = null; if (!stopped && srUsable && performance.now() < endAt - 700) start(); else { srStatus(srUsable ? "idle" : "off"); finish(); } };
       rec.start(); srStatus("on");
     } catch (err) { srUsable = false; srStatus("off"); finish(); }
