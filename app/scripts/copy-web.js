@@ -6,7 +6,8 @@ const ROOT = path.resolve(__dirname, "../.."), OUT = path.resolve(__dirname, "..
 // アプリに 入れる ゲーム本体は、あまねさんが OK した 版（app/web_commit.txt の コミット）に 固定する（2026-11-02）。
 // 公開ページの 最新版を そのまま アプリに 入れない。新しい 版を 入れる ときは web_commit.txt を かきかえる。
 // テスト版（app/BUILD が preview）だけ、音声認識の 記録を 開発用の データベースに 自動で おくる（2026-12-04）
-const DIAG = (() => { try { return /preview/.test(fs.readFileSync(path.resolve(__dirname, "../BUILD"), "utf8").replace(/#.*/, "")); } catch (e) { return false; } })();
+// iOS の ビルドは KT_BUILD_FILE=BUILD_IOS。「preview」か「diag」と 書いて あれば くわしい 記録を おくる 版に なる
+const DIAG = (() => { try { return /preview|\bdiag\b/.test(fs.readFileSync(path.resolve(__dirname, "..", process.env.KT_BUILD_FILE || "BUILD"), "utf8").replace(/#.*/, "")); } catch (e) { return false; } })();
 // アプリの 版（自動の 不具合報告に そえる）
 const VER = (() => { try { const e = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../app.json"), "utf8")).expo; return `${e.version} a${(e.android || {}).versionCode} i${(e.ios || {}).buildNumber}`; } catch (x) { return ""; } })();
 // 2026-12-04 あまねさん「本番版にも入れて」：本番は エラーが おきた ときだけ（エラーの 中身・コース・機種・版）を おくる。
