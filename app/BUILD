@@ -1,1 +1,1 @@
-android preview no # 聞き取りの時間を測る
+android preview no # 答えがそろったらすぐ正解
