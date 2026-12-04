@@ -166,7 +166,7 @@ export default function App() {
         allowsBackForwardNavigationGestures={false} allowsLinkPreview={false} webviewDebuggingEnabled={__DEV__}
         onLoadEnd={() => { SplashScreen.hideAsync().catch(() => {}); }}
         onContentProcessDidTerminate={() => web.current && web.current.reload()} onRenderProcessGone={() => web.current && web.current.reload()} />}
-      {DBG.on && dbg && <View style={S.dbg} pointerEvents="box-none"><ScrollView style={S.dbgBox}><Text style={S.dbgT}>{`音の状態（おとな用）  perm=${PERM_OK} session=${sessionInfo()}\n` + dbg.slice(-40).join("\n")}</Text></ScrollView>
+      {DBG.on && dbg && <View style={S.dbg} pointerEvents="box-none"><ScrollView style={S.dbgBox}><Text style={S.dbgT}>{`音の状態（おとな用）  perm=${PERM_OK} session=${sessionInfo()}\n` + dbg.slice(-40).reverse().join("\n")}</Text></ScrollView>
         <Text style={S.dbgBtn} onPress={() => { web.current && web.current.injectJavaScript(`window.ReactNativeWebView.postMessage(JSON.stringify({t:"state",a:window.__ktState()}));true;`); }}>いまの状態をとる</Text>
         <Text style={S.dbgBtn} onPress={() => { DBG.on = false; setDbg(null); }}>とじる</Text></View>}
     </View>); }
