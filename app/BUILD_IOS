@@ -1,1 +1,1 @@
-production yes diag # build15 スリープから戻ると無音になる不具合の修正（TestFlight 確認用・くわしい記録つき。審査には出さない）
+production yes diag # build16 スリープから戻ったら「ひとやすみ」を出し「つづける」で音を戻す（案2）。TestFlight 確認用・くわしい記録つき。審査には出さない
