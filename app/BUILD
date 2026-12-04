@@ -1,1 +1,1 @@
-android preview no # Android 音声認識が始まらない原因（REC 未定義）を修正
+android preview no # 音声認識のピコン音を消す（continuous）
