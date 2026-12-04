@@ -36,6 +36,9 @@ html = html.replace("<head>", `<head><script>(function(){var A=/Android/i.test(n
 var W=function(){return new Promise(function(r){(function c(){if(window.__KT_READY)r();else setTimeout(c,40);})();});};
 if(!window.KT_APP){window.KT_APP={platform:A?"android":"ios"};["buy","restore","owned","exit","audioReset"].forEach(function(k){window.KT_APP[k]=function(){return W().then(function(){return window.KT_APP[k]();});};});}
 var f0=window.fetch;window.fetch=function(u){if(!window.__KT_READY&&typeof u==="string"&&/(^|\\/)packs\\//.test(u)){var me=this,a=arguments;return W().then(function(){return window.fetch.apply(me,a);});}return f0.apply(this,arguments);};
+var L=function(m){(function c(n){if(window.__ktLog)window.__ktLog(m);else if(n<100)setTimeout(function(){c(n+1);},100);})(0);};
+addEventListener("load",function(){try{L("srinit SRC="+(typeof SRC==="function"?(SRC===window.__KT_SREC?"app":(SRC.toString().indexOf("__KT_SREC")>=0?"stub":"native")):typeof SRC)+" usable="+srUsable+" fail="+document.body.classList.contains("srfail"));
+var s0=srStatus;srStatus=function(x){if(x==="off")L("srStatus off "+String(new Error().stack||"").split("\\n").slice(1,4).join(" | ").slice(0,300));return s0.apply(this,arguments);};}catch(e){L("srinit err "+e.message);}});
 if(!A)return;
 if(!window.__KT_SREC){var S=function(){var R=window.__KT_SREC;if(!R)throw new Error("sr not ready");return new R();};window.SpeechRecognition=window.webkitSpeechRecognition=S;}
 if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.resolve(new MediaStream());};})();</script>`);
