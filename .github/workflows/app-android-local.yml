@@ -1,0 +1,84 @@
+# ことばのたね アプリ版（Android）を GitHub の Linux で作る（EAS の「ローカルビルド」。app-ios-local.yml と おなじ しくみ）
+# 2026-12-04：EAS の 無料枠（Android ビルド回数）を 使いきったので こちらで 作る。署名の 鍵は EAS に 保存した ものを 使う。
+# app/BUILD_ANDROID に「preview」や「production」と 書いて push すると 動く。
+#   preview（APK）は eas upload で ダウンロードリンクを つくり、リンクと ログを app-android-out ブランチへ（APK そのものは 公開ブランチに おかない）。
+#   production（AAB）は 中身の 一覧だけ のこす（提出は 3つめの ことばが yes の とき）。
+name: app-android-local
+on:
+  push:
+    branches: [main]
+    paths: ["app/BUILD_ANDROID"]
+  workflow_dispatch:
+    inputs:
+      profile: { description: "preview / production", default: "preview" }
+      submit: { description: "Google Play へ送る（yes/no）", default: "no" }
+permissions:
+  contents: write
+concurrency:
+  group: app-android-local
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EAS_NO_VCS: "1"
+      EAS_BUILD_NO_EXPO_GO_WARNING: "true"
+    defaults:
+      run: { working-directory: app }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }  # copy-web.js が web_commit.txt の 版を git show で とりだす
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: settings
+        id: s
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then F="${{ inputs.profile }}"; S="${{ inputs.submit }}";
+          else read F S REST < <(sed 's/#.*//' BUILD_ANDROID) || true; fi
+          F=${F:-preview}; EXT=apk; [ "$F" = "production" ] && EXT=aab
+          echo "profile=$F" >> $GITHUB_OUTPUT; echo "submit=${S:-no}" >> $GITHUB_OUTPUT; echo "ext=$EXT" >> $GITHUB_OUTPUT
+          echo "profile=$F submit=${S:-no} ext=$EXT"
+      - name: prepare
+        run: |
+          npm ci --no-audit --no-fund 2>&1 | tail -2 && KT_BUILD_FILE=BUILD_ANDROID node scripts/copy-web.js
+          mkdir -p /tmp/out
+          # リポジトリの 外に うつして 作る（git の 中だと .gitignore の kt/ が はずされ、ゲーム本体が 入らない）
+          mkdir -p /tmp/b && rsync -a --exclude .git ./ /tmp/b/
+          df -h / | tail -1
+      - name: build (local)
+        working-directory: /tmp/b
+        run: |
+          npx eas-cli build -p android --profile ${{ steps.s.outputs.profile }} --local --non-interactive --output /tmp/out/kotoba-tane.${{ steps.s.outputs.ext }} 2>&1 | tee /tmp/out/log.txt | tail -60
+          ls -la /tmp/out
+      - name: link (preview)
+        if: steps.s.outputs.ext == 'apk'
+        working-directory: /tmp/b
+        run: |
+          npx eas-cli upload -p android --build-path /tmp/out/kotoba-tane.apk --json --non-interactive 2>/tmp/out/upload_err.txt | tee /tmp/out/upload.json
+          tail -5 /tmp/out/upload_err.txt || true
+      - name: submit
+        if: steps.s.outputs.submit == 'yes' && steps.s.outputs.ext == 'aab'
+        working-directory: /tmp/b
+        run: |
+          npx eas-cli submit -p android --profile production --path /tmp/out/kotoba-tane.aab --non-interactive 2>&1 | tee /tmp/out/submit.txt | tail -30
+      - name: publish
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          sed -i 's/\x1b\[[0-9;?]*[A-Za-z]//g' /tmp/out/log.txt 2>/dev/null || true
+          # APK・AAB は 全コース入りなので 公開リポジトリには 置かない（中身の 一覧だけ 残す）
+          for f in /tmp/out/kotoba-tane.apk /tmp/out/kotoba-tane.aab; do
+            if [ -f "$f" ]; then
+              ls -la "$f" > /tmp/out/bin_info.txt
+              unzip -l "$f" | grep -E 'kt/' | awk '{print $1, $4}' > /tmp/out/bin_kt.txt || true
+              echo "kt files: $(wc -l < /tmp/out/bin_kt.txt)  packs: $(grep -c 'kt/packs/.*json' /tmp/out/bin_kt.txt)" >> /tmp/out/bin_info.txt
+              mkdir -p /tmp/keep && mv "$f" /tmp/keep/
+            fi
+          done
+          echo "{\"sha\":\"${GITHUB_SHA}\",\"at\":\"$(date -u +%FT%TZ)\"}" > /tmp/out/latest.json
+          git config user.name "app-bot"; git config user.email "app-bot@users.noreply.github.com"
+          git checkout -q --orphan app-android-tmp; git rm -rf -q . ; rm -rf ./* ./.github
+          cp -r /tmp/out/. .; git add -A; git commit -q -m "kotoba app android ${GITHUB_SHA}"; git push -f -q origin HEAD:app-android-out
