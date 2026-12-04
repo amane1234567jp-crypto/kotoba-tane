@@ -12,8 +12,18 @@ jobs:
   asc:
     runs-on: ubuntu-latest
     steps:
+      - name: key
+        # 非公開 tv-reversi を 読む 鍵（貼りつけで 改行が くずれても 直す。ログには 出さない）
+        id: k
+        working-directory: ${{ github.workspace }}
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
       - uses: actions/checkout@v4
-        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ secrets.RV_SRC_KEY }}" }
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ steps.k.outputs.key }}" }
       - name: run
         env:
           ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
