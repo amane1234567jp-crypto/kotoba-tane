@@ -28,6 +28,12 @@ const css = fontCss("mochiy-pop-one", "Mochiy Pop One", [400]) + fontCss("zen-ma
 const before = html.length;
 html = html.replace(/<link[^>]*fonts\.googleapis\.com[^>]*>/g, "").replace(/<link[^>]*fonts\.gstatic\.com[^>]*>/g, "").replace(/<link rel="manifest"[^>]*>/, "");
 html = html.replace("</head>", `<style>${css}</style>\n<script>window.KT_IN_APP = window.KT_IN_APP !== false;</script>\n</head>`);
+// 2026-12-04：ゲーム本体を アプリの 中（file://）から よむと、よみこみが はやすぎて、アプリが さしこむ しくみ（音声認識・マイクの さしかえ）より
+//   さきに ゲームが うごきだし、「音声認識なし」と きめて しまって いた（おとなが ボタンで 判定する 画面が でた）。
+//   → ページの いちばん はじめで、Android なら 音声認識の 入口（あとで アプリの ものに つながる）と マイクの さしかえを して おく。
+html = html.replace("<head>", `<head><script>(function(){var A=/Android/i.test(navigator.userAgent);window.KT_IN_APP=A;if(!A)return;
+if(!window.__KT_SREC){var S=function(){var R=window.__KT_SREC;if(!R)throw new Error("sr not ready");return new R();};window.SpeechRecognition=window.webkitSpeechRecognition=S;}
+if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=function(){return Promise.resolve(new MediaStream());};})();</script>`);
 html = html.replace(/navigator\.serviceWorker\.register\([^)]*\)/g, "Promise.resolve()");
 fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "index.html"), html);
 // 版の しるし（アプリが 古い ゲーム本体を つかいつづけない ように）

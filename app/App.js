@@ -60,6 +60,7 @@ const BRIDGE = `(function(){
     else if (ev === "error") { if (r.onerror) r.onerror({ error: d.error, message: d.message || "" }); }
     else if (ev === "start") { if (r.onstart) r.onstart(); }
     else if (ev === "end") { delete live[s]; if (r.onend) r.onend(); } };
+  window.__KT_SREC = SRec; // ページの はじめに おいた 入口（copy-web.js）が これに つながる
   window.SpeechRecognition = window.webkitSpeechRecognition = SRec;
   // マイクは アプリ側の 音声認識が つかうので、ページからは ひらかない
   if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = function(){ return Promise.resolve(new MediaStream()); };

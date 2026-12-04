@@ -1,1 +1,1 @@
-android preview no # メニューの BGM と 操作音（新コースなし）
+android preview no # 音声認識が「なし」になる不具合の修正＋メニューの音
