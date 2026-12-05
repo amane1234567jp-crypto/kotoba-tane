@@ -160,3 +160,23 @@ function ktLoadScreen(p0) {
       if ((m > 3 && !document.querySelector(".start.loading")) || m > 150) { clearInterval(w); ld.done(); } }, 100);
   }, 100);
 })();
+
+/* ================= ゲームの 中の たしかめ画面（2026-12-05 あまねさん） =================
+   iPhone の 標準の 確認ダイアログ（confirm）は ゲームを とめ、とじた あとに「画面に もどった」しらせが くる →
+   スリープ対策が はんのうして、メニューの よみなおしや「ひとやすみ」が でて いた。ゲームの 中の 画面に おきかえる */
+function ktConfirm(msg, yes = "はい", no = "いいえ") {
+  return new Promise(res => {
+    if (!document.getElementById("ktAskCss")) { const c = document.createElement("style"); c.id = "ktAskCss";
+      c.textContent = `#ktAsk{position:fixed;inset:0;z-index:10000;background:#2B2A3399;display:flex;align-items:center;justify-content:center}
+#ktAsk .kcard{background:#FFF8E8;border:6px solid #2B2A33;border-radius:32px;padding:4% 6%;display:flex;flex-direction:column;gap:22px;align-items:center;max-width:80vw}
+#ktAsk .kmsg{font-size:clamp(18px,2.8vw,32px);font-weight:900;color:#2B2A33;text-align:center;line-height:1.5}
+#ktAsk .krow{display:flex;gap:24px}#ktAsk button{font-size:clamp(18px,2.6vw,30px);padding:10px 40px;border-radius:999px;border:5px solid #2B2A33;cursor:pointer;font-weight:900}`;
+      document.head.appendChild(c); }
+    const box = document.createElement("div"); box.id = "ktAsk";
+    box.innerHTML = '<div class="kcard"><div class="kmsg"></div><div class="krow"><button type="button" class="kyes" style="background:#FF9A8A"></button><button type="button" class="kno" style="background:#7BD389"></button></div></div>';
+    box.querySelector(".kmsg").textContent = msg; box.querySelector(".kyes").textContent = yes; box.querySelector(".kno").textContent = no;
+    const end = v => { box.remove(); res(v); };
+    box.querySelector(".kyes").onclick = () => end(true); box.querySelector(".kno").onclick = () => end(false);
+    document.body.appendChild(box);
+  });
+}

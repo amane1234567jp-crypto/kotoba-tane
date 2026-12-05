@@ -72,7 +72,7 @@ function soloLongInfo(sid) { // メニューでは みじかい なまえ（1ぎ
     const list = card.querySelector(".mstages"); if (!list) return; list.classList.add("mwide");
     SOLO_LONGS().forEach(sid => { const [ic, nm] = soloLongInfo(sid); const b = document.createElement("button"); b.type = "button"; b.className = "mst mlong mslong";
       b.innerHTML = `<span class="mno">★</span><span class="mico">${ic}</span><span class="mname">${nm}</span><span class="mstat">ロング</span>`;
-      b.onclick = () => { if (SAVE.play && !confirm("とちゅうの きろくは きえるよ。はじめから あそぶ？")) return; SAVE.play = null; saveNow(); boot(); document.getElementById("startBox").remove(); newGame({ stage: sid, soloLong: true }); };
+      b.onclick = async () => { if (SAVE.play && !(await ktConfirm("とちゅうの きろくは きえるよ。はじめから あそぶ？"))) return; SAVE.play = null; saveNow(); boot(); document.getElementById("startBox").remove(); newGame({ stage: sid, soloLong: true }); };
       list.append(b); });
   }; }
 if (document.getElementById("startBox")) showMenu();

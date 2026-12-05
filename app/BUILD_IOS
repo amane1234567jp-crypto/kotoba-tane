@@ -1,1 +1,1 @@
-production yes diag # build20 スリープから戻ったら「つづける」で読み直して自動でつづきから（案1）＋ロード画面。TestFlight 確認用
+production yes diag # build21 はじめに共通の曲を鳴らさない・確認ダイアログをゲーム内の画面に。TestFlight 確認用

@@ -11,7 +11,7 @@
     "assetBundlePatterns": [],
     "ios": {
       "bundleIdentifier": "com.uchinoaji.kotobatane",
-      "buildNumber": "20",
+      "buildNumber": "21",
       "supportsTablet": true,
       "requireFullScreen": true,
       "infoPlist": {
