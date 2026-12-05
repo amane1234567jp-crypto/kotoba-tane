@@ -69373,7 +69373,7 @@ const inGame = () => typeof ctx !== "undefined" && !!ctx && !document.getElement
 document.addEventListener("visibilitychange", () => { if (document.hidden) { pauseAll(); return; }
   if (window.KT_APP && typeof ctx !== "undefined" && ctx && document.getElementById("startBox") && !document.getElementById("pauseBox")) {
     try { localStorage.setItem("kotoba-tane-skipresume", "1"); } catch (e) { } audioTeardown().then(() => location.reload()); return; }
-  if (HIDE.off && !HIDE.soft && inGame() && typeof window.showPauseBox === "function") { HIDE.soft = true; window.showPauseBox(); } else resumeAll(); });
+  if (HIDE.off && !HIDE.soft && inGame() && typeof window.showPauseBox === "function") { HIDE.soft = true; HIDE.fromHide = true; window.showPauseBox(); } else resumeAll(); });
 /* 2026-10-31：iPhone を スリープ → もどすと 音が きえて いた（課題が でるまで もどらない）。
    iOS は スリープで AudioContext が "interrupted" に なり、さいせいの 再開には タッチが いる ことが ある。
    → もどった とき・フォーカス・タッチの たびに、とまって いたら もう いちど ならす。1びょう ごとにも みる */
@@ -69419,7 +69419,14 @@ window.addEventListener("pagehide", pauseAll); window.addEventListener("pageshow
     const box = document.createElement("div"); box.id = "pauseBox";
     box.innerHTML = '<div class="pcard"><b>ひとやすみ</b><button type="button" class="pgo" style="background:#7BD389">つづける</button><button type="button" class="pmenu" style="background:#FFD25E">メニューに もどる</button></div>';
     st.appendChild(box);
-    box.querySelector(".pgo").onclick = () => { box.remove(); resumeSoft(); };
+    box.querySelector(".pgo").onclick = () => {
+      // 2026-12-05 あまねさん（案1）：アプリで スリープ・ほかの アプリから もどった ときは、ページを よみなおして 自動で つづきから（iPhone の 音を 確実に もどす）
+      const fromHide = HIDE.fromHide; HIDE.fromHide = false;
+      if (fromHide && window.KT_APP && MODE !== "multi") { try { snapshot(); } catch (e) { } } // まだ セーブが ない（1マスめ）ときも いまの 場所から つづけられる ように
+      if (fromHide && window.KT_APP && MODE !== "multi" && SAVE.play && SAVE.play.stage === curStage) {
+        const ld = ktLoadScreen(0); ld.to(35); try { localStorage.setItem(KT_AR, "1"); } catch (e) { }
+        audioTeardown().then(() => { ld.to(45); setTimeout(() => location.reload(), 120); }); return; }
+      box.remove(); resumeSoft(); };
     box.querySelector(".pmenu").onclick = () => { try { localStorage.setItem("kotoba-tane-skipresume", "1"); } catch (e) { } audioTeardown().then(() => location.reload()); };
   };
 })();
@@ -69443,6 +69450,45 @@ async function audioTeardown() {
   if (typeof noise === "function") { const n0 = noise; noise = function (...a) { if (!allow()) return; return n0(...a); }; } }
 { const au = audio; audio = function () { const first = !ctx; const r = au(); if (first && ctx && !ctx.__lim) { try { const d = ctx.destination, c = ctx.createDynamicsCompressor(); c.threshold.value = -10; c.knee.value = 8; c.ratio.value = 6; c.attack.value = .003; c.release.value = .2; c.connect(d);
       Object.defineProperty(ctx, "destination", { value: c, configurable: true }); ctx.__lim = c; } catch (e) { } } return r; }; }
+
+/* ================= スリープから もどった あとの 自動の つづきから（2026-12-05 あまねさん 案1） =================
+   「つづける」で ページを よみなおし、さいごの セーブ（1マス ごと）から 自動で はじめる。
+   待つ あいだは ロード画面（のこりが わかる バー）を だす。前の ページで 0→45%、この ページで 45→100%。 */
+const KT_AR = "kotoba-tane-autoresume";
+function ktLoadScreen(p0) {
+  let el = document.getElementById("ktLoad");
+  if (!el) {
+    const css = document.createElement("style");
+    css.textContent = `#ktLoad{position:fixed;inset:0;z-index:9999;background:#FFF8E8;display:flex;align-items:center;justify-content:center}
+#ktLoad .kl-c{display:flex;flex-direction:column;align-items:center;gap:2.4vh;width:min(70vw,640px)}
+#ktLoad .kl-seed{font-size:clamp(48px,9vh,96px);animation:klhop .9s ease-in-out infinite}
+#ktLoad .kl-t{font-size:clamp(22px,4vh,40px);font-weight:900;color:#2B2A33;letter-spacing:.1em}
+#ktLoad .kl-bar{width:100%;height:clamp(20px,3.6vh,34px);border:5px solid #2B2A33;border-radius:999px;background:#fff;overflow:hidden}
+#ktLoad .kl-bar i{display:block;height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,#7BD389 0 18px,#5CC072 18px 36px);background-size:51px 100%;animation:klrun 1s linear infinite}
+@keyframes klhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12%)}}@keyframes klrun{to{background-position:51px 0}}`;
+    document.head.appendChild(css);
+    el = document.createElement("div"); el.id = "ktLoad";
+    el.innerHTML = '<div class="kl-c"><div class="kl-seed">🌱</div><div class="kl-t">じゅんび ちゅう…</div><div class="kl-bar"><i></i></div></div>';
+    document.body.appendChild(el);
+  }
+  const bar = el.querySelector(".kl-bar i"); let cur = p0, tgt = p0;
+  const tick = () => { cur += (tgt - cur) * .12; if (tgt - cur < .3) cur = tgt; bar.style.width = cur + "%"; if (el.isConnected) requestAnimationFrame(tick); };
+  tick();
+  return { to(v) { tgt = Math.max(tgt, v); }, done() { tgt = 100; setTimeout(() => el.remove(), 500); } };
+}
+(function () {
+  let ar = false; try { ar = localStorage.getItem(KT_AR) === "1"; localStorage.removeItem(KT_AR); } catch (e) { }
+  if (!ar || !SAVE.play) return;
+  const ld = ktLoadScreen(45); ld.to(60); let n = 0;
+  const t = setInterval(() => { n++;
+    const box = document.getElementById("startBox");
+    if (!box && n < 100) return; clearInterval(t);
+    if (!box || !SAVE.play) { ld.done(); return; }
+    ld.to(75); boot(); box.remove(); newGame({ resume: true });
+    let m = 0; const w = setInterval(() => { m++; ld.to(Math.min(95, 75 + m * 2));
+      if ((m > 3 && !document.querySelector(".start.loading")) || m > 150) { clearInterval(w); ld.done(); } }, 100);
+  }, 100);
+})();
 
 /* ================= 音声認識の なおし（2026-10-16） =================
    1) iPad の 音声認識は「一緒に行こうか」「痛くない」のように 漢字で かえす。カードは ひらがなで 書いて あるので、
@@ -71620,7 +71666,7 @@ const MENU_BGM_LEN = 32.72727;
 (function () {
   const VOL = .42, SE_VOL = .09;
   const MS = { src: null, gain: null, starting: false };
-  const shown = () => { const b = document.getElementById("startBox"); return !!(b && b.getClientRects().length) && !document.getElementById("pauseBox") && !document.hidden; };
+  const shown = () => { const b = document.getElementById("startBox"); return !!(b && b.getClientRects().length) && !document.getElementById("pauseBox") && !document.getElementById("ktLoad") && !document.hidden; };
   const live = () => ctx && ctx.state !== "closed";
   async function start() {
     if (!live() || MS.src || MS.starting) return; MS.starting = true;
