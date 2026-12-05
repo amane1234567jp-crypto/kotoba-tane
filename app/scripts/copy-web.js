@@ -66,7 +66,7 @@ document.addEventListener("visibilitychange",function(){L((document.hidden?"か�
 document.addEventListener("pointerdown",function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest("#pauseBox .pgo");if(!t)return;L("つづける タップ "+AS());setTimeout(function(){L("つづける+0.5s "+AS());},500);setTimeout(function(){window.__ktReport("つづける後",new Date().toISOString().slice(11,19)+" "+AS());},3000);},true);
 window.__ktSendNow=function(){window.__ktReport("手動の記録",new Date().toISOString().slice(11,19)+" "+AS());};}
 var RK=function(why){var n=0;(function k(){n++;try{var el=(typeof ROUTE!=="undefined")&&ROUTE.el;if(el&&!document.hidden){if(n===1||n===5)L("route "+why+" paused="+el.paused+" rs="+el.readyState+" ctx="+((typeof ctx!=="undefined"&&ctx)?ctx.state:"-"));
-if(el.paused){if(n>=3){try{var st=el.srcObject;el.srcObject=null;el.srcObject=st;}catch(e){}}var p=el.play();if(p&&p.then)p.then(function(){L("route play ok #"+n);},function(e){L("route play ng #"+n+" "+(e&&e.name));});}else if(n>1)return;}}catch(e){}if(n<12)setTimeout(k,500);})();};
+return;}}catch(e){}})();}; // 2026-12-05：タッチなしの 自動再開は やめた（iPhone は「再生中」に なるのに 音を ださず、「つづける」の 再開を じゃまして いた）。ようすの 記録だけ
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){RK("visible");},200);});
 document.addEventListener("pointerdown",function(){try{if(typeof ROUTE!=="undefined"&&ROUTE.el&&ROUTE.el.paused)ROUTE.el.play().catch(function(){});}catch(e){}},true);
 if(!A)return;

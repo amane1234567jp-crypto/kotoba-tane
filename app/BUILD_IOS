@@ -1,1 +1,1 @@
-production yes diag # build18 開発者の端末の記録を詳しく（スリープ前後・ひとやすみ・つづけるの前後の音の状態）。直しは入れていない。TestFlight 確認用
+production yes diag # build19 「つづける」で音の出口をタッチで再開しなおす・戻った瞬間の自動再開をやめる・報告の文言修正。TestFlight 確認用
