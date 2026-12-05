@@ -7,7 +7,7 @@
 (function () {
   const VOL = .42, SE_VOL = .09;
   const MS = { src: null, gain: null, starting: false };
-  const shown = () => { const b = document.getElementById("startBox"); return !!(b && b.getClientRects().length) && !document.getElementById("pauseBox") && !document.hidden; };
+  const shown = () => { const b = document.getElementById("startBox"); return !!(b && b.getClientRects().length) && !document.getElementById("pauseBox") && !document.getElementById("ktLoad") && !document.hidden; };
   const live = () => ctx && ctx.state !== "closed";
   async function start() {
     if (!live() || MS.src || MS.starting) return; MS.starting = true;

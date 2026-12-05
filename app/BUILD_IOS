@@ -1,1 +1,1 @@
-production yes diag # build19 「つづける」で音の出口をタッチで再開しなおす・戻った瞬間の自動再開をやめる・報告の文言修正。TestFlight 確認用
+production yes diag # build20 スリープから戻ったら「つづける」で読み直して自動でつづきから（案1）＋ロード画面。TestFlight 確認用
