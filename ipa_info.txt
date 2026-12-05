@@ -1,0 +1,2 @@
+-rw-r--r--  1 runner  staff  233844285 Dec  5 15:49 /tmp/out/kotoba-tane.ipa
+kt files:       60  packs: 57
