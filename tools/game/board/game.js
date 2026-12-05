@@ -895,13 +895,10 @@ async function renderBgm() {
   return out;
 }
 async function bgmStart() {
-  if (!ctx || BGM.src) return;
-  try {
-    // 曲は renderBgm() で作って書き出したもの（sfx_bgm）を使う。重い計算を iPad でしないため
-    BGM.buf = BGM.buf || await voiceBuf("sfx_bgm") || await renderBgm();
-    BGM.gain = ctx.createGain(); BGM.gain.gain.value = BGM.on ? BGM_VOL : 0; BGM.gain.connect(ctx.destination);
-    const s = ctx.createBufferSource(); s.buffer = BGM.buf; s.loop = true; s.connect(BGM.gain); s.start(); BGM.src = s;
-  } catch (e) { /* BGMなしでも遊べる */ }
+  // 2026-12-05 あまねさん：はじめに 共通の 曲（こうしゃの 曲）を ならすと、読みこみの あいだ べつの 曲が きこえる → ならさない。
+  //   コースの 曲は loadPack の あとに stageBgm が ならす（こうしゃも sfx_bgm を そこで ならす）。ここでは 音量の つまみだけ 用意する
+  if (!ctx || BGM.src || BGM.gain) return;
+  try { BGM.gain = ctx.createGain(); BGM.gain.gain.value = BGM.on ? BGM_VOL : 0; BGM.gain.connect(ctx.destination); } catch (e) { /* BGMなしでも遊べる */ }
 }
 const bgmBtn = document.getElementById("d-bgm");
 if (bgmBtn) bgmBtn.onclick = () => { BGM.on = !BGM.on; bgmBtn.textContent = BGM.on ? "BGM: オン" : "BGM: オフ"; bgmBtn.setAttribute("aria-pressed", BGM.on); if (BGM.gain) BGM.gain.gain.value = BGM.on ? BGM_VOL : 0; };
@@ -1127,7 +1124,7 @@ function showMenu() {
     b.append(h("span", "mno", String(i + 1)), h("span", "mico", s.icon), h("span", "mname", s.name),
       h("span", "mstat", !s.ready ? "じゅんびちゅう" : clears.includes(s.id) ? "★ クリア" : SAVE.play && SAVE.play.stage === s.id ? "とちゅう" : "あそぶ"));
     if (!s.ready) b.disabled = true;
-    else b.onclick = () => { if (SAVE.play && !confirm("とちゅうの きろくは きえるよ。はじめから あそぶ？")) return; SAVE.play = null; saveNow(); go(() => newGame({ stage: s.id })); };
+    else b.onclick = async () => { if (SAVE.play && !(await ktConfirm("とちゅうの きろくは きえるよ。はじめから あそぶ？"))) return; SAVE.play = null; saveNow(); go(() => newGame({ stage: s.id })); };
     list.append(b);
   });
   card.append(list);
@@ -1135,7 +1132,7 @@ function showMenu() {
   const adult = h("div", "madult"); adult.append(h("span", "", "おとなの かたへ："));
   const lg = h("button", "mreset", "あそんだ きろくを 見る"); lg.type = "button"; lg.onclick = showLog; adult.append(lg);
   const rs = h("button", "mreset", "セーブを けす"); rs.type = "button";
-  rs.onclick = () => { if (!confirm("レベル・クリア・とちゅうの きろくを ぜんぶ けしますか？")) return; SAVE.lap = 1; SAVE.cleared = {}; SAVE.E = null; SAVE.play = null; saveNow(); try { localStorage.removeItem("kotoba-tane-multiL"); } catch (e) { } Object.assign(E, { L: 1, h: 1, streak: 0 }); showMenu(); };
+  rs.onclick = async () => { if (!(await ktConfirm("レベル・クリア・とちゅうの きろくを ぜんぶ けしますか？"))) return; SAVE.lap = 1; SAVE.cleared = {}; SAVE.E = null; SAVE.play = null; saveNow(); try { localStorage.removeItem("kotoba-tane-multiL"); } catch (e) { } Object.assign(E, { L: 1, h: 1, streak: 0 }); showMenu(); };
   adult.append(rs); card.append(adult);
   box.append(card);
 }
@@ -1164,7 +1161,7 @@ function showLog() {
   const bt = document.createElement("div"); bt.className = "logbtns";
   const mk = (t, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = f; bt.append(b); return b; };
   const cp = mk("コピー", async () => { let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (x) { } ta.remove(); } cp.textContent = ok ? "コピーしました" : "コピーできませんでした"; });
-  mk("きろくを けす", () => { if (confirm("あそんだ きろくを ぜんぶ けしますか？（レベルやセーブは のこります）")) { try { localStorage.removeItem(LOG_KEY); } catch (e) { } box.remove(); showLog(); } });
+  mk("きろくを けす", async () => { if (await ktConfirm("あそんだ きろくを ぜんぶ けしますか？（レベルやセーブは のこります）")) { try { localStorage.removeItem(LOG_KEY); } catch (e) { } box.remove(); showLog(); } });
   mk("とじる", () => box.remove());
   c.append(h3, s1, pre, bt); box.append(c); stage.appendChild(box);
 }
