@@ -69352,7 +69352,9 @@ function resumeSoft() { if (!HIDE.off) return; HIDE.off = false; HIDE.soft = fal
   HIDE.paused.forEach(a => { try { a.play().catch(() => { }); } catch (e) { } }); HIDE.paused = [];
   try { if (BGM.gain && ctx && HIDE.bgmV != null) { BGM.gain.gain.setValueAtTime(HIDE.bgmV, ctx.currentTime); HIDE.bgmV = null; } } catch (e) { }
   try { if (HIDE.bgmEl) { BGM.el.play().catch(() => { }); HIDE.bgmEl = false; } } catch (e) { }
-  try { if (ctx && ctx.state !== "running") ctx.resume(); if (ROUTE.el && ROUTE.el.paused) ROUTE.el.play().catch(() => { }); } catch (e) { } }
+  try { if (ctx && ctx.state !== "running") ctx.resume(); } catch (e) { }
+  // 2026-12-05：「再生中」と こたえて いても、タッチなしで 再開された ものは iPhone が 音を ださない（記録で 確認）→ かならず いったん とめて、この タッチで 再開しなおす
+  try { if (ROUTE.el) { ROUTE.el.pause(); ROUTE.el.play().catch(() => { }); } } catch (e) { } }
 function resumeAll() {
   if (HIDE.soft) return; // ひとやすみ中は「つづける」を おすまで そのまま
   if (!HIDE.off) return; HIDE.off = false;
@@ -71527,7 +71529,7 @@ function tidyAfterError() {
 { const lt = logText; logText = function () { const r = lt(); let a = []; try { a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch (e) { }
     const errs = a.filter(x => x.type === "err"); if (!errs.length) return r;
     const d = t => { const x = new Date(t); return `${x.getMonth() + 1}/${x.getDate()} ${String(x.getHours()).padStart(2, "0")}:${String(x.getMinutes()).padStart(2, "0")}`; };
-    r.text = r.text.replace(/\n[^\n]*"type":"err"[^\n]*/g, "") + "\n\n⚠ エラーの きろく（Claude に 見せて ください）\n" + errs.map(x => `${d(x.t)} [${x.where}] コース ${x.stage} マス ${x.node} 課題 ${x.task} がめん ${x.view}\n   ${x.msg}\n   ${x.at}\n   ${x.ua}`).join("\n"); return r; }; }
+    r.text = r.text.replace(/\n[^\n]*"type":"err"[^\n]*/g, "") + "\n\n⚠ エラーの きろく（ふぐあいの ご連絡の ときに おしらせ ください）\n" + errs.map(x => `${d(x.t)} [${x.where}] コース ${x.stage} マス ${x.node} 課題 ${x.task} がめん ${x.view}\n   ${x.msg}\n   ${x.at}\n   ${x.ua}`).join("\n"); return r; }; }
 
 /* ================= ふぐあいを しらせる（2026-11-14） =================
    あまねさん：「まだ バグが どこかに ひそんで いる 気が する。バグ報告用の メッセージフォームを」
@@ -71579,7 +71581,7 @@ function showReport() {
     const rec = { body, ctx: c }; let ok = false;
     try { await repPost(rec); ok = true; } catch (e) { repQueue(rec); }
     const box = ov.querySelector(".krep-box");
-    box.innerHTML = `<div class="krep-t">${ok ? "おくりました" : "いまは おくれませんでした"}</div><div class="krep-s">${ok ? "ありがとうございます。Claude が 見て なおします。" : "この 端末に のこしました。つぎに ひらいた ときに、じどうで おくりなおします。"}</div><div class="krep-row"><button type="button" class="krep-no">とじる</button></div>`;
+    box.innerHTML = `<div class="krep-t">${ok ? "おくりました" : "いまは おくれませんでした"}</div><div class="krep-s">${ok ? "ありがとうございます。いただいた 内容を もとに なおします。" : "この 端末に のこしました。つぎに ひらいた ときに、じどうで おくりなおします。"}</div><div class="krep-row"><button type="button" class="krep-no">とじる</button></div>`;
     box.querySelector(".krep-no").onclick = () => ov.remove();
   };
 }

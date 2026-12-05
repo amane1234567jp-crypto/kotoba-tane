@@ -25,4 +25,4 @@ function tidyAfterError() {
 { const lt = logText; logText = function () { const r = lt(); let a = []; try { a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch (e) { }
     const errs = a.filter(x => x.type === "err"); if (!errs.length) return r;
     const d = t => { const x = new Date(t); return `${x.getMonth() + 1}/${x.getDate()} ${String(x.getHours()).padStart(2, "0")}:${String(x.getMinutes()).padStart(2, "0")}`; };
-    r.text = r.text.replace(/\n[^\n]*"type":"err"[^\n]*/g, "") + "\n\n⚠ エラーの きろく（Claude に 見せて ください）\n" + errs.map(x => `${d(x.t)} [${x.where}] コース ${x.stage} マス ${x.node} 課題 ${x.task} がめん ${x.view}\n   ${x.msg}\n   ${x.at}\n   ${x.ua}`).join("\n"); return r; }; }
+    r.text = r.text.replace(/\n[^\n]*"type":"err"[^\n]*/g, "") + "\n\n⚠ エラーの きろく（ふぐあいの ご連絡の ときに おしらせ ください）\n" + errs.map(x => `${d(x.t)} [${x.where}] コース ${x.stage} マス ${x.node} 課題 ${x.task} がめん ${x.view}\n   ${x.msg}\n   ${x.at}\n   ${x.ua}`).join("\n"); return r; }; }

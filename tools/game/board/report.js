@@ -48,7 +48,7 @@ function showReport() {
     const rec = { body, ctx: c }; let ok = false;
     try { await repPost(rec); ok = true; } catch (e) { repQueue(rec); }
     const box = ov.querySelector(".krep-box");
-    box.innerHTML = `<div class="krep-t">${ok ? "おくりました" : "いまは おくれませんでした"}</div><div class="krep-s">${ok ? "ありがとうございます。Claude が 見て なおします。" : "この 端末に のこしました。つぎに ひらいた ときに、じどうで おくりなおします。"}</div><div class="krep-row"><button type="button" class="krep-no">とじる</button></div>`;
+    box.innerHTML = `<div class="krep-t">${ok ? "おくりました" : "いまは おくれませんでした"}</div><div class="krep-s">${ok ? "ありがとうございます。いただいた 内容を もとに なおします。" : "この 端末に のこしました。つぎに ひらいた ときに、じどうで おくりなおします。"}</div><div class="krep-row"><button type="button" class="krep-no">とじる</button></div>`;
     box.querySelector(".krep-no").onclick = () => ov.remove();
   };
 }

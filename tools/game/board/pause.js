@@ -23,7 +23,9 @@ function resumeSoft() { if (!HIDE.off) return; HIDE.off = false; HIDE.soft = fal
   HIDE.paused.forEach(a => { try { a.play().catch(() => { }); } catch (e) { } }); HIDE.paused = [];
   try { if (BGM.gain && ctx && HIDE.bgmV != null) { BGM.gain.gain.setValueAtTime(HIDE.bgmV, ctx.currentTime); HIDE.bgmV = null; } } catch (e) { }
   try { if (HIDE.bgmEl) { BGM.el.play().catch(() => { }); HIDE.bgmEl = false; } } catch (e) { }
-  try { if (ctx && ctx.state !== "running") ctx.resume(); if (ROUTE.el && ROUTE.el.paused) ROUTE.el.play().catch(() => { }); } catch (e) { } }
+  try { if (ctx && ctx.state !== "running") ctx.resume(); } catch (e) { }
+  // 2026-12-05：「再生中」と こたえて いても、タッチなしで 再開された ものは iPhone が 音を ださない（記録で 確認）→ かならず いったん とめて、この タッチで 再開しなおす
+  try { if (ROUTE.el) { ROUTE.el.pause(); ROUTE.el.play().catch(() => { }); } } catch (e) { } }
 function resumeAll() {
   if (HIDE.soft) return; // ひとやすみ中は「つづける」を おすまで そのまま
   if (!HIDE.off) return; HIDE.off = false;
