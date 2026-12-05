@@ -1,0 +1,2 @@
+-rw-r--r-- 1 runner runner 290365830 Dec  5 15:48 /tmp/out/kotoba-tane.apk
+kt files: 58  packs: 57
