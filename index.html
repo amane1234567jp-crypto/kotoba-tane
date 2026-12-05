@@ -71277,7 +71277,9 @@ const PAY_FREE = new Set([
   "komatta",                // かんがえる（1つだけ）
   "long",                   // ロングコース（だいぼうけん）
 ]);
-const PAY_PRICE = "100円", PAY_KEY = "kotoba-tane-unlock";
+// 2026-12-06 あまねさん：通常価格 500円、公開記念価格 100円（公開から1か月・ようすを みて 延長）。
+//   値段は ストアの 値段を そのまま だす（ストアで 500円に もどせば 記念価格の 表示も きえる）。PAY_PRICE は ストアが よめない ときの 予備
+const PAY_PRICE = "100円", PAY_REGULAR = 500, PAY_KEY = "kotoba-tane-unlock";
 const PAY = {
   // うちの子 用の リンク（?uchi）は いつも ぜんぶ ひらく。ホーム画面に おいても この アドレスの まま なので ひらいた まま（2026-11-02）
   uchi: /[?&]uchi\b/.test(location.search) && !window.KT_APP,
@@ -71285,6 +71287,8 @@ const PAY = {
   set on(v) { try { v ? localStorage.setItem(PAY_KEY, "1") : localStorage.removeItem(PAY_KEY); } catch (e) { } },
   native() { return window.KT_APP || null; },
   async buy() { const N = this.native(); if (!N) return { ok: true, trial: true }; try { return await N.buy(); } catch (e) { return { ok: false, err: String(e && e.message || e) }; } },
+  async price() { const N = this.native(); try { if (N && N.price) { const r = await N.price(); if (r && r.ok && r.display) return r; } } catch (e) { }
+    return { ok: false, display: PAY_PRICE, value: parseInt(PAY_PRICE, 10) || null }; },
   async restore() { const N = this.native(); if (!N) return { ok: this.on, trial: true }; try { return await N.restore(); } catch (e) { return { ok: false, err: String(e && e.message || e) }; } },
 };
 function payLocked(id) { return !!id && !PAY.on && !PAY_FREE.has(id); }
@@ -71326,20 +71330,24 @@ function payGate(next) {
 function payShop() {
   const all = STAGES.length + (typeof SOLO_LONGS === "function" ? SOLO_LONGS().length : 0), free = PAY_FREE.size, trial = !PAY.native();
   const ov = document.createElement("div"); ov.className = "kpay kpay-adultui";
+  let PR = { display: PAY_PRICE, value: parseInt(PAY_PRICE, 10) || null };
+  const sale = () => PR.value && PR.value < PAY_REGULAR
+    ? `<div class="kpay-sale">🎉 公開記念価格 <s>通常${PAY_REGULAR}円</s> <b>${PR.display}</b></div>` : "";
   const body = () => PAY.on
-    ? `<div class="kpay-h">すべてのコースが開いています</div><div class="kpay-p">ご購入ありがとうございます。全${all}コースで遊べます。</div>
+    ? `<div class="kpay-h">いまあるコースがすべて開いています</div><div class="kpay-p">ご購入ありがとうございます。全${all}コースで遊べます。</div>
        <div class="kpay-row"><button type="button" class="kpay-no">とじる</button>${trial && !PAY.uchi ? `<button type="button" class="kpay-relock">ロックに戻す（確認用）</button>` : ""}</div>`
-    : `<div class="kpay-h">すべてのコースを開く</div>
-       <div class="kpay-p">いまは${all}コースのうち${free}コースを無料で遊べます。<br>${PAY_PRICE}（1回だけのお支払い）で、残りの${all - free}コースもすべて遊べるようになります。<br>広告や毎月の料金はありません。</div>
+    : `<div class="kpay-h">いまあるコースをすべて開く</div>${sale()}
+       <div class="kpay-p">いまは${all}コースのうち${free}コースを無料で遊べます。<br>${PR.display}（1回だけのお支払い）で、いまある残りの${all - free}コースがすべて遊べるようになります。<br>広告や毎月の料金はありません。</div>
+       <div class="kpay-sub">今後、新しいコースを追加パック（別売り）としてお届けすることがあります。</div>
        ${trial ? `<div class="kpay-note">この公開ページはお試し版です。お金はかからず、そのまま開きます。</div>` : ""}
-       <div class="kpay-row"><button type="button" class="kpay-buy">${PAY_PRICE}で すべて開く</button></div>
+       <div class="kpay-row"><button type="button" class="kpay-buy">${PR.display}で 開く</button></div>
        <div class="kpay-row"><button type="button" class="kpay-restore">購入を復元</button><button type="button" class="kpay-no">とじる</button></div><div class="kpay-msg"></div>`;
   const draw = () => { ov.innerHTML = `<div class="kpay-box">${body()}</div>`; const q = s => ov.querySelector(s), msg = t => { const m = q(".kpay-msg"); if (m) m.textContent = t; };
     q(".kpay-no").onclick = () => payClose(ov);
     if (q(".kpay-relock")) q(".kpay-relock").onclick = () => { PAY.on = false; draw(); };
     if (q(".kpay-buy")) q(".kpay-buy").onclick = async () => { msg("お待ちください…"); const r = await PAY.buy(); if (r && r.ok) payDone(ov); else msg(r && r.cancel ? "" : "購入できませんでした。時間をおいてもう一度お試しください。"); };
     if (q(".kpay-restore")) q(".kpay-restore").onclick = async () => { msg("確認しています…"); const r = await PAY.restore(); if (r && r.ok) payDone(ov); else msg("この端末・アカウントでの購入が見つかりませんでした。"); }; };
-  document.body.append(ov); draw(); }
+  document.body.append(ov); draw(); if (!PAY.on) PAY.price().then(r => { if (r && r.display && ov.isConnected && !PAY.on) { PR = r; draw(); } }); }
 function payDone(ov) { PAY.on = true; ov.className = "kpay"; ov.innerHTML = `<div class="kpay-box"><div class="kpay-q">🎉 やったあ！<br>ぜんぶの コースで あそべるよ</div><div class="kpay-row"><button type="button" class="kpay-no">あそぶ</button></div></div>`;
   payPony(ov.querySelector(".kpay-box")); try { iconifyHtml(ov); } catch (e) { } ov.querySelector(".kpay-no").onclick = () => payClose(ov); payMark(); paySay("pay_open"); }
 // メニューの タイルに かぎを つける・おしたら とめる
@@ -71369,6 +71377,9 @@ setInterval(() => { const sb = document.getElementById("startBox"); if (sb && sb
 .kpay-adultui .kpay-box{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;text-align:center}
 .kpay-h{font-size:min(4.6vh,26px);font-weight:700;margin-bottom:8px}
 .kpay-p{font-size:min(3.2vh,17px);line-height:1.7;color:#3B3A44}
+.kpay-sale{display:inline-block;margin:2px 0 10px;padding:6px 14px;border-radius:999px;background:#FFE3E0;color:#C0392B;font-weight:800;font-size:min(3.2vh,17px)}
+.kpay-sale s{color:#8A8A8A;font-weight:600;margin:0 6px}.kpay-sale b{font-size:1.25em}
+.kpay-sub{font-size:min(2.6vh,13px);color:#6B6A75;margin-top:6px}
 .kpay-note{font-size:min(2.8vh,14px);color:#8A5A00;background:#FFF1C9;border-radius:12px;padding:6px 10px;margin-top:10px}
 .kpay-msg{min-height:1.4em;font-size:min(2.8vh,14px);color:#B23A3A;margin-top:8px}
 .kpay .kpay-buy{background:#5FC46A;color:#FFFFFF;font-weight:700}
