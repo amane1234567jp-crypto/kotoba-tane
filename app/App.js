@@ -33,7 +33,7 @@ const BRIDGE = `(function(){
   function post(o){ RN.postMessage(JSON.stringify(o)); }
   function call(t, a){ return new Promise(function(r){ var id = ++n; cb[id] = r; post({ t: t, id: id, a: a || null }); }); }
   window.__ktReply = function(id, v){ var f = cb[id]; delete cb[id]; if (f) f(v); };
-  window.KT_APP = { platform: ${JSON.stringify(Platform.OS)}, buy: function(){ return call("buy"); }, restore: function(){ return call("restore"); }, owned: function(){ return call("owned"); }, exit: function(){ return call("exit"); }, audioReset: function(){ return call("audioReset"); }, dbg: function(){ return call("dbglog"); } };
+  window.KT_APP = { platform: ${JSON.stringify(Platform.OS)}, buy: function(){ return call("buy"); }, restore: function(){ return call("restore"); }, owned: function(){ return call("owned"); }, price: function(){ return call("price"); }, exit: function(){ return call("exit"); }, audioReset: function(){ return call("audioReset"); }, dbg: function(){ return call("dbglog"); } };
   // おとなの かくにん用：タイトル「ことばのたね」を 5かい つづけて タップすると、音の 状態の 画面が ひらく
   var taps = 0, tapT = 0;
   document.addEventListener("pointerdown", function(e){ var el = e.target.closest && e.target.closest(".m3head, .mhero, .mtitle"); if (!el) { return; } var now = Date.now(); taps = now - tapT < 1500 ? taps + 1 : 1; tapT = now; if (taps >= 5) { taps = 0; post({ t: "debug" }); } }, true);
@@ -91,6 +91,9 @@ let iapReady = null;
 const iapInit = () => iapReady || (iapReady = IAP.initConnection().catch(e => { iapReady = null; throw e; }));
 async function owned() { try { await iapInit(); const ps = await IAP.getAvailablePurchases(); const p = ps.find(x => x.productId === SKU);
     if (p) { try { await IAP.finishTransaction({ purchase: p, isConsumable: false }); } catch (e) { } } return { ok: !!p }; } catch (e) { return { ok: false, err: String(e && e.message || e) }; } }
+// 2026-12-06：購入画面に ストアの 値段を そのまま だす（公開記念価格 → 通常価格の きりかえを ストア側だけで できる ように）
+async function price() { try { await iapInit(); const ps = await IAP.fetchProducts({ skus: [SKU], type: "in-app" }); const p = (ps || []).find(x => (x.id || x.productId) === SKU) || (ps || [])[0];
+    if (!p) return { ok: false }; return { ok: true, display: p.displayPrice || "", value: typeof p.price === "number" ? p.price : Number(p.price) || null }; } catch (e) { return { ok: false, err: String(e && e.message || e) }; } }
 async function buy() {
   try { await iapInit(); await IAP.fetchProducts({ skus: [SKU], type: "in-app" }); } catch (e) { return { ok: false, err: String(e && e.message || e) }; }
   return new Promise(res => { let done = false;
@@ -145,6 +148,7 @@ export default function App() {
     if (m.t === "pack") reply(m.id, await getPack(m.a));
     else if (m.t === "buy") reply(m.id, await buy());
     else if (m.t === "restore" || m.t === "owned") reply(m.id, await owned());
+    else if (m.t === "price") reply(m.id, await price());
     else if (m.t === "pageload") { dlog("page load " + sessionInfo()); sessionOn("pageload"); }
     else if (m.t === "dbglog") reply(m.id, DBG.log.slice(-60));
     else if (m.t === "audioReset") { dlog("audioReset"); reply(m.id, true); }
