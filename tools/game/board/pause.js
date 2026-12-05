@@ -44,7 +44,10 @@ const inGame = () => typeof ctx !== "undefined" && !!ctx && !document.getElement
 document.addEventListener("visibilitychange", () => { if (document.hidden) { pauseAll(); return; }
   if (window.KT_APP && typeof ctx !== "undefined" && ctx && document.getElementById("startBox") && !document.getElementById("pauseBox")) {
     try { localStorage.setItem("kotoba-tane-skipresume", "1"); } catch (e) { } audioTeardown().then(() => location.reload()); return; }
-  if (HIDE.off && !HIDE.soft && inGame() && typeof window.showPauseBox === "function") { HIDE.soft = true; HIDE.fromHide = true; window.showPauseBox(); } else resumeAll(); });
+  if (HIDE.off && !HIDE.soft && inGame() && typeof window.showPauseBox === "function") { HIDE.soft = true; HIDE.fromHide = true; window.showPauseBox(); }
+  // 2026-12-05：「ひとやすみ」が でて いる あいだに スリープ・きりかえが あった ときも、「つづける」で よみなおす（その場の 再開だと 音が 小さく なる ことが あった）
+  else if (document.getElementById("pauseBox") && inGame()) HIDE.fromHide = true;
+  else resumeAll(); });
 /* 2026-10-31：iPhone を スリープ → もどすと 音が きえて いた（課題が でるまで もどらない）。
    iOS は スリープで AudioContext が "interrupted" に なり、さいせいの 再開には タッチが いる ことが ある。
    → もどった とき・フォーカス・タッチの たびに、とまって いたら もう いちど ならす。1びょう ごとにも みる */
