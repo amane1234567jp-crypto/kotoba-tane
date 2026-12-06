@@ -67,6 +67,13 @@ jobs:
         working-directory: /tmp/b
         run: |
           npx eas-cli submit -p android --profile production --path /tmp/out/kotoba-tane.aab --non-interactive 2>&1 | tee /tmp/out/submit.txt | tail -30
+      - name: aab artifact (1日で消える)
+        if: steps.s.outputs.ext == 'aab'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kotoba-tane-aab
+          path: /tmp/out/kotoba-tane.aab
+          retention-days: 1
       - name: publish
         if: always()
         run: |
