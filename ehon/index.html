@@ -64,20 +64,29 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 #skySvg { width: 100%; height: 100%; display: block; }
 #skyClose { display: none; position: absolute; right: 16px; bottom: 16px; font-family: var(--display); font-size: clamp(20px, 4vw, 34px); padding: .3em 1em; border-radius: 99px; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); }
 #start { background: repeating-linear-gradient(90deg, #8A6343 0 60px, #93694A 60px 120px); }
-#menu { width: min(96vw, 1200px); display: flex; flex-direction: column; align-items: center; gap: 1.2dvh; }
-#menuTitle { font-family: var(--display); color: #FFF6DC; font-size: clamp(30px, 6vw, 64px); text-shadow: 0 5px 0 var(--ink); }
-#shelfRow { display: flex; align-items: center; gap: 1vw; width: 100%; }
-#shelf { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2dvh 2vw; padding: 2dvh 2vw; background: #6E4B32; border: 6px solid var(--ink); border-radius: 18px; box-shadow: inset 0 -14px 0 #5A3C28; }
-@media (orientation: portrait) { #shelf { grid-template-columns: repeat(2, 1fr); } #shelf .book svg { height: 15dvh; } }
-#shelf .book { font-size: 16px; padding: 0; margin: 0; width: 100%; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; background: #FFFBF0; border: 5px solid var(--ink); border-radius: 12px 18px 18px 12px; overflow: hidden; box-shadow: 0 7px 0 var(--ink); position: relative; }
-#shelf .book:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
-#shelf .book svg { width: 100%; height: 19dvh; display: block; border-bottom: 4px solid var(--ink); }
-#shelf .book .bt { display: flex; flex-direction: column; align-items: center; gap: .15em; padding: .3em .3em .4em; white-space: nowrap; font-family: var(--display); color: var(--ink); }
-#shelf .book .series { font-size: clamp(16px, 2.6vw, 30px); line-height: 1.2; }
-#shelf .book .series.long { font-size: clamp(12px, 1.9vw, 22px); line-height: 1.6; }
-#shelf .book .part { font-size: clamp(13px, 1.9vw, 22px); color: #FFFFFF; background: #E5655A; border-radius: 99px; padding: .05em .6em; }
-#shelf .book .read { position: absolute; right: 6px; top: 6px; font: 900 clamp(12px, 1.6vw, 18px) var(--read); background: #2B3C77; color: #FFF1A8; border-radius: 99px; padding: .1em .55em; border: 3px solid var(--ink); }
-#shelfRow .arrow { font-family: var(--display); font-size: clamp(22px, 4vw, 40px); width: 1.8em; height: 1.8em; border-radius: 50%; border: 5px solid var(--ink); background: #FFD25E; color: var(--ink); padding: 0; flex: 0 0 auto; }
+#menu { width: min(98vw, 1400px); height: 100dvh; box-sizing: border-box; padding: 1.2dvh 0 1.6dvh; display: flex; flex-direction: column; align-items: center; gap: 1dvh; }
+#menuTitle { font-family: var(--display); color: #FFF6DC; font-size: clamp(26px, 5vw, 52px); text-shadow: 0 4px 0 var(--ink); line-height: 1.2; }
+#menuSub { font: 900 clamp(13px, 2vw, 20px) var(--read); color: #FFF6DC; margin-top: -.6dvh; }
+#shelfBox { position: relative; flex: 1; min-height: 0; width: 100%; background: #5A3A24; border: 6px solid var(--ink); border-radius: 16px; overflow: hidden; }
+#shelf { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 2.2% 64px; box-sizing: border-box; scrollbar-width: none; }
+#shelf::-webkit-scrollbar { display: none; }
+#shelf .srow { display: grid; gap: 0 2.4%; align-items: stretch; padding: 16px 1.5% 0; border-bottom: 12px solid #C08A5A; box-shadow: 0 8px 0 #3E2716; margin-bottom: 8px; }
+#shelf .book { container-type: inline-size; font-size: 16px; padding: 0; margin: 0; width: 100%; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; background: #FFFBF0; border: 3px solid var(--ink); border-left-width: 7px; border-bottom: 0; border-radius: 4px 10px 0 0; overflow: hidden; position: relative; }
+#shelf .book:active { transform: translateY(4px); }
+#shelf .book svg { width: 100%; aspect-ratio: 4 / 3; height: auto; display: block; border-bottom: 3px solid var(--ink); }
+#shelf .book .bt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; padding: 4cqw 3cqw 6cqw; min-height: 34cqw; font-family: var(--display); color: var(--ink); text-align: center; }
+#shelf .book .series { font-size: 11.5cqw; line-height: 1.25; word-break: keep-all; }
+#shelf .book .part { font-size: 10cqw; color: #FFFFFF; background: #E5655A; border-radius: 99px; padding: 0 .7em; white-space: nowrap; }
+#shelf .book .read { position: absolute; right: 3cqw; top: 3cqw; font: 900 11cqw var(--read); background: #2B3C77; color: #FFF1A8; border-radius: 99px; padding: 0 .45em; border: 2px solid var(--ink); }
+#shelfBox::before, #shelfBox::after { content: ""; position: absolute; left: 0; right: 0; height: 70px; pointer-events: none; transition: opacity .3s; z-index: 1; }
+#shelfBox::before { top: 0; height: 26px; background: linear-gradient(#2E1D11CC, #2E1D1100); }
+#shelfBox::after { bottom: 0; background: linear-gradient(#2E1D1100, #2E1D11E6); }
+#shelfBox.top::before, #shelfBox.end::after { opacity: 0; }
+#shelfMore { position: absolute; left: 50%; bottom: 12px; z-index: 2; transform: translateX(-50%); font-family: var(--display); font-size: clamp(16px, 2.6vw, 24px); padding: .25em 1em; border-radius: 99px; border: 4px solid var(--ink); background: #FFD25E; color: var(--ink); box-shadow: 0 5px 0 var(--ink); animation: moreBob 1.2s ease-in-out infinite; transition: opacity .3s; white-space: nowrap; }
+#shelfMore:active { transform: translate(-50%, 4px); box-shadow: 0 1px 0 var(--ink); }
+#shelfBox.end #shelfMore { opacity: 0; pointer-events: none; }
+@keyframes moreBob { 50% { transform: translate(-50%, 6px); } }
+#skyBtn { margin-top: 0; font-size: clamp(16px, 3.6vw, 28px); padding: .3em 1.2em; }
 .cover button.sub { margin-top: .6em; font-size: clamp(18px, 4.4vw, 34px); background: #2B3C77; color: #FFF1A8; }
 @media (orientation: portrait) { #ponyBox { width: 26vw; } #text { font-size: clamp(20px, 6.4vw, 44px); } #track { height: 9dvh; } }
 </style>
@@ -96,8 +105,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas>
-<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div>
-  <div id="shelfRow"><button id="shelfPrev" class="arrow">◀</button><div id="shelf"></div><button id="shelfNext" class="arrow">▶</button></div>
+<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div>
+  <div id="shelfBox" class="top"><div id="shelf"></div><button id="shelfMore">▼ まだ あるよ</button></div>
   <button id="skyBtn" class="sub">★ <span id="menuStars">0</span>　ほしぞらを みる</button></div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
 <div class="cover" id="again"><div style="text-align:center"><button id="nextBtn">▶ つぎの おはなし</button><br><button id="againBtn" class="sub">もういちど</button><br><button id="menuBtn" class="sub">ほんだなへ</button></div></div>
@@ -4608,27 +4617,32 @@ const COVERS = {
   },
 };
 let TICK_MENU = new Set();
-const SHELF_N = () => innerWidth > innerHeight ? 6 : 4;
-let shelfPage = 0;
+const SHELF_COLS = w => Math.max(3, Math.floor(w / 140));
+function shelfMore() { /* 下に まだ 本が あるか */
+  const sh = document.getElementById("shelf"), box = document.getElementById("shelfBox");
+  box.classList.toggle("end", sh.scrollTop + sh.clientHeight >= sh.scrollHeight - 6);
+  box.classList.toggle("top", sh.scrollTop <= 4);
+}
 function buildMenu() {
-  const shelf = document.getElementById("shelf"); shelf.innerHTML = ""; const prevT = TICK; TICK = TICK_MENU = new Set();
-  const n = SHELF_N(), pages = Math.max(1, Math.ceil(BOOKS.length / n)); shelfPage = Math.min(shelfPage, pages - 1);
-  BOOKS.slice(shelfPage * n, shelfPage * n + n).forEach(B => {
-    const i = BOOKS.indexOf(B), card = document.createElement("button"); card.className = "book";
+  const shelf = document.getElementById("shelf"), keep = shelf.scrollTop; shelf.innerHTML = ""; TICK = TICK_MENU = new Set();
+  const cols = SHELF_COLS(shelf.clientWidth || innerWidth * .9);
+  let row = null;
+  BOOKS.forEach((B, i) => {
+    if (i % cols === 0) { row = document.createElement("div"); row.className = "srow"; row.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`; shelf.appendChild(row); }
+    const card = document.createElement("button"); card.className = "book";
     const sv2 = document.createElementNS(NS, "svg"); sv2.setAttribute("viewBox", "0 0 400 300"); sv2.setAttribute("preserveAspectRatio", "xMidYMid slice"); card.appendChild(sv2);
     const g = el("g", {}, sv2); (COVERS[B.id] || (gg => { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2E3C4" }, gg); }))(g);
     const reads = (SKY.reads || {})[B.id] || 0;
-    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series${B.series.length > 8 ? " long" : ""}">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★ ${reads}かい</div>` : ""));
+    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★${reads}</div>` : ""));
     card.addEventListener("click", () => begin(i));
-    shelf.appendChild(card);
+    row.appendChild(card);
   });
-  document.getElementById("shelfPrev").style.visibility = shelfPage > 0 ? "visible" : "hidden";
-  document.getElementById("shelfNext").style.visibility = shelfPage < pages - 1 ? "visible" : "hidden";
   document.getElementById("menuStars").textContent = SKY.total;
-  TICK = prevT === TICK_MENU ? TICK_MENU : TICK_MENU;
+  document.getElementById("menuCount").textContent = BOOKS.length;
+  shelf.scrollTop = keep; requestAnimationFrame(shelfMore);
 }
-document.getElementById("shelfPrev").addEventListener("click", () => { shelfPage--; buildMenu(); blip(500, 700, .1, "sine", .05); });
-document.getElementById("shelfNext").addEventListener("click", () => { shelfPage++; buildMenu(); blip(700, 900, .1, "sine", .05); });
+document.getElementById("shelf").addEventListener("scroll", shelfMore, { passive: true });
+document.getElementById("shelfMore").addEventListener("click", () => { const sh = document.getElementById("shelf"); sh.scrollBy({ top: sh.clientHeight * .8, behavior: "smooth" }); blip(700, 900, .1, "sine", .05); });
 addEventListener("resize", () => { if (document.getElementById("start").style.display !== "none") buildMenu(); });
 
 Object.assign(COVERS, { // ゼンダじょうの とりこ

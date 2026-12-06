@@ -57,27 +57,32 @@ const COVERS = {
   },
 };
 let TICK_MENU = new Set();
-const SHELF_N = () => innerWidth > innerHeight ? 6 : 4;
-let shelfPage = 0;
+const SHELF_COLS = w => Math.max(3, Math.floor(w / 140));
+function shelfMore() { /* 下に まだ 本が あるか */
+  const sh = document.getElementById("shelf"), box = document.getElementById("shelfBox");
+  box.classList.toggle("end", sh.scrollTop + sh.clientHeight >= sh.scrollHeight - 6);
+  box.classList.toggle("top", sh.scrollTop <= 4);
+}
 function buildMenu() {
-  const shelf = document.getElementById("shelf"); shelf.innerHTML = ""; const prevT = TICK; TICK = TICK_MENU = new Set();
-  const n = SHELF_N(), pages = Math.max(1, Math.ceil(BOOKS.length / n)); shelfPage = Math.min(shelfPage, pages - 1);
-  BOOKS.slice(shelfPage * n, shelfPage * n + n).forEach(B => {
-    const i = BOOKS.indexOf(B), card = document.createElement("button"); card.className = "book";
+  const shelf = document.getElementById("shelf"), keep = shelf.scrollTop; shelf.innerHTML = ""; TICK = TICK_MENU = new Set();
+  const cols = SHELF_COLS(shelf.clientWidth || innerWidth * .9);
+  let row = null;
+  BOOKS.forEach((B, i) => {
+    if (i % cols === 0) { row = document.createElement("div"); row.className = "srow"; row.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`; shelf.appendChild(row); }
+    const card = document.createElement("button"); card.className = "book";
     const sv2 = document.createElementNS(NS, "svg"); sv2.setAttribute("viewBox", "0 0 400 300"); sv2.setAttribute("preserveAspectRatio", "xMidYMid slice"); card.appendChild(sv2);
     const g = el("g", {}, sv2); (COVERS[B.id] || (gg => { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2E3C4" }, gg); }))(g);
     const reads = (SKY.reads || {})[B.id] || 0;
-    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series${B.series.length > 8 ? " long" : ""}">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★ ${reads}かい</div>` : ""));
+    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★${reads}</div>` : ""));
     card.addEventListener("click", () => begin(i));
-    shelf.appendChild(card);
+    row.appendChild(card);
   });
-  document.getElementById("shelfPrev").style.visibility = shelfPage > 0 ? "visible" : "hidden";
-  document.getElementById("shelfNext").style.visibility = shelfPage < pages - 1 ? "visible" : "hidden";
   document.getElementById("menuStars").textContent = SKY.total;
-  TICK = prevT === TICK_MENU ? TICK_MENU : TICK_MENU;
+  document.getElementById("menuCount").textContent = BOOKS.length;
+  shelf.scrollTop = keep; requestAnimationFrame(shelfMore);
 }
-document.getElementById("shelfPrev").addEventListener("click", () => { shelfPage--; buildMenu(); blip(500, 700, .1, "sine", .05); });
-document.getElementById("shelfNext").addEventListener("click", () => { shelfPage++; buildMenu(); blip(700, 900, .1, "sine", .05); });
+document.getElementById("shelf").addEventListener("scroll", shelfMore, { passive: true });
+document.getElementById("shelfMore").addEventListener("click", () => { const sh = document.getElementById("shelf"); sh.scrollBy({ top: sh.clientHeight * .8, behavior: "smooth" }); blip(700, 900, .1, "sine", .05); });
 addEventListener("resize", () => { if (document.getElementById("start").style.display !== "none") buildMenu(); });
 
 Object.assign(COVERS, { // ゼンダじょうの とりこ
