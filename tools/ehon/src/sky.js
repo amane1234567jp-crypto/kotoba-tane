@@ -88,9 +88,11 @@ function giveStar(kind) {
 }
 function newStarPos(kind) { // あいて いる ところに ほしを おく（せいざ・おつきさまと かさならない）。ひろがった そら ぜんたいを つかう
   const z = skyCam(SKY.total); let best = null;
-  for (let k = 0; k < 30; k++) {
+  for (let k = 0; k < 90; k++) { /* 30かいで 見つからなければ せいざの よけを やめる。それでも だめなら どこかに かならず おく */
     const p = toWorld(70 + Math.random() * 1460, 50 + Math.random() * 560, z), x = p.x, y = p.y;
-    if (inSeiza(x, y)) continue; // せいざの ばしょ
+    if (k >= 30 && best) break; // せいざを よけた ばしょが あれば それで きまり
+    if (k < 30 && inSeiza(x, y)) continue; // せいざの ばしょ
+    if (k >= 60) { best = { x, y, d: 0 }; break; }
     const q = toScreen(x, y, z); if (q.x > 1150 && q.y < 330) continue; // おつきさま（がめんに こてい）の ばしょ
     const d = Math.min(9999, ...SKY.stars.map(s => Math.hypot(s.x - x, s.y - y)));
     if (!best || d > best.d) best = { x, y, d };

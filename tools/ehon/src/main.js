@@ -192,13 +192,13 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 
-/* ---------- スワイプで ページを 行き来（もどるのは いつでも。すすむのは いちど 読んだ ページまで） ---------- */
-let NAVGEN = 0, maxReached = 0, curPage = 0, navTo = 0, reading = false, jumping = false, curSrc = null, curListenEnd = null, abortP = null, abortR = null;
+/* ---------- スワイプで ページを 行き来（まえ・つぎ どちらも じゆう。ほしは ページ ごとに 1かいだけ） ---------- */
+let NAVGEN = 0, starred = new Set(), curPage = 0, navTo = 0, reading = false, jumping = false, curSrc = null, curListenEnd = null, abortP = null, abortR = null;
 const NAV = { nav: 1 };
 function newAbort() { abortP = new Promise((_, rej) => abortR = rej); abortP.catch(() => { }); }
 const G = p => Promise.race([p, abortP]);
 function goPage(n) {
-  if (!reading || jumping || n < 0 || n >= PAGES.length || n > maxReached || n === curPage) { if (reading && !jumping) blip(300, 220, .12, "sine", .05); return; }
+  if (!reading || jumping || n < 0 || n >= PAGES.length || n === curPage) { if (reading && !jumping) blip(300, 220, .12, "sine", .05); return; }
   jumping = true; navTo = n; NAVGEN++;
   try { curSrc && curSrc.stop(); } catch (e) { } curSrc = null; speaker = null; PONY.speakingLevel = 0;
   if (curListenEnd) curListenEnd("none");
@@ -271,14 +271,14 @@ async function readPage(i) {
     }
   }
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
-  await G(praise(kind)); if (i >= maxReached) { giveStar(kind); maxReached = i + 1; } runTo(i + 1); await G(sleep(1100));
+  await G(praise(kind)); if (!starred.has(i)) { giveStar(kind); starred.add(i); } runTo(i + 1); await G(sleep(1100));
 }
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; audio();
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
   await speak(BOOK.intro, SCRIPT.pony[BOOK.intro]);
   const from = Q.has("page") ? +Q.get("page") : 0;
-  maxReached = from; newAbort(); reading = true;
+  starred = new Set(); newAbort(); reading = true;
   for (let i = from; i < PAGES.length;) {
     loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); curPage = i;
     try { await readPage(i); i++; }
