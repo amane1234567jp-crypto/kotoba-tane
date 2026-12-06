@@ -49,9 +49,10 @@ const SMALL = "ゃゅょぁぃぅぇぉ";
 const weight = ch => ch == null ? 0 : "、，".includes(ch) ? 2.2 : "。！？".includes(ch) ? 1.2 : "「」".includes(ch) ? 0 : ch === "…" ? 1.5 : SMALL.includes(ch) ? .35 : 1;
 function karaoke(text, from, to, dur, delay = .12) { // text[from,to) を dur 秒で 読む
   const ws = [...text].slice(from, to).map(weight), tot = ws.reduce((a, b) => a + b, 0) || 1;
-  const t0 = performance.now() / 1000 + delay, span = Math.max(.3, dur - delay - .15);
+  const t0 = performance.now() / 1000 + delay, span = Math.max(.3, dur - delay - .15), gen = NAVGEN;
   return new Promise(res => {
     const f = () => {
+      if (gen !== NAVGEN) return res();
       const k = (performance.now() / 1000 - t0) / span; let acc = 0;
       ws.forEach((w, j) => { acc += w; const e = CH[from + j]; if (e) e.classList.toggle("on", acc / tot <= k + .02); });
       if (k < 1.05) requestAnimationFrame(f); else res();
@@ -70,13 +71,13 @@ async function loadAudio(k) {
 }
 let speaker = null;
 async function speak(k, text, range) { // range＝[text, from, to]：もじの 色を あわせる
-  const buf = await loadAudio(k); speaker = PONY;
+  const gen = NAVGEN, buf = await loadAudio(k); if (gen !== NAVGEN) return; speaker = PONY;
   const dur = buf ? buf.duration : Math.max(1, text.length * .16);
   const hi = range ? karaoke(range[0], range[1], range[2], dur) : null;
   if (buf && ctx) {
-    await new Promise(res => { const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser); s.onended = res; s.start(); setTimeout(res, dur * 1000 + 800); });
+    await new Promise(res => { const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser); s.onended = res; s.start(); curSrc = s; setTimeout(res, dur * 1000 + 800); });
   } else await sleep(dur * 1000);
-  if (hi) await hi;
+  curSrc = null; if (hi) await hi;
   speaker = null; PONY.speakingLevel = 0;
 }
 function lipSync() {
@@ -120,8 +121,8 @@ function listen(groups, ms = 8000) {
     let best = 0, heard = "", fin = false, soon = null, idle = null; const got = new Set();
     const need = groups.length >= 4 ? groups.length - 2 : groups.length >= 2 ? groups.length - 1 : 1;
     const verdict = () => best >= need ? "ok" : best > 0 ? "part" : "none";
-    const end = r => { if (fin) return; fin = true; clearTimeout(soon); clearTimeout(idle); clearTimeout(tmr); h.stop(); listenOn(false); setTimeout(() => resolve(r), 250); };
-    listenOn(true);
+    const end = r => { if (fin) return; fin = true; curListenEnd = null; clearTimeout(soon); clearTimeout(idle); clearTimeout(tmr); h.stop(); listenOn(false); setTimeout(() => resolve(r), 250); };
+    listenOn(true); curListenEnd = end;
     const h = hear(texts => {
       for (const t of texts) groups.forEach((g, i) => { if (g.some(v => norm(t).includes(norm(v)) || t.includes(v) || fuzzyIn(norm(t), norm(v)))) got.add(i); });
       heard = texts[0] || heard; best = got.size;
@@ -191,6 +192,50 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 
+/* ---------- スワイプで ページを 行き来（もどるのは いつでも。すすむのは いちど 読んだ ページまで） ---------- */
+let NAVGEN = 0, maxReached = 0, curPage = 0, navTo = 0, reading = false, jumping = false, curSrc = null, curListenEnd = null, abortP = null, abortR = null;
+const NAV = { nav: 1 };
+function newAbort() { abortP = new Promise((_, rej) => abortR = rej); abortP.catch(() => { }); }
+const G = p => Promise.race([p, abortP]);
+function goPage(n) {
+  if (!reading || jumping || n < 0 || n >= PAGES.length || n > maxReached || n === curPage) { if (reading && !jumping) blip(300, 220, .12, "sine", .05); return; }
+  jumping = true; navTo = n; NAVGEN++;
+  try { curSrc && curSrc.stop(); } catch (e) { } curSrc = null; speaker = null; PONY.speakingLevel = 0;
+  if (curListenEnd) curListenEnd("none");
+  blip(500, 800, .12, "sine", .05); abortR(NAV);
+}
+async function jumpPrep(n) { // その ページの 場面を、まえの ページの うごきを はやおくりして つくりなおす
+  stamp.style.display = "none"; PONY.happyOn = false; textEl.classList.remove("dim", "listen"); listenOn(false);
+  fadeEl.classList.add("on"); await sleep(420);
+  const realST = window.setTimeout; MUTE = true; window.__TQ = [];
+  window.setTimeout = (f, ms) => { window.__TQ.push({ t: simT + (ms || 0) / 1000, f }); return 0; };
+  try {
+    buildScene(PAGES[n].scene);
+    let s0 = n; while (s0 > 0 && PAGES[s0 - 1].scene === PAGES[n].scene) s0--;
+    for (let k = s0; k < n; k++) {
+      document.querySelectorAll(".thinkB").forEach(e => e.remove());
+      let done = false; ALL_ACTS[BOOK.id][k](st).then(() => done = true);
+      for (let f = 0; f < 12 * 60 && !done; f++) { stepWorld(1 / 60); if (f % 20 === 0) await null; }
+    }
+    for (let f = 0; f < 90; f++) { stepWorld(1 / 60); if (f % 20 === 0) await null; }
+    window.__TQ.forEach(q => { try { q.f(); } catch (e) { } });
+  } finally { delete window.__TQ; window.setTimeout = realST; MUTE = false; }
+  document.querySelectorAll(".thinkB").forEach(e => e.remove());
+  runnerEl.style.left = posOf(n) + "%"; RUN.walkT = 1;
+  fadeEl.classList.remove("on"); await sleep(250);
+}
+(() => {
+  const bk = document.getElementById("book"); let x0 = null, y0 = 0, t0 = 0;
+  bk.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); });
+  bk.addEventListener("pointerup", e => {
+    if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) < Math.max(50, innerWidth * .08) || Math.abs(dy) > Math.abs(dx) * .7 || performance.now() - t0 > 900) return;
+    goPage(curPage + (dx < 0 ? 1 : -1)); // ひだりへ はらう＝つぎ、みぎへ＝まえ
+  });
+  bk.addEventListener("pointercancel", () => x0 = null);
+  addEventListener("keydown", e => { if (e.key === "ArrowRight") goPage(curPage + 1); else if (e.key === "ArrowLeft") goPage(curPage - 1); });
+})();
+
 /* ---------- すすめかた ---------- */
 let goodN = 0;
 async function praise(kind) { // kind：1＝1かいめで よめた（はなまる）・2＝2かいめ（◎）・3＝くぎって よんだ（○）
@@ -200,40 +245,46 @@ async function praise(kind) { // kind：1＝1かいめで よめた（はなま�
   PONY.happyOn = false; }
 async function readPage(i) {
   const p = PAGES[i]; stamp.style.display = "none";
-  await turnTo(i); setText(p.text); textEl.classList.add("dim");
+  await G(turnTo(i)); setText(p.text); textEl.classList.add("dim");
   document.querySelectorAll(".thinkB").forEach(e => e.remove()); // まえの ページの おもいだす ふうせんは けす
   const act = ALL_ACTS[BOOK.id][i](st);
-  await sleep(700);
-  await speak(VK("m" + i), p.text, [p.text, 0, p.text.length]);
-  await act; await sleep(200);
+  await G(sleep(700));
+  await G(speak(VK("m" + i), p.text, [p.text, 0, p.text.length]));
+  await G(act); await G(sleep(200));
   textEl.classList.remove("dim"); clearHi();
-  if (i < 2) await speak("p_yonde", SCRIPT.pony.p_yonde);
-  let r = await listen(p.keys), kind = 1;
+  if (i < 2) await G(speak("p_yonde", SCRIPT.pony.p_yonde));
+  let r = await G(listen(p.keys)), kind = 1;
   if (r !== "ok") { kind = 2;
-    if (r === "part") await speak("p_close", SCRIPT.pony.p_close);
-    await speak("p_slow", SCRIPT.pony.p_slow); textEl.classList.add("dim");
-    await speak(VK("s" + i), p.text, [p.text, 0, p.text.length]); textEl.classList.remove("dim"); clearHi();
-    r = await listen(p.keys, 9000);
+    if (r === "part") await G(speak("p_close", SCRIPT.pony.p_close));
+    await G(speak("p_slow", SCRIPT.pony.p_slow)); textEl.classList.add("dim");
+    await G(speak(VK("s" + i), p.text, [p.text, 0, p.text.length])); textEl.classList.remove("dim"); clearHi();
+    r = await G(listen(p.keys, 9000));
   }
   if (r !== "ok") { // くぎって 読む
-    kind = 3; await speak("p_kugiri", SCRIPT.pony.p_kugiri);
+    kind = 3; await G(speak("p_kugiri", SCRIPT.pony.p_kugiri));
     let at = 0;
     for (let j = 0; j < p.chunks.length; j++) {
       const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
-      textEl.classList.add("dim"); await speak(VK(`c${i}_${j}`), c, [p.text, a, a + c.length]); textEl.classList.remove("dim"); clearHi();
+      textEl.classList.add("dim"); await G(speak(VK(`c${i}_${j}`), c, [p.text, a, a + c.length])); textEl.classList.remove("dim"); clearHi();
       CH.slice(a, a + c.length).forEach(e => e && e.classList.add("on"));
-      await listen(chunkKeys(c, p.keys), 6000); clearHi();
+      await G(listen(chunkKeys(c, p.keys), 6000)); clearHi();
     }
   }
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
-  await praise(kind); giveStar(kind); runTo(i + 1); await sleep(1100);
+  await G(praise(kind)); if (i >= maxReached) { giveStar(kind); maxReached = i + 1; } runTo(i + 1); await G(sleep(1100));
 }
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; audio();
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
   await speak(BOOK.intro, SCRIPT.pony[BOOK.intro]);
   const from = Q.has("page") ? +Q.get("page") : 0;
-  for (let i = from; i < PAGES.length; i++) { loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); await readPage(i); }
+  maxReached = from; newAbort(); reading = true;
+  for (let i = from; i < PAGES.length;) {
+    loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); curPage = i;
+    try { await readPage(i); i++; }
+    catch (e) { if (e !== NAV) throw e; i = navTo; await jumpPrep(i); newAbort(); jumping = false; }
+  }
+  reading = false;
   // ゴール！
   RUN.walkT = 2; jump(RUN, .9); PONY.happyOn = true; fireworks(8); chime();
   await speak(BOOK.goal, SCRIPT.pony[BOOK.goal]);

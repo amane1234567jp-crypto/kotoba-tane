@@ -10,7 +10,7 @@
 :root { --ink: #3B2E2A; --paper: #FBF5E6; --display: "Mochiy Pop One", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif; --read: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; color: var(--ink); overscroll-behavior: none; }
-#book { position: fixed; inset: env(safe-area-inset-top) 0 0 0; display: flex; flex-direction: column; }
+#book { position: fixed; inset: env(safe-area-inset-top) 0 0 0; display: flex; flex-direction: column; touch-action: none; user-select: none; -webkit-user-select: none; }
 /* え */
 #picWrap { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #FBF3DD; }
 @media (orientation: portrait) { #picWrap { flex: 0 0 auto; height: min(86vw, 50dvh); } }
