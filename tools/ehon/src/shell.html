@@ -86,7 +86,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 #shelfMore:active { transform: translate(-50%, 4px); box-shadow: 0 1px 0 var(--ink); }
 #shelfBox.end #shelfMore { opacity: 0; pointer-events: none; }
 @keyframes moreBob { 50% { transform: translate(-50%, 6px); } }
-#skyBtn { margin-top: 0; font-size: clamp(16px, 3.6vw, 28px); padding: .3em 1.2em; }
 .cover button.sub { margin-top: .6em; font-size: clamp(18px, 4.4vw, 34px); background: #2B3C77; color: #FFF1A8; }
 @media (orientation: portrait) { #ponyBox { width: 26vw; } #text { font-size: clamp(20px, 6.4vw, 44px); } #track { height: 9dvh; } }
 </style>
@@ -107,7 +106,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 <canvas id="fw"></canvas>
 <div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div>
   <div id="shelfBox" class="top"><div id="shelf"></div><button id="shelfMore">▼ まだ あるよ</button></div>
-  <button id="skyBtn" class="sub">★ <span id="menuStars">0</span>　ほしぞらを みる</button></div></div>
+</div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
 <div class="cover" id="again"><div style="text-align:center"><button id="nextBtn">▶ つぎの おはなし</button><br><button id="againBtn" class="sub">もういちど</button><br><button id="menuBtn" class="sub">ほんだなへ</button></div></div>
 <div id="credit">VOICEVOX:四国めたん</div>

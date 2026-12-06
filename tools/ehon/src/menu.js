@@ -77,7 +77,6 @@ function buildMenu() {
     card.addEventListener("click", () => begin(i));
     row.appendChild(card);
   });
-  document.getElementById("menuStars").textContent = SKY.total;
   document.getElementById("menuCount").textContent = BOOKS.length;
   shelf.scrollTop = keep; requestAnimationFrame(shelfMore);
 }

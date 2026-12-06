@@ -585,16 +585,16 @@ CFIX_T = {"きょうじゅ": "教授", "ちきゅう": "地球", "いしや": "�
 TPAGES = {n: [{"scene": sc, "text": t, "say": sy, "chunks": _chunks(t), "keys": k, "cfix": CFIX_T} for sc, t, sy, k in L] for n, L in T.items()}
 TPAGES[4][8]["chunks"] = ["きょうじゅは、この かわを", "「ハンスの かわ」と", "なづけました。"]  # 「」の なかで きらない
 BOOKS = [
-    {"id": "momotaro", "series": "ももたろう", "part": "ぜんぺん", "prefix": "", "intro": "p_intro", "goal": "p_goal", "pages": PAGES},
-    {"id": "momotaro2", "series": "ももたろう", "part": "こうへん", "prefix": "b_", "intro": "p_intro", "goal": "p_goal2", "pages": PAGES2},
-    {"id": "urashima", "series": "うらしまたろう", "part": "ぜんぺん", "prefix": "u_", "intro": "p_intro_u", "goal": "p_goal", "pages": PAGES3},
-    {"id": "urashima2", "series": "うらしまたろう", "part": "こうへん", "prefix": "v_", "intro": "p_intro_u", "goal": "p_goal_u2", "pages": PAGES4},
-    {"id": "kintaro", "series": "きんたろう", "part": "ぜんぺん", "prefix": "k_", "intro": "p_intro_k", "goal": "p_goal", "pages": PAGES5},
-    {"id": "kintaro2", "series": "きんたろう", "part": "ちゅうへん", "prefix": "l_", "intro": "p_intro_k", "goal": "p_goal", "pages": PAGES6},
-    {"id": "kintaro3", "series": "きんたろう", "part": "こうへん", "prefix": "n_", "intro": "p_intro_k", "goal": "p_goal_k2", "pages": PAGES7},
-    {"id": "pooh", "series": "くまの プーさん", "part": "ぜんぺん", "prefix": "w_", "intro": "p_intro_w", "goal": "p_goal", "pages": PAGES8},
-    {"id": "pooh2", "series": "くまの プーさん", "part": "ちゅうへん", "prefix": "x_", "intro": "p_intro_w", "goal": "p_goal", "pages": PAGES9},
-    {"id": "pooh3", "series": "くまの プーさん", "part": "こうへん", "prefix": "y_", "intro": "p_intro_w", "goal": "p_goal_w3", "pages": PAGES10},
+    {"id": "momotaro", "series": "ももたろう", "part": "その1", "prefix": "", "intro": "p_intro", "goal": "p_goal", "pages": PAGES},
+    {"id": "momotaro2", "series": "ももたろう", "part": "その2", "prefix": "b_", "intro": "p_intro", "goal": "p_goal2", "pages": PAGES2},
+    {"id": "urashima", "series": "うらしまたろう", "part": "その1", "prefix": "u_", "intro": "p_intro_u", "goal": "p_goal", "pages": PAGES3},
+    {"id": "urashima2", "series": "うらしまたろう", "part": "その2", "prefix": "v_", "intro": "p_intro_u", "goal": "p_goal_u2", "pages": PAGES4},
+    {"id": "kintaro", "series": "きんたろう", "part": "その1", "prefix": "k_", "intro": "p_intro_k", "goal": "p_goal", "pages": PAGES5},
+    {"id": "kintaro2", "series": "きんたろう", "part": "その2", "prefix": "l_", "intro": "p_intro_k", "goal": "p_goal", "pages": PAGES6},
+    {"id": "kintaro3", "series": "きんたろう", "part": "その3", "prefix": "n_", "intro": "p_intro_k", "goal": "p_goal_k2", "pages": PAGES7},
+    {"id": "pooh", "series": "くまの プーさん", "part": "その1", "prefix": "w_", "intro": "p_intro_w", "goal": "p_goal", "pages": PAGES8},
+    {"id": "pooh2", "series": "くまの プーさん", "part": "その2", "prefix": "x_", "intro": "p_intro_w", "goal": "p_goal", "pages": PAGES9},
+    {"id": "pooh3", "series": "くまの プーさん", "part": "その3", "prefix": "y_", "intro": "p_intro_w", "goal": "p_goal_w3", "pages": PAGES10},
 ] + [{"id": f"zenda{n}", "series": "ゼンダじょうの とりこ", "part": f"その{n}", "prefix": f"z{n}_", "intro": "p_intro_z", "goal": "p_goal_z10" if n == 10 else "p_goal", "pages": ZPAGES[n]} for n in range(1, 11)] + [{"id": f"chitei{n}", "series": "ちていりょこう", "part": f"その{n}", "prefix": f"t{n}_", "intro": "p_intro_t", "goal": "p_goal_t10" if n == 10 else "p_goal", "pages": TPAGES[n]} for n in range(1, 11)]
 
 # ぽにーの アクセントの 手直し（声を 作ったあと イントネーション点検で 足す）。key → カナ
