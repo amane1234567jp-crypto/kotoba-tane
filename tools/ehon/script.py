@@ -35,6 +35,10 @@ PONY = {
     "p_goal_u2": ("さいごまで よめたね！ すごい！ うらしまたろうの おはなしは、これで おしまい。", "最後まで読めたね！ すごい！ 浦島太郎のお話は、これでおしまい。"),
     "p_hoshi": ("よぞらに、ほしが ふえたね！", "夜空に、星が増えたね！"),
     "p_tsuki": ("おつきさまが、おおきく なったね！", "お月様が、大きくなったね！"),
+    "p_intro_e": ("ちいさな きかんしゃの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "小さな機関車の絵本を読もう！ ぼくが先に読むから、次に、声に出して読んでね。"),
+    "p_goal_e": ("さいごまで よめたね！ すごい！ ちいさな きかんしゃの おはなしは、これで おしまい。", "最後まで読めたね！ すごい！ 小さな機関車のお話は、これでおしまい。"),
+    "p_intro_s": ("はちじゅうにち せかい いっしゅうの えほんを よもう！ ぼくが さきに よむから、つぎに こえに だして よんでね。", "八十日世界一周の絵本を読もう！ ぼくが先に読むから、次に、声に出して読んでね。"),
+    "p_goal_s3": ("さいごまで よめたね！ すごい！ せかい いっしゅうの おはなしは、これで おしまい。", "最後まで読めたね！ すごい！ 世界一周のお話は、これでおしまい。"),
     "p_goal": ("さいごまで よめたね！ すごい！ おはなしは、つぎに つづくよ。", "最後まで読めたね！ すごい！ お話は、次に続くよ。"),
     "p_goal2": ("さいごまで よめたね！ すごい！ ももたろうの おはなしは、これで おしまい。", "最後まで読めたね！ すごい！ 桃太郎のお話は、これでおしまい。"),
 }
@@ -584,6 +588,11 @@ CFIX_T = {"きょうじゅ": "教授", "ちきゅう": "地球", "いしや": "�
           "ひとは": "人は", "おおきな ひと": "おおきな 人", "3にん": "三人", "かいて あるのは": "書いて あるのは", "あんないにん": "案内人", "なんにちも": "何日も", "おくの": "奥の"}
 TPAGES = {n: [{"scene": sc, "text": t, "say": sy, "chunks": _chunks(t), "keys": k, "cfix": CFIX_T} for sc, t, sy, k in L] for n, L in T.items()}
 TPAGES[4][8]["chunks"] = ["きょうじゅは、この かわを", "「ハンスの かわ」と", "なづけました。"]  # 「」の なかで きらない
+from story_new import E as _E, S as _S
+CFIX_N = {"いま": "今", "はし": "橋", "かけ": "賭け", "ふね": "船", "えき": "駅", "かじ": "舵", "ほを": "帆を", "とく": "得", "きょう": "今日", "いちどう": "一同", "かもつ": "貨物", "きしゃ": "汽車", "せかい": "世界"}
+EPAGES = [{"scene": sc, "text": t, "say": sy, "chunks": _chunks(t), "keys": k, "cfix": CFIX_N} for sc, t, sy, k in _E]
+EPAGES[8]["chunks"] = ["「わたしは ごうかな", "きゃくしゃ せんようだ。」", "とっきゅうは つんと すまして", "いって しまいました。"]
+SPAGES = {n: [{"scene": sc, "text": t, "say": sy, "chunks": _chunks(t), "keys": k, "cfix": CFIX_N} for sc, t, sy, k in L] for n, L in _S.items()}
 BOOKS = [
     {"id": "momotaro", "series": "ももたろう", "part": "その1", "prefix": "", "intro": "p_intro", "goal": "p_goal", "pages": PAGES},
     {"id": "momotaro2", "series": "ももたろう", "part": "その2", "prefix": "b_", "intro": "p_intro", "goal": "p_goal2", "pages": PAGES2},
@@ -595,7 +604,9 @@ BOOKS = [
     {"id": "pooh", "series": "くまの プーさん", "part": "その1", "prefix": "w_", "intro": "p_intro_w", "goal": "p_goal", "pages": PAGES8},
     {"id": "pooh2", "series": "くまの プーさん", "part": "その2", "prefix": "x_", "intro": "p_intro_w", "goal": "p_goal", "pages": PAGES9},
     {"id": "pooh3", "series": "くまの プーさん", "part": "その3", "prefix": "y_", "intro": "p_intro_w", "goal": "p_goal_w3", "pages": PAGES10},
-] + [{"id": f"zenda{n}", "series": "ゼンダじょうの とりこ", "part": f"その{n}", "prefix": f"z{n}_", "intro": "p_intro_z", "goal": "p_goal_z10" if n == 10 else "p_goal", "pages": ZPAGES[n]} for n in range(1, 11)] + [{"id": f"chitei{n}", "series": "ちていりょこう", "part": f"その{n}", "prefix": f"t{n}_", "intro": "p_intro_t", "goal": "p_goal_t10" if n == 10 else "p_goal", "pages": TPAGES[n]} for n in range(1, 11)]
+] + [{"id": f"zenda{n}", "series": "ゼンダじょうの とりこ", "part": f"その{n}", "prefix": f"z{n}_", "intro": "p_intro_z", "goal": "p_goal_z10" if n == 10 else "p_goal", "pages": ZPAGES[n]} for n in range(1, 11)] + [{"id": f"chitei{n}", "series": "ちていりょこう", "part": f"その{n}", "prefix": f"t{n}_", "intro": "p_intro_t", "goal": "p_goal_t10" if n == 10 else "p_goal", "pages": TPAGES[n]} for n in range(1, 11)] + [
+    {"id": "engine", "series": "ちいさな きかんしゃ", "part": "", "prefix": "e_", "intro": "p_intro_e", "goal": "p_goal_e", "pages": EPAGES}] + [
+    {"id": f"sekai{n}", "series": "せかい いっしゅう", "part": f"その{n}", "prefix": f"s{n}_", "intro": "p_intro_s", "goal": "p_goal_s3" if n == 3 else "p_goal", "pages": SPAGES[n]} for n in range(1, 4)]
 
 # ぽにーの アクセントの 手直し（声を 作ったあと イントネーション点検で 足す）。key → カナ
 KANA = {  # 2026-12-01 イントネーション点検（しば刈りの よみ・ぱかっと・ももたろう・よもう・きろう）
