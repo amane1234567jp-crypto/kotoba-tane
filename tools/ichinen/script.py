@@ -41,7 +41,7 @@ PONY = {
     "p_goal_you": "ゴール！ いちばんのりで メダル さんこ！",
     "p_goal_gao": "がおが さきに ゴール！ いちばんのりで メダル さんこ。",
     "p_count": "メダルを かぞえよう！",
-    "p_win": "まるシマの かち！ おめでとう！",
+    "p_kachi": "まるシマの かち！ おめでとう！",  # p_win は ことばのたね の 手直し（ちがう 文）と かさなるので 名前を かえた
     "p_lose": "がおの かち！ でも まるシマも、たくさん おはなし できたね！",
     "p_draw": "おなじ かず！ ひきわけだね！",
 }
@@ -202,18 +202,42 @@ SCENES = [
 
 GWHO = {"mama": "gaomama"}
 
+# ぽにーの アクセントの 手直し（2026-12-08 イントネーション点検）。カナ全体で 指定する。m_／s_ は 場面の id で
+KANA = {
+    "p_gao": "ガ'オノ、バ'ンダヨ",
+    "p_goal_gao": "ガ'オガ、サキニ'、ゴ'オル、イチバンノリデ'、メダル'、サ'ンコ",
+    "p_lose": "ガ'オノ、カ'チ、デ'モ、マルシマモ'、タ_クサン'、オハナシ'、デキ'タネ",
+    "p_branch": "ワカレミチダヨ'、ウンド'オジョオト、トショ'_シツ、ド'ッチニ、イ'ク？",
+    "n3": "サ'ン", "n6": "ロ'ク",
+    "get2": "メダル'、ニ'コ、ゲ'ット", "get4": "メダル'、ヨ'ンコ、ゲ'ット",
+    "ev_otetsudai": "オ'ウチデ、オテツダイ'、シ'タヨ",
+    "ev_bonus": "ボ'オナス、ル'ウレット、デ'タ、カズダケ'、メダルガ'、モラエルヨ'",
+    "hon": "ウ'ン、キョオリュウノ'、ホ'ンダヨ、イッショニ'、ヨモ'オ", "hon_2": "イッショニ'、ヨモ'オ",
+    "saki": "イ'イヨ、ヨミオワ'ッタラ、オシエテネ'", "saki_1": "ヨミオワ'ッタラ",
+}
+# がお・あいて役（AivisSpeech）の アクセントの 手直し（synth.py の かんたんな しじ）
+ACC = {
+    "ga_getabako": {"join": {"ガオクン": 1}}, "ga_toire": {"join": {"ガオクン": 1}}, "ga_gyuunyuu": {"join": {"ガオクン": 1}},
+    "g_tonari": {"acc": {"ガオダ": 1}},
+    "g_buranko": {"join": {"カワリバンコニ": 4}},
+    "r_gyuunyuu": {"join": {"ドオイタシマシテ": 6}},
+    "r_hon": {"acc": {"ヨモオ": 2}},
+    "r_saki": {"acc": {"カエスネ": 2}},
+    "r_irete": {"acc": {"ヤロオ": 2}},
+}
+
 
 def main():
-    pony = [[k, t, {}, None] for k, t in PONY.items()]
+    pony = [[k, t, {}, KANA.get(k)] for k, t in PONY.items()]
     lines, yomi = [], {}
     for k, (t, y) in GAO.items():
         lines.append({"key": k, "who": "gao", "text": t}); yomi[k] = y
     for s in SCENES:
         i = s["id"]
-        pony.append([f"m_{i}", s["mihon"], {}, None])
-        pony.append([f"s_{i}", s["mihon"], {"speed": .72}, None])
+        pony.append([f"m_{i}", s["mihon"], {}, KANA.get(i)])
+        pony.append([f"s_{i}", s["mihon"], {"speed": .72}, KANA.get(i)])
         for j, c in enumerate(s["chunks"]):
-            pony.append([f"c_{i}_{j}", c, {"speed": .8}, None])
+            pony.append([f"c_{i}_{j}", c, {"speed": .8}, KANA.get(f"{i}_{j}")])
         lines.append({"key": f"a_{i}", "who": s["who"], "text": s["ask"][0]}); yomi[f"a_{i}"] = s["ask"][1]
         gw = GWHO.get(s["who"], s["who"])  # ママの 場面は こたえる 子の ママ（がおの ばんは がおの ママ）
         if "gask" in s or gw != s["who"]:
@@ -227,6 +251,7 @@ def main():
     (vd / "pony.json").write_text(json.dumps(pony, ensure_ascii=False, indent=0))
     (vd / "ic1/lines.json").write_text(json.dumps(lines, ensure_ascii=False, indent=0))
     (vd / "ic1/yomi.json").write_text(json.dumps(yomi, ensure_ascii=False, indent=0))
+    (vd / "ic1/acc.json").write_text(json.dumps(ACC, ensure_ascii=False, indent=0))
     data = {"pony": PONY, "gao": {k: v[0] for k, v in GAO.items()},
             "scenes": [{"id": s["id"], "kind": s["kind"], "who": s["who"], "place": s["place"], "ask": s["ask"][0],
                         "gask": s.get("gask", s["ask"])[0], "hasG": "gask" in s or s["who"] in GWHO, "gwho": GWHO.get(s["who"], s["who"]), "mihon": s["mihon"], "chunks": s["chunks"],
