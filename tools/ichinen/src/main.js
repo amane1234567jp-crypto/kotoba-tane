@@ -175,7 +175,7 @@ for (let i = 0; i < 6; i++) {
   const am = i * 60 * Math.PI / 180, tx = WX + Math.sin(am) * WR * .66, ty = WY - Math.cos(am) * WR * .66;
   const t = el("text", { x: tx, y: ty + 22, "text-anchor": "middle", "font-size": 64, "font-family": "Mochiy Pop One, sans-serif", fill: "#FFFFFF", stroke: INK, "stroke-width": 9, "paint-order": "stroke", transform: `rotate(${i * 60} ${tx} ${ty})` }, wheelG);
   t.textContent = String(i + 1);
-  if (i === 5) el("path", { d: `M${tx - 20} ${ty + 36} H${tx + 20}`, stroke: INK, "stroke-width": 14, "stroke-linecap": "round", transform: `rotate(${i * 60} ${tx} ${ty})` }, wheelG), el("path", { d: `M${tx - 20} ${ty + 36} H${tx + 20}`, stroke: "#FFFFFF", "stroke-width": 6, "stroke-linecap": "round", transform: `rotate(${i * 60} ${tx} ${ty})` }, wheelG);
+  if (i === 5) el("path", { d: `M${tx - 16} ${ty + 42} H${tx + 16}`, stroke: INK, "stroke-width": 14, "stroke-linecap": "round", transform: `rotate(${i * 60} ${tx} ${ty})` }, wheelG), el("path", { d: `M${tx - 16} ${ty + 42} H${tx + 16}`, stroke: "#FFFFFF", "stroke-width": 6, "stroke-linecap": "round", transform: `rotate(${i * 60} ${tx} ${ty})` }, wheelG);
 }
 // ふちの くぎ（カラカラ）
 for (let i = 0; i < 6; i++) { const a = (i * 60 + 30) * Math.PI / 180; el("circle", { cx: WX + Math.sin(a) * (WR - 2), cy: WY - Math.cos(a) * (WR - 2), r: 8, fill: "#FFE27A", ...S6(3) }, wheelG); }
