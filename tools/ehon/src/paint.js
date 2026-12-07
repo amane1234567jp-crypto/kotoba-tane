@@ -88,7 +88,7 @@ function paintChars(g, tint) { const c = el("g", {}, g); if (tint) c.setAttribut
 function paintPattern(file, dy = 0) { // 描いた 絵と ぴったり かさなる 塗り（人物を 絵の 一部で かくす とき）。dy＝つかう グループの ずれ
   const id = "pat_" + file.replace(/\W/g, "_") + (dy ? "_" + dy : ""); if (!document.getElementById(id)) { const p = el("pattern", { id, patternUnits: "userSpaceOnUse", x: -48, y: -30 - dy, width: 1696, height: 1060 }, defs);
     el("image", { href: PAINT_DIR + file, x: 0, y: 0, width: 1696, height: 1060, preserveAspectRatio: "xMidYMid slice" }, p); } return `url(#${id})`; }
-function preloadPaint(files) { files.forEach(f => { const i = new Image(); i.src = PAINT_DIR + f; }); }
+function preloadPaint(files) { files.forEach(f => { const i = new Image(); i.src = PAINT_DIR + f; if (i.decode) i.decode().catch(() => {}); (preloadPaint.keep = preloadPaint.keep || []).push(i); }); } // decode まで すませて おく
 
 Object.assign(SCENES, {
   sato(g) {
