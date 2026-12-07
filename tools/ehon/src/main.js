@@ -28,6 +28,12 @@ function buildScene(name) {
 const fadeEl = document.getElementById("fade");
 async function turnTo(i) {
   const name = PAGES[i].scene;
+  if (leaf) { // 読みおえて つぎへ：めくる 紙の したで つぎの ページを じゅんび
+    if (name !== curScene) buildScene(name);
+    stamp.style.display = "none"; document.querySelectorAll(".thinkB").forEach(e => e.remove());
+    setText(PAGES[i].text); textEl.classList.add("dim"); document.getElementById("pageNo").textContent = `${i + 1} / ${PAGES.length}`;
+    await turnLeaf(); return;
+  }
   if (name !== curScene) { fadeEl.classList.add("on"); await sleep(480); buildScene(name); blip(380, 760, .25, "sine", .06); fadeEl.classList.remove("on"); await sleep(300); }
   document.getElementById("pageNo").textContent = `${i + 1} / ${PAGES.length}`;
 }
@@ -328,7 +334,7 @@ async function begin(n) {
   catch (e) { if (e !== NAV) throw e; i0 = navTo; await jumpPrep(i0); newAbort(); jumping = false; }
   for (let i = i0; i < PAGES.length;) {
     loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); curPage = i;
-    try { await readPage(i); i++; }
+    try { await readPage(i); i++; if (i < PAGES.length) { leaf = makeLeaf(1); pageSound(); } }
     catch (e) { if (e !== NAV) throw e; i = navTo; await jumpPrep(i); newAbort(); jumping = false; }
   }
   reading = false;

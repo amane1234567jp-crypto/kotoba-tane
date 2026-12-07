@@ -116,7 +116,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas><div id="swArrow"></div>
-<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div><div id="ver">2026-12-07d</div>
+<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div><div id="ver">2026-12-07e</div>
   <div id="shelfBox" class="top"><div id="shelf"></div><button id="shelfMore">▼ まだ あるよ</button></div>
 </div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
@@ -4713,6 +4713,12 @@ function buildScene(name) {
 const fadeEl = document.getElementById("fade");
 async function turnTo(i) {
   const name = PAGES[i].scene;
+  if (leaf) { // 読みおえて つぎへ：めくる 紙の したで つぎの ページを じゅんび
+    if (name !== curScene) buildScene(name);
+    stamp.style.display = "none"; document.querySelectorAll(".thinkB").forEach(e => e.remove());
+    setText(PAGES[i].text); textEl.classList.add("dim"); document.getElementById("pageNo").textContent = `${i + 1} / ${PAGES.length}`;
+    await turnLeaf(); return;
+  }
   if (name !== curScene) { fadeEl.classList.add("on"); await sleep(480); buildScene(name); blip(380, 760, .25, "sine", .06); fadeEl.classList.remove("on"); await sleep(300); }
   document.getElementById("pageNo").textContent = `${i + 1} / ${PAGES.length}`;
 }
@@ -5013,7 +5019,7 @@ async function begin(n) {
   catch (e) { if (e !== NAV) throw e; i0 = navTo; await jumpPrep(i0); newAbort(); jumping = false; }
   for (let i = i0; i < PAGES.length;) {
     loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); curPage = i;
-    try { await readPage(i); i++; }
+    try { await readPage(i); i++; if (i < PAGES.length) { leaf = makeLeaf(1); pageSound(); } }
     catch (e) { if (e !== NAV) throw e; i = navTo; await jumpPrep(i); newAbort(); jumping = false; }
   }
   reading = false;
