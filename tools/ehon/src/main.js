@@ -202,8 +202,9 @@ function goPage(n) {
   jumping = true; navTo = n; NAVGEN++;
   try { curSrc && curSrc.stop(); } catch (e) { } curSrc = null; speaker = null; PONY.speakingLevel = 0;
   if (curListenEnd) curListenEnd("none");
-  blip(500, 800, .12, "sine", .05); abortR(NAV);
+  blip(500, 800, .12, "sine", .05); flashArrow(n > curPage ? "▶" : "◀"); abortR(NAV);
 }
+function flashArrow(t) { const d = document.getElementById("swArrow"); d.textContent = t; d.style.left = t === "▶" ? "" : "4vw"; d.style.right = t === "▶" ? "4vw" : ""; d.classList.remove("on"); void d.offsetWidth; d.classList.add("on"); }
 async function jumpPrep(n) { // その ページの 場面を、まえの ページの うごきを はやおくりして つくりなおす
   stamp.style.display = "none"; PONY.happyOn = false; textEl.classList.remove("dim", "listen"); listenOn(false);
   fadeEl.classList.add("on"); await sleep(420);
@@ -224,15 +225,21 @@ async function jumpPrep(n) { // その ページの 場面を、まえの ペー
   runnerEl.style.left = posOf(n) + "%"; RUN.walkT = 1;
   fadeEl.classList.remove("on"); await sleep(250);
 }
-(() => {
-  const bk = document.getElementById("book"); let x0 = null, y0 = 0, t0 = 0;
-  bk.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); });
-  bk.addEventListener("pointerup", e => {
-    if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-    if (Math.abs(dx) < Math.max(50, innerWidth * .08) || Math.abs(dy) > Math.abs(dx) * .7 || performance.now() - t0 > 900) return;
+(() => { /* iPhone の Safari でも ひろえる ように、タッチ と ポインタの りょうほうで 見る（画面の どこでも） */
+  let x0 = null, y0 = 0, t0 = 0, lastTouch = 0;
+  const down = (x, y) => { x0 = x; y0 = y; t0 = performance.now(); };
+  const up = (x, y) => {
+    if (x0 == null) return; const dx = x - x0, dy = y - y0; x0 = null;
+    if (Math.abs(dx) < Math.max(40, innerWidth * .07) || Math.abs(dy) > Math.abs(dx) * .8 || performance.now() - t0 > 1200) return;
     goPage(curPage + (dx < 0 ? 1 : -1)); // ひだりへ はらう＝つぎ、みぎへ＝まえ
-  });
-  bk.addEventListener("pointercancel", () => x0 = null);
+  };
+  const inBook = () => document.getElementById("start").style.display === "none" && reading;
+  document.addEventListener("touchstart", e => { if (!inBook() || e.touches.length !== 1) return; lastTouch = performance.now(); down(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  document.addEventListener("touchmove", e => { if (inBook() && x0 != null && e.cancelable) e.preventDefault(); }, { passive: false }); // Safari の よこ スクロールや もどる しぐさを おさえる
+  document.addEventListener("touchend", e => { if (x0 == null) return; lastTouch = performance.now(); const t = e.changedTouches[0]; up(t.clientX, t.clientY); }, { passive: true });
+  document.addEventListener("touchcancel", () => x0 = null);
+  document.addEventListener("pointerdown", e => { if (e.pointerType === "touch" || performance.now() - lastTouch < 800 || !inBook()) return; down(e.clientX, e.clientY); });
+  document.addEventListener("pointerup", e => { if (e.pointerType === "touch" || performance.now() - lastTouch < 800) return; up(e.clientX, e.clientY); });
   addEventListener("keydown", e => { if (e.key === "ArrowRight") goPage(curPage + 1); else if (e.key === "ArrowLeft") goPage(curPage - 1); });
 })();
 
