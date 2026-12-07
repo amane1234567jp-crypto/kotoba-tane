@@ -96,6 +96,12 @@ Object.assign(COVERS, { // ゼンダじょうの とりこ
   zenda10(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2C4A8" }, g); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#C9BCA2" }, g); rose(g, 200, 260, 2.2); },
 });
 
+Object.assign(COVERS, { // あたらしい 2さつ
+  engine(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#9FD3EE" }, g); el("path", { d: "M-10 300 L-10 260 L410 90 L410 300 Z", fill: "#7FA86A", ...SK(4) }, g); const t = el("g", { transform: "translate(200 200) rotate(-22)" }, g); const e = makeEngine({ col: "#4E86C9" }); t.appendChild(e.root); e.s = .5; e.mood = "effort"; e.v = .5; },
+  sekai1(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#5E3A2E" }, g); el("circle", { cx: 280, cy: 130, r: 80, fill: "#7EC4E8", ...SK(4) }, g); el("path", { d: "M230 90 Q260 70 290 100 Q300 140 260 150 Q240 130 230 90 Z M300 160 Q330 150 340 180 Q320 200 300 190 Z", fill: "#7FB86A", ...SK(3) }, g); const p = makeFogg(); g.appendChild(p.root); place2(p, 120, 300, .75, 1); p.sp.armR.t = -100; },
+  sekai2(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#5A2A3A" }, g); const p = makePass("tengu"); g.appendChild(p.root); place2(p, 200, 300, .8, 1); tenguMask(p); p.sp.armL.t = 140; p.sp.armR.t = -140; },
+  sekai3(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#5E3A2E" }, g); const c = wallClock(g, 200, 120, .9); c.hh = 8; c.mm = 45; },
+});
 Object.assign(COVERS, { // ちていりょこう
   chitei1(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#C9A27A" }, g); const p = makeProf(); g.appendChild(p.root); place2(p, 140, 300, .8, 1); p.sp.armR.t = -80; parchment(g, 280, 150, 1.4); },
   chitei2(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#C9D9E6" }, g); volcano(g, 230, 240, .4, "#7A6E80", 1); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#7E9A6A" }, g); const p = pony(g, 160, 295, .8); const r = makeHans("hansG"); p.appendChild(r.root); place2(r, -10, -100, .8, 1); r.sp.legL.t = -70; r.sp.legR.t = -60; },

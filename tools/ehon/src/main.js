@@ -10,12 +10,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const PARTS = SCRIPT.books, PART_BY = Object.fromEntries(PARTS.map(b => [b.id, b]));
 const VOLS = [["momotaro", "momotaro2"], ["urashima", "urashima2"], ["kintaro", "kintaro2", "kintaro3"], ["pooh"], ["pooh2"], ["pooh3"],
   ["zenda1", "zenda2"], ["zenda3", "zenda4"], ["zenda5", "zenda6"], ["zenda7", "zenda8"], ["zenda9", "zenda10"],
-  ["chitei1", "chitei2", "chitei3"], ["chitei4", "chitei5", "chitei6", "chitei7"], ["chitei8", "chitei9", "chitei10"]];
+  ["chitei1", "chitei2", "chitei3"], ["chitei4", "chitei5", "chitei6", "chitei7"], ["chitei8", "chitei9", "chitei10"], ["engine"], ["sekai1"], ["sekai2"], ["sekai3"]];
 const BOOKS = VOLS.map(ids => { const P = ids.map(id => PART_BY[id]), f = P[0], same = VOLS.filter(v => PART_BY[v[0]].series === f.series);
   return { ...f, part: same.length > 1 ? `その${same.indexOf(VOLS.find(v => v[0] === ids[0])) + 1}` : "", goal: P[P.length - 1].goal, parts: ids,
     pages: P.flatMap(b => b.pages.map((p, li) => ({ ...p, pid: b.id, prefix: b.prefix, li, fresh: li === 0 }))) }; });
 let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
-const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5, ...SCENES6, ...SCENES7, ...SCENES8, ...SCENES9, ...SCENES10 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3, pooh: ACTS_P1, pooh2: ACTS_P2, pooh3: ACTS_P3, zenda1: ACTS_Z1, zenda2: ACTS_Z2, zenda3: ACTS_Z3, zenda4: ACTS_Z4, zenda5: ACTS_Z5, zenda6: ACTS_Z6, zenda7: ACTS_Z7, zenda8: ACTS_Z8, zenda9: ACTS_Z9, zenda10: ACTS_Z10, chitei1: ACTS_T1, chitei2: ACTS_T2, chitei3: ACTS_T3, chitei4: ACTS_T4, chitei5: ACTS_T5, chitei6: ACTS_T6, chitei7: ACTS_T7, chitei8: ACTS_T8, chitei9: ACTS_T9, chitei10: ACTS_T10 };
+const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5, ...SCENES6, ...SCENES7, ...SCENES8, ...SCENES9, ...SCENES10, ...SCENES11, ...SCENES12 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3, pooh: ACTS_P1, pooh2: ACTS_P2, pooh3: ACTS_P3, zenda1: ACTS_Z1, zenda2: ACTS_Z2, zenda3: ACTS_Z3, zenda4: ACTS_Z4, zenda5: ACTS_Z5, zenda6: ACTS_Z6, zenda7: ACTS_Z7, zenda8: ACTS_Z8, zenda9: ACTS_Z9, zenda10: ACTS_Z10, chitei1: ACTS_T1, chitei2: ACTS_T2, chitei3: ACTS_T3, chitei4: ACTS_T4, chitei5: ACTS_T5, chitei6: ACTS_T6, chitei7: ACTS_T7, chitei8: ACTS_T8, chitei9: ACTS_T9, chitei10: ACTS_T10, engine: ACTS_E, sekai1: ACTS_S1, sekai2: ACTS_S2, sekai3: ACTS_S3 };
 const PK = (i, k) => PAGES[i].prefix + k + PAGES[i].li; // ページの 声の なまえ（パートの prefix ＋ パートの なかの ばんごう）
 const ACTOF = i => ALL_ACTS[PAGES[i].pid][PAGES[i].li]; // ページの うごき
 
@@ -54,6 +54,7 @@ function setText(t) {
   let w = null;
   [...t].forEach(ch => {
     if (ch === " ") { textEl.appendChild(document.createTextNode(" ")); w = null; CH.push(null); return; }
+    if (!w && "」』）".includes(ch) && textEl.lastElementChild) w = textEl.lastElementChild; // とじかっこは まえの ことばに くっつける
     if (!w) { w = document.createElement("span"); w.className = "w"; textEl.appendChild(w); }
     const s = document.createElement("span"); s.className = "c"; s.textContent = ch; w.appendChild(s); CH.push(s);
     if ("、。！".includes(ch)) w = null; // 「、」の あとでも おりかえせる ように
