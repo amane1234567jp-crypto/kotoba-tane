@@ -75,9 +75,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
 .leaf .cPic { position: relative; overflow: hidden; background: #FBF3DD; }
 .leaf .cPic #pic, .leaf .cPic svg { width: 100%; height: 100%; display: block; }
 .leaf .cBand { position: relative; display: flex; align-items: center; gap: 1.5vw; padding: 1.2dvh 3vw 1dvh 1vw; background: var(--paper); border-top: 5px solid var(--ink); box-sizing: border-box; }
-.leaf .ldark { position: absolute; inset: 0; background: #3B2A1A; opacity: 0; pointer-events: none; }
-.leaf .lflap { position: absolute; top: 0; bottom: 0; box-shadow: 0 0 18px rgba(40, 25, 10, .45); }
-.leaf .lshadow { position: absolute; top: 0; bottom: 0; }
+.leaf .ldark { position: absolute; inset: 0; pointer-events: none; }
+.leaf .lsh { position: absolute; inset: 0; }
+.leaf .lflapw { position: absolute; inset: 0; filter: drop-shadow(-3px 3px 7px rgba(40, 25, 10, .4)); }
+.leaf .lflap { position: absolute; inset: 0; background-blend-mode: multiply; background-size: auto, 256px 256px; }
 #ver { position: fixed; left: 8px; bottom: 2px; font: 10px system-ui, sans-serif; color: #FFF6DC99; }
 #shelfBox { position: relative; flex: 1; min-height: 0; width: 100%; background: #5A3A24; border: 6px solid var(--ink); border-radius: 16px; overflow: hidden; }
 #shelf { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 2.2% 64px; box-sizing: border-box; scrollbar-width: none; }
@@ -116,7 +117,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas><div id="swArrow"></div>
-<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div><div id="ver">2026-12-07e</div>
+<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div><div id="ver">2026-12-07f</div>
   <div id="shelfBox" class="top"><div id="shelf"></div><button id="shelfMore">▼ まだ あるよ</button></div>
 </div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
@@ -4898,40 +4899,54 @@ function goPage(n) {
 function flashArrow(t) { const d = document.getElementById("swArrow"); d.textContent = t; d.style.left = t === "▶" ? "" : "4vw"; d.style.right = t === "▶" ? "4vw" : ""; d.classList.remove("on"); void d.offsetWidth; d.classList.add("on"); }
 /* ---------- 本を めくる（いまの ページを うつした 紙が めくれて、したから あたらしい ページが でる） ---------- */
 let leaf = null;
-function makeLeaf(dir) { // dir 1＝つぎへ（みぎはしから ひだりへ めくる）、-1＝まえへ（ぎゃく）
+function makeLeaf(dir) { // dir 1＝つぎへ（みぎ下の かどを もちあげて ひだりへ めくる）、-1＝まえへ（ひだり下から みぎへ）
   const pw = document.getElementById("picWrap"), bd = document.getElementById("band"), r1 = pw.getBoundingClientRect(), r2 = bd.getBoundingClientRect();
-  const L = document.createElement("div"); L.className = "leaf"; L.dir_ = dir; L.W = r1.width;
-  Object.assign(L.style, { left: r1.left + "px", top: r1.top + "px", width: r1.width + "px", height: (r2.bottom - r1.top) + "px" });
-  const sh = document.createElement("div"); sh.className = "lshadow"; // あたらしい ページに おちる かげ
+  const L = document.createElement("div"); L.className = "leaf"; L.dir_ = dir; L.W = r1.width; L.H = r2.bottom - r1.top;
+  Object.assign(L.style, { left: r1.left + "px", top: r1.top + "px", width: r1.width + "px", height: L.H + "px" });
+  const sh = document.createElement("div"); sh.className = "lsh"; // あたらしい ページに おちる かげ
   const front = document.createElement("div"); front.className = "lf"; const c1 = pw.cloneNode(true), c2 = bd.cloneNode(true);
   [[c1, r1], [c2, r2]].forEach(([c, r]) => { c.removeAttribute("id"); c.classList.add(c === c1 ? "cPic" : "cBand"); c.style.height = r.height + "px"; c.style.flex = "none"; });
   front.append(c1, c2); const dark = document.createElement("div"); dark.className = "ldark"; front.appendChild(dark);
-  const flap = document.createElement("div"); flap.className = "lflap"; // めくれた 紙の うら
-  L.append(sh, front, flap); L.front = front; L.flap = flap; L.sh = sh; L.dark = dark;
+  const fw = document.createElement("div"); fw.className = "lflapw"; const flap = document.createElement("div"); flap.className = "lflap"; fw.appendChild(flap); // めくれた 紙の うら
+  const tex = document.getElementById("paper").style.backgroundImage; L.tex = tex;
+  L.append(sh, front, fw); L.front = front; L.flap = flap; L.sh = sh; L.dark = dark;
   document.body.appendChild(L); return L;
+}
+/* めくりの きかがく：かど C を P へ うごかす。おりめ＝C と P の まんなかを とおる 垂直二等分線 */
+const clipHalf = (poly, M, n) => { const out = []; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], da = (a[0] - M[0]) * n[0] + (a[1] - M[1]) * n[1], db = (b[0] - M[0]) * n[0] + (b[1] - M[1]) * n[1];
+  if (da >= 0) out.push(a); if ((da >= 0) !== (db >= 0)) { const t = da / (da - db); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return out; };
+const reflP = (p, M, n) => { const d = (p[0] - M[0]) * n[0] + (p[1] - M[1]) * n[1]; return [p[0] - 2 * d * n[0], p[1] - 2 * d * n[1]]; };
+const polyCss = pts => pts.length < 3 ? "polygon(0 0, 0 0, 0 0)" : "polygon(" + pts.map(q => q[0].toFixed(1) + "px " + q[1].toFixed(1) + "px").join(", ") + ")";
+function gradCss(W, H, M, n, stops) { // おりめ M から n の むきへ d px の ところに 色を おく linear-gradient
+  const ang = Math.atan2(n[0], -n[1]) * 180 / Math.PI, Lg = Math.abs(n[0]) * W + Math.abs(n[1]) * H, s0 = (M[0] - W / 2) * n[0] + (M[1] - H / 2) * n[1] + Lg / 2;
+  return `linear-gradient(${ang.toFixed(2)}deg, ${stops.map(([d, c]) => `${c} ${(s0 + d).toFixed(1)}px`).join(", ")})`;
 }
 function pageSound() { // かみの「ぱらっ」
   if (!ctx || MUTE) return; const t = ctx.currentTime, n = ctx.createBufferSource(), b = ctx.createBuffer(1, ctx.sampleRate * .45, ctx.sampleRate), d = b.getChannelData(0);
   for (let i = 0; i < d.length; i++) { const k = i / d.length; d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * Math.min(1, k * 1.6)) * (1 - k) * (.6 + .4 * Math.random()); }
   n.buffer = b; const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = .7; const g = ctx.createGain(); g.gain.value = .35; n.connect(f).connect(g).connect(ctx.destination); n.start(t);
 }
-async function turnLeaf() { // おりめ f を うごかして、紙が おりかえる ように めくる
-  const L = leaf; leaf = null; if (!L) return; const dir = L.dir_, W = L.W, T = 820;
-  const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-  const put = p => {
-    if (dir > 0) { const f = W * (1 - p), x0 = Math.max(0, 2 * f - W);
-      L.front.style.clipPath = `inset(0 ${W - f}px 0 0)`;
-      Object.assign(L.flap.style, { left: x0 + "px", width: Math.max(0, f - x0) + "px", background: "linear-gradient(90deg, #E9DCBF, #FBF5E6 70%, #FFFDF6)" });
-      Object.assign(L.sh.style, { left: f + "px", width: Math.min(60, W - f) + "px", background: "linear-gradient(90deg, rgba(50,30,10,.35), rgba(50,30,10,0))" });
-    } else { const f = W * p, x1 = Math.min(W, 2 * f);
-      L.front.style.clipPath = `inset(0 0 0 ${f}px)`;
-      Object.assign(L.flap.style, { left: f + "px", width: Math.max(0, x1 - f) + "px", background: "linear-gradient(270deg, #E9DCBF, #FBF5E6 70%, #FFFDF6)" });
-      Object.assign(L.sh.style, { left: Math.max(0, f - 60) + "px", width: Math.min(60, f) + "px", background: "linear-gradient(270deg, rgba(50,30,10,.35), rgba(50,30,10,0))" });
-    }
-    L.dark.style.opacity = Math.min(.35, p * .7); L.flap.style.opacity = p > .97 ? (1 - p) * 33 : 1;
+async function turnLeaf() {
+  const L = leaf; leaf = null; if (!L) return; const dir = L.dir_, W = L.W, H = L.H, T = 950, S = Math.min(W, H);
+  const mx = q => dir > 0 ? q : [W - q[0], q[1]], mn = v => dir > 0 ? v : [-v[0], v[1]];
+  const rect = [[0, 0], [W, 0], [W, H], [0, H]];
+  const put = t => {
+    if (t < .002) { L.front.style.clipPath = "none"; L.flap.style.clipPath = polyCss([]); L.sh.style.clipPath = polyCss([]); return; }
+    const C = [W, H], lift = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), .9) * S * .42; // かどを すこし もちあげながら ひだりへ
+    const P = [W - 2 * W * t - S * .1 * Math.sin(Math.PI * t), H - lift];
+    let M = [(C[0] + P[0]) / 2, (C[1] + P[1]) / 2], v = [C[0] - P[0], C[1] - P[1]]; const ln = Math.hypot(v[0], v[1]) || 1; let n = [v[0] / ln, v[1] / ln];
+    const front = clipHalf(rect, M, [-n[0], -n[1]]), cut = clipHalf(rect, M, n), flap = cut.map(q => reflP(q, M, n));
+    const fwid = Math.max(1, ...flap.map(q => (M[0] - q[0]) * n[0] + (M[1] - q[1]) * n[1]));
+    const Mm = mx(M), nm = mn(n), nb = [-nm[0], -nm[1]];
+    L.front.style.clipPath = polyCss(front.map(mx)); L.flap.style.clipPath = polyCss(flap.map(mx)); L.sh.style.clipPath = polyCss(cut.map(mx));
+    const k = Math.min(1, fwid / (W * .5)); // めくれた はば（まるみの つよさ）
+    L.flap.style.backgroundImage = gradCss(W, H, Mm, nb, [[0, "#BFA57A"], [4, "#E4D3B0"], [10 + 14 * k, "#FFFDF4"], [fwid * .55, "#F7EED9"], [fwid, "#E2CFA8"]]) + (L.tex ? ", " + L.tex : "");
+    L.sh.style.background = gradCss(W, H, Mm, nm, [[0, `rgba(40,25,10,${.5 * (1 - t * .6)})`], [10 + 50 * k, "rgba(40,25,10,0)"]]);
+    L.dark.style.background = gradCss(W, H, Mm, nb, [[0, `rgba(60,40,20,${.32 * k})`], [30 + 90 * k, "rgba(60,40,20,0)"]]);
   };
   put(0);
-  await new Promise(res => { const t0 = performance.now(); const f = () => { const k = window.__leafK != null ? window.__leafK : Math.min(1, (performance.now() - t0) / T); put(ease(k)); /* __leafK：しらべ用に とめる */ if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+  const ease = k => k * k * (3 - 2 * k); // ゆっくり もちあげて、まんなかで はやく、さいごに そっと
+  await new Promise(res => { const t0 = performance.now(); const f = () => { const k = window.__leafK != null ? window.__leafK : Math.min(1, (performance.now() - t0) / T); /* __leafK：しらべ用に とめる */ put(ease(Math.min(1, Math.max(0, k)))); if (k < 1 || window.__leafK != null) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
   L.remove();
 }
 async function jumpPrep(n) { // その ページの 場面を、まえの ページの うごきを はやおくりして つくりなおす（めくる 紙の したで）
