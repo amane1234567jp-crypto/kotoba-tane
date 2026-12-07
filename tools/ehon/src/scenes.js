@@ -127,7 +127,8 @@ const ACT = [
     await tw(P, "x", 700, 3, ease.io);
   },
   async st => {
-    st.baa.joy(1300); await tw(st.peach, "x", 800, 1.6, ease.io); st.baa.happy = 1;
+    st.baa.bigSurprise(st.top, st.baa.x, 560); cutIn(st, st.baa, "m_cut_baa.jpg", "ズギャーーーン！", { x: Math.min(1100, Math.max(560, st.baa.x - 260)), from: 1, rot: 3, sfxRot: -10 });
+    await wait(2.4); st.baa.joy(1300); await tw(st.peach, "x", 800, 1.6, ease.io); st.baa.happy = 1;
     st.baa.sp.armL.t = -28; st.baa.sp.armR.t = 28; st.baa.sp.head.t = -10; st.baa.sp.lean.t = 6; // てを まえで あわせる
   },
   async st => { await st.baa.walkTo(1180, 5.2); st.baa.joy(1200); },
@@ -141,6 +142,7 @@ const ACT = [
     sparkleBurst(st.top, 800, 720, 22); tw(st.peach, "open", 1, .45, ease.back); st.glow.setAttribute("opacity", 1); st.ray.op = .55;
     st.jii.bigSurprise(st.top, st.jii.x, 560); st.baa.bigSurprise(st.top, st.baa.x, 560); st.kn.setAttribute("opacity", 0); st.jii.sp.armR.t = -165;
     await wait(.35); st.jii.shirimochi(1600); // おじいさんは しりもち
+    wait(1.7).then(() => cutIn(st, [st.jii, st.baa], "m_cut_jiibaa.jpg", "ドドドドーン！", { x: 800, col: "#FF6B5E", sfxRot: 6, hold: 2.1 }));
     await tw(C, "z", 1, .9, ease.io); tw(st.ray, "op", .25, 1);
   },
   async st => {

@@ -105,7 +105,8 @@ const ACTS2 = [
     await wait(.3); st.jii.joy(1400); st.baa.joy(1400); M.happy = 0;
   },
   async st => { // おにが たからを とって いく（よる）
-    st.a.walking = 1; st.b.walking = 1; tw(st.a, "x", 1900, 4.2, ease.lin); await wait(1.2);
+    cutIn(st, [st.a, st.b], "m_cut_oni.jpg", "ゴゴゴゴゴ…", { x: 800, col: "#C9A2FF", rot: -3, hold: 2.6 });
+    await wait(.8); st.a.walking = 1; st.b.walking = 1; tw(st.a, "x", 1900, 4.2, ease.lin); await wait(1.2);
     popWord(st.fx, 800, 560, "ドスドス", "#E5655A", 90); st.cam.shake = .4; await tw(st.b, "x", 1800, 4.0, ease.lin);
   },
   async st => { // ぼくが いきます！
@@ -140,6 +141,7 @@ const ACTS2 = [
     // ならんで「なかま」
     I.walkTo(600, .8); S.walkTo(800, .7); K.flap = 1; tw(K, "x", 990, .7); await tw(K, "y", 930, .7); K.flap = 0; // よこに ならぶ
     [M, I, S, K].forEach(c => { c.face = 1; c.joy(1800); }); chime(); sparkleBurst(st.fx, 800, 700, 16);
+    cutIn(st, [M, I, S, K], "m_cut_otomo.jpg", "ジャジャーン！", { x: 800, col: "#7FE07A", from: 1, rot: 2, sound: false, hold: 2.4 });
   },
   async st => { await tw(st.ride, "x", 860, 5, ease.io); },
   async st => { // たたかい（けむりで）
@@ -159,7 +161,8 @@ const ACTS2 = [
     st.a.x = 1000; st.b.x = 1260;
     [st.a, st.b].forEach(o => { o.sad(1); o.sp.lean.t = 8; o.sp.jump.t = 34; o.sp.armL.t = -30; o.sp.armR.t = 30; o.sp.head.t = 16; o.sp.legL.t = -20; o.sp.legR.t = 20; o.hop(.4); }); // すわりこんで あたまを さげる
     st.a.armR.hand.querySelector("g") && st.a.armR.hand.querySelector("g").setAttribute("opacity", 0); st.b.armR.hand.querySelector("g") && st.b.armR.hand.querySelector("g").setAttribute("opacity", 0);
-    popWord(st.top, 1130, 520, "まいった！", "#5B8DD6", 90);
+    cutIn(st, [st.a, st.b], "m_cut_onicry.jpg", "ははーーっ！", { x: 1040, col: "#7FD3FF", from: 1, rot: 3, sfxRot: -6, hold: 2.2, sound: false });
+    wait(2.4).then(() => popWord(st.top, 1130, 520, "まいった！", "#5B8DD6", 90));
     st.momo.sp.armR.t = 0; st.momo.sp.armL.t = 40; st.momo.happy = 1;
     let t = 0; st.a.extra.push(dt => { t += dt; st.a.talk = t < 2.4 ? .5 + .5 * Math.sin(t * 13) : 0; st.b.talk = st.a.talk; });
     await wait(1.2); [st.inu, st.saru, st.kiji].forEach(c => c.joy(1500)); st.kiji.flap = 1; await wait(1.2); st.kiji.flap = 0;
