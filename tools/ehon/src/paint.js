@@ -84,6 +84,9 @@ function vignette(g, col = "#3B2A1A", op = .32) { // まわりを すこし く�
   el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: gradR("vigG" + col.slice(1), [[0, col, 0], [.62, col, 0], [1, col, op]], .5, .45, .75), "pointer-events": "none" }, g);
 }
 function paintChars(g, tint) { const c = el("g", {}, g); if (tint) c.setAttribute("filter", tint); return c; }
+function paintPattern(file) { // 描いた 絵と ぴったり かさなる 塗り（人物を 絵の 一部で かくす とき）
+  const id = "pat_" + file.replace(/\W/g, "_"); if (!document.getElementById(id)) { const p = el("pattern", { id, patternUnits: "userSpaceOnUse", x: -48, y: -30, width: 1696, height: 1060 }, defs);
+    el("image", { href: PAINT_DIR + file, x: 0, y: 0, width: 1696, height: 1060, preserveAspectRatio: "xMidYMid slice" }, p); } return `url(#${id})`; }
 function preloadPaint(files) { files.forEach(f => { const i = new Image(); i.src = PAINT_DIR + f; }); }
 
 Object.assign(SCENES, {
@@ -178,13 +181,21 @@ const PAINTED = { momotaro: ["m1_sato.jpg", "m1_yama.jpg", "m1_kawa.jpg", "m1_mi
    見えない グループに しまい、かわりに 描いた 絵を いちばん 下に しく。人物・小道具・うごく 部品は そのまま。
    さらに 人物の 足もとの かげ と、場面ごとの くうきの うごき（cfg.fx）を かさねる。 */
 let PAINTING = null; // いま おきかえ中の 場面の cfg
+const HIDE_H = ["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern", "bigTree", "poohHouse"]; // ふだん かくす 部品（bg○○ は つねに かくす）
+function paperTex() { if (!document.getElementById("paperTex")) { const f = el("filter", { id: "paperTex", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
+  el("feTurbulence", { type: "fractalNoise", baseFrequency: ".045", numOctaves: 3, seed: 7, result: "n" }, f); el("feColorMatrix", { in: "n", type: "saturate", values: 0, result: "g" }, f);
+  const ct = el("feComponentTransfer", { in: "g", result: "g2" }, f); ["R", "G", "B"].forEach(c => el("feFunc" + c, { type: "linear", slope: .5, intercept: .62 }, ct));
+  el("feBlend", { in: "SourceGraphic", in2: "g2", mode: "multiply", result: "m" }, f); el("feComposite", { in: "m", in2: "SourceGraphic", operator: "in" }, f); } return "url(#paperTex)"; }
 const PAINT_HID = new WeakMap();
 function paintHid(g) { let h = PAINT_HID.get(g); if (!h || h.parentNode !== g) { h = el("g", { display: "none" }); g.insertBefore(h, g.firstChild); PAINT_HID.set(g, h); } return h; }
 ["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern",
  "bgBallroom", "bgBeach", "bgCathedral", "bgChika", "bgCrater", "bgEngland", "bgForest", "bgHall", "bgHeya", "bgHori", "bgIceland", "bgLodge", "bgMiyako", "bgMountain", "bgPalace", "bgPort", "bgRuriForest",
- "bgSea", "bgShaft", "bgStation", "bgStrelsau", "bgStudy", "bgTrain", "bgTunnel", "bgUnderSea", "bgVillage", "bgZenda", "bigTree", "poohHouse"].forEach(name => {
+ "bgSea", "bgShaft", "bgStation", "bgStrelsau", "bgStudy", "bgTrain", "bgTunnel", "bgUnderSea", "bgVillage", "bgZenda", "bigTree", "poohHouse", "rabbitHill", "gorse", "thistle", "zen"].forEach(name => {
   const f = window[name]; if (typeof f !== "function") return;
-  window[name] = function (g, ...a) { const P = PAINTING; if (P && !(P.keep || []).includes(name) && g && g.appendChild && (g === P.root || g.parentNode === P.root)) return f.call(this, paintHid(g), ...a); return f.call(this, g, ...a); };
+  window[name] = function (g, ...a) { const P = PAINTING;
+    if (P && (P.tex || []).includes(name) && g && g.appendChild) return f.call(this, el("g", { filter: paperTex() }, g), ...a); // のこす 部品は 紙の ざらつきで なじませる
+    if (P && !/^bg[A-Z]/.test(name) && !(P.hideH || HIDE_H).includes(name)) return f.call(this, g, ...a);
+    if (P && !(P.keep || []).includes(name) && g && g.appendChild && (g === P.root || g.parentNode === P.root)) return f.call(this, paintHid(g), ...a); return f.call(this, g, ...a); };
 });
 function paintScene(name, g) {
   const cfg = PAINT_CFG[name]; cfg.root = g; PAINTING = cfg; let st;
@@ -198,7 +209,7 @@ function paintScene(name, g) {
   const hasPup = n => pups.some(p => n === p.root || n.contains(p.root));
   for (const n of kids) {
     if (n === hid) continue; if (hasPup(n) && !(cfg.hideAfter || 0)) break;
-    if (keepEl.has(n) || (cfg.keepIdx || []).includes(kids.indexOf(n))) continue;
+    if (keepEl.has(n) || (cfg.keepIdx || []).includes(kids.indexOf(n)) || (cfg.keepIf && cfg.keepIf(n))) continue;
     const tag = n.tagName; if (/^(path|rect|circle|ellipse|polygon|polyline)$/.test(tag) || (cfg.hideG && tag === "g" && !hasPup(n))) hid.appendChild(n);
   }
   (cfg.hideIdx || []).forEach(i => { if (kids[i]) hid.appendChild(kids[i]); });

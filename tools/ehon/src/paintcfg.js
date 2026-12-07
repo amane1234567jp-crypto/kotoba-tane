@@ -29,9 +29,19 @@ const FX_ONI = { motes: [18, [0, 200, 1600, 800], "#FFB27A", [2, 4]], tint: "1 0
 Object.assign(PAINT_CFG, {
   yamaie: { f: "k_yamaie.jpg", fx: FX_MT },
   harappa: { f: "k_harappa.jpg", fx: FX_MT },
-  tani: { f: "k_tani.jpg", keep: ["bush"], fx: { ...FX_MT, grass: [[-40, 560, 985, 24, GRASS], [1120, 1660, 990, 22, GRASS]], glints: [720, 990, 880, 1060, 10] } },
+  tani: { f: "k_tani.jpg", tex: ["bush"], fx: { ...FX_MT, grass: [[-40, 560, 985, 24, GRASS], [1120, 1660, 990, 22, GRASS]], glints: [720, 990, 880, 1060, 10] } },
   miyako: { f: "k_miyako.jpg", fx: FX_MIYAKO }, miyako2: { f: "k_miyako.jpg", fx: FX_MIYAKO },
   oeyama: { f: "k_oeyama.jpg", fx: FX_ONI },
   noboru: { f: "k_noboru.jpg", fx: { motes: [14, [0, 300, 1600, 600], "#FFE7B0", [2, 4]], tint: TINT_EVE, wash: ["#FF9A4A", .06], vig: ["#5A2A10", .35] } },
   yakata: { f: "k_yakata.jpg", fx: { ...FX_ONI, motes: [14, [100, 100, 1400, 600], "#FFB08A", [2, 4]], tint: "1 .05 0 0 .02  0 .86 0 0 0  0 0 .84 0 0  0 0 0 1 0", vig: ["#2A0A0A", .45] } },
+});
+const FX_WOOD = { clouds: [[260, 110, 1, 7], [1100, 150, .8, 10]], leaves: 6, grass: [[-40, 400, 990, 22, ["#7FA85A", "#94B868", "#A9C77A"]], [1200, 1660, 995, 22, ["#7FA85A", "#94B868", "#A9C77A"]]], motes: [16, [0, 300, 1600, 600], "#FFF8D8", [2, 4]], vig: ["#3B3A1A", .25] };
+Object.assign(PAINT_CFG, {
+  mori: { f: "p_mori.jpg", fx: FX_WOOD },
+  taiki: { f: "p_taiki.jpg", tex: ["bigTree", "gorse"], keepIf: n => n.tagName === "ellipse" && n.getAttribute("fill") === "#7A5A3E", fx: FX_WOOD },
+  oka: { f: "p_oka.jpg", kb: { z1: 1 }, hideH: [...HIDE_H, "rabbitHill"], keepIf: n => /^M640 (900|826)|^M-100 900 L1700/.test(n.getAttribute("d") || ""), fx: { ...FX_WOOD, grass: [[-40, 380, 1000, 20, ["#7FA85A", "#94B868", "#A9C77A"]], [1220, 1660, 1000, 20, ["#7FA85A", "#94B868", "#A9C77A"]]] },
+    post: g => [...g.children].forEach(n => { const d = n.getAttribute && n.getAttribute("d") || ""; if (/^M640 826 Q/.test(d)) n.setAttribute("display", "none"); else if (/^M640 900|^M-100 900 L1700/.test(d)) { n.setAttribute("fill", paintPattern("p_oka.jpg")); n.setAttribute("stroke", "none"); } }) },
+  usagiie: { f: "p_usagiie.jpg", keepIf: n => n.tagName === "rect" && ["#B5733C", "#8B5E34"].includes(n.getAttribute("fill")), fx: { motes: [18, [300, 150, 1000, 650], "#FFF1D0", [2, 4]], tint: TINT_ROOM, vig: ["#2A1A0E", .38] } },
+  kawabe: { f: "p_kawabe.jpg", tex: ["thistle"], fx: { ...FX_WOOD, glints: [-40, 1660, 640, 770, 22] } },
+  michi3: { f: "p_michi3.jpg", tex: ["rock"], fx: FX_WOOD },
 });
