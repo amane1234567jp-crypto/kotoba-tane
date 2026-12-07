@@ -21,7 +21,8 @@ const TINT_ROOM = "1 .04 0 0 .02  0 .96 0 0 .01  0 0 .86 0 0  0 0 0 1 0"; // へ
 function groundShadow(layer, p, w = 78, op = .26) { // 足もとの かげ（とぶと 小さく うすく）
   const e = el("ellipse", { rx: w, ry: w * .2, fill: "#3B2A1A", opacity: op, filter: softBlur("shBlur", 6) }, layer);
   TICK.add(() => { const lift = Math.max(0, -(p.sp ? p.sp.jump.v : 0)) / 120, s = p.s * (1 - Math.min(.5, lift));
-    e.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y + 4 * p.s).toFixed(1)}) scale(${s.toFixed(3)})`); e.setAttribute("opacity", (op * (1 - Math.min(.7, lift))).toFixed(3)); });
+    e.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y + 4 * p.s).toFixed(1)}) scale(${s.toFixed(3)})`); const o = p.root.getAttribute("opacity"), vis = (o == null ? 1 : +o) * (p.root.getAttribute("display") === "none" ? 0 : 1);
+    e.setAttribute("opacity", (op * vis * (1 - Math.min(.7, lift))).toFixed(3)); });
   return e;
 }
 function motes(g, n, box, col = "#FFF6D0", r = [2, 5]) { // ひかりの つぶ（ほこり・かふん）が ふわふわ
@@ -217,6 +218,7 @@ function paintScene(name, g) {
   // まえに かさねる もの
   const over = el("g", { "pointer-events": "none" }); g.appendChild(over);
   if (fx.leaves) fallLeaves(over, fx.leaves);
+  if (fx.petals) fallLeaves(over, fx.petals, ["#FFC2CF", "#FF9EB3", "#FFE0E8"]);
   (fx.grass || []).forEach(a => swayGrass(over, ...a));
   if (fx.motes) motes(over, ...fx.motes);
   if (fx.over) fx.over(over, st);

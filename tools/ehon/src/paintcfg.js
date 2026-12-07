@@ -23,3 +23,15 @@ Object.assign(PAINT_CFG, {
   hiroma: { f: "u_hiroma.jpg", fx: { motes: [18, [100, 100, 1400, 700], "#FFE9A8", [2, 5]], tint: TINT_ROOM, vig: ["#4A1010", .35] } },
   mura2: { f: "u_mura.jpg", fx: { ...FX_BEACH, glints: [-40, 1660, 440, 620, 20] } },
 });
+const FX_MT = { clouds: [[260, 120, 1, 8], [1150, 170, .8, 11]], grass: [[-40, 420, 975, 26, GRASS], [1180, 1660, 980, 26, GRASS]], motes: [16, [0, 300, 1600, 600]], leaves: 5 };
+const FX_MIYAKO = { petals: 16, motes: [10, [0, 300, 1600, 500], "#FFFFFF", [2, 3]] };
+const FX_ONI = { motes: [18, [0, 200, 1600, 800], "#FFB27A", [2, 4]], tint: "1 0 0 0 0  0 .9 0 0 0  0 0 1 0 .03  0 0 0 1 0", vig: ["#1E1030", .45] };
+Object.assign(PAINT_CFG, {
+  yamaie: { f: "k_yamaie.jpg", fx: FX_MT },
+  harappa: { f: "k_harappa.jpg", fx: FX_MT },
+  tani: { f: "k_tani.jpg", keep: ["bush"], fx: { ...FX_MT, grass: [[-40, 560, 985, 24, GRASS], [1120, 1660, 990, 22, GRASS]], glints: [720, 990, 880, 1060, 10] } },
+  miyako: { f: "k_miyako.jpg", fx: FX_MIYAKO }, miyako2: { f: "k_miyako.jpg", fx: FX_MIYAKO },
+  oeyama: { f: "k_oeyama.jpg", fx: FX_ONI },
+  noboru: { f: "k_noboru.jpg", fx: { motes: [14, [0, 300, 1600, 600], "#FFE7B0", [2, 4]], tint: TINT_EVE, wash: ["#FF9A4A", .06], vig: ["#5A2A10", .35] } },
+  yakata: { f: "k_yakata.jpg", fx: { ...FX_ONI, motes: [14, [100, 100, 1400, 600], "#FFB08A", [2, 4]], tint: "1 .05 0 0 .02  0 .86 0 0 0  0 0 .84 0 0  0 0 0 1 0", vig: ["#2A0A0A", .45] } },
+});
