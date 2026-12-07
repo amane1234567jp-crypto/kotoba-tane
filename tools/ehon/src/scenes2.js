@@ -123,13 +123,30 @@ const ACTS2 = [
     bag.setAttribute("opacity", 0); M.bag.setAttribute("opacity", 1); M.joy(1400); chime(); sparkleBurst(st.fx, 720, 820, 10);
     await wait(.6); M.setGear(true); sparkleBurst(st.fx, 700, 700, 14); blip(600, 1200, .2, "triangle", .06); // たびの したく（はちまき・じんばおり）
   },
-  async st => { // いぬ
+  async st => { // いってきます（たびだち）：おじいさん・おばあさんが てを ふって みおくる
+    const M = st.momo, J = st.jii, B = st.baa; M.setGear(true); M.bag.setAttribute("opacity", 1); M.face = 1;
+    M.sp.armR.t = -150; M.hop(.6); M.happy = 1; await wait(.7); M.sp.armR.t = 0;
+    J.face = 1; B.face = 1; J.happy = 1; B.happy = 1; st.bye = true; let ph = 0;
+    J.extra.push(dt => { if (!st.bye) return; ph += dt; J.sp.armR.t = -140 + Math.sin(ph * 8) * 28; B.sp.armR.t = -140 + Math.sin(ph * 8 + 1.5) * 28; }); // バイバイ
+    M.walkSpd = 9; await M.walkTo(1850, 3.8);
+  },
+  async st => { // いぬが はしって くる
     const M = st.momo, I = st.inu; await M.walkTo(520, 2); M.face = 1;
-    await I.walkTo(820, 1.4); I.face = -1; I.sp.lean.t = 0; I.hop(.6);
-    for (let i = 0; i < 3; i++) { I.talk = 1; await wait(.18); I.talk = 0; await wait(.12); }
-    await wait(.3); M.sp.armR.t = -70; const d = dango(st.fx, 0, 0); let t = 0;
-    await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / .6); d.setAttribute("transform", `translate(${(560 + 230 * k).toFixed(1)} ${(800 - Math.sin(k * Math.PI) * 140).toFixed(1)})`); if (k >= 1) { r(); return false; } }));
+    I.walkSpd = 16; await I.walkTo(860, 1); I.face = -1; I.hop(.6); I.wag = 2;
+    popWord(st.fx, 900, 560, "ワン ワン！", "#E5655A", 90); blip(500, 900, .12, "square", .05); await wait(.25); blip(520, 950, .12, "square", .05);
+    await wait(.4); M.sp.head.t = 8; M.happy = 1;
+  },
+  async st => { // 「きびだんごを ひとつ ください」
+    const M = st.momo, I = st.inu; I.face = -1; M.face = 1; I.sp.lean.t = 0; I.hop(.4); I.wag = 1;
+    for (let i = 0; i < 4; i++) { I.talk = 1; await wait(.18); I.talk = 0; await wait(.12); }
+    await wait(.3); M.sp.head.t = -6;
+  },
+  async st => { // きびだんごを もらって なかまに
+    const M = st.momo, I = st.inu; M.sp.armR.t = -70; const d = dango(st.fx, 0, 0); let t = 0; const tx = I.x - 40;
+    await new Promise(r => TICK.add(dt => { t += dt; const k = Math.min(1, t / .6); d.setAttribute("transform", `translate(${(560 + (tx - 560) * k).toFixed(1)} ${(800 - Math.sin(k * Math.PI) * 140).toFixed(1)})`); if (k >= 1) { r(); return false; } }));
     d.remove(); M.sp.armR.t = 0; I.joy(1400); I.wag = 2.2; blip(700, 1300, .2, "triangle", .07);
+    await wait(.9); chime(); popWord(st.fx, 700, 560, "なかま！", "#E5655A", 96); sparkleBurst(st.fx, 700, 760, 14);
+    await I.walkTo(690, .8); I.face = 1; M.joy(1400);
   },
   async st => { // さると きじ
     const S = st.saru, K = st.kiji, M = st.momo, I = st.inu; M.walkTo(380, .8).then(() => M.face = 1);

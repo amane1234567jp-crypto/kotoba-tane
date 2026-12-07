@@ -134,7 +134,7 @@ function hear(onText, ms) {
 const micEl = document.getElementById("mic");
 function listenOn(on) { micEl.classList.toggle("on", on); textEl.classList.toggle("listen", on); RUN.listening = on; if (PONY) { PONY.headRot.t = on ? -8 : 0; } }
 let yondeSaid = false, SR_CAP = 0;
-function listen(groups, ms = 8000, got = new Set(), tlen = 0) {
+function listen(groups, ms = 8000, got = new Set(), tlen = 0, onGot = null) {
   srUsable = !!SRC; // まえに エラーが でても、まいかい やりなおす
   if (AUTO) { listenOn(true); return sleep(900).then(() => { listenOn(false); return "ok"; }); }
   if (!srUsable) return sleep(1500).then(() => "none");
@@ -148,7 +148,7 @@ function listen(groups, ms = 8000, got = new Set(), tlen = 0) {
     const end = r => { if (fin) return; fin = true; curListenEnd = null; clearTimeout(soon); clearTimeout(idle); clearTimeout(tmr); h.stop(); listenOn(false); setTimeout(() => resolve(r), MIC.stream ? 450 : 1200); }; // マイク ずっと オンなら みじかく
     listenOn(true); curListenEnd = end;
     const h = hear(texts => {
-      for (const t of texts) groups.forEach((g, i) => { if (g.some(v => norm(t).includes(norm(v)) || t.includes(v) || fuzzyIn(norm(t), norm(v)))) got.add(i); });
+      for (const t of texts) groups.forEach((g, i) => { if (!got.has(i) && g.some(v => norm(t).includes(norm(v)) || t.includes(v) || fuzzyIn(norm(t), norm(v)))) { got.add(i); if (onGot) onGot(i); } });
       heard = texts[0] || heard; best = got.size; hlen = Math.max(hlen, ...texts.map(t => norm(t).length));
       if (best === groups.length) end("ok");
       else if (best >= need) { clearTimeout(soon); soon = setTimeout(() => end("ok"), 900); }
@@ -322,8 +322,19 @@ async function jumpPrep(n) { // その ページの 場面を、まえの ペー
 
 /* ---------- すすめかた ---------- */
 let goodN = 0;
+/* よめた ことばを みどりに（すごろくの「いえた」の いろ）。ぜんぶ よめたら 文ぜんたいが なみの ように みどりに なって わくが ひかる */
+function litKey(p, g) { if (!g) return; for (const v of g) { let a = p.text.indexOf(v); if (a < 0) continue;
+    CH.slice(a, a + v.length).forEach((e, k) => { if (!e || e.classList.contains("got")) return; e.classList.add("got"); setTimeout(() => { e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }, k * 40); }); blip(700, 1100, .08, "triangle", .05); return; } }
+function litAll() { CH.forEach((e, k) => { if (!e) return; setTimeout(() => { e.classList.add("got"); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }, k * 35); });
+  textEl.classList.remove("done"); void textEl.offsetWidth; textEl.classList.add("done"); }
+function confetti(n = 70) { // かみふぶき（すごろくの「いえた」と おなじ）
+  const g = el("g", {}, world), cols = ["#FF6F91", "#FFD25E", "#7FCBF0", "#7CC36A", "#B9A8D9", "#FF9E5E"];
+  for (let i = 0; i < n; i++) { const r = el(i % 3 ? "rect" : "circle", i % 3 ? { width: 22, height: 12, rx: 3, fill: cols[i % 6], stroke: "#3B2E2A", "stroke-width": 2 } : { r: 9, fill: cols[i % 6], stroke: "#3B2E2A", "stroke-width": 2 }, g);
+    const side = i % 2, x0 = side ? 1620 : -20, vx = (side ? -1 : 1) * (380 + Math.random() * 620), vy = -700 - Math.random() * 600, sp = (Math.random() - .5) * 900; let t = 0;
+    TICK.add(dt => { t += dt; const x = x0 + vx * t, y = 900 + vy * t + 900 * t * t; r.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(sp * t).toFixed(1)})`); if (t > 2.4) { r.remove(); return false; } }); }
+  setTimeout(() => g.remove(), 2600); }
 async function praise(kind) { // kind：1＝1かいめで よめた（はなまる）・2＝2かいめ（◎）・3＝くぎって よんだ（○）
-  chime(); PONY.happyOn = true; jump(PONY, kind === 1 ? .6 : .35);
+  chime(); litAll(); confetti(kind === 1 ? 70 : 40); PONY.happyOn = true; jump(PONY, kind === 1 ? .6 : .35); setTimeout(() => jump(RUN, .5), 150);
   if (kind === 3) await speak("p_ganba", SCRIPT.pony.p_ganba);
   else { const n = kind === 2 ? 1 : (goodN++ % 3) + 1; await speak("p_good" + n, SCRIPT.pony["p_good" + n]); }
   PONY.happyOn = false; }
@@ -338,12 +349,13 @@ async function readPage(i) {
   textEl.classList.remove("dim"); clearHi();
   if (!yondeSaid) { yondeSaid = true; await G(speak("p_yonde", SCRIPT.pony.p_yonde)); } // 「よんでみて」は さいしょの 1かいだけ
   const tlen = norm(p.text).length, got = new Set(); // 1かいめに よめた ことばは 2かいめにも もちこす
-  let r = await G(listen(p.keys, Math.max(8000, 2500 + tlen * 450), got, tlen)), kind = 1;
+  const lit = i => litKey(p, p.keys[i]); got.forEach(lit);
+  let r = await G(listen(p.keys, Math.max(8000, 2500 + tlen * 450), got, tlen, lit)), kind = 1;
   if (r !== "ok") { kind = 2;
     if (r === "part") await G(speak("p_close", SCRIPT.pony.p_close));
     await G(speak("p_slow", SCRIPT.pony.p_slow)); textEl.classList.add("dim");
     await G(speak(PK(i, "s"), p.text, [p.text, 0, p.text.length])); textEl.classList.remove("dim"); clearHi();
-    r = await G(listen(p.keys, Math.max(9000, 3000 + tlen * 500), got, tlen));
+    got.forEach(lit); r = await G(listen(p.keys, Math.max(9000, 3000 + tlen * 500), got, tlen, lit));
   }
   if (r !== "ok") { // くぎって 読む
     kind = 3; await G(speak("p_kugiri", SCRIPT.pony.p_kugiri));
@@ -352,7 +364,7 @@ async function readPage(i) {
       const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
       textEl.classList.add("dim"); await G(speak(p.prefix + `c${p.li}_${j}`, c, [p.text, a, a + c.length])); textEl.classList.remove("dim"); clearHi();
       CH.slice(a, a + c.length).forEach(e => e && e.classList.add("on"));
-      await G(listen(chunkKeys(c, p.keys), Math.max(6000, 2500 + norm(c).length * 500))); clearHi();
+      const ck = chunkKeys(c, p.keys); await G(listen(ck, Math.max(6000, 2500 + norm(c).length * 500), new Set(), 0, k => litKey(p, ck[k]))); clearHi();
     }
   }
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
