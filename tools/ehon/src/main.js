@@ -134,7 +134,7 @@ function hear(onText, ms) {
 const micEl = document.getElementById("mic");
 function listenOn(on) { micEl.classList.toggle("on", on); textEl.classList.toggle("listen", on); RUN.listening = on; if (PONY) { PONY.headRot.t = on ? -8 : 0; } }
 let yondeSaid = false, SR_CAP = 0;
-function listen(groups, ms = 8000, got = new Set(), tlen = 0, onGot = null) {
+function listen(groups, ms = 8000, got = new Set(), tlen = 0, onGot = null, head = null) {
   srUsable = !!SRC; // まえに エラーが でても、まいかい やりなおす
   if (AUTO) { listenOn(true); return sleep(900).then(() => { listenOn(false); return "ok"; }); }
   if (!srUsable) return sleep(1500).then(() => "none");
@@ -144,14 +144,16 @@ function listen(groups, ms = 8000, got = new Set(), tlen = 0, onGot = null) {
     // キーが すこし たりなくても、文の 半分くらいの ながさを よめて いれば「よめた」に する（はやくち・ききまちがい たいさく）
     let best = got.size, heard = "", hlen = 0, fin = false, soon = null, idle = null;
     const n = groups.length, need = n >= 6 ? n - 3 : n >= 4 ? n - 2 : n >= 2 ? n - 1 : 1;
-    const verdict = () => best >= need || (tlen && best >= need - 1 && best > 0 && hlen >= tlen * .45) ? "ok" : best > 0 ? "part" : "none";
+    // 読みだしが はやすぎて 文の あたま（さいしょの くぎり）だけ きこえなかった ときは、うしろが ぜんぶ よめて いれば「よめた」に する
+    const tailOk = () => { if (!head) return false; const tail = groups.map((g, i) => i).filter(i => !head.has(i)); return tail.length >= 2 && tail.every(i => got.has(i)); };
+    const verdict = () => best >= need || tailOk() || (tlen && best >= need - 1 && best > 0 && hlen >= tlen * .45) ? "ok" : best > 0 ? "part" : "none";
     const end = r => { if (fin) return; fin = true; curListenEnd = null; clearTimeout(soon); clearTimeout(idle); clearTimeout(tmr); h.stop(); listenOn(false); setTimeout(() => resolve(r), MIC.stream ? 450 : 1200); }; // マイク ずっと オンなら みじかく
     listenOn(true); curListenEnd = end;
     const h = hear(texts => {
       for (const t of texts) groups.forEach((g, i) => { if (!got.has(i) && g.some(v => norm(t).includes(norm(v)) || t.includes(v) || fuzzyIn(norm(t), norm(v)))) { got.add(i); if (onGot) onGot(i); } });
       heard = texts[0] || heard; best = got.size; hlen = Math.max(hlen, ...texts.map(t => norm(t).length));
       if (best === groups.length) end("ok");
-      else if (best >= need) { clearTimeout(soon); soon = setTimeout(() => end("ok"), 900); }
+      else if (best >= need || tailOk()) { clearTimeout(soon); soon = setTimeout(() => end("ok"), 900); }
       else if (heard && !/^[えあうんーっとまそのおぇぁ]*$/.test(norm(heard))) { clearTimeout(idle); idle = setTimeout(() => end(verdict()), 4000); } // ゆっくり よむ 子も いるので すこし ながめに まつ
     }, ms);
     h.done.then(() => end(verdict()));
@@ -323,6 +325,11 @@ async function jumpPrep(n) { // その ページの 場面を、まえの ペー
 /* ---------- すすめかた ---------- */
 let goodN = 0;
 /* よめた ことばを みどりに（すごろくの「いえた」の いろ）。ぜんぶ よめたら 文ぜんたいが なみの ように みどりに なって わくが ひかる */
+function headKeys(p) { // 文の さいしょの くぎり（chunks[0]）に ある キーの ばんごう
+  const c0 = (p.chunks && p.chunks[0]) || "", end = p.text.indexOf(c0) >= 0 ? p.text.indexOf(c0) + c0.length : 0, h = new Set();
+  if (!end || !p.chunks || p.chunks.length < 2) return h;
+  p.keys.forEach((g, i) => { const pos = Math.min(...g.map(v => { const a = p.text.indexOf(v); return a < 0 ? 1e9 : a; })); if (pos < end) h.add(i); });
+  return h; }
 function litKey(p, g) { if (!g) return; for (const v of g) { let a = p.text.indexOf(v); if (a < 0) continue;
     CH.slice(a, a + v.length).forEach((e, k) => { if (!e || e.classList.contains("got")) return; e.classList.add("got"); setTimeout(() => { e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }, k * 40); }); blip(700, 1100, .08, "triangle", .05); return; } }
 function litAll() { CH.forEach((e, k) => { if (!e) return; setTimeout(() => { e.classList.add("got"); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }, k * 35); });
@@ -350,12 +357,13 @@ async function readPage(i) {
   if (!yondeSaid) { yondeSaid = true; await G(speak("p_yonde", SCRIPT.pony.p_yonde)); } // 「よんでみて」は さいしょの 1かいだけ
   const tlen = norm(p.text).length, got = new Set(); // 1かいめに よめた ことばは 2かいめにも もちこす
   const lit = i => litKey(p, p.keys[i]); got.forEach(lit);
-  let r = await G(listen(p.keys, Math.max(8000, 2500 + tlen * 450), got, tlen, lit)), kind = 1;
+  const head = headKeys(p);
+  let r = await G(listen(p.keys, Math.max(8000, 2500 + tlen * 450), got, tlen, lit, head)), kind = 1;
   if (r !== "ok") { kind = 2;
     if (r === "part") await G(speak("p_close", SCRIPT.pony.p_close));
     await G(speak("p_slow", SCRIPT.pony.p_slow)); textEl.classList.add("dim");
     await G(speak(PK(i, "s"), p.text, [p.text, 0, p.text.length])); textEl.classList.remove("dim"); clearHi();
-    got.forEach(lit); r = await G(listen(p.keys, Math.max(9000, 3000 + tlen * 500), got, tlen, lit));
+    got.forEach(lit); r = await G(listen(p.keys, Math.max(9000, 3000 + tlen * 500), got, tlen, lit, head));
   }
   if (r !== "ok") { // くぎって 読む
     kind = 3; await G(speak("p_kugiri", SCRIPT.pony.p_kugiri));
