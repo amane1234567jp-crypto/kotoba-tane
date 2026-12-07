@@ -6,10 +6,18 @@ const Q = new URLSearchParams(location.search);
 const AUTO = Q.has("auto");            // テスト用：聞きとりを 自動で「よめた」に する
 const STILL = Q.has("still") ? +Q.get("still") : null; // 絵の しらべ用：その ページの 絵だけ 出す
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const BOOKS = SCRIPT.books;
+/* 本の まとめかた：もとの「パート」（声・うごき・せいざの たんい）を いくつか つなげて 1さつに する */
+const PARTS = SCRIPT.books, PART_BY = Object.fromEntries(PARTS.map(b => [b.id, b]));
+const VOLS = [["momotaro", "momotaro2"], ["urashima", "urashima2"], ["kintaro", "kintaro2", "kintaro3"], ["pooh"], ["pooh2"], ["pooh3"],
+  ["zenda1", "zenda2"], ["zenda3", "zenda4"], ["zenda5", "zenda6"], ["zenda7", "zenda8"], ["zenda9", "zenda10"],
+  ["chitei1", "chitei2", "chitei3"], ["chitei4", "chitei5", "chitei6", "chitei7"], ["chitei8", "chitei9", "chitei10"]];
+const BOOKS = VOLS.map(ids => { const P = ids.map(id => PART_BY[id]), f = P[0], same = VOLS.filter(v => PART_BY[v[0]].series === f.series);
+  return { ...f, part: same.length > 1 ? `その${same.indexOf(VOLS.find(v => v[0] === ids[0])) + 1}` : "", goal: P[P.length - 1].goal, parts: ids,
+    pages: P.flatMap(b => b.pages.map((p, li) => ({ ...p, pid: b.id, prefix: b.prefix, li, fresh: li === 0 }))) }; });
 let BOOK = BOOKS[Q.has("book") ? Math.max(0, +Q.get("book") - 1) : 0], PAGES = BOOK.pages; // 1さつめ＝ももたろう（まえ）、2さつめ＝（あと）
 const ALL_SCENES = { ...SCENES, ...SCENES2, ...SCENES3, ...SCENES4, ...SCENES5, ...SCENES6, ...SCENES7, ...SCENES8, ...SCENES9, ...SCENES10 }, ALL_ACTS = { momotaro: ACT, momotaro2: ACTS2, urashima: ACTS_U1, urashima2: ACTS_U2, kintaro: ACTS_K1, kintaro2: ACTS_K2, kintaro3: ACTS_K3, pooh: ACTS_P1, pooh2: ACTS_P2, pooh3: ACTS_P3, zenda1: ACTS_Z1, zenda2: ACTS_Z2, zenda3: ACTS_Z3, zenda4: ACTS_Z4, zenda5: ACTS_Z5, zenda6: ACTS_Z6, zenda7: ACTS_Z7, zenda8: ACTS_Z8, zenda9: ACTS_Z9, zenda10: ACTS_Z10, chitei1: ACTS_T1, chitei2: ACTS_T2, chitei3: ACTS_T3, chitei4: ACTS_T4, chitei5: ACTS_T5, chitei6: ACTS_T6, chitei7: ACTS_T7, chitei8: ACTS_T8, chitei9: ACTS_T9, chitei10: ACTS_T10 };
-const VK = k => BOOK.prefix + k; // 声の なまえ（2さつめは b_ つき）
+const PK = (i, k) => PAGES[i].prefix + k + PAGES[i].li; // ページの 声の なまえ（パートの prefix ＋ パートの なかの ばんごう）
+const ACTOF = i => ALL_ACTS[PAGES[i].pid][PAGES[i].li]; // ページの うごき
 
 /* ---------- 紙の しつかん（いちど だけ つくる） ---------- */
 (function paper() {
@@ -29,12 +37,12 @@ const fadeEl = document.getElementById("fade");
 async function turnTo(i) {
   const name = PAGES[i].scene;
   if (leaf) { // 読みおえて つぎへ：めくる 紙の したで つぎの ページを じゅんび
-    if (name !== curScene) buildScene(name);
+    if (name !== curScene || PAGES[i].fresh) buildScene(name);
     stamp.style.display = "none"; document.querySelectorAll(".thinkB").forEach(e => e.remove());
     setText(PAGES[i].text); textEl.classList.add("dim"); document.getElementById("pageNo").textContent = `${i + 1} / ${PAGES.length}`;
     await turnLeaf(); return;
   }
-  if (name !== curScene) { fadeEl.classList.add("on"); await sleep(480); buildScene(name); blip(380, 760, .25, "sine", .06); fadeEl.classList.remove("on"); await sleep(300); }
+  if (name !== curScene || PAGES[i].fresh) { fadeEl.classList.add("on"); await sleep(480); buildScene(name); blip(380, 760, .25, "sine", .06); fadeEl.classList.remove("on"); await sleep(300); }
   document.getElementById("pageNo").textContent = `${i + 1} / ${PAGES.length}`;
 }
 
@@ -270,10 +278,10 @@ async function jumpPrep(n) { // その ページの 場面を、まえの ペー
   window.setTimeout = (f, ms) => { window.__TQ.push({ t: simT + (ms || 0) / 1000, f }); return 0; };
   try {
     buildScene(PAGES[n].scene);
-    let s0 = n; while (s0 > 0 && PAGES[s0 - 1].scene === PAGES[n].scene) s0--;
+    let s0 = n; while (s0 > 0 && PAGES[s0 - 1].scene === PAGES[n].scene && !PAGES[s0].fresh) s0--;
     for (let k = s0; k < n; k++) {
       document.querySelectorAll(".thinkB").forEach(e => e.remove());
-      let done = false; ALL_ACTS[BOOK.id][k](st).then(() => done = true);
+      let done = false; ACTOF(k)(st).then(() => done = true);
       for (let f = 0; f < 12 * 60 && !done; f++) { stepWorld(1 / 60); if (f % 20 === 0) await null; }
     }
     for (let f = 0; f < 90; f++) { stepWorld(1 / 60); if (f % 20 === 0) await null; }
@@ -313,9 +321,9 @@ async function readPage(i) {
   const p = PAGES[i]; stamp.style.display = "none";
   await G(turnTo(i)); setText(p.text); textEl.classList.add("dim");
   document.querySelectorAll(".thinkB").forEach(e => e.remove()); // まえの ページの おもいだす ふうせんは けす
-  const act = ALL_ACTS[BOOK.id][i](st);
+  const act = ACTOF(i)(st);
   await G(sleep(700));
-  await G(speak(VK("m" + i), p.text, [p.text, 0, p.text.length]));
+  await G(speak(PK(i, "m"), p.text, [p.text, 0, p.text.length]));
   await G(act); await G(sleep(200));
   textEl.classList.remove("dim"); clearHi();
   if (i < 2) await G(speak("p_yonde", SCRIPT.pony.p_yonde));
@@ -323,7 +331,7 @@ async function readPage(i) {
   if (r !== "ok") { kind = 2;
     if (r === "part") await G(speak("p_close", SCRIPT.pony.p_close));
     await G(speak("p_slow", SCRIPT.pony.p_slow)); textEl.classList.add("dim");
-    await G(speak(VK("s" + i), p.text, [p.text, 0, p.text.length])); textEl.classList.remove("dim"); clearHi();
+    await G(speak(PK(i, "s"), p.text, [p.text, 0, p.text.length])); textEl.classList.remove("dim"); clearHi();
     r = await G(listen(p.keys, 9000));
   }
   if (r !== "ok") { // くぎって 読む
@@ -331,7 +339,7 @@ async function readPage(i) {
     let at = 0;
     for (let j = 0; j < p.chunks.length; j++) {
       const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
-      textEl.classList.add("dim"); await G(speak(VK(`c${i}_${j}`), c, [p.text, a, a + c.length])); textEl.classList.remove("dim"); clearHi();
+      textEl.classList.add("dim"); await G(speak(p.prefix + `c${p.li}_${j}`, c, [p.text, a, a + c.length])); textEl.classList.remove("dim"); clearHi();
       CH.slice(a, a + c.length).forEach(e => e && e.classList.add("on"));
       await G(listen(chunkKeys(c, p.keys), 6000)); clearHi();
     }
@@ -342,13 +350,13 @@ async function readPage(i) {
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; audio();
   preloadPaint([...new Set([...(PAINTED[BOOK.id] || []), ...PAGES.map(p => PAINT_CFG[p.scene] && PAINT_CFG[p.scene].f).filter(Boolean)])]);
-  Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
+  Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(PK(i, "m")));
   const from = Q.has("page") ? +Q.get("page") : 0;
   starred = new Set(); newAbort(); reading = true; curPage = from - 1; let i0 = from; // あいさつの あいだは「0ページめ の まえ」：ひだりへ はらうと 1ページめへ
   try { await G(speak(BOOK.intro, SCRIPT.pony[BOOK.intro])); }
   catch (e) { if (e !== NAV) throw e; i0 = navTo; await jumpPrep(i0); newAbort(); jumping = false; }
   for (let i = i0; i < PAGES.length;) {
-    loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); curPage = i;
+    if (i + 1 < PAGES.length) loadAudio(PK(i + 1, "m")); loadAudio(PK(i, "s")); curPage = i;
     try { await readPage(i); i++; if (i < PAGES.length) { leaf = makeLeaf(1); pageSound(); } }
     catch (e) { if (e !== NAV) throw e; i = navTo; await jumpPrep(i); newAbort(); jumping = false; }
   }
@@ -373,11 +381,11 @@ async function still(n, tSec) {
   window.__TQ = []; window.setTimeout = (f, ms) => { window.__TQ.push({ t: simT + (ms || 0) / 1000, f }); return 0; }; // しらべ用：タイマーも はやおくりの じかんで うごかす
   const ff = async (pr, max) => { let done = false; pr.then(() => done = true); for (let k = 0; k < max * 60 && !done; k++) { stepWorld(1 / 60); if (k % 10 === 0) await null; } };
   setBook(BOOKS.indexOf(BOOK));
-  for (let i = 0; i <= n; i++) {
-    if (PAGES[i].scene !== curScene) buildScene(PAGES[i].scene);
-    if (PAGES[i].scene !== PAGES[n].scene) continue;
+  let s0 = n; while (s0 > 0 && PAGES[s0 - 1].scene === PAGES[n].scene && !PAGES[s0].fresh) s0--;
+  buildScene(PAGES[n].scene);
+  for (let i = s0; i <= n; i++) {
     document.querySelectorAll(".thinkB").forEach(e => e.remove());
-    const pr = ALL_ACTS[BOOK.id][i](st);
+    const pr = ACTOF(i)(st);
     if (i < n) await ff(pr, 12); else { let k = 0; while (k < tSec * 60) { stepWorld(1 / 60); k++; if (k % 10 === 0) await null; } }
   }
   setText(PAGES[n].text); document.getElementById("pageNo").textContent = `${n + 1} / ${PAGES.length}`; runTo(n);

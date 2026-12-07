@@ -72,7 +72,7 @@ function buildMenu() {
     const sv2 = document.createElementNS(NS, "svg"); sv2.setAttribute("viewBox", "0 0 400 300"); sv2.setAttribute("preserveAspectRatio", "xMidYMid slice"); card.appendChild(sv2);
     const g = el("g", {}, sv2); (COVERS[B.id] || (gg => { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#F2E3C4" }, gg); }))(g);
     const reads = (SKY.reads || {})[B.id] || 0;
-    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series">${B.series}</span><span class="part">${B.part || ""}</span></div>` + (reads ? `<div class="read">★${reads}</div>` : ""));
+    card.insertAdjacentHTML("beforeend", `<div class="bt"><span class="series">${B.series}</span>${B.part ? `<span class="part">${B.part}</span>` : ""}</div>` + (reads ? `<div class="read">★${reads}</div>` : ""));
     card.addEventListener("click", () => begin(i));
     row.appendChild(card);
   });
