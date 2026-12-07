@@ -182,7 +182,7 @@ const PAINTED = { momotaro: ["m1_sato.jpg", "m1_yama.jpg", "m1_kawa.jpg", "m1_mi
    見えない グループに しまい、かわりに 描いた 絵を いちばん 下に しく。人物・小道具・うごく 部品は そのまま。
    さらに 人物の 足もとの かげ と、場面ごとの くうきの うごき（cfg.fx）を かさねる。 */
 let PAINTING = null; // いま おきかえ中の 場面の cfg
-const HIDE_H = ["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern", "bigTree", "poohHouse", "castleZenda", "moat"]; // ふだん かくす 部品（bg○○ は つねに かくす）
+const HIDE_H = ["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern", "bigTree", "poohHouse", "castleZenda", "moat", "volcano"]; // ふだん かくす 部品（bg○○ は つねに かくす）
 function paperTex() { if (!document.getElementById("paperTex")) { const f = el("filter", { id: "paperTex", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
   el("feTurbulence", { type: "fractalNoise", baseFrequency: ".045", numOctaves: 3, seed: 7, result: "n" }, f); el("feColorMatrix", { in: "n", type: "saturate", values: 0, result: "g" }, f);
   const ct = el("feComponentTransfer", { in: "g", result: "g2" }, f); ["R", "G", "B"].forEach(c => el("feFunc" + c, { type: "linear", slope: .5, intercept: .62 }, ct));
@@ -191,10 +191,14 @@ const PAINT_HID = new WeakMap();
 function paintHid(g) { let h = PAINT_HID.get(g); if (!h || h.parentNode !== g) { h = el("g", { display: "none" }); g.insertBefore(h, g.firstChild); PAINT_HID.set(g, h); } return h; }
 ["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern",
  "bgBallroom", "bgBeach", "bgCathedral", "bgChika", "bgCrater", "bgEngland", "bgForest", "bgHall", "bgHeya", "bgHori", "bgIceland", "bgLodge", "bgMiyako", "bgMountain", "bgPalace", "bgPort", "bgRuriForest",
- "bgSea", "bgShaft", "bgStation", "bgStrelsau", "bgStudy", "bgTrain", "bgTunnel", "bgUnderSea", "bgVillage", "bgZenda", "bigTree", "poohHouse", "rabbitHill", "gorse", "thistle", "zen", "castleZenda", "moat"].forEach(name => {
+ "bgSea", "bgShaft", "bgStation", "bgStrelsau", "bgStudy", "bgTrain", "bgTunnel", "bgUnderSea", "bgVillage", "bgZenda", "bigTree", "poohHouse", "rabbitHill", "gorse", "thistle", "zen", "castleZenda", "moat", "volcano", "caveWall", "stalac", "bunting"].forEach(name => {
   const f = window[name]; if (typeof f !== "function") return;
   window[name] = function (g, ...a) { const P = PAINTING;
-    if (P && (P.tex || []).includes(name) && g && g.appendChild) return f.call(this, el("g", { filter: paperTex() }, g), ...a); // のこす 部品は 紙の ざらつきで なじませる
+    if (P && (P.tex || []).includes(name) && g && g.appendChild) { // のこす 部品は 紙の ざらつきで なじませる（かえりちの 要素に フィルター、なければ あたらしく できた ものを つつむ）
+      const mark = g.lastChild, r = f.call(this, g, ...a), e = r instanceof Element ? r : r && r.g instanceof Element ? r.g : null;
+      if (e && !e.getAttribute("filter")) e.setAttribute("filter", paperTex());
+      else if (!e) { const made = []; let n = mark ? mark.nextSibling : g.firstChild; while (n) { made.push(n); n = n.nextSibling; } if (made.length) { const w = el("g", { filter: paperTex() }); g.insertBefore(w, made[0]); made.forEach(m => w.appendChild(m)); } }
+      return r; }
     if (P && !/^bg[A-Z]/.test(name) && !(P.hideH || HIDE_H).includes(name)) return f.call(this, g, ...a);
     if (P && !(P.keep || []).includes(name) && g && g.appendChild && (g === P.root || g.parentNode === P.root)) return f.call(this, paintHid(g), ...a); return f.call(this, g, ...a); };
 });

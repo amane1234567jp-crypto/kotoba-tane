@@ -80,3 +80,31 @@ Object.assign(PAINT_CFG, {
   lodgeN: { f: "z_lodgeN.jpg", tex: ["lodgeTable"], fx: { ...FX_IN, tint: "0.9 .04 0 0 .02  0 .86 0 0 .01  0 0 .96 0 .03  0 0 0 1 0", vig: ["#120A06", .45] } },
   eki: { f: "z_eki.jpg", rescue: R => { const tg = R.st.tr && R.st.tr.g && R.st.tr.g.parentNode; if (tg && tg.parentNode === R.hid) { const w = el("g", { transform: "translate(0 95)", filter: paperTex() }); R.base.after(w); w.appendChild(tg); } }, fx: { motes: [12, [0, 300, 1600, 600], "#FFE7B0", [2, 4]], tint: TINT_EVE, wash: ["#FF9A4A", .05] } },
 });
+/* ---- ちていりょこう ---- */
+const FX_CAVE = { motes: [18, [100, 200, 1400, 700], "#FFD9A0", [2, 4]], tint: "1 .04 0 0 .02  0 .9 0 0 0  0 0 .82 0 0  0 0 0 1 0", vig: ["#120806", .5] };
+const FX_USEA = { motes: [20, [0, 150, 1600, 700], "#FFF6D0", [2, 4]], tint: "0.96 .03 0 0 .02  0 .95 0 0 .02  0 0 .9 0 .02  0 0 0 1 0", vig: ["#2A2A1A", .32] };
+const keepDk = R => { if (R.st.dk) { R.st.dk.setAttribute("opacity", Math.min(.35, +R.st.dk.getAttribute("opacity") || 0)); R.after().after(R.st.dk); } };
+const patRect = (file, test, box) => g => g.querySelectorAll("rect").forEach(r => { if (test(r)) { r.setAttribute("fill", paintPattern(file)); r.setAttribute("opacity", "1"); } });
+const SEABOX = { box: [-302, -106, 2205, 1378], z1: 1.02 };
+Object.assign(PAINT_CFG, {
+  shosai: { f: "c_shosai.jpg", fx: FX_IN },
+  minato: { f: "c_minato.jpg", fx: { ...FX_EU, glints: [-40, 1660, 700, 1050, 26] }, post: patRect("c_minato.jpg", r => ["#4E7E9E", "#3E6E8A"].includes(r.getAttribute("fill"))) },
+  iceland: { f: "c_iceland.jpg", fx: { ...FX_EU, grass: [[-40, 1660, 1030, 40, ["#7E9A6A", "#93AE78", "#A9BE88"]]] } },
+  kakou: { f: "c_kakou.jpg", fx: { motes: [12, [0, 300, 1600, 600], "#FFFFFF", [2, 3]], vig: ["#1E1830", .35] },
+    rescue: R => { const P = [[515, 748], [788, 748], [1078, 748]]; (R.st.holes || []).forEach((h, i) => { h.x = P[i][0]; h.y = P[i][1]; }); } },
+  tate: { f: "c_tate.jpg", fx: FX_CAVE, rescue: R => { const rp = [...R.hid.children].find(n => n.getAttribute("d") === "M800 -100 V1200"); if (rp) texWrap(R, rp); } },
+  tonneru: { f: "c_tonneru.jpg", fx: FX_CAVE, rescue: keepDk }, dokutsu: { f: "c_tonneru.jpg", fx: FX_CAVE, rescue: keepDk },
+  tsukiatari: { f: "c_tonneru.jpg", fx: FX_CAVE, rescue: keepDk, post: (g, st) => st.rk && st.rk.setAttribute("filter", paperTex()) },
+  bakuha: { f: "c_tonneru.jpg", fx: FX_CAVE, rescue: keepDk, post: (g, st) => st.rk && st.rk.setAttribute("filter", paperTex()) },
+  chiteiumi: { f: "c_umi.jpg", fx: { ...FX_USEA, glints: [-40, 1660, 540, 860, 24] } },
+  kaigan: { f: "c_umi.jpg", fx: { ...FX_USEA, glints: [-40, 1660, 540, 860, 24] } },
+  ikada: { f: "c_umi.jpg", kb: SEABOX, keepIf: n => n.tagName === "rect" && n.getAttribute("y") === "742", fx: { ...FX_USEA, glints: [-40, 1660, 640, 1080, 30] },
+    post: patRect("c_umi.jpg", r => ["742", "990"].includes(r.getAttribute("y")), SEABOX) },
+  kinoko: { f: "c_kinoko.jpg", hideG: true, fx: FX_USEA },
+  arashi: { f: "c_arashi.jpg", fx: { vig: ["#060A1A", .45], tint: "0.82 0 0 0 0  0 .86 0 0 .01  0 0 1.02 0 .03  0 0 0 1 0" }, post: patRect("c_arashi.jpg", r => r.getAttribute("y") === "980") },
+  mori3: { f: "c_mori.jpg", hideG: true, fx: { ...FX_USEA, leaves: 5 } },
+  yogan: { f: "c_yogan.jpg", fx: { motes: [30, [300, 0, 1000, 1000], "#FFB040", [2, 5]], vig: ["#2A0600", .4] } },
+  stromboli: { f: "c_stromboli.jpg", fx: { ...FX_EU, glints: [-40, 1660, 700, 1060, 24] },
+    post: g => [...g.children].forEach(n => { const d = n.getAttribute && (n.getAttribute("d") || ""); if (/^M-200 900 Q300 860|^M40 910|^M640 905/.test(d) || (n.tagName === "ellipse" && n.getAttribute("fill") === "#8AA65E")) n.setAttribute("display", "none"); }) },
+  hamburg: { f: "z_eikoku.jpg", tex: ["bunting"], fx: { ...FX_EU, clouds: null, petals: 8 } },
+});

@@ -152,3 +152,9 @@
 - ekaki コネクタ（Cloudflare Workers AI・FLUX.2 klein）で 水彩の 背景を 5まい 生成 → ehon/img/m1_*.jpg（1024x640、jpg82で 約110KB）。draft の ほうが 端まで 塗られて つかいやすい（final は 紙の ふちが 白く 出た）。プロンプトに「full-bleed, no border, colors reach all edges」。
 - src/paint.js（新規・build に 追加）：paintBg（ゆっくり ズーム）・softClouds・smoke・sunBeams・motes（ひかりの つぶ）・swayGrass（てまえの くさが 風で ゆれる）・waterGlints（かわの きらめき）・fallLeaves・groundShadow（足もとの かげ）・tintFilter（ゆうひ・へやの 光で 人物の 色を あわせる）・vignette。SCENES の sato/yama/kawa/michi/ie を 上書き。
 - 位置あわせ：かわは 絵の 川（y 437〜680）に あわせて もも y646・波紋 y632。やまは 草むら x900 で かる。めいめいの 紙は たんすに かぶらない ように (1265,430) 0.82倍。本棚の その1 の 表紙も 描いた 川に。
+
+## 2026-12-07 全30冊を 描いた 背景に（その2以降）
+- しくみ：paint.js の paintScene。PAINT_CFG[場面名]（paintcfg.js）が ある 場面は、背景の 部品（sky・山・木・家・bg○○ など）を 見えない グループに しまって、描いた 絵（ehon/img/*.jpg）を いちばん 下に しく。人物・小道具・うごく 部品は そのまま。人物の 足もとに かげ、場面ごとに 雲・光・ゆれる 草・花びら・きらめき・人物の 色あい（tint）。
+- cfg の 道具：tex（のこす 部品に 紙の ざらつき）・keepIf / hideG / hideH（かくす・のこすの 調整）・rescue（かくした 中から 人物や はね橋・汽車・ロープ・暗さ(dk) を とりだす）・post（つくった あとの 手なおし）・paintPattern（絵と ぴったり かさなる 塗り：ウサギの 穴・堀・いかだの まわりの 海で 体を かくす）・kb.box（絵の 位置・大きさ）。
+- 絵は 約70まい（すべて ekaki の draft・1024x640・jpg82、合計 約8MB）。ちていりょこうの かこうは、絵の 3つの 穴に あわせて st.holes の 位置を うごかした。
+- 本棚の 表紙は ももたろう その1 だけ 描いた 絵。ほかは まだ ベクターの まま。
