@@ -1,0 +1,342 @@
+[
+{
+"key": "g_intro",
+"who": "gao",
+"text": "おれは がお！ メダルを たくさん あつめるのは、おれだ！"
+},
+{
+"key": "g_turn1",
+"who": "gao",
+"text": "おれの ばんだ！"
+},
+{
+"key": "g_turn2",
+"who": "gao",
+"text": "いくぞー！"
+},
+{
+"key": "g_good",
+"who": "gao",
+"text": "よっしゃ！"
+},
+{
+"key": "g_bad",
+"who": "gao",
+"text": "うわー、まいったなあ。"
+},
+{
+"key": "g_win",
+"who": "gao",
+"text": "やったー！ おれの かち！ つぎも まけないぞ！"
+},
+{
+"key": "g_lose",
+"who": "gao",
+"text": "くっそー！ つぎは まけないぞ！"
+},
+{
+"key": "a_tanken",
+"who": "kamejii",
+"text": "おや、いちねんせいですね。おはよう ございます。"
+},
+{
+"key": "r_tanken",
+"who": "kamejii",
+"text": "げんきな あいさつですね。きもちが いいですよ。"
+},
+{
+"key": "g_tanken",
+"who": "gao",
+"text": "こうちょうせんせい、おはよう ございます！"
+},
+{
+"key": "a_ensoku",
+"who": "nobbo",
+"text": "あしたは えんそくです。なにを もって きますか？"
+},
+{
+"key": "r_ensoku",
+"who": "nobbo",
+"text": "そうですね。わすれないでね。"
+},
+{
+"key": "g_ensoku",
+"who": "gao",
+"text": "おべんとうと すいとうを もって きます！"
+},
+{
+"key": "a_kaerimichi",
+"who": "mama",
+"text": "おかえり。きょう、がっこうで なにが あったの？"
+},
+{
+"key": "ga_kaerimichi",
+"who": "gaomama",
+"text": "おかえり。きょう、がっこうで なにが あったの？"
+},
+{
+"key": "r_kaerimichi",
+"who": "mama",
+"text": "よかったね！ ママも カレー すきよ。"
+},
+{
+"key": "gr_kaerimichi",
+"who": "gaomama",
+"text": "よかったね！ ママも カレー すきよ。"
+},
+{
+"key": "g_kaerimichi",
+"who": "gao",
+"text": "きゅうしょくで カレーを たべたんだ。おいしかったぜ！"
+},
+{
+"key": "a_natsu",
+"who": "nobbo",
+"text": "1がっき、よく がんばりましたね。なつやすみは なにを したいですか？"
+},
+{
+"key": "r_natsu",
+"who": "nobbo",
+"text": "すてきですね。たのしんでね。"
+},
+{
+"key": "g_natsu",
+"who": "gao",
+"text": "かぞくで うみに いきたいです！"
+},
+{
+"key": "a_tonari",
+"who": "pyon",
+"text": "となりの せきの ぴょんだよ。よろしくね！"
+},
+{
+"key": "r_tonari",
+"who": "pyon",
+"text": "なかよく しようね！"
+},
+{
+"key": "g_tonari",
+"who": "gao",
+"text": "がおだ。よろしくな！"
+},
+{
+"key": "a_getabako",
+"who": "nobbo",
+"text": "まるシマくん、きょろきょろして どうしたの？"
+},
+{
+"key": "ga_getabako",
+"who": "nobbo",
+"text": "がおくん、きょろきょろして どうしたの？"
+},
+{
+"key": "r_getabako",
+"who": "nobbo",
+"text": "こっちですよ。いっしょに いきましょう。"
+},
+{
+"key": "g_getabako",
+"who": "gao",
+"text": "げたばこの ばしょが わかりません。おしえて ください。"
+},
+{
+"key": "a_toire",
+"who": "nobbo",
+"text": "まるシマくん、もじもじして どうしたの？"
+},
+{
+"key": "ga_toire",
+"who": "nobbo",
+"text": "がおくん、もじもじして どうしたの？"
+},
+{
+"key": "r_toire",
+"who": "nobbo",
+"text": "いいですよ。いって らっしゃい。"
+},
+{
+"key": "g_toire",
+"who": "gao",
+"text": "せんせい、トイレに いって きても いいですか？"
+},
+{
+"key": "a_keshigomu",
+"who": "pyon",
+"text": "あれ… けしごむ、わすれちゃった…"
+},
+{
+"key": "r_keshigomu",
+"who": "pyon",
+"text": "ありがとう！ たすかった！"
+},
+{
+"key": "g_keshigomu",
+"who": "gao",
+"text": "おれの けしごむ、かして やるよ！"
+},
+{
+"key": "a_boushi",
+"who": "doshin",
+"text": "あれれ？ ぼくの ぼうし、どこに いったかなあ？"
+},
+{
+"key": "r_boushi",
+"who": "doshin",
+"text": "ほんとだ！ あはは、はずかしい！"
+},
+{
+"key": "g_boushi",
+"who": "gao",
+"text": "どしん、あたまの うえに あるぞ！"
+},
+{
+"key": "a_shukudai",
+"who": "nobbo",
+"text": "しゅくだいを だして ください。"
+},
+{
+"key": "r_shukudai",
+"who": "nobbo",
+"text": "あした もって きてね。"
+},
+{
+"key": "g_shukudai",
+"who": "gao",
+"text": "ごめんなさい。いえに わすれました。"
+},
+{
+"key": "a_gyuunyuu",
+"who": "mii",
+"text": "まるシマくん、ぎゅうにゅう、こぼれそうだよ！"
+},
+{
+"key": "ga_gyuunyuu",
+"who": "mii",
+"text": "がおくん、ぎゅうにゅう、こぼれそうだよ！"
+},
+{
+"key": "r_gyuunyuu",
+"who": "mii",
+"text": "どういたしまして！"
+},
+{
+"key": "g_gyuunyuu",
+"who": "gao",
+"text": "あっ、おしえて くれて ありがとな！"
+},
+{
+"key": "a_hankachi",
+"who": "mama",
+"text": "ハンカチ、もった？"
+},
+{
+"key": "ga_hankachi",
+"who": "gaomama",
+"text": "ハンカチ、もった？"
+},
+{
+"key": "r_hankachi",
+"who": "mama",
+"text": "はい、いって らっしゃい。"
+},
+{
+"key": "gr_hankachi",
+"who": "gaomama",
+"text": "はい、いって らっしゃい。"
+},
+{
+"key": "g_hankachi",
+"who": "gao",
+"text": "あっ、まだ もって ない。とって くる！"
+},
+{
+"key": "a_irete",
+"who": "doshin",
+"text": "みんなで ボールあそび してるよ。"
+},
+{
+"key": "r_irete",
+"who": "doshin",
+"text": "いいよ！ いっしょに やろう！"
+},
+{
+"key": "g_irete",
+"who": "gao",
+"text": "おれも いれて！"
+},
+{
+"key": "a_koronda",
+"who": "mii",
+"text": "いたたた… かけっこで ころんじゃった…"
+},
+{
+"key": "r_koronda",
+"who": "mii",
+"text": "ありがとう…"
+},
+{
+"key": "g_koronda",
+"who": "gao",
+"text": "だいじょうぶか？ せんせいを よんで くるよ！"
+},
+{
+"key": "a_buranko",
+"who": "chu",
+"text": "ぼくも ブランコ、のりたいなあ。"
+},
+{
+"key": "r_buranko",
+"who": "chu",
+"text": "わあい、ありがとう！"
+},
+{
+"key": "g_buranko",
+"who": "gao",
+"text": "いいぜ。かわりばんこに のろう！"
+},
+{
+"key": "a_hon",
+"who": "chu",
+"text": "その ほん、おもしろい？"
+},
+{
+"key": "r_hon",
+"who": "chu",
+"text": "うん、よもう よもう！"
+},
+{
+"key": "g_hon",
+"who": "gao",
+"text": "おう！ きょうりゅうの ほんだぜ。いっしょに よもう！"
+},
+{
+"key": "a_sagasu",
+"who": "nobbo",
+"text": "なにか さがして いるの？"
+},
+{
+"key": "r_sagasu",
+"who": "nobbo",
+"text": "あそこの たなに ありますよ。"
+},
+{
+"key": "g_sagasu",
+"who": "gao",
+"text": "どうぶつの ほんは どこに ありますか？"
+},
+{
+"key": "a_saki",
+"who": "mii",
+"text": "その ほん、さきに よんでも いい？"
+},
+{
+"key": "r_saki",
+"who": "mii",
+"text": "うん、すぐ かえすね！"
+},
+{
+"key": "g_saki",
+"who": "gao",
+"text": "いいぜ。よみおわったら おしえてな。"
+}
+]
