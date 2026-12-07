@@ -14,3 +14,12 @@ Object.assign(PAINT_CFG, {
     post: g => { const w = [...g.children].filter(n => n.tagName === "path").pop(); if (w) { w.setAttribute("stroke", "none"); w.setAttribute("fill", "#3D7FB4"); w.setAttribute("opacity", ".9"); } } },
   shima: { f: "m2_shima.jpg", hideG: true, fx: { motes: [16, [0, 200, 1600, 800], "#FFB27A", [2, 4]], tint: "1 0 0 0 0  0 .92 0 0 0  0 0 .96 0 .02  0 0 0 1 0", vig: ["#2A1030", .42] } },
 });
+const FX_SEA = { motes: [26, [0, 100, 1600, 900], "#E6F7FF", [2, 6]], vig: ["#06203F", .4], tint: "0.88 0 0 0 0  0 .97 0 0 .02  0 0 1.05 0 .05  0 0 0 1 0" };
+const FX_BEACH = { clouds: [[250, 120, .9, 9], [1000, 160, .8, 12]], glints: [-40, 1660, 540, 700, 26], grass: [], motes: [10, [0, 300, 1600, 500], "#FFFFFF", [2, 3]] };
+Object.assign(PAINT_CFG, {
+  hamabe: { f: "u_hamabe.jpg", fx: FX_BEACH },
+  umiA: { f: "u_umi.jpg", fx: FX_SEA }, umiB: { f: "u_umi.jpg", fx: FX_SEA },
+  ryugu: { f: "u_ryugu.jpg", fx: FX_SEA },
+  hiroma: { f: "u_hiroma.jpg", fx: { motes: [18, [100, 100, 1400, 700], "#FFE9A8", [2, 5]], tint: TINT_ROOM, vig: ["#4A1010", .35] } },
+  mura2: { f: "u_mura.jpg", fx: { ...FX_BEACH, glints: [-40, 1660, 440, 620, 20] } },
+});

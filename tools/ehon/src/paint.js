@@ -183,10 +183,10 @@ function paintHid(g) { let h = PAINT_HID.get(g); if (!h || h.parentNode !== g) {
  "bgBallroom", "bgBeach", "bgCathedral", "bgChika", "bgCrater", "bgEngland", "bgForest", "bgHall", "bgHeya", "bgHori", "bgIceland", "bgLodge", "bgMiyako", "bgMountain", "bgPalace", "bgPort", "bgRuriForest",
  "bgSea", "bgShaft", "bgStation", "bgStrelsau", "bgStudy", "bgTrain", "bgTunnel", "bgUnderSea", "bgVillage", "bgZenda", "bigTree", "poohHouse"].forEach(name => {
   const f = window[name]; if (typeof f !== "function") return;
-  window[name] = function (g, ...a) { const P = PAINTING; if (P && !(P.keep || []).includes(name) && g && g.appendChild) return f.call(this, paintHid(g), ...a); return f.call(this, g, ...a); };
+  window[name] = function (g, ...a) { const P = PAINTING; if (P && !(P.keep || []).includes(name) && g && g.appendChild && (g === P.root || g.parentNode === P.root)) return f.call(this, paintHid(g), ...a); return f.call(this, g, ...a); };
 });
 function paintScene(name, g) {
-  const cfg = PAINT_CFG[name]; PAINTING = cfg; let st;
+  const cfg = PAINT_CFG[name]; cfg.root = g; PAINTING = cfg; let st;
   try { st = ALL_SCENES[name](g); } finally { PAINTING = null; }
   // st に ある 要素・人物を あつめる（これらは けさない）
   const keepEl = new Set(), pups = [];
