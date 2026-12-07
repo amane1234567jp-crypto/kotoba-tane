@@ -45,3 +45,38 @@ Object.assign(PAINT_CFG, {
   kawabe: { f: "p_kawabe.jpg", tex: ["thistle"], fx: { ...FX_WOOD, glints: [-40, 1660, 640, 770, 22] } },
   michi3: { f: "p_michi3.jpg", tex: ["rock"], fx: FX_WOOD },
 });
+/* ---- ゼンダじょうの とりこ ---- */
+const texWrap = (R, n) => { const w = el("g", { filter: paperTex() }); R.after().after(w); w.appendChild(n); return w; };
+const FX_EU = { clouds: [[300, 110, .9, 7], [1200, 160, .8, 10]], motes: [12, [0, 300, 1600, 600], "#FFFBE6", [2, 4]] };
+const FX_IN = { motes: [16, [200, 150, 1200, 650], "#FFF1D0", [2, 4]], tint: TINT_ROOM, vig: ["#2A1A0E", .35] };
+const FX_NIGHT = { motes: [10, [0, 200, 1600, 700], "#DDE6FF", [1.5, 3]], tint: "0.8 0 0 0 0  0 .85 0 0 .01  0 0 1.05 0 .04  0 0 0 1 0", vig: ["#060A24", .5] };
+const ZBOX = { box: [-62, -122, 2099, 1312], z1: 1.02, cx: 1000, cy: 760 };
+const rescueBridge = R => { const br = [...R.hid.children].find(n => n.tagName === "g" && n.firstElementChild && (n.firstElementChild.getAttribute("d") || "").startsWith("M-70 0 L70 0 L100 130")); if (br) texWrap(R, br); };
+Object.assign(PAINT_CFG, {
+  eikoku: { f: "z_eikoku.jpg", fx: { ...FX_EU, clouds: null } },
+  kisha: { f: "z_kisha.jpg", fx: { ...FX_EU, grass: [[-40, 1660, 1010, 50, GRASS]] } },
+  rmori: { f: "z_rmori.jpg", fx: { ...FX_EU, leaves: 6 } }, michi4: { f: "z_rmori.jpg", fx: { ...FX_EU, leaves: 6 } },
+  lodge: { f: "z_lodge.jpg", tex: ["lodgeTable"], fx: FX_IN,
+    rescue: R => { if (!R.st.day) return; const ni = el("image", { href: PAINT_DIR + "z_lodgeN.jpg", x: -48, y: -30, width: 1696, height: 1060, preserveAspectRatio: "xMidYMid slice" }, R.bgw);
+      TICK.add(() => ni.setAttribute("opacity", (1 - (+R.st.day.getAttribute("opacity") || 0)).toFixed(3))); } },
+  machi: { f: "z_machi.jpg", fx: { ...FX_EU, petals: 10 } },
+  seido: { f: "z_seido.jpg", fx: { ...FX_IN, beams: [800, 100, [[1.4, .08, 1000], [1.75, .07, 1000]], "#FFF4D8", .25] } },
+  ouma: { f: "z_ouma.jpg", fx: FX_IN }, oumaK: { f: "z_ouma.jpg", fx: FX_IN },
+  butokai: { f: "z_butokai.jpg", fx: { ...FX_IN, motes: [26, [0, 50, 1600, 700], "#FFF4C0", [2, 5]] } },
+  zenda: { f: "z_zenda.jpg", kb: ZBOX, rescue: rescueBridge, fx: { ...FX_EU, grass: [[-40, 1660, 1030, 50, GRASS]], glints: [-40, 1660, 780, 860, 18] } },
+  zendaAsa: { f: "z_zenda.jpg", kb: ZBOX, rescue: rescueBridge, fx: { ...FX_EU, grass: [[-40, 1660, 1030, 50, GRASS]], glints: [-40, 1660, 780, 860, 18], wash: ["#FFE7B0", .08] } },
+  zendaTooku: { f: "z_tooku.jpg", fx: { motes: [12, [0, 300, 1600, 600], "#FFE7B0", [2, 4]], tint: TINT_EVE, vig: ["#5A2A10", .3] } },
+  heya: { f: "z_heya.jpg", fx: { ...FX_NIGHT, tint: "0.9 .04 0 0 .02  0 .86 0 0 .01  0 0 1 0 .03  0 0 0 1 0" } },
+  hori: { f: "z_hori.jpg", fx: FX_NIGHT,
+    rescue: R => { const inner = [...R.g.children].find(n => n.getAttribute && n.getAttribute("transform") === "translate(0 140)"); if (!inner) return;
+      const hidI = PAINT_HID.get(inner); [...inner.children].forEach(n => { if (n.tagName === "rect" && n.getAttribute("y") === "-240") hidI.appendChild(n); });
+      const kids = [...hidI.children], back = kids.find(n => n.tagName === "g" && n.querySelector("g g")), fr = kids.find(n => n.tagName === "rect" && n.getAttribute("y") === "760" && n.getAttribute("x") === "300"),
+        wv = kids.find(n => n.tagName === "g" && n.getAttribute("stroke") === "#7F96C9"); const mid = fr && fr.previousElementSibling;
+      let a = hidI; [back, mid].forEach(n => { if (n && n.tagName === "g") { a.after(n); a = n; } });
+      if (fr) { fr.setAttribute("fill", paintPattern("z_hori.jpg", 140)); fr.setAttribute("opacity", ".92"); fr.setAttribute("x", "-100"); fr.setAttribute("width", "1800"); a.after(fr); a = fr; } if (wv) a.after(wv); } },
+  chika: { f: "z_chika.jpg", fx: { ...FX_NIGHT, tint: "0.86 0 0 0 0  0 .88 0 0 .01  0 0 1 0 .03  0 0 0 1 0" },
+    rescue: R => { const kids = [...R.hid.children], i = kids.findIndex(n => n.tagName === "rect" && n.getAttribute("x") === "140" && n.getAttribute("y") === "420");
+      if (i >= 0) { const w = texWrap(R, kids[i]); w.appendChild(kids[i + 1]); } } },
+  lodgeN: { f: "z_lodgeN.jpg", tex: ["lodgeTable"], fx: { ...FX_IN, tint: "0.9 .04 0 0 .02  0 .86 0 0 .01  0 0 .96 0 .03  0 0 0 1 0", vig: ["#120A06", .45] } },
+  eki: { f: "z_eki.jpg", rescue: R => { const tg = R.st.tr && R.st.tr.g && R.st.tr.g.parentNode; if (tg && tg.parentNode === R.hid) { const w = el("g", { transform: "translate(0 95)", filter: paperTex() }); R.base.after(w); w.appendChild(tg); } }, fx: { motes: [12, [0, 300, 1600, 600], "#FFE7B0", [2, 4]], tint: TINT_EVE, wash: ["#FF9A4A", .05] } },
+});

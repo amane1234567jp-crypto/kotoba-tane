@@ -5,7 +5,8 @@
 const PAINT_DIR = "img/";
 function paintBg(g, file, opt = {}) { // 背景の 絵。ゆっくり ズーム（ケン・バーンズ）
   const wrap = el("g"); g.insertBefore(wrap, g.firstChild);
-  const im = el("image", { href: PAINT_DIR + file, x: -48, y: -30, width: 1696, height: 1060, preserveAspectRatio: "xMidYMid slice" }, wrap);
+  const B = opt.box || [-48, -30, 1696, 1060];
+  const im = el("image", { href: PAINT_DIR + file, x: B[0], y: B[1], width: B[2], height: B[3], preserveAspectRatio: "xMidYMid slice" }, wrap); wrap.im = im;
   const k = { t: 0, z0: opt.z0 || 1, z1: opt.z1 || 1.035, dur: opt.dur || 26, cx: opt.cx || 800, cy: opt.cy || 600, dx: opt.dx || 0 };
   TICK.add(dt => { k.t = Math.min(k.dur, k.t + dt); const p = k.t / k.dur, z = k.z0 + (k.z1 - k.z0) * p, x = k.dx * p;
     wrap.setAttribute("transform", `translate(${(k.cx + x).toFixed(2)} ${k.cy}) scale(${z.toFixed(4)}) translate(${-k.cx} ${-k.cy})`); });
@@ -84,8 +85,8 @@ function vignette(g, col = "#3B2A1A", op = .32) { // まわりを すこし く�
   el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: gradR("vigG" + col.slice(1), [[0, col, 0], [.62, col, 0], [1, col, op]], .5, .45, .75), "pointer-events": "none" }, g);
 }
 function paintChars(g, tint) { const c = el("g", {}, g); if (tint) c.setAttribute("filter", tint); return c; }
-function paintPattern(file) { // 描いた 絵と ぴったり かさなる 塗り（人物を 絵の 一部で かくす とき）
-  const id = "pat_" + file.replace(/\W/g, "_"); if (!document.getElementById(id)) { const p = el("pattern", { id, patternUnits: "userSpaceOnUse", x: -48, y: -30, width: 1696, height: 1060 }, defs);
+function paintPattern(file, dy = 0) { // 描いた 絵と ぴったり かさなる 塗り（人物を 絵の 一部で かくす とき）。dy＝つかう グループの ずれ
+  const id = "pat_" + file.replace(/\W/g, "_") + (dy ? "_" + dy : ""); if (!document.getElementById(id)) { const p = el("pattern", { id, patternUnits: "userSpaceOnUse", x: -48, y: -30 - dy, width: 1696, height: 1060 }, defs);
     el("image", { href: PAINT_DIR + file, x: 0, y: 0, width: 1696, height: 1060, preserveAspectRatio: "xMidYMid slice" }, p); } return `url(#${id})`; }
 function preloadPaint(files) { files.forEach(f => { const i = new Image(); i.src = PAINT_DIR + f; }); }
 
@@ -181,7 +182,7 @@ const PAINTED = { momotaro: ["m1_sato.jpg", "m1_yama.jpg", "m1_kawa.jpg", "m1_mi
    見えない グループに しまい、かわりに 描いた 絵を いちばん 下に しく。人物・小道具・うごく 部品は そのまま。
    さらに 人物の 足もとの かげ と、場面ごとの くうきの うごき（cfg.fx）を かさねる。 */
 let PAINTING = null; // いま おきかえ中の 場面の cfg
-const HIDE_H = ["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern", "bigTree", "poohHouse"]; // ふだん かくす 部品（bg○○ は つねに かくす）
+const HIDE_H = ["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern", "bigTree", "poohHouse", "castleZenda", "moat"]; // ふだん かくす 部品（bg○○ は つねに かくす）
 function paperTex() { if (!document.getElementById("paperTex")) { const f = el("filter", { id: "paperTex", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
   el("feTurbulence", { type: "fractalNoise", baseFrequency: ".045", numOctaves: 3, seed: 7, result: "n" }, f); el("feColorMatrix", { in: "n", type: "saturate", values: 0, result: "g" }, f);
   const ct = el("feComponentTransfer", { in: "g", result: "g2" }, f); ["R", "G", "B"].forEach(c => el("feFunc" + c, { type: "linear", slope: .5, intercept: .62 }, ct));
@@ -190,7 +191,7 @@ const PAINT_HID = new WeakMap();
 function paintHid(g) { let h = PAINT_HID.get(g); if (!h || h.parentNode !== g) { h = el("g", { display: "none" }); g.insertBefore(h, g.firstChild); PAINT_HID.set(g, h); } return h; }
 ["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern",
  "bgBallroom", "bgBeach", "bgCathedral", "bgChika", "bgCrater", "bgEngland", "bgForest", "bgHall", "bgHeya", "bgHori", "bgIceland", "bgLodge", "bgMiyako", "bgMountain", "bgPalace", "bgPort", "bgRuriForest",
- "bgSea", "bgShaft", "bgStation", "bgStrelsau", "bgStudy", "bgTrain", "bgTunnel", "bgUnderSea", "bgVillage", "bgZenda", "bigTree", "poohHouse", "rabbitHill", "gorse", "thistle", "zen"].forEach(name => {
+ "bgSea", "bgShaft", "bgStation", "bgStrelsau", "bgStudy", "bgTrain", "bgTunnel", "bgUnderSea", "bgVillage", "bgZenda", "bigTree", "poohHouse", "rabbitHill", "gorse", "thistle", "zen", "castleZenda", "moat"].forEach(name => {
   const f = window[name]; if (typeof f !== "function") return;
   window[name] = function (g, ...a) { const P = PAINTING;
     if (P && (P.tex || []).includes(name) && g && g.appendChild) return f.call(this, el("g", { filter: paperTex() }, g), ...a); // のこす 部品は 紙の ざらつきで なじませる
@@ -215,7 +216,11 @@ function paintScene(name, g) {
   (cfg.hideIdx || []).forEach(i => { if (kids[i]) hid.appendChild(kids[i]); });
   // 描いた 絵（いちばん 下）
   const base = el("g"); g.insertBefore(base, hid.nextSibling);
-  paintBg(base, cfg.f, cfg.kb || {});
+  const bgw = paintBg(base, cfg.f, cfg.kb || {});
+  // かくした 背景の なかに 人物が いたら（bg○○ が かえした グループ）、とりだして 絵の うえに もどす
+  let after = base;
+  [...hid.children].forEach(n => { if (hasPup(n)) { after.after(n); after = n; } });
+  if (cfg.rescue) cfg.rescue({ hid, g, st, base, bgw, after: () => after });
   const fx = cfg.fx || {};
   const under = el("g", {}, base); // 絵の すぐ うえ（人物の した）
   if (fx.clouds) softClouds(under, fx.clouds);
