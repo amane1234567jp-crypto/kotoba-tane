@@ -404,6 +404,7 @@ document.getElementById("nextBtn").addEventListener("click", () => { // つぎ�
   document.getElementById("again").style.display = "none"; skyEl.classList.remove("on"); document.getElementById("skyClose").style.display = "none";
   earned.length = 0; curScene = null; stamp.style.display = "none"; PONY.happyOn = false; begin(BOOKS.indexOf(BOOK) + 1); });
 document.getElementById("againBtn").addEventListener("click", () => location.reload());
+document.getElementById("homeBtn").addEventListener("click", e => { e.stopPropagation(); location.reload(); }); // よんでいる とちゅうでも ほんだなへ
 document.getElementById("skyClose").addEventListener("click", () => location.reload());
 
 /* ---------- しらべ用（?still=ページ&t=秒）：その ページまでの うごきを はやおくりして 絵を 止める ---------- */
