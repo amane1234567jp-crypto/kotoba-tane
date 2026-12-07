@@ -202,12 +202,50 @@ function goPage(n) {
   jumping = true; navTo = n; NAVGEN++;
   try { curSrc && curSrc.stop(); } catch (e) { } curSrc = null; speaker = null; PONY.speakingLevel = 0;
   if (curListenEnd) curListenEnd("none");
-  blip(500, 800, .12, "sine", .05); flashArrow(n > curPage ? "▶" : "◀"); abortR(NAV);
+  leaf = makeLeaf(n > curPage ? 1 : -1); pageSound(); abortR(NAV);
 }
 function flashArrow(t) { const d = document.getElementById("swArrow"); d.textContent = t; d.style.left = t === "▶" ? "" : "4vw"; d.style.right = t === "▶" ? "4vw" : ""; d.classList.remove("on"); void d.offsetWidth; d.classList.add("on"); }
-async function jumpPrep(n) { // その ページの 場面を、まえの ページの うごきを はやおくりして つくりなおす
+/* ---------- 本を めくる（いまの ページを うつした 紙が めくれて、したから あたらしい ページが でる） ---------- */
+let leaf = null;
+function makeLeaf(dir) { // dir 1＝つぎへ（みぎはしから ひだりへ めくる）、-1＝まえへ（ぎゃく）
+  const pw = document.getElementById("picWrap"), bd = document.getElementById("band"), r1 = pw.getBoundingClientRect(), r2 = bd.getBoundingClientRect();
+  const L = document.createElement("div"); L.className = "leaf"; L.dir_ = dir; L.W = r1.width;
+  Object.assign(L.style, { left: r1.left + "px", top: r1.top + "px", width: r1.width + "px", height: (r2.bottom - r1.top) + "px" });
+  const sh = document.createElement("div"); sh.className = "lshadow"; // あたらしい ページに おちる かげ
+  const front = document.createElement("div"); front.className = "lf"; const c1 = pw.cloneNode(true), c2 = bd.cloneNode(true);
+  [[c1, r1], [c2, r2]].forEach(([c, r]) => { c.removeAttribute("id"); c.classList.add(c === c1 ? "cPic" : "cBand"); c.style.height = r.height + "px"; c.style.flex = "none"; });
+  front.append(c1, c2); const dark = document.createElement("div"); dark.className = "ldark"; front.appendChild(dark);
+  const flap = document.createElement("div"); flap.className = "lflap"; // めくれた 紙の うら
+  L.append(sh, front, flap); L.front = front; L.flap = flap; L.sh = sh; L.dark = dark;
+  document.body.appendChild(L); return L;
+}
+function pageSound() { // かみの「ぱらっ」
+  if (!ctx || MUTE) return; const t = ctx.currentTime, n = ctx.createBufferSource(), b = ctx.createBuffer(1, ctx.sampleRate * .45, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) { const k = i / d.length; d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * Math.min(1, k * 1.6)) * (1 - k) * (.6 + .4 * Math.random()); }
+  n.buffer = b; const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = .7; const g = ctx.createGain(); g.gain.value = .35; n.connect(f).connect(g).connect(ctx.destination); n.start(t);
+}
+async function turnLeaf() { // おりめ f を うごかして、紙が おりかえる ように めくる
+  const L = leaf; leaf = null; if (!L) return; const dir = L.dir_, W = L.W, T = 820;
+  const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  const put = p => {
+    if (dir > 0) { const f = W * (1 - p), x0 = Math.max(0, 2 * f - W);
+      L.front.style.clipPath = `inset(0 ${W - f}px 0 0)`;
+      Object.assign(L.flap.style, { left: x0 + "px", width: Math.max(0, f - x0) + "px", background: "linear-gradient(90deg, #E9DCBF, #FBF5E6 70%, #FFFDF6)" });
+      Object.assign(L.sh.style, { left: f + "px", width: Math.min(60, W - f) + "px", background: "linear-gradient(90deg, rgba(50,30,10,.35), rgba(50,30,10,0))" });
+    } else { const f = W * p, x1 = Math.min(W, 2 * f);
+      L.front.style.clipPath = `inset(0 0 0 ${f}px)`;
+      Object.assign(L.flap.style, { left: f + "px", width: Math.max(0, x1 - f) + "px", background: "linear-gradient(270deg, #E9DCBF, #FBF5E6 70%, #FFFDF6)" });
+      Object.assign(L.sh.style, { left: Math.max(0, f - 60) + "px", width: Math.min(60, f) + "px", background: "linear-gradient(270deg, rgba(50,30,10,.35), rgba(50,30,10,0))" });
+    }
+    L.dark.style.opacity = Math.min(.35, p * .7); L.flap.style.opacity = p > .97 ? (1 - p) * 33 : 1;
+  };
+  put(0);
+  await new Promise(res => { const t0 = performance.now(); const f = () => { const k = window.__leafK != null ? window.__leafK : Math.min(1, (performance.now() - t0) / T); put(ease(k)); /* __leafK：しらべ用に とめる */ if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+  L.remove();
+}
+async function jumpPrep(n) { // その ページの 場面を、まえの ページの うごきを はやおくりして つくりなおす（めくる 紙の したで）
   stamp.style.display = "none"; PONY.happyOn = false; textEl.classList.remove("dim", "listen"); listenOn(false);
-  fadeEl.classList.add("on"); await sleep(420);
+  if (!leaf) { fadeEl.classList.add("on"); await sleep(420); } else await sleep(30);
   const realST = window.setTimeout; MUTE = true; window.__TQ = [];
   window.setTimeout = (f, ms) => { window.__TQ.push({ t: simT + (ms || 0) / 1000, f }); return 0; };
   try {
@@ -223,7 +261,8 @@ async function jumpPrep(n) { // その ページの 場面を、まえの ペー
   } finally { delete window.__TQ; window.setTimeout = realST; MUTE = false; }
   document.querySelectorAll(".thinkB").forEach(e => e.remove());
   runnerEl.style.left = posOf(n) + "%"; RUN.walkT = 1;
-  fadeEl.classList.remove("on"); await sleep(250);
+  setText(PAGES[n].text); textEl.classList.add("dim"); document.getElementById("pageNo").textContent = `${n + 1} / ${PAGES.length}`;
+  if (leaf) await turnLeaf(); else { fadeEl.classList.remove("on"); await sleep(250); }
 }
 (() => { /* iPhone の Safari でも ひろえる ように、タッチ と ポインタの りょうほうで 見る（画面の どこでも） */
   let x0 = null, y0 = 0, t0 = 0, lastTouch = 0;
@@ -283,10 +322,11 @@ async function readPage(i) {
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; audio();
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
-  await speak(BOOK.intro, SCRIPT.pony[BOOK.intro]);
   const from = Q.has("page") ? +Q.get("page") : 0;
-  starred = new Set(); newAbort(); reading = true;
-  for (let i = from; i < PAGES.length;) {
+  starred = new Set(); newAbort(); reading = true; curPage = from - 1; let i0 = from; // あいさつの あいだは「0ページめ の まえ」：ひだりへ はらうと 1ページめへ
+  try { await G(speak(BOOK.intro, SCRIPT.pony[BOOK.intro])); }
+  catch (e) { if (e !== NAV) throw e; i0 = navTo; await jumpPrep(i0); newAbort(); jumping = false; }
+  for (let i = i0; i < PAGES.length;) {
     loadAudio(VK("m" + (i + 1))); loadAudio(VK("s" + i)); curPage = i;
     try { await readPage(i); i++; }
     catch (e) { if (e !== NAV) throw e; i = navTo; await jumpPrep(i); newAbort(); jumping = false; }
