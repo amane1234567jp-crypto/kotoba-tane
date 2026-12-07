@@ -122,7 +122,8 @@ function hear(onText, ms) {
     try {
       rec = new SRC(); rec.lang = "ja-JP"; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = false;
       rec.onresult = e => { const out = []; for (let i = 0; i < e.results.length; i++) for (let j = 0; j < e.results[i].length; j++) out.push(e.results[i][j].transcript); onText(out); };
-      rec.onerror = e => { if (e.error !== "no-speech" && e.error !== "aborted") srUsable = false; };
+      // スリープ・ほかの アプリ・iPhone の「audio-capture」（3かいまで）は いちじてきな ものと して あきらめない（すごろくと おなじ）
+      rec.onerror = e => { if (e.error === "no-speech" || e.error === "aborted") return; if (document.hidden || (e.error === "audio-capture" && ++SR_CAP <= 3)) return; srUsable = false; };
       rec.onend = () => { rec = null; if (!stopped && srUsable && performance.now() < endAt - 700) go(); else finish(); };
       rec.start();
     } catch (err) { srUsable = false; finish(); }
@@ -132,22 +133,26 @@ function hear(onText, ms) {
 }
 const micEl = document.getElementById("mic");
 function listenOn(on) { micEl.classList.toggle("on", on); textEl.classList.toggle("listen", on); RUN.listening = on; if (PONY) { PONY.headRot.t = on ? -8 : 0; } }
-function listen(groups, ms = 8000) {
+let yondeSaid = false, SR_CAP = 0;
+function listen(groups, ms = 8000, got = new Set(), tlen = 0) {
   srUsable = !!SRC; // まえに エラーが でても、まいかい やりなおす
   if (AUTO) { listenOn(true); return sleep(900).then(() => { listenOn(false); return "ok"; }); }
   if (!srUsable) return sleep(1500).then(() => "none");
   return new Promise(resolve => {
-    let best = 0, heard = "", fin = false, soon = null, idle = null; const got = new Set();
-    const need = groups.length >= 4 ? groups.length - 2 : groups.length >= 2 ? groups.length - 1 : 1;
-    const verdict = () => best >= need ? "ok" : best > 0 ? "part" : "none";
-    const end = r => { if (fin) return; fin = true; curListenEnd = null; clearTimeout(soon); clearTimeout(idle); clearTimeout(tmr); h.stop(); listenOn(false); setTimeout(() => resolve(r), 250); };
+    // すごろくと おなじ ゆるさ＋音読むけ：キーが 2つは 1つ、3つは 2つ、4〜5つは 2つ すくなく、6つ いじょうは 3つ すくなくて いい。
+    // 1もじ ちがい（5もじ いじょう）も あう。1かいめで よめた ことばは 2かいめにも かぞえる（got）。
+    // キーが すこし たりなくても、文の 半分くらいの ながさを よめて いれば「よめた」に する（はやくち・ききまちがい たいさく）
+    let best = got.size, heard = "", hlen = 0, fin = false, soon = null, idle = null;
+    const n = groups.length, need = n >= 6 ? n - 3 : n >= 4 ? n - 2 : n >= 2 ? n - 1 : 1;
+    const verdict = () => best >= need || (tlen && best >= need - 1 && best > 0 && hlen >= tlen * .45) ? "ok" : best > 0 ? "part" : "none";
+    const end = r => { if (fin) return; fin = true; curListenEnd = null; clearTimeout(soon); clearTimeout(idle); clearTimeout(tmr); h.stop(); listenOn(false); setTimeout(() => resolve(r), MIC.stream ? 450 : 1200); }; // マイク ずっと オンなら みじかく
     listenOn(true); curListenEnd = end;
     const h = hear(texts => {
       for (const t of texts) groups.forEach((g, i) => { if (g.some(v => norm(t).includes(norm(v)) || t.includes(v) || fuzzyIn(norm(t), norm(v)))) got.add(i); });
-      heard = texts[0] || heard; best = got.size;
+      heard = texts[0] || heard; best = got.size; hlen = Math.max(hlen, ...texts.map(t => norm(t).length));
       if (best === groups.length) end("ok");
       else if (best >= need) { clearTimeout(soon); soon = setTimeout(() => end("ok"), 900); }
-      else if (heard && !/^[えあうんーっとまそのおぇぁ]*$/.test(norm(heard))) { clearTimeout(idle); idle = setTimeout(() => end(verdict()), 3200); }
+      else if (heard && !/^[えあうんーっとまそのおぇぁ]*$/.test(norm(heard))) { clearTimeout(idle); idle = setTimeout(() => end(verdict()), 4000); } // ゆっくり よむ 子も いるので すこし ながめに まつ
     }, ms);
     h.done.then(() => end(verdict()));
     const tmr = setTimeout(() => end(verdict()), ms + 400);
@@ -331,13 +336,14 @@ async function readPage(i) {
   await G(speak(PK(i, "m"), p.text, [p.text, 0, p.text.length]));
   await G(act); await G(sleep(200));
   textEl.classList.remove("dim"); clearHi();
-  if (i < 2) await G(speak("p_yonde", SCRIPT.pony.p_yonde));
-  let r = await G(listen(p.keys)), kind = 1;
+  if (!yondeSaid) { yondeSaid = true; await G(speak("p_yonde", SCRIPT.pony.p_yonde)); } // 「よんでみて」は さいしょの 1かいだけ
+  const tlen = norm(p.text).length, got = new Set(); // 1かいめに よめた ことばは 2かいめにも もちこす
+  let r = await G(listen(p.keys, Math.max(8000, 2500 + tlen * 450), got, tlen)), kind = 1;
   if (r !== "ok") { kind = 2;
     if (r === "part") await G(speak("p_close", SCRIPT.pony.p_close));
     await G(speak("p_slow", SCRIPT.pony.p_slow)); textEl.classList.add("dim");
     await G(speak(PK(i, "s"), p.text, [p.text, 0, p.text.length])); textEl.classList.remove("dim"); clearHi();
-    r = await G(listen(p.keys, 9000));
+    r = await G(listen(p.keys, Math.max(9000, 3000 + tlen * 500), got, tlen));
   }
   if (r !== "ok") { // くぎって 読む
     kind = 3; await G(speak("p_kugiri", SCRIPT.pony.p_kugiri));
@@ -346,7 +352,7 @@ async function readPage(i) {
       const c = p.chunks[j], a = p.text.indexOf(c, at); at = a + c.length;
       textEl.classList.add("dim"); await G(speak(p.prefix + `c${p.li}_${j}`, c, [p.text, a, a + c.length])); textEl.classList.remove("dim"); clearHi();
       CH.slice(a, a + c.length).forEach(e => e && e.classList.add("on"));
-      await G(listen(chunkKeys(c, p.keys), 6000)); clearHi();
+      await G(listen(chunkKeys(c, p.keys), Math.max(6000, 2500 + norm(c).length * 500))); clearHi();
     }
   }
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
