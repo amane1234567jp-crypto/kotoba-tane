@@ -43,11 +43,10 @@ const COVERS = {
     const u = makeUra(), b = tamatebako(el("g", { transform: "translate(290 250) scale(1.1)" }, g)); g.appendChild(u.root); place2(u, 140, 290, .82, 1); u.sp.armR.t = -40;
     TICK_MENU.add(() => { b.open = .2 + Math.sin(now() * 2) * .15; });
   },
-  momotaro(g) { // ぜんぺん：かわを ながれる もも
+  momotaro(g) { // その1：かわを ながれる もも（描いた 背景）
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#CFE8F2" }, g);
-    el("path", { d: "M0 150 Q200 130 400 150 L400 300 L0 300 Z", fill: "#7EC1DC" }, g);
-    [[60, 190], [250, 230], [150, 270]].forEach(([x, y]) => el("path", { d: `M${x} ${y} q20 -8 40 0 q20 8 40 0`, fill: "none", stroke: "#E8F7FC", "stroke-width": 5, "stroke-linecap": "round" }, g));
-    const p = makePeach(); g.appendChild(p.root); p.x = 200; p.y = 230; p.s = .82; TICK_MENU.add(() => { p.bob = Math.sin(now() * 2.2) * 6; p.rot = Math.sin(now() * 1.6) * 4; p.update(now()); });
+    el("image", { href: "img/m1_kawa.jpg", x: -100, y: -50, width: 600, height: 375, preserveAspectRatio: "xMidYMid slice" }, g);
+    const p = makePeach(); g.appendChild(p.root); p.x = 200; p.y = 196; p.s = .72; TICK_MENU.add(() => { p.bob = Math.sin(now() * 2.2) * 6; p.rot = Math.sin(now() * 1.6) * 4; p.update(now()); });
   },
   momotaro2(g) { // こうへん：ももたろう と おに
     el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#E9C9B0" }, g);

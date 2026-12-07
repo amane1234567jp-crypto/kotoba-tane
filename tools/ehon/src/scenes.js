@@ -104,9 +104,9 @@ const SCENES = {
 const ACT = [
   async st => { await wait(.4); st.jii.joy(1200); await wait(.5); st.baa.joy(1200); await wait(1.4); st.jii.sp.head.t = 8; st.baa.sp.head.t = -8; },
   async st => {
-    await st.jii.walkTo(700, 2.4);
+    await st.jii.walkTo(st.cutX ? 610 : 700, 2.4);
     for (let i = 0; i < 3; i++) { st.jii.sp.armR.t = -120; st.jii.sp.lean.t = 4; await wait(.35); st.jii.sp.armR.t = 20; st.jii.sp.lean.t = 12; await wait(.18);
-      sparkleBurst(st.kusa, 900, 770, 6, ["#7DB55A", "#A6CF7E", "#8B6B45"]); st.jii.sp.head.t = 10; blip(900, 500, .08, "triangle", .05); await wait(.3); }
+      sparkleBurst(st.kusa, st.cutX || 900, st.cutY || 770, 8, ["#7DB55A", "#A6CF7E", "#8B6B45"]); st.jii.sp.head.t = 10; blip(900, 500, .08, "triangle", .05); await wait(.3); }
     st.jii.sp.armR.t = 0; st.jii.sp.lean.t = 0; st.jii.joy(1100);
   },
   async st => {
@@ -123,7 +123,7 @@ const ACT = [
   },
   async st => {
     const P = st.peach; st.bobOn = false; let bt = 0; st.big = true;
-    TICK.add(dt => { if (!st.big) return; bt += dt; P.bob = Math.sin(bt * 3.2) * 26; P.rot = Math.sin(bt * 3.2 + .8) * 9; if (Math.sin(bt * 3.2) > .97 && !st.rp) { st.rp = 1; ripple(st.water, P.x, 740); } if (Math.sin(bt * 3.2) < 0) st.rp = 0; });
+    TICK.add(dt => { if (!st.big) return; bt += dt; P.bob = Math.sin(bt * 3.2) * 26; P.rot = Math.sin(bt * 3.2 + .8) * 9; if (Math.sin(bt * 3.2) > .97 && !st.rp) { st.rp = 1; ripple(st.water, P.x, st.rippleY || 740); } if (Math.sin(bt * 3.2) < 0) st.rp = 0; });
     await tw(P, "x", 700, 3, ease.io);
   },
   async st => {
@@ -158,15 +158,15 @@ const ACT = [
   async st => {
     const B = st.baby; B.happy = 1; st.jii.walkTo(540, 1); await st.baa.walkTo(1060, 1); st.baa.face = -1; st.jii.face = 1;
     st.jii.happy = 1; st.baa.happy = 1; st.jii.sp.head.t = 10; st.baa.sp.head.t = -10;
-    meimei(st.fx); hearts(st.fx);
+    meimei(st.fx, ...(st.meimei || [])); hearts(st.fx);
   },
 ];
-function meimei(g) { // かべに はる「めいめい」の かみ
+function meimei(g, mx = 1270, my = 520, ms = 1) { // かべに はる「めいめい」の かみ
   const k = el("g", {}, g); el("rect", { x: -90, y: -170, width: 180, height: 400, fill: "#FFFDF6", ...SK(4) }, k);
   el("rect", { x: -102, y: -182, width: 204, height: 16, rx: 6, fill: "#9C6B45", ...SK(3) }, k);
   const t = (y, s, txt, col = "#3B2E2A") => [...txt].forEach((ch, i) => { const e = el("text", { x: 0, y: y + i * s * 1.05, "text-anchor": "middle", "font-size": s, "font-family": "Zen Maru Gothic, sans-serif", "font-weight": 900, fill: col }, k); e.textContent = ch; }); // たてがき（1もじずつ）
   t(-128, 26, "めいめい", "#C9454F"); t(14, 44, "ももたろう");
-  let u = 0; TICK.add(dt => { u = Math.min(1, u + dt * 1.6); k.setAttribute("transform", `translate(1270 520) scale(1 ${ease.back(u).toFixed(3)})`); if (u >= 1) return false; });
+  let u = 0; TICK.add(dt => { u = Math.min(1, u + dt * 1.6); k.setAttribute("transform", `translate(${mx} ${my}) scale(${ms} ${(ms * ease.back(u)).toFixed(3)})`); if (u >= 1) return false; });
 }
 function hearts(g) { // さくらの はなびら が まう
   for (let i = 0; i < 18; i++) {

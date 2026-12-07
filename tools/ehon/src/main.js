@@ -341,6 +341,7 @@ async function readPage(i) {
 }
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; audio();
+  if (PAINTED[BOOK.id]) preloadPaint(PAINTED[BOOK.id]);
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
   const from = Q.has("page") ? +Q.get("page") : 0;
   starred = new Set(); newAbort(); reading = true; curPage = from - 1; let i0 = from; // あいさつの あいだは「0ページめ の まえ」：ひだりへ はらうと 1ページめへ
