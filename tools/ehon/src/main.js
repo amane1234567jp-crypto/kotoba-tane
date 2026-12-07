@@ -23,7 +23,7 @@ const world = document.getElementById("world");
 let curScene = null, st = null;
 function buildScene(name) {
   TICK = new Set(); world.innerHTML = ""; curScene = name;
-  const g = el("g", {}, world); st = ALL_SCENES[name](g);
+  const g = el("g", {}, world); st = (typeof PAINT_CFG !== "undefined" && PAINT_CFG[name]) ? paintScene(name, g) : ALL_SCENES[name](g);
 }
 const fadeEl = document.getElementById("fade");
 async function turnTo(i) {
@@ -341,7 +341,7 @@ async function readPage(i) {
 }
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; audio();
-  if (PAINTED[BOOK.id]) preloadPaint(PAINTED[BOOK.id]);
+  preloadPaint([...new Set([...(PAINTED[BOOK.id] || []), ...PAGES.map(p => PAINT_CFG[p.scene] && PAINT_CFG[p.scene].f).filter(Boolean)])]);
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(VK("m" + i)));
   const from = Q.has("page") ? +Q.get("page") : 0;
   starred = new Set(); newAbort(); reading = true; curPage = from - 1; let i0 = from; // あいさつの あいだは「0ページめ の まえ」：ひだりへ はらうと 1ページめへ

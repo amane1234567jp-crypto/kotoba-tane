@@ -1,0 +1,16 @@
+/* ================= 描いた 背景の わりあて（場面名 → 絵と くうきの うごき） =================
+   f：ehon/img の 絵 / fx：clouds・smoke・beams・glints・grass・motes・leaves・tint・wash・vig / post：つくった あとの 手なおし */
+const GRASS = ["#6FA34A", "#86B85A", "#9CC86A"], GRASS_N = ["#2F5A44", "#3B6A50", "#4A7A5C"], GRASS_EVE = ["#8FA84A", "#A7B85A", "#C2B862"];
+const FX_SATO = { clouds: [[150, 150, 1.2, 9], [1000, 110, 1, 6], [1500, 210, .8, 12]], smoke: [1214, 268], beams: [240, -60, [[1.05, .05, 1300], [1.25, .04, 1300], [.85, .035, 1200]], "#FFF8D8", .2],
+  grass: [[-40, 380, 965, 26, GRASS], [1180, 1660, 970, 30, GRASS]], motes: [22, [0, 300, 1600, 700]] };
+const FX_IE = { beams: [800, 300, [[1.45, .12, 900], [1.7, .09, 900], [1.2, .08, 900]], "#FFF2C4", .28], motes: [26, [560, 260, 520, 700], "#FFF6D6", [2, 4.5]], tint: TINT_ROOM, vig: ["#2A1A0E", .4] };
+Object.assign(PAINT_CFG, {
+  sato2: { f: "m1_sato.jpg", fx: FX_SATO },
+  kaeri: { f: "m1_sato.jpg", fx: { ...FX_SATO, beams: null } },
+  yoru: { f: "m2_yoru.jpg", fx: { motes: [18, [0, 500, 1600, 500], "#E9F59A", [2, 4]], grass: [[-40, 400, 975, 24, GRASS_N], [1200, 1660, 980, 24, GRASS_N]], tint: "0.78 0 0 0 0  0 .84 0 0 .01  0 0 1.05 0 .04  0 0 0 1 0", vig: ["#0A1030", .45] } },
+  ie2: { f: "m1_ie.jpg", fx: FX_IE },
+  michi2: { f: "m2_michi.jpg", fx: { clouds: [[300, 120, 1, 8], [1100, 170, .8, 11]], leaves: 8, grass: [[-40, 1660, 1040, 50, GRASS]], motes: [14, [0, 300, 1600, 600]] } },
+  umi: { f: "m2_umi.jpg", fx: { clouds: [[200, 160, .9, 14], [900, 120, .8, 10]], glints: [-40, 1660, 690, 980, 34], vig: ["#1A3A5A", .3] },
+    post: g => { const w = [...g.children].filter(n => n.tagName === "path").pop(); if (w) { w.setAttribute("stroke", "none"); w.setAttribute("fill", "#3D7FB4"); w.setAttribute("opacity", ".9"); } } },
+  shima: { f: "m2_shima.jpg", hideG: true, fx: { motes: [16, [0, 200, 1600, 800], "#FFB27A", [2, 4]], tint: "1 0 0 0 0  0 .92 0 0 0  0 0 .96 0 .02  0 0 0 1 0", vig: ["#2A1030", .42] } },
+});

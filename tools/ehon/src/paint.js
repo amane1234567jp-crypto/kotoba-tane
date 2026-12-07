@@ -4,7 +4,7 @@
    ゆれる くさ・ひかりの つぶ・かわの きらめき などで 絵に なじませる。 */
 const PAINT_DIR = "img/";
 function paintBg(g, file, opt = {}) { // 背景の 絵。ゆっくり ズーム（ケン・バーンズ）
-  const wrap = el("g", {}, g);
+  const wrap = el("g"); g.insertBefore(wrap, g.firstChild);
   const im = el("image", { href: PAINT_DIR + file, x: -48, y: -30, width: 1696, height: 1060, preserveAspectRatio: "xMidYMid slice" }, wrap);
   const k = { t: 0, z0: opt.z0 || 1, z1: opt.z1 || 1.035, dur: opt.dur || 26, cx: opt.cx || 800, cy: opt.cy || 600, dx: opt.dx || 0 };
   TICK.add(dt => { k.t = Math.min(k.dur, k.t + dt); const p = k.t / k.dur, z = k.z0 + (k.z1 - k.z0) * p, x = k.dx * p;
@@ -171,3 +171,60 @@ Object.assign(SCENES, {
   },
 });
 const PAINTED = { momotaro: ["m1_sato.jpg", "m1_yama.jpg", "m1_kawa.jpg", "m1_michi.jpg", "m1_ie.jpg"] };
+
+/* ================= どの 場面でも つかえる「描いた 背景」への おきかえ =================
+   PAINT_CFG[場面名] が ある 場面は、もとの 場面を つくる ときに 背景の 部品（sky・山・木・bg○○ など）を
+   見えない グループに しまい、かわりに 描いた 絵を いちばん 下に しく。人物・小道具・うごく 部品は そのまま。
+   さらに 人物の 足もとの かげ と、場面ごとの くうきの うごき（cfg.fx）を かさねる。 */
+let PAINTING = null; // いま おきかえ中の 場面の cfg
+const PAINT_HID = new WeakMap();
+function paintHid(g) { let h = PAINT_HID.get(g); if (!h || h.parentNode !== g) { h = el("g", { display: "none" }); g.insertBefore(h, g.firstChild); PAINT_HID.set(g, h); } return h; }
+["sky", "driftClouds", "mountains", "roundTree", "pine", "tuft", "flower", "house", "river", "rock", "shrub", "cloud", "sea", "island", "moonNight", "bush", "castle", "coral", "seaweed", "lightRays", "ryugu", "lantern",
+ "bgBallroom", "bgBeach", "bgCathedral", "bgChika", "bgCrater", "bgEngland", "bgForest", "bgHall", "bgHeya", "bgHori", "bgIceland", "bgLodge", "bgMiyako", "bgMountain", "bgPalace", "bgPort", "bgRuriForest",
+ "bgSea", "bgShaft", "bgStation", "bgStrelsau", "bgStudy", "bgTrain", "bgTunnel", "bgUnderSea", "bgVillage", "bgZenda", "bigTree", "poohHouse"].forEach(name => {
+  const f = window[name]; if (typeof f !== "function") return;
+  window[name] = function (g, ...a) { const P = PAINTING; if (P && !(P.keep || []).includes(name) && g && g.appendChild) return f.call(this, paintHid(g), ...a); return f.call(this, g, ...a); };
+});
+function paintScene(name, g) {
+  const cfg = PAINT_CFG[name]; PAINTING = cfg; let st;
+  try { st = ALL_SCENES[name](g); } finally { PAINTING = null; }
+  // st に ある 要素・人物を あつめる（これらは けさない）
+  const keepEl = new Set(), pups = [];
+  const scan = v => { if (!v) return; if (v instanceof Element) keepEl.add(v); else if (Array.isArray(v)) v.forEach(scan); else if (typeof v === "object") { if (v.root instanceof Element && v.sp) pups.push(v); if (v.root instanceof Element) keepEl.add(v.root); } };
+  Object.values(st || {}).forEach(scan);
+  // ねもとに じかに かかれた 背景の かたち（人物より まえに できた もの）を かくす
+  const kids = [...g.children]; const hid = paintHid(g);
+  const hasPup = n => pups.some(p => n === p.root || n.contains(p.root));
+  for (const n of kids) {
+    if (n === hid) continue; if (hasPup(n) && !(cfg.hideAfter || 0)) break;
+    if (keepEl.has(n) || (cfg.keepIdx || []).includes(kids.indexOf(n))) continue;
+    const tag = n.tagName; if (/^(path|rect|circle|ellipse|polygon|polyline)$/.test(tag) || (cfg.hideG && tag === "g" && !hasPup(n))) hid.appendChild(n);
+  }
+  (cfg.hideIdx || []).forEach(i => { if (kids[i]) hid.appendChild(kids[i]); });
+  // 描いた 絵（いちばん 下）
+  const base = el("g"); g.insertBefore(base, hid.nextSibling);
+  paintBg(base, cfg.f, cfg.kb || {});
+  const fx = cfg.fx || {};
+  const under = el("g", {}, base); // 絵の すぐ うえ（人物の した）
+  if (fx.clouds) softClouds(under, fx.clouds);
+  if (fx.smoke) smoke(under, ...fx.smoke);
+  if (fx.beams) sunBeams(under, ...fx.beams);
+  if (fx.glints) waterGlints(under, ...fx.glints);
+  if (fx.under) fx.under(under, st);
+  // 足もとの かげ（とちゅうに transform の ある グループに いる 人物は のぞく）
+  if (cfg.shadow !== false) pups.forEach(p => { let n = p.root.parentNode, ok = true; while (n && n !== g) { if (n.getAttribute && n.getAttribute("transform")) { ok = false; break; } n = n.parentNode; } if (ok && n === g && !(cfg.noShadow || []).includes(p)) groundShadow(under, p, fx.shW || 78); });
+  if (fx.tint) pups.forEach(p => p.root.setAttribute("filter", tintFilter("t" + fx.tint.replace(/[^0-9]/g, "").slice(0, 12), fx.tint)));
+  // まえに かさねる もの
+  const over = el("g", { "pointer-events": "none" }); g.appendChild(over);
+  if (fx.leaves) fallLeaves(over, fx.leaves);
+  (fx.grass || []).forEach(a => swayGrass(over, ...a));
+  if (fx.motes) motes(over, ...fx.motes);
+  if (fx.over) fx.over(over, st);
+  if (fx.wash) el("rect", { x: -100, y: -100, width: 1800, height: 1200, fill: fx.wash[0], opacity: fx.wash[1] }, over);
+  vignette(over, ...(fx.vig || ["#3B2A1A", .3]));
+  if (cfg.post) cfg.post(g, st);
+  // st の fx/top は いちばん うえに もどす（ポップな 字や きらきらが かくれない ように）
+  ["fx", "top"].forEach(k => { if (st && st[k] instanceof Element && st[k].parentNode === g) g.appendChild(st[k]); });
+  return st;
+}
+const PAINT_CFG = {};
