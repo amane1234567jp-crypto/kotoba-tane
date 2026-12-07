@@ -90,7 +90,11 @@ async function speak(k, text, range) { // range＝[text, from, to]：もじの �
   const dur = buf ? buf.duration : Math.max(1, text.length * .16);
   const hi = range ? karaoke(range[0], range[1], range[2], dur) : null;
   if (buf && ctx) {
-    await new Promise(res => { const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser); s.onended = res; s.start(); curSrc = s; setTimeout(res, dur * 1000 + 800); });
+    if (ctx.state !== "running") { try { await Promise.race([ctx.resume(), sleep(1500)]); } catch (e) { } }
+    // おわりは「じっさいに 音が 何秒 ながれたか」で きめる（iPhone で 鳴りはじめが おくれても 最後まで まつ）。音が すすまない ときの ための 安全時間つき
+    await new Promise(res => { let done = false, iv = 0; const fin = () => { if (done) return; done = true; clearInterval(iv); res(); };
+      const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser); s.onended = fin; const t0 = ctx.currentTime, w0 = performance.now(); s.start(); curSrc = s;
+      iv = setInterval(() => { if (ctx.currentTime - t0 > dur + .4 || performance.now() - w0 > (dur + 6) * 1000) fin(); }, 150); });
   } else await sleep(dur * 1000);
   curSrc = null; if (hi) await hi;
   speaker = null; PONY.speakingLevel = 0;
@@ -314,7 +318,7 @@ async function jumpPrep(n) { // その ページの 場面を、まえの ペー
 /* ---------- すすめかた ---------- */
 let goodN = 0;
 async function praise(kind) { // kind：1＝1かいめで よめた（はなまる）・2＝2かいめ（◎）・3＝くぎって よんだ（○）
-  markStamp(kind); chime(); PONY.happyOn = true; jump(PONY, kind === 1 ? .6 : .35);
+  chime(); PONY.happyOn = true; jump(PONY, kind === 1 ? .6 : .35);
   if (kind === 3) await speak("p_ganba", SCRIPT.pony.p_ganba);
   else { const n = kind === 2 ? 1 : (goodN++ % 3) + 1; await speak("p_good" + n, SCRIPT.pony["p_good" + n]); }
   PONY.happyOn = false; }
@@ -346,10 +350,10 @@ async function readPage(i) {
     }
   }
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
-  await G(praise(kind)); if (!starred.has(i)) { giveStar(kind); starred.add(i); } runTo(i + 1); await G(sleep(1100));
+  await G(praise(kind)); if (!starred.has(i)) { giveStar(kind); starred.add(i); } runTo(i + 1); await G(sleep(1600)); // ほめことば → ほし → ひと呼吸 おいて めくる
 }
 async function begin(n) {
-  setBook(n); document.getElementById("start").style.display = "none"; audio();
+  setBook(n); document.getElementById("start").style.display = "none"; micAlwaysOn(); audio();
   preloadPaint([...new Set([...(PAINTED[BOOK.id] || []), ...PAGES.map(p => PAINT_CFG[p.scene] && PAINT_CFG[p.scene].f).filter(Boolean), ...(BOOK.id === "momotaro" ? CUT_FILES : [])])]);
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(PK(i, "m")));
   const from = Q.has("page") ? +Q.get("page") : 0;

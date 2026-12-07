@@ -117,7 +117,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas><div id="swArrow"></div>
-<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div><div id="ver">2026-12-07i</div>
+<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div><div id="ver">2026-12-07j</div>
   <div id="shelfBox" class="top"><div id="shelf"></div><button id="shelfMore">▼ まだ あるよ</button></div>
 </div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
@@ -148,6 +148,42 @@ function audio() {
   }
   if (ctx.state !== "running" && ctx.state !== "closed") { try { ctx.resume(); } catch (e) { } }
   return ctx;
+}
+/* ---------- 音の出口（iPhone・iPad の マナーモード対策：すごろくと おなじ やりかた） ----------
+   1) navigator.audioSession で「この画面の音はマナーモードでも鳴らす」と端末に伝える
+   2) 作った音を ぜんぶ audio要素（音声ファイルの再生あつかい）を とおして 鳴らす。だめなら ふつうの 出口に もどす
+   3) マイクは 本を ひらいた ときに 1回だけ 入れて 開けたままに する（録音もできる再生）。
+      iPhone は マイクを 入れ・切りする たびに 音の 出しかたを 切りかえ、そのたびに 声の 頭が 欠けたり 鳴りはじめが おくれたり する */
+const ROUTE = { session: "なし", out: "ふつう" }, MIC = { stream: null }; let micTrying = null;
+function setSession(t) { try { if (navigator.audioSession) { navigator.audioSession.type = t; ROUTE.session = t; } } catch (e) { ROUTE.session = "設定できず"; } }
+const audioBase = audio;
+audio = function () {
+  const first = !ctx;
+  if (first && !MIC.stream && !micTrying) setSession("playback");
+  audioBase(); if (first) routeThroughMedia();
+  return ctx;
+};
+function routeThroughMedia() {
+  const real = ctx.destination, master = ctx.createGain(); master.connect(real);
+  Object.defineProperty(ctx, "destination", { value: master, configurable: true }); // 以後の 音は すべて master を とおる
+  analyser.disconnect(); analyser.connect(master);
+  const back = why => { try { master.disconnect(); } catch (e) { } master.connect(real); ROUTE.out = "ふつう（" + why + "）"; };
+  try {
+    if (!ctx.createMediaStreamDestination) { back("未対応"); return; }
+    const dest = ctx.createMediaStreamDestination(), a = document.createElement("audio");
+    a.setAttribute("playsinline", ""); a.srcObject = dest.stream; a.style.display = "none"; document.body.appendChild(a); ROUTE.el = a;
+    master.disconnect(); master.connect(dest); ROUTE.out = "音声ファイル経由";
+    const p = a.play(); if (p && p.catch) p.catch(() => back("再生できず"));
+    setTimeout(() => { if (a.paused && ROUTE.out === "音声ファイル経由") back("止まっていた"); }, 1500);
+  } catch (e) { back("エラー"); }
+}
+function micAlwaysOn() { if (!micTrying && !MIC.stream) micTrying = micOpen().finally(() => { micTrying = null; }); return micTrying; }
+async function micOpen() {
+  if (MIC.stream || !(window.SpeechRecognition || window.webkitSpeechRecognition) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  try { setSession("play-and-record"); MIC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true } }); }
+  catch (e) { MIC.stream = null; setSession("playback"); }
+  if (ROUTE.el && ROUTE.el.paused) { const p = ROUTE.el.play(); if (p && p.catch) p.catch(() => { }); } // 切りかえで とまって いたら また ならす
+  if (ctx && ctx.state !== "running") { try { ctx.resume(); } catch (e) { } }
 }
 function blip(f0, f1, dur, type = "sine", vol = .12) {
   if (!ctx || motion === 0 || MUTE) return;
@@ -5623,7 +5659,11 @@ async function speak(k, text, range) { // range＝[text, from, to]：もじの �
   const dur = buf ? buf.duration : Math.max(1, text.length * .16);
   const hi = range ? karaoke(range[0], range[1], range[2], dur) : null;
   if (buf && ctx) {
-    await new Promise(res => { const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser); s.onended = res; s.start(); curSrc = s; setTimeout(res, dur * 1000 + 800); });
+    if (ctx.state !== "running") { try { await Promise.race([ctx.resume(), sleep(1500)]); } catch (e) { } }
+    // おわりは「じっさいに 音が 何秒 ながれたか」で きめる（iPhone で 鳴りはじめが おくれても 最後まで まつ）。音が すすまない ときの ための 安全時間つき
+    await new Promise(res => { let done = false, iv = 0; const fin = () => { if (done) return; done = true; clearInterval(iv); res(); };
+      const s = ctx.createBufferSource(); s.buffer = buf; s.connect(analyser); s.onended = fin; const t0 = ctx.currentTime, w0 = performance.now(); s.start(); curSrc = s;
+      iv = setInterval(() => { if (ctx.currentTime - t0 > dur + .4 || performance.now() - w0 > (dur + 6) * 1000) fin(); }, 150); });
   } else await sleep(dur * 1000);
   curSrc = null; if (hi) await hi;
   speaker = null; PONY.speakingLevel = 0;
@@ -5847,7 +5887,7 @@ async function jumpPrep(n) { // その ページの 場面を、まえの ペー
 /* ---------- すすめかた ---------- */
 let goodN = 0;
 async function praise(kind) { // kind：1＝1かいめで よめた（はなまる）・2＝2かいめ（◎）・3＝くぎって よんだ（○）
-  markStamp(kind); chime(); PONY.happyOn = true; jump(PONY, kind === 1 ? .6 : .35);
+  chime(); PONY.happyOn = true; jump(PONY, kind === 1 ? .6 : .35);
   if (kind === 3) await speak("p_ganba", SCRIPT.pony.p_ganba);
   else { const n = kind === 2 ? 1 : (goodN++ % 3) + 1; await speak("p_good" + n, SCRIPT.pony["p_good" + n]); }
   PONY.happyOn = false; }
@@ -5879,10 +5919,10 @@ async function readPage(i) {
     }
   }
   textEl.classList.remove("dim", "listen"); clearHi(); listenOn(false);
-  await G(praise(kind)); if (!starred.has(i)) { giveStar(kind); starred.add(i); } runTo(i + 1); await G(sleep(1100));
+  await G(praise(kind)); if (!starred.has(i)) { giveStar(kind); starred.add(i); } runTo(i + 1); await G(sleep(1600)); // ほめことば → ほし → ひと呼吸 おいて めくる
 }
 async function begin(n) {
-  setBook(n); document.getElementById("start").style.display = "none"; audio();
+  setBook(n); document.getElementById("start").style.display = "none"; micAlwaysOn(); audio();
   preloadPaint([...new Set([...(PAINTED[BOOK.id] || []), ...PAGES.map(p => PAINT_CFG[p.scene] && PAINT_CFG[p.scene].f).filter(Boolean), ...(BOOK.id === "momotaro" ? CUT_FILES : [])])]);
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(PK(i, "m")));
   const from = Q.has("page") ? +Q.get("page") : 0;

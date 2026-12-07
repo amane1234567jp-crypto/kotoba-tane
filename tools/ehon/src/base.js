@@ -23,6 +23,42 @@ function audio() {
   if (ctx.state !== "running" && ctx.state !== "closed") { try { ctx.resume(); } catch (e) { } }
   return ctx;
 }
+/* ---------- 音の出口（iPhone・iPad の マナーモード対策：すごろくと おなじ やりかた） ----------
+   1) navigator.audioSession で「この画面の音はマナーモードでも鳴らす」と端末に伝える
+   2) 作った音を ぜんぶ audio要素（音声ファイルの再生あつかい）を とおして 鳴らす。だめなら ふつうの 出口に もどす
+   3) マイクは 本を ひらいた ときに 1回だけ 入れて 開けたままに する（録音もできる再生）。
+      iPhone は マイクを 入れ・切りする たびに 音の 出しかたを 切りかえ、そのたびに 声の 頭が 欠けたり 鳴りはじめが おくれたり する */
+const ROUTE = { session: "なし", out: "ふつう" }, MIC = { stream: null }; let micTrying = null;
+function setSession(t) { try { if (navigator.audioSession) { navigator.audioSession.type = t; ROUTE.session = t; } } catch (e) { ROUTE.session = "設定できず"; } }
+const audioBase = audio;
+audio = function () {
+  const first = !ctx;
+  if (first && !MIC.stream && !micTrying) setSession("playback");
+  audioBase(); if (first) routeThroughMedia();
+  return ctx;
+};
+function routeThroughMedia() {
+  const real = ctx.destination, master = ctx.createGain(); master.connect(real);
+  Object.defineProperty(ctx, "destination", { value: master, configurable: true }); // 以後の 音は すべて master を とおる
+  analyser.disconnect(); analyser.connect(master);
+  const back = why => { try { master.disconnect(); } catch (e) { } master.connect(real); ROUTE.out = "ふつう（" + why + "）"; };
+  try {
+    if (!ctx.createMediaStreamDestination) { back("未対応"); return; }
+    const dest = ctx.createMediaStreamDestination(), a = document.createElement("audio");
+    a.setAttribute("playsinline", ""); a.srcObject = dest.stream; a.style.display = "none"; document.body.appendChild(a); ROUTE.el = a;
+    master.disconnect(); master.connect(dest); ROUTE.out = "音声ファイル経由";
+    const p = a.play(); if (p && p.catch) p.catch(() => back("再生できず"));
+    setTimeout(() => { if (a.paused && ROUTE.out === "音声ファイル経由") back("止まっていた"); }, 1500);
+  } catch (e) { back("エラー"); }
+}
+function micAlwaysOn() { if (!micTrying && !MIC.stream) micTrying = micOpen().finally(() => { micTrying = null; }); return micTrying; }
+async function micOpen() {
+  if (MIC.stream || !(window.SpeechRecognition || window.webkitSpeechRecognition) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  try { setSession("play-and-record"); MIC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true } }); }
+  catch (e) { MIC.stream = null; setSession("playback"); }
+  if (ROUTE.el && ROUTE.el.paused) { const p = ROUTE.el.play(); if (p && p.catch) p.catch(() => { }); } // 切りかえで とまって いたら また ならす
+  if (ctx && ctx.state !== "running") { try { ctx.resume(); } catch (e) { } }
+}
 function blip(f0, f1, dur, type = "sine", vol = .12) {
   if (!ctx || motion === 0 || MUTE) return;
   const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
