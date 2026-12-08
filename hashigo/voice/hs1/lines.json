@@ -1,0 +1,327 @@
+[
+{
+"key": "g_intro",
+"who": "gao",
+"text": "おれは がお！ いちばん うえに つくのは、おれだ！"
+},
+{
+"key": "g_turn1",
+"who": "gao",
+"text": "おれの ばんだ！"
+},
+{
+"key": "g_turn2",
+"who": "gao",
+"text": "いくぞー！"
+},
+{
+"key": "g_climb",
+"who": "gao",
+"text": "やったー！ のぼるぞー！"
+},
+{
+"key": "g_slide",
+"who": "gao",
+"text": "うわあああ〜！"
+},
+{
+"key": "g_win",
+"who": "gao",
+"text": "やったー！ おれの かち！ つぎも まけないぞ！"
+},
+{
+"key": "g_lose",
+"who": "gao",
+"text": "くっそー！ つぎは まけないぞ！"
+},
+{
+"key": "a_sakaagari",
+"who": "pyon",
+"text": "さかあがり、おしえて あげようか？"
+},
+{
+"key": "r_sakaagari",
+"who": "pyon",
+"text": "まず てつぼうを ぎゅっと にぎってね。"
+},
+{
+"key": "g_sakaagari",
+"who": "gao",
+"text": "おう、おしえて くれ！ ありがとな！"
+},
+{
+"key": "a_buranko",
+"who": "chu",
+"text": "ブランコ、つぎ どうぞ！"
+},
+{
+"key": "r_buranko",
+"who": "chu",
+"text": "うん！ たのしんでね！"
+},
+{
+"key": "g_buranko",
+"who": "gao",
+"text": "ありがとな！ つぎは かわるぜ。"
+},
+{
+"key": "a_suna",
+"who": "mii",
+"text": "いっしょに すなの おしろ、つくろう！"
+},
+{
+"key": "r_suna",
+"who": "mii",
+"text": "わあい！ おおきいの つくろうね！"
+},
+{
+"key": "g_suna",
+"who": "gao",
+"text": "いいな！ いっしょに つくろうぜ！"
+},
+{
+"key": "a_ball",
+"who": "doshin",
+"text": "ボール、とんで きたよ。はい、どうぞ！"
+},
+{
+"key": "r_ball",
+"who": "doshin",
+"text": "どういたしまして！"
+},
+{
+"key": "g_ball",
+"who": "gao",
+"text": "とって くれて ありがとな！"
+},
+{
+"key": "a_homeru",
+"who": "kamejii",
+"text": "ほう、たかい ところまで じょうずに のぼれたのう。"
+},
+{
+"key": "r_homeru",
+"who": "kamejii",
+"text": "えらい えらい。"
+},
+{
+"key": "g_homeru",
+"who": "gao",
+"text": "ありがとう！ がんばって のぼったんだ！"
+},
+{
+"key": "a_oyatsu",
+"who": "mama",
+"text": "おやつ、もって きたよ。"
+},
+{
+"key": "r_oyatsu",
+"who": "mama",
+"text": "てを ふいてから たべてね。"
+},
+{
+"key": "g_oyatsu",
+"who": "gao",
+"text": "やったあ！ いただきます！"
+},
+{
+"key": "ga_oyatsu",
+"who": "gaomama",
+"text": "おやつ、もって きたよ。"
+},
+{
+"key": "gr_oyatsu",
+"who": "gaomama",
+"text": "てを ふいてから たべてね。"
+},
+{
+"key": "a_koronda",
+"who": "nobbo",
+"text": "だいじょうぶ？ どうしたの？"
+},
+{
+"key": "r_koronda",
+"who": "nobbo",
+"text": "たいへん。みずで あらおうね。"
+},
+{
+"key": "g_koronda",
+"who": "gao",
+"text": "ころんで ひざを すりむきました。"
+},
+{
+"key": "a_takai",
+"who": "mama",
+"text": "あら、どうしたの？"
+},
+{
+"key": "r_takai",
+"who": "mama",
+"text": "だいじょうぶ。ゆっくり おりようね。"
+},
+{
+"key": "g_takai",
+"who": "gao",
+"text": "たかくて おりられないよ。たすけて！"
+},
+{
+"key": "ga_takai",
+"who": "gaomama",
+"text": "あら、どうしたの？"
+},
+{
+"key": "gr_takai",
+"who": "gaomama",
+"text": "だいじょうぶ。ゆっくり おりようね。"
+},
+{
+"key": "a_boushi",
+"who": "kamejii",
+"text": "どうしたんじゃ？ うえを みて。"
+},
+{
+"key": "r_boushi",
+"who": "kamejii",
+"text": "よしよし、つえで とって あげよう。"
+},
+{
+"key": "g_boushi",
+"who": "gao",
+"text": "ぼうしが きに ひっかかっちゃった。とって ください。"
+},
+{
+"key": "a_me",
+"who": "pyon",
+"text": "どうしたの？ めを こすって。"
+},
+{
+"key": "r_me",
+"who": "pyon",
+"text": "たいへん！ みずで あらおう！"
+},
+{
+"key": "g_me",
+"who": "gao",
+"text": "めに すなが はいっちゃった。"
+},
+{
+"key": "a_kutsu",
+"who": "chu",
+"text": "あれ？ くつ、かたっぽ ないよ。"
+},
+{
+"key": "r_kutsu",
+"who": "chu",
+"text": "いいよ。はい、どうぞ！"
+},
+{
+"key": "g_kutsu",
+"who": "gao",
+"text": "くつが ぬげちゃった。とって くれるか？"
+},
+{
+"key": "a_toire",
+"who": "nobbo",
+"text": "なにか こまってる？"
+},
+{
+"key": "r_toire",
+"who": "nobbo",
+"text": "あの おおきな きの よこですよ。"
+},
+{
+"key": "g_toire",
+"who": "gao",
+"text": "トイレは どこですか？"
+},
+{
+"key": "a_asobu",
+"who": "doshin",
+"text": "なに して あそぶ？"
+},
+{
+"key": "r_asobu",
+"who": "doshin",
+"text": "いいね！ じゃあ ぼくが おにね！"
+},
+{
+"key": "g_asobu",
+"who": "gao",
+"text": "おにごっこ しようぜ！"
+},
+{
+"key": "a_tenki",
+"who": "kamejii",
+"text": "こんにちは。いい てんきじゃのう。"
+},
+{
+"key": "r_tenki",
+"who": "kamejii",
+"text": "げんきな こじゃのう。"
+},
+{
+"key": "g_tenki",
+"who": "gao",
+"text": "こんにちは！ いい てんきですね！"
+},
+{
+"key": "a_tonneru",
+"who": "chu",
+"text": "あれれ、トンネルから でられない〜！"
+},
+{
+"key": "r_tonneru",
+"who": "chu",
+"text": "すぽーん！ ふう、でられた！"
+},
+{
+"key": "g_tonneru",
+"who": "gao",
+"text": "てを ひっぱって やるよ！"
+},
+{
+"key": "a_suberou",
+"who": "pyon",
+"text": "すべりだい、いっしょに すべろう！"
+},
+{
+"key": "r_suberou",
+"who": "pyon",
+"text": "せーの！"
+},
+{
+"key": "g_suberou",
+"who": "gao",
+"text": "おう！ いっしょに すべろうぜ！"
+},
+{
+"key": "a_namae",
+"who": "mii",
+"text": "わたし、みいだよ。あなたは？"
+},
+{
+"key": "r_namae",
+"who": "mii",
+"text": "よろしくね！"
+},
+{
+"key": "g_namae",
+"who": "gao",
+"text": "おれは がお。よろしくな！"
+},
+{
+"key": "a_kaeru",
+"who": "nobbo",
+"text": "もうすぐ ごじですよ。"
+},
+{
+"key": "r_kaeru",
+"who": "nobbo",
+"text": "きを つけて かえってね。"
+},
+{
+"key": "g_kaeru",
+"who": "gao",
+"text": "はーい。そろそろ かえります。"
+}
+]
