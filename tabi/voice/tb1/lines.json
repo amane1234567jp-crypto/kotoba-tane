@@ -1,0 +1,307 @@
+[
+{
+"key": "g_intro",
+"who": "gao",
+"text": "おれは がお！ どこへ いったって、おれが いちばんのりだ！"
+},
+{
+"key": "g_turn1",
+"who": "gao",
+"text": "おれの ばんだ！"
+},
+{
+"key": "g_turn2",
+"who": "gao",
+"text": "いくぞー！"
+},
+{
+"key": "g_good",
+"who": "gao",
+"text": "よっしゃ！"
+},
+{
+"key": "g_bad",
+"who": "gao",
+"text": "うわー、まいったなあ。"
+},
+{
+"key": "g_arrive",
+"who": "gao",
+"text": "とうちゃーく！"
+},
+{
+"key": "g_win",
+"who": "gao",
+"text": "やったー！ おれの かち！ つぎも まけないぞ！"
+},
+{
+"key": "g_lose",
+"who": "gao",
+"text": "くっそー！ つぎは まけないぞ！"
+},
+{
+"key": "a_zoo",
+"who": "ojisan",
+"text": "いらっしゃい。きっぷは なんまいですか？"
+},
+{
+"key": "r_zoo",
+"who": "ojisan",
+"text": "はい、どうぞ。ゆっくり みて いってね。"
+},
+{
+"key": "g_zoo",
+"who": "gao",
+"text": "こども いちまい ください！"
+},
+{
+"key": "a_aqua",
+"who": "okusan",
+"text": "すいぞくかんへ ようこそ。"
+},
+{
+"key": "r_aqua",
+"who": "okusan",
+"text": "あちらの おおきな プールですよ。"
+},
+{
+"key": "g_aqua",
+"who": "gao",
+"text": "イルカショーは どこで やって いますか？"
+},
+{
+"key": "a_pan",
+"who": "tenin",
+"text": "いらっしゃいませ。どれに しますか？"
+},
+{
+"key": "r_pan",
+"who": "tenin",
+"text": "はい、ありがとう ございます。"
+},
+{
+"key": "g_pan",
+"who": "gao",
+"text": "メロンパンを ひとつ ください！"
+},
+{
+"key": "a_lib",
+"who": "meebaa",
+"text": "なにか おさがしですか？"
+},
+{
+"key": "r_lib",
+"who": "meebaa",
+"text": "はい、にしゅうかん かりられますよ。"
+},
+{
+"key": "g_lib",
+"who": "gao",
+"text": "この ほんを かりたいです！"
+},
+{
+"key": "a_post",
+"who": "kon",
+"text": "いらっしゃいませ。ごようけんは なんですか？"
+},
+{
+"key": "r_post",
+"who": "kon",
+"text": "では、きってを はりましょうね。"
+},
+{
+"key": "g_post",
+"who": "gao",
+"text": "この てがみを おくりたいです！"
+},
+{
+"key": "a_soba",
+"who": "sobaya",
+"text": "へい、いらっしゃい！ ごちゅうもんは？"
+},
+{
+"key": "r_soba",
+"who": "sobaya",
+"text": "へい、まいど！ すぐ できるよ！"
+},
+{
+"key": "g_soba",
+"who": "gao",
+"text": "きつねそばを ひとつ ください！"
+},
+{
+"key": "a_ikisaki",
+"who": "inukei",
+"text": "こんにちは。どこへ いくの？"
+},
+{
+"key": "r_ikisaki",
+"who": "inukei",
+"text": "きを つけて いって らっしゃい。"
+},
+{
+"key": "g_ikisaki_zoo",
+"who": "gao",
+"text": "どうぶつえんに いくんだ！"
+},
+{
+"key": "g_ikisaki_aqua",
+"who": "gao",
+"text": "すいぞくかんに いくんだ！"
+},
+{
+"key": "g_ikisaki_pan",
+"who": "gao",
+"text": "パンやに いくんだ！"
+},
+{
+"key": "g_ikisaki_lib",
+"who": "gao",
+"text": "としょかんに いくんだ！"
+},
+{
+"key": "g_ikisaki_post",
+"who": "gao",
+"text": "ゆうびんきょくに いくんだ！"
+},
+{
+"key": "g_ikisaki_soba",
+"who": "gao",
+"text": "おそばやさんに いくんだ！"
+},
+{
+"key": "a_michi",
+"who": "okusan",
+"text": "あら、こまった かおね。どうしたの？"
+},
+{
+"key": "r_michi",
+"who": "okusan",
+"text": "いっしょに ちずを みましょうね。"
+},
+{
+"key": "g_michi",
+"who": "gao",
+"text": "すみません。みちが わからなく なりました。"
+},
+{
+"key": "a_otoshimono",
+"who": "wanko",
+"text": "ふんふふーん。"
+},
+{
+"key": "r_otoshimono",
+"who": "wanko",
+"text": "あっ、ほんとだ！ ありがとう！"
+},
+{
+"key": "g_otoshimono",
+"who": "gao",
+"text": "ハンカチ、おとしましたよ！"
+},
+{
+"key": "a_butsukaru",
+"who": "tora",
+"text": "わっ！"
+},
+{
+"key": "r_butsukaru",
+"who": "tora",
+"text": "だいじょうぶだよ。こっちこそ ごめんね。"
+},
+{
+"key": "g_butsukaru",
+"who": "gao",
+"text": "あっ、ごめんなさい。だいじょうぶですか？"
+},
+{
+"key": "a_nimotsu",
+"who": "kamejii",
+"text": "よいしょ、よいしょ… おもいのう。"
+},
+{
+"key": "r_nimotsu",
+"who": "kamejii",
+"text": "ありがとう。やさしい こじゃのう。"
+},
+{
+"key": "g_nimotsu",
+"who": "gao",
+"text": "にもつ、もちましょうか？"
+},
+{
+"key": "a_aisu",
+"who": "piyoko",
+"text": "アイスやさんだよ。なにあじに する？"
+},
+{
+"key": "r_aisu",
+"who": "piyoko",
+"text": "はい、どうぞ。おとさないでね。"
+},
+{
+"key": "g_aisu",
+"who": "gao",
+"text": "いちごあじを ひとつ ください！"
+},
+{
+"key": "a_toire",
+"who": "biba",
+"text": "いらっしゃいませ。"
+},
+{
+"key": "r_toire",
+"who": "biba",
+"text": "どうぞ。おくの ドアですよ。"
+},
+{
+"key": "g_toire",
+"who": "gao",
+"text": "すみません、トイレを かして ください。"
+},
+{
+"key": "a_kasa",
+"who": "pyon",
+"text": "あめが ふって きたね。"
+},
+{
+"key": "r_kasa",
+"who": "pyon",
+"text": "いいよ。いっしょに はいろう！"
+},
+{
+"key": "g_kasa",
+"who": "gao",
+"text": "かさに いれて くれるか？"
+},
+{
+"key": "a_semai",
+"who": "doshin",
+"text": "うーん、この みち、せまくて とおれない〜。"
+},
+{
+"key": "r_semai",
+"who": "doshin",
+"text": "そうだね！ ありがとう！"
+},
+{
+"key": "g_semai",
+"who": "gao",
+"text": "あっちの ひろい みちから いこうぜ。"
+},
+{
+"key": "a_fuusen",
+"who": "chu",
+"text": "たすけて〜！ ふうせんで とんじゃう〜！"
+},
+{
+"key": "r_fuusen",
+"who": "chu",
+"text": "ふう… たすかった。ありがとう！"
+},
+{
+"key": "g_fuusen",
+"who": "gao",
+"text": "ひもを はなせー！"
+}
+]
