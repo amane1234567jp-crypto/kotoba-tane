@@ -1,0 +1,192 @@
+[
+{
+"key": "g_intro",
+"who": "gao",
+"text": "おれたち がおチームが、さきに かえるぞ！"
+},
+{
+"key": "g_turn1",
+"who": "gao",
+"text": "おれたちの ばんだ！"
+},
+{
+"key": "g_turn2",
+"who": "gao",
+"text": "いくぞー！"
+},
+{
+"key": "g_again",
+"who": "gao",
+"text": "もう いっかいだ！"
+},
+{
+"key": "g_home",
+"who": "gao",
+"text": "ひとり ついたぞ！"
+},
+{
+"key": "g_win",
+"who": "gao",
+"text": "やったー！ おれたちの かち！ つぎも まけないぞ！"
+},
+{
+"key": "g_lose",
+"who": "gao",
+"text": "くっそー！ つぎは まけないぞ！"
+},
+{
+"key": "a_bump_do",
+"who": "gao",
+"text": "うわっ！ もどされた〜！"
+},
+{
+"key": "r_bump_do",
+"who": "gao",
+"text": "くっそー！ でも まけないぞ！"
+},
+{
+"key": "a_bump_got",
+"who": "gao",
+"text": "へへっ、ごめんな！ おさきに！"
+},
+{
+"key": "r_bump_got",
+"who": "gao",
+"text": "のぞむところだ！"
+},
+{
+"key": "a_kinou",
+"who": "doshin",
+"text": "ねえねえ、きのう なに した？"
+},
+{
+"key": "r_kinou",
+"who": "doshin",
+"text": "いいな！ こんど いっしょに のろうね。"
+},
+{
+"key": "g_kinou",
+"who": "gao",
+"text": "こうえんで じてんしゃに のったぜ！"
+},
+{
+"key": "a_suki",
+"who": "mii",
+"text": "ねえ、なんの どうぶつが すき？"
+},
+{
+"key": "r_suki",
+"who": "mii",
+"text": "わたしは うさぎが すき！"
+},
+{
+"key": "g_suki",
+"who": "gao",
+"text": "ライオンが すきだ！ みいは？"
+},
+{
+"key": "a_kutsu",
+"who": "chu",
+"text": "みて みて、あたらしい くつ！"
+},
+{
+"key": "r_kutsu",
+"who": "chu",
+"text": "えへへ、ありがとう！"
+},
+{
+"key": "g_kutsu",
+"who": "gao",
+"text": "おっ、かっこいいな！"
+},
+{
+"key": "a_tanoshi",
+"who": "kamejii",
+"text": "おかえり。きょうは なにが たのしかったかね？"
+},
+{
+"key": "r_tanoshi",
+"who": "kamejii",
+"text": "それは よかったのう。"
+},
+{
+"key": "g_tanoshi",
+"who": "gao",
+"text": "おにごっこが たのしかったぜ！"
+},
+{
+"key": "a_samui",
+"who": "nobbo",
+"text": "さむく なって きたね。"
+},
+{
+"key": "r_samui",
+"who": "nobbo",
+"text": "てぶくろを すると いいよ。"
+},
+{
+"key": "g_samui",
+"who": "gao",
+"text": "ほんとだ、てが つめたいな。"
+},
+{
+"key": "a_onaka",
+"who": "doshin",
+"text": "おなか すいた〜。ぐうぐう なってる〜。"
+},
+{
+"key": "r_onaka",
+"who": "doshin",
+"text": "きょうの ごはん、なにかなあ。"
+},
+{
+"key": "g_onaka",
+"who": "gao",
+"text": "おれも はらぺこだ！ はやく かえろうぜ！"
+},
+{
+"key": "a_ehon",
+"who": "chu",
+"text": "この あいだの えほん、もう よんだ？"
+},
+{
+"key": "r_ehon",
+"who": "chu",
+"text": "うん！ さいごが びっくりなんだ！"
+},
+{
+"key": "g_ehon",
+"who": "gao",
+"text": "まだ よんで ないぜ。おもしろいのか？"
+},
+{
+"key": "a_ashita",
+"who": "mii",
+"text": "あした、いっしょに あそべる？"
+},
+{
+"key": "r_ashita",
+"who": "mii",
+"text": "なわとび しようよ！"
+},
+{
+"key": "g_ashita",
+"who": "gao",
+"text": "おう、あそべるぜ！ なにして あそぶ？"
+},
+{
+"key": "a_kurai",
+"who": "kon",
+"text": "この みち、ちょっと くらくて こわいね。"
+},
+{
+"key": "r_kurai",
+"who": "kon",
+"text": "うん！ これなら こわくないね。"
+},
+{
+"key": "g_kurai",
+"who": "gao",
+"text": "てを つないで いこうぜ。"
+}
+]
