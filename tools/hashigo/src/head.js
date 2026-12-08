@@ -118,13 +118,30 @@ Object.entries(LADDERS).forEach(([a, b]) => {
 });
 const SLC = ["#FF6F91", "#6FC3F2", "#FFB347", "#B68CF0", "#8BD46E"];
 Object.entries(SLIDES).forEach(([a, b], k) => {
-  const A = N[a], B = N[b], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy);
-  const bend = (k % 2 ? 1 : -1) * Math.min(220, L * .35), cx = mx - dy / L * bend, cy = my + dx / L * bend;
-  const d = `M${A.x} ${A.y} Q${cx} ${cy} ${B.x} ${B.y}`;
-  el("path", { d, fill: "none", stroke: INK, "stroke-width": 58, "stroke-linecap": "round" }, gLad);
-  el("path", { d, fill: "none", stroke: SLC[k % 5], "stroke-width": 44, "stroke-linecap": "round" }, gLad);
-  el("path", { d, fill: "none", stroke: "#FFFFFF", "stroke-width": 8, "stroke-linecap": "round", opacity: .7, "stroke-dasharray": "2 26" }, gLad);
-  el("circle", { cx: A.x, cy: A.y, r: 30, fill: SLC[k % 5], ...S6(6) }, gLad); el("circle", { cx: A.x, cy: A.y, r: 10, fill: "#FFFFFF" }, gLad); // すべりだいの いりぐち
-  slidePath[a] = t => ({ x: (1 - t) * (1 - t) * A.x + 2 * (1 - t) * t * cx + t * t * B.x, y: (1 - t) * (1 - t) * A.y + 2 * (1 - t) * t * cy + t * t * B.y });
+  // ほんものの すべりだいに 見えるように（2026-12-08）：うえに やぐら（てすり つきの だい と はしご）、
+  // すべる ところは 左右に ふち（てすり）の ある みぞ、うえは きゅうで したは ゆるやかに なって、さいごは すなばへ
+  const A = N[a], B = N[b], col = SLC[k % 5], dark = mixHex(col, "#2B2A33", .3), light = mixHex(col, "#FFFFFF", .45);
+  const dx = B.x - A.x, side = Math.abs(dx) < 60 ? (k % 2 ? 90 : -90) : 0;
+  const c1 = { x: A.x + (dx + side) * .12, y: A.y + (B.y - A.y) * .62 }, c2 = { x: B.x - (dx + side) * .55, y: B.y };
+  const d = `M${A.x} ${A.y} C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${B.x} ${B.y}`;
+  const g = el("g", {}, gLad);
+  // したの すなば
+  el("ellipse", { cx: B.x, cy: B.y + 26, rx: 56, ry: 20, fill: "#F3D9A0", ...S6(5) }, g);
+  // やぐら：はしら・はしご・だい・てすり
+  const tw = el("g", {}, g), X = A.x, Y = A.y;
+  el("path", { d: `M${X - 34} ${Y - 26} V${Y + 54} M${X + 34} ${Y - 26} V${Y + 54}`, ...S6(12) }, tw);
+  el("path", { d: `M${X - 34} ${Y - 26} V${Y + 54} M${X + 34} ${Y - 26} V${Y + 54}`, stroke: dark, "stroke-width": 5, "stroke-linecap": "round" }, tw);
+  for (let y = Y; y <= Y + 44; y += 22) el("path", { d: `M${X - 30} ${y} H${X + 30}`, ...S6(7) }, tw);
+  el("path", { d: `M${X - 40} ${Y - 30} V${Y - 70} Q${X} ${Y - 98} ${X + 40} ${Y - 70} V${Y - 30}`, fill: "none", stroke: INK, "stroke-width": 12, "stroke-linecap": "round" }, tw);
+  el("path", { d: `M${X - 40} ${Y - 30} V${Y - 70} Q${X} ${Y - 98} ${X + 40} ${Y - 70} V${Y - 30}`, fill: "none", stroke: col, "stroke-width": 5, "stroke-linecap": "round" }, tw);
+  el("rect", { x: X - 50, y: Y - 38, width: 100, height: 22, rx: 8, fill: col, ...S6(6) }, tw);
+  // すべる ところ（かげ → ふち → すべる めん → ひかり）
+  el("path", { d, fill: "none", stroke: "#00000026", "stroke-width": 74, "stroke-linecap": "round", transform: "translate(0 8)" }, g);
+  el("path", { d, fill: "none", stroke: INK, "stroke-width": 74, "stroke-linecap": "round" }, g);
+  el("path", { d, fill: "none", stroke: dark, "stroke-width": 62, "stroke-linecap": "round" }, g);
+  el("path", { d, fill: "none", stroke: light, "stroke-width": 36, "stroke-linecap": "round" }, g);
+  el("path", { d, fill: "none", stroke: "#FFFFFF", "stroke-width": 6, "stroke-linecap": "round", opacity: .85 }, g);
+  const cb = (t, p0, p1, p2, p3) => (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t * t * p2 + t ** 3 * p3;
+  slidePath[a] = t => ({ x: cb(t, A.x, c1.x, c2.x, B.x), y: cb(t, A.y, c1.y, c2.y, B.y) });
 });
 const WCOL2 = WCOL;
