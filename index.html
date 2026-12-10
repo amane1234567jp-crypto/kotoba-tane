@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ことばのたね は アプリに なりました</title>
+<link rel="apple-touch-icon" href="icon.png">
+<script>
+/* 2026-12-11 ウェブ版は おわり。前に ひらいた 端末に のこっている 保存版（Service Worker と キャッシュ）を けす */
+if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+</script>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF8E8;font-family:"Hiragino Maru Gothic ProN","Rounded Mplus 1c",sans-serif;color:#2B2A33}
+.box{max-width:520px;padding:32px 24px;text-align:center}
+img{width:120px;height:120px;border-radius:28px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+h1{font-size:26px;margin:20px 0 8px}
+p{font-size:17px;line-height:1.8;margin:8px 0}
+a.btn{display:inline-block;margin:18px 0 6px;padding:14px 28px;border-radius:999px;background:#2B2A33;color:#fff;text-decoration:none;font-size:18px;font-weight:bold}
+.sub{font-size:14px;color:#666}
+.links{margin-top:28px;font-size:14px}
+.links a{color:#666;margin:0 8px}
+</style>
+</head><body><div class="box">
+<img src="icon.png" alt="">
+<h1>ことばのたね は アプリに なりました</h1>
+<p>ウェブ版は おわりました。<br>これからは アプリで あそんでください。</p>
+<a class="btn" href="https://apps.apple.com/jp/app/id6829634922">App Store で ひらく（iPhone・iPad）</a>
+<p class="sub">Android版は じゅんびちゅうです。もうすこし おまちください。</p>
+<div class="links"><a href="privacy.html">プライバシーポリシー</a><a href="support.html">サポート</a></div>
+</div></body></html>

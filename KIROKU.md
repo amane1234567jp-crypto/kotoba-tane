@@ -1,0 +1,30 @@
+# このリポジトリ（公開）について
+
+最終更新：2026-12-11
+
+# ★2026-12-11 ことばのたね の 中身を 非公開へ うつした
+- ことばのたね の ゲーム本体（tools/game の board など）・声の パック（packs/）・アプリの プログラム（app/）・作業記録は、**非公開リポジトリ amane1234567jp-crypto/kotoba-tane-app** に 履歴ごと うつし、このリポジトリの 全履歴から けした（git filter-repo）。
+- **2026-12-11 より前の コミット番号は ぜんぶ かわった。** 古い クローンで 作業していたら、**merge しないで** clone し直すこと（古い 履歴を 押しもどすと ことばのたね の 中身が また 公開されて しまう）。
+- ことばのたね の 開発（コース追加・アプリの 修正）は kotoba-tane-app で 行う。アプリの ビルドは ここの kt-build/BUILD_IOS・BUILD_ANDROID を 書きかえて push（.github/workflows/app-*-local.yml が 鍵 KT_SRC_KEY で 非公開側を 読む）。
+- ここに のこして いるもの：
+  - ウェブ版 終了の 案内（index.html・game.html）、ことばのたね の privacy.html・support.html（ストアから リンク）
+  - 試作：ichinen/・tabi/・hashigo/・nakama/・meiro/・ehon/・listen/ ほか（ソースは tools/<名前>/）
+  - 試作が つかう キャラの 部品 tools/game/rig/、声づくりの 道具 tools/aivis/・tools/vv/・tools/listen/
+  - テレビ電話リバーシの 公開して よい もの（reversi/）
+
+# ★2026-12-04 履歴を書きかえた（テレビ電話リバーシを 非公開へ）
+- テレビ電話リバーシの ソース（reversi/）は 非公開リポジトリ **amane1234567jp-crypto/tv-reversi** に 履歴ごと うつし、このリポジトリの 全履歴から けした（git filter-repo）。
+- **このリポジトリの コミット番号は 2026-12-04 より前の ものが ぜんぶ かわった。** 古い クローンで 作業していたら、**merge しないで** `git fetch` → `git reset --hard origin/main`（自分の 未 push の 変更が あれば 先に 退避）か、clone し直すこと。古い 履歴を 押しもどすと リバーシの ソースが また 公開されて しまう。
+- app/web_commit.txt（アプリに 入れる ゲーム本体の 版）は 新しい 番号に 置きかえた（41e5ce7 → 5a5849b、中身は 同じ）。
+- reversi/ に のこしたのは 公開して よい ものだけ：招待リンクの 案内（index.html・landing.html・app-dl/）、icons/、legal/（プライバシー・サポート）、sw.js（古い Web 版の 後かたづけ）、ota/latest.json（アプリの「新しく しよう」案内。ゲームの 荷物は もう 出さない）、play.html（Web 版の 終了案内）。
+- .github/workflows/reversi-*.yml は 非公開の tv-reversi を 読んで ビルドする（シークレット RV_SRC_KEY）。手動（workflow_dispatch）で うごかす。
+
+
+## 試作の 置き場所
+| もの | 場所 |
+|---|---|
+| まるシマの いちねんせい | https://amane1234567jp-crypto.github.io/kotoba-tane/ichinen/ （記録は ichinen/KIROKU.md） |
+| まるシマの たびすごろく | https://amane1234567jp-crypto.github.io/kotoba-tane/tabi/ |
+| まるシマの はしごと すべりだい | https://amane1234567jp-crypto.github.io/kotoba-tane/hashigo/ |
+| まるシマの なかまと かえろう | https://amane1234567jp-crypto.github.io/kotoba-tane/nakama/ |
+| 声の聞き比べ | https://amane1234567jp-crypto.github.io/kotoba-tane/listen/ |
