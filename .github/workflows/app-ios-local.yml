@@ -1,3 +1,5 @@
+# 2026-12-11：ことばのたね の 中身は 非公開リポジトリ kotoba-tane-app に うつした。ここ（公開側）で うごかし、鍵 KT_SRC_KEY で 中身を 読む。
+#   ビルドの 指示は kt-build/BUILD_IOS に 書いて push する（中身の 版は 非公開側の app/web_commit.txt・app.json）。
 # ことばのたね アプリ版（iOS）を GitHub の Mac で作る（EAS の「ローカルビルド」。reversi-app-ios.yml と おなじ しくみ）
 # 2026-11-14：EAS の 無料枠（iOS ビルド回数）を 使いきったので こちらで 作る
 # EAS の無料枠（iOS のビルド回数）を使わずに済む。署名の証明書・プロファイルは EAS に保存したものを使う。
@@ -6,7 +8,7 @@ name: app-ios-local
 on:
   push:
     branches: [main]
-    paths: ["app/BUILD_IOS"]
+    paths: ["kt-build/BUILD_IOS"]
   workflow_dispatch:
     inputs:
       profile: { description: "preview / production", default: "production" }
@@ -24,10 +26,24 @@ jobs:
       EAS_NO_VCS: "1"
       EAS_BUILD_NO_EXPO_GO_WARNING: "true"
     defaults:
-      run: { working-directory: app }
+      run: { working-directory: kt/app }
     steps:
+      - uses: actions/checkout@v4   # 公開側（結果を app-*-out に のこす ため）
+      - name: key
+        # 非公開 kotoba-tane-app を 読む 鍵（貼りつけで 改行が くずれても 直す。ログには 出さない）
+        id: k
+        working-directory: ${{ github.workspace }}
+        env: { K: "${{ secrets.KT_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_KTKEY'; cat $T; echo 'EOF_KTKEY'; } >> $GITHUB_OUTPUT; rm -f $T
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }  # copy-web.js が web_commit.txt の 版を git show で とりだす
+        with: { repository: amane1234567jp-crypto/kotoba-tane-app, ssh-key: "${{ steps.k.outputs.key }}", path: kt, fetch-depth: 0 }  # copy-web.js が web_commit.txt の 版を git show で とりだす
+      - name: build file
+        working-directory: ${{ github.workspace }}
+        run: cp kt-build/BUILD_IOS kt/app/BUILD_IOS
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: xcode 26

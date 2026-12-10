@@ -1,3 +1,5 @@
+# 2026-12-11：ことばのたね の 中身は 非公開リポジトリ kotoba-tane-app に うつした。ここ（公開側）で うごかし、鍵 KT_SRC_KEY で 中身を 読む。
+#   ビルドの 指示は kt-build/BUILD_ANDROID に 書いて push する（中身の 版は 非公開側の app/web_commit.txt・app.json）。
 # ことばのたね アプリ版（Android）を GitHub の Linux で作る（EAS の「ローカルビルド」。app-ios-local.yml と おなじ しくみ）
 # 2026-12-04：EAS の 無料枠（Android ビルド回数）を 使いきったので こちらで 作る。署名の 鍵は EAS に 保存した ものを 使う。
 # app/BUILD_ANDROID に「preview」や「production」と 書いて push すると 動く。
@@ -7,7 +9,7 @@ name: app-android-local
 on:
   push:
     branches: [main]
-    paths: ["app/BUILD_ANDROID"]
+    paths: ["kt-build/BUILD_ANDROID"]
   workflow_dispatch:
     inputs:
       profile: { description: "preview / production", default: "preview" }
@@ -25,10 +27,24 @@ jobs:
       EAS_NO_VCS: "1"
       EAS_BUILD_NO_EXPO_GO_WARNING: "true"
     defaults:
-      run: { working-directory: app }
+      run: { working-directory: kt/app }
     steps:
+      - uses: actions/checkout@v4   # 公開側（結果を app-*-out に のこす ため）
+      - name: key
+        # 非公開 kotoba-tane-app を 読む 鍵（貼りつけで 改行が くずれても 直す。ログには 出さない）
+        id: k
+        working-directory: ${{ github.workspace }}
+        env: { K: "${{ secrets.KT_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_KTKEY'; cat $T; echo 'EOF_KTKEY'; } >> $GITHUB_OUTPUT; rm -f $T
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }  # copy-web.js が web_commit.txt の 版を git show で とりだす
+        with: { repository: amane1234567jp-crypto/kotoba-tane-app, ssh-key: "${{ steps.k.outputs.key }}", path: kt, fetch-depth: 0 }  # copy-web.js が web_commit.txt の 版を git show で とりだす
+      - name: build file
+        working-directory: ${{ github.workspace }}
+        run: cp kt-build/BUILD_ANDROID kt/app/BUILD_ANDROID
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
