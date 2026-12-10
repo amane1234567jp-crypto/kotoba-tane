@@ -1,0 +1,6 @@
+Using EAS CLI without version control system is not recommended, use this mode only if you know what you are doing.
+Using build /tmp/out/kotoba-tane.apk
+Fingerprint hash: Unknown
+Uploading your app archive to EAS
+- Uploading to EAS 0%
+✔ Uploaded to EAS 3s
