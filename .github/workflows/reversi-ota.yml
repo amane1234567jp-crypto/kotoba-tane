@@ -1,0 +1,34 @@
+# 2026-12-13：まるシマリバーシの ゲーム画面の OTA の 荷物を 中継（Supabase の rv-push）に 置く。手動（workflow_dispatch）
+# 荷物は 非公開の tv-reversi の reversi-ota-out ブランチの ota.json（{at, data}）。合いことばは 使わない：
+# 中継は 先に Claude が 書いた 期待値（sha256）と 一致する 荷物だけを 受けとる。ログに 中身は 出さない。
+name: reversi-ota
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    steps:
+      - name: key
+        id: k
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ref: reversi-ota-out, ssh-key: "${{ steps.k.outputs.key }}" }
+      - name: put
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          j = json.load(open("ota.json"))
+          body = json.dumps({"op": "otaput", "at": j["at"], "data": j["data"]}).encode()
+          req = urllib.request.Request("https://rlqeoyvevaglwngxtvrw.supabase.co/functions/v1/rv-push", data=body, headers={"content-type": "application/json"})
+          try:
+              r = urllib.request.urlopen(req, timeout=60); print(r.status, r.read().decode()[:300])
+          except urllib.error.HTTPError as e:
+              print("HTTP", e.code, e.read().decode()[:300]); raise SystemExit(1)
+          PY
