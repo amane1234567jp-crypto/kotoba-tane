@@ -95,12 +95,13 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE"
           sed -i '' 's/\x1b\[[0-9;?]*[A-Za-z]//g' /tmp/out/log.txt 2>/dev/null || true
+          tail -80 /tmp/out/log.txt > /tmp/out/log_tail.txt 2>/dev/null; rm -f /tmp/out/log.txt  # 公開側には 最後の 80行だけ
           rm -f /tmp/out/*.p8
           # .ipa は全コース入りなので公開リポジトリには置かない（中身の一覧だけ残す）
           if [ -f /tmp/out/kotoba-tane.ipa ]; then
             ls -la /tmp/out/kotoba-tane.ipa > /tmp/out/ipa_info.txt
-            unzip -l /tmp/out/kotoba-tane.ipa | grep -E '/kt/' | awk '{print $1, $4}' > /tmp/out/ipa_kt.txt || true
-            echo "kt files: $(wc -l < /tmp/out/ipa_kt.txt)  packs: $(grep -c '/kt/packs/.*json' /tmp/out/ipa_kt.txt)" >> /tmp/out/ipa_info.txt
+            unzip -l /tmp/out/kotoba-tane.ipa | grep -E '/kt/' | awk '{print $1, $4}' > /tmp/kt_list.txt || true
+            echo "kt files: $(wc -l < /tmp/kt_list.txt)  packs: $(grep -c '/kt/packs/.*json' /tmp/kt_list.txt)" >> /tmp/out/ipa_info.txt  # 中身の 一覧は 公開側に のこさない（数だけ）
             mkdir -p /tmp/keep && mv /tmp/out/kotoba-tane.ipa /tmp/keep/
           fi
           echo "{\"sha\":\"${GITHUB_SHA}\",\"at\":\"$(date -u +%FT%TZ)\"}" > /tmp/out/latest.json
