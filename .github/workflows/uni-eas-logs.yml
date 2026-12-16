@@ -1,0 +1,48 @@
+# 2026-12-17 うに：EAS の ビルドの 記録（Xcode などの ログ）を とってきて、非公開の tv-reversi の uni-eas-logs ブランチに 置く（公開の ログには 出さない）
+name: uni-eas-logs
+on:
+  workflow_dispatch:
+    inputs:
+      build_id: { description: "EAS の ビルド ID", required: true }
+permissions:
+  contents: read
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EAS_NO_VCS: "1"
+    steps:
+      - name: key
+        # 非公開 tv-reversi を 読む 鍵（貼りつけで 改行が くずれても 直す。ログには 出さない）
+        id: k
+        working-directory: ${{ github.workspace }}
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ steps.k.outputs.key }}", fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: fetch logs
+        run: |
+          mkdir -p /tmp/out && cd uni/app
+          npx --yes eas-cli@latest build:view "${{ inputs.build_id }}" --json > /tmp/out/build.json 2>/tmp/out/view_err.txt || true
+          node -e '
+            const b=JSON.parse(require("fs").readFileSync("/tmp/out/build.json","utf8"));
+            const urls=(b.logFiles||[]);require("fs").writeFileSync("/tmp/out/urls.txt",urls.join("\n"));
+            console.log("files", urls.length, "status", b.status, b.error && b.error.message ? "has-error" : "");
+            require("fs").writeFileSync("/tmp/out/error.json", JSON.stringify(b.error||{},null,1));
+          ' || true
+          i=0; while read -r u; do [ -z "$u" ] && continue; i=$((i+1)); curl -sL "$u" -o /tmp/out/log$i.raw; done < /tmp/out/urls.txt
+          rm -f /tmp/out/urls.txt /tmp/out/build.json
+          ls -la /tmp/out
+      - name: push
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan uni-logs-tmp; git rm -rqf . ; git clean -fdxq
+          cp -r /tmp/out/. .; git add -A; git commit -q -m "uni eas logs ${{ inputs.build_id }}"; git push -f -q origin HEAD:uni-eas-logs
