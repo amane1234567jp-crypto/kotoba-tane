@@ -33,6 +33,7 @@ jobs:
           mkdir -p /tmp/out && cd uni/app
           set +e
           npm i -g eas-cli@latest >/dev/null 2>&1
+          npm ci --no-audit --no-fund >/dev/null 2>&1; echo "ci $?"
           eas build:view "${{ inputs.build_id }}" --json > /tmp/out/build.json 2>/tmp/out/view_err.txt
           echo "view exit $?"; head -c 600 /tmp/out/view_err.txt; touch /tmp/out/urls.txt
           node -e '
