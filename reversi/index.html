@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>テレビ電話リバーシ</title>
-<meta name="description" content="はなれて暮らす家族と、テレビ電話で顔を見ながらリバーシ。">
-<meta property="og:title" content="テレビ電話リバーシ">
-<meta property="og:description" content="はなれて暮らす家族と、テレビ電話で顔を見ながらリバーシ。">
+<title>ビデオ通話リバーシ</title>
+<meta name="description" content="はなれて暮らす家族と、ビデオ通話で顔を見ながらリバーシ。">
+<meta property="og:title" content="ビデオ通話リバーシ">
+<meta property="og:description" content="はなれて暮らす家族と、ビデオ通話で顔を見ながらリバーシ。">
 <meta property="og:image" content="https://amane1234567jp-crypto.github.io/kotoba-tane/reversi/icons/icon-512.png">
 <meta name="theme-color" content="#1E8A52">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -41,7 +41,7 @@ footer a { color: var(--sub); }
 </head><body>
 <main>
   <img class="icon" src="icons/icon-192.png" alt="">
-  <h1>テレビ電話リバーシ</h1>
+  <h1>ビデオ通話リバーシ</h1>
   <p class="tag">はなれて暮らす家族と、顔を見ながらリバーシ</p>
   <p class="from" id="from"></p>
   <p class="code" id="codeBox" hidden>お誘いの番号<b id="codeNum"></b><small>アプリを開いて「お誘いの番号を入れる」が出たら、この番号を入れてください</small></p>
@@ -53,7 +53,7 @@ footer a { color: var(--sub); }
       <p class="note" id="had">入れ終わったら、App Storeの「開く」を押してください。そのまま相手とつながります。</p></li>
     <li id="openStep"><span class="step">もうアプリを入れている方</span>
       <a class="btn" id="open" href="#">アプリで開く</a>
-      <p class="note">相手とつながって、テレビ電話で遊べます。</p></li>
+      <p class="note">相手とつながって、ビデオ通話で遊べます。</p></li>
   </ol>
   <p class="note" id="lineNote" hidden>LINEの中で開いています。うまくいかないときは、右上の「…」から「ブラウザで開く」を選んでください。</p>
   <p class="note" id="androidNote" hidden>Android版は準備中です。もうしばらくお待ちください。</p>
@@ -79,7 +79,7 @@ footer a { color: var(--sub); }
   const code = (q.get("c") || "").replace(/\D/g, "");
   if (/^\d{6}$/.test(code) && q.get("m") === "reg") { document.getElementById("codeNum").textContent = code; document.getElementById("codeBox").hidden = false; }
   const fromEl = document.getElementById("from");
-  fromEl.textContent = (n ? n + "さんから、" : "") + "テレビ電話リバーシへのお誘いです";
+  fromEl.textContent = (n ? n + "さんから、" : "") + "ビデオ通話リバーシへのお誘いです";
   if (/ Line\//i.test(ua)) document.getElementById("lineNote").hidden = false;
   if (reg) {
     const who = n ? n + "さん" : "相手";
@@ -109,7 +109,7 @@ footer a { color: var(--sub); }
   // あそぶ リンク（2026-11-26）：受けとるのは 登録ずみ＝アプリが入っている人。案内を見せずに すぐ アプリを ひらく。
   // ひらけなかったとき（LINE の中で止められた・アプリを消した）のために、「アプリで開く」を いちばん上に出しておく
   if (q.get("m") === "play" && r && (isIOS || isAndroid)) {
-    fromEl.textContent = (n ? n + "さんが" : "相手が") + "テレビ電話リバーシで待っています";
+    fromEl.textContent = (n ? n + "さんが" : "相手が") + "ビデオ通話リバーシで待っています";
     const ol = document.querySelector("ol"), step = document.getElementById("openStep");
     ol.insertBefore(step, ol.firstElementChild);
     step.querySelector(".step").textContent = "アプリが開かないときは";
