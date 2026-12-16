@@ -38,7 +38,7 @@ jobs:
           echo "view exit $?"; head -c 600 /tmp/out/view_err.txt; touch /tmp/out/urls.txt
           node -e '
             const b=JSON.parse(require("fs").readFileSync("/tmp/out/build.json","utf8"));
-            const a=b.artifacts||{};const urls=[...(b.logFiles||[]),a.xcodeBuildLogsUrl,a.buildUrl&&null].filter(Boolean);require("fs").writeFileSync("/tmp/out/urls.txt",urls.join("\n"));
+            const a=b.artifacts||{};const urls=[a.xcodeBuildLogsUrl,...(b.logFileUrls||[])].filter(Boolean);require("fs").writeFileSync("/tmp/out/urls.txt",urls.join("\n")+"\n");
             console.log("files", urls.length, "status", b.status, b.error && b.error.message ? "has-error" : "");
             require("fs").writeFileSync("/tmp/out/error.json", JSON.stringify(b.error||{},null,1));
           ' || true
