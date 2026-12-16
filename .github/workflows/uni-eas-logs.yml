@@ -38,12 +38,14 @@ jobs:
           echo "view exit $?"; head -c 600 /tmp/out/view_err.txt; touch /tmp/out/urls.txt
           node -e '
             const b=JSON.parse(require("fs").readFileSync("/tmp/out/build.json","utf8"));
-            const urls=(b.logFiles||[]);require("fs").writeFileSync("/tmp/out/urls.txt",urls.join("\n"));
+            const a=b.artifacts||{};const urls=[...(b.logFiles||[]),a.xcodeBuildLogsUrl,a.buildUrl&&null].filter(Boolean);require("fs").writeFileSync("/tmp/out/urls.txt",urls.join("\n"));
             console.log("files", urls.length, "status", b.status, b.error && b.error.message ? "has-error" : "");
             require("fs").writeFileSync("/tmp/out/error.json", JSON.stringify(b.error||{},null,1));
           ' || true
           i=0; while read -r u; do [ -z "$u" ] && continue; i=$((i+1)); curl -sL "$u" -o /tmp/out/log$i.raw; done < /tmp/out/urls.txt
-          rm -f /tmp/out/urls.txt /tmp/out/build.json
+          rm -f /tmp/out/urls.txt
+          for f in /tmp/out/log*.raw; do [ -f "$f" ] || continue; (file "$f" | grep -q gzip && (mv "$f" "$f.gz"; gunzip -f "$f.gz")) || true; done
+          for f in /tmp/out/log*.raw; do [ -f "$f" ] || continue; (file "$f" | grep -qi "zip archive" && (mkdir -p "$f.d"; unzip -q "$f" -d "$f.d")) || true; done
           ls -la /tmp/out
       - name: push
         run: |
