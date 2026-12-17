@@ -1,0 +1,382 @@
+[
+{
+"key": "yg_intro",
+"who": "gao",
+"text": "おれは がお！ さきに ゴールするのは おれだ！"
+},
+{
+"key": "yg_turn1",
+"who": "gao",
+"text": "おれの ばんだ！"
+},
+{
+"key": "yg_turn2",
+"who": "gao",
+"text": "いくぞー！"
+},
+{
+"key": "yg_star",
+"who": "gao",
+"text": "よっしゃ！"
+},
+{
+"key": "yg_win",
+"who": "gao",
+"text": "やったー！ おれの かち！ つぎも まけないぞ！"
+},
+{
+"key": "yg_lose",
+"who": "gao",
+"text": "くっそー！ つぎは まけないぞ！"
+},
+{
+"key": "ya_ohayou",
+"who": "wanko",
+"text": "おはよう！"
+},
+{
+"key": "yb_ohayou",
+"who": "wanko",
+"text": "きょうは だれと きたの？"
+},
+{
+"key": "yr_ohayou",
+"who": "wanko",
+"text": "きょうも いっぱい あそぼうね。"
+},
+{
+"key": "yg_ohayou",
+"who": "gao",
+"text": "せんせい、おはよう！"
+},
+{
+"key": "ya_doite",
+"who": "doshin",
+"text": "ぐうぐう… むにゃむにゃ…"
+},
+{
+"key": "yb_doite",
+"who": "doshin",
+"text": "むにゃ… どこに いくの？"
+},
+{
+"key": "yr_doite",
+"who": "doshin",
+"text": "あっ、ごめんね。どうぞ。"
+},
+{
+"key": "yg_doite",
+"who": "gao",
+"text": "どいて くれよ！"
+},
+{
+"key": "ya_sayonara",
+"who": "wanko",
+"text": "きょうも たのしかったね。"
+},
+{
+"key": "yb_sayonara",
+"who": "wanko",
+"text": "あしたは なにして あそびたい？"
+},
+{
+"key": "yr_sayonara",
+"who": "wanko",
+"text": "また あしたね。"
+},
+{
+"key": "yg_sayonara",
+"who": "gao",
+"text": "せんせい、さようなら！"
+},
+{
+"key": "ya_omukae",
+"who": "mama",
+"text": "おかえり。きょうは なにを したの？"
+},
+{
+"key": "yb_omukae",
+"who": "mama",
+"text": "だれと あそんだの？"
+},
+{
+"key": "yr_omukae",
+"who": "mama",
+"text": "たのしかったね。おうちに かえろう。"
+},
+{
+"key": "yg_omukae",
+"who": "gao",
+"text": "すなばで おやまを つくったぜ！"
+},
+{
+"key": "yga_omukae",
+"who": "gaomama",
+"text": "おかえり。きょうは なにを したの？"
+},
+{
+"key": "ygr_omukae",
+"who": "gaomama",
+"text": "たのしかったね。おうちに かえろう。"
+},
+{
+"key": "ya_toire",
+"who": "wanko",
+"text": "もじもじして、どうしたの？"
+},
+{
+"key": "yb_toire",
+"who": "wanko",
+"text": "ひとりで いける？"
+},
+{
+"key": "yr_toire",
+"who": "wanko",
+"text": "えらいね。いってらっしゃい。"
+},
+{
+"key": "yg_toire",
+"who": "gao",
+"text": "トイレ いきたい！"
+},
+{
+"key": "ya_kutsu",
+"who": "wanko",
+"text": "おそとに いく じかんですよ。"
+},
+{
+"key": "yb_kutsu",
+"who": "wanko",
+"text": "どっちの あしから はく？"
+},
+{
+"key": "yr_kutsu",
+"who": "wanko",
+"text": "かかとを ぎゅっと いれてね。"
+},
+{
+"key": "yg_kutsu",
+"who": "gao",
+"text": "くつ はけないよう！"
+},
+{
+"key": "ya_okawari",
+"who": "wanko",
+"text": "おやつ、もっと たべたい？"
+},
+{
+"key": "yb_okawari",
+"who": "wanko",
+"text": "なにが おいしかった？"
+},
+{
+"key": "yr_okawari",
+"who": "wanko",
+"text": "はい、どうぞ。"
+},
+{
+"key": "yg_okawari",
+"who": "gao",
+"text": "もっと ほしい！"
+},
+{
+"key": "ya_boushi",
+"who": "wanko",
+"text": "なにを さがしてるの？"
+},
+{
+"key": "yb_boushi",
+"who": "wanko",
+"text": "どこに おいたか おぼえてる？"
+},
+{
+"key": "yr_boushi",
+"who": "wanko",
+"text": "あった！ はい、どうぞ。"
+},
+{
+"key": "yg_boushi",
+"who": "gao",
+"text": "ぼうし ないぞ！"
+},
+{
+"key": "ya_itai",
+"who": "wanko",
+"text": "あらら、どうしたの？"
+},
+{
+"key": "yb_itai",
+"who": "wanko",
+"text": "どこで ころんだの？"
+},
+{
+"key": "yr_itai",
+"who": "wanko",
+"text": "みせてね。ばんそうこう はろうね。"
+},
+{
+"key": "yg_itai",
+"who": "gao",
+"text": "ころんで いてえ！"
+},
+{
+"key": "ya_irete",
+"who": "pyon",
+"text": "みんなで おにごっこ してるよ。"
+},
+{
+"key": "yb_irete",
+"who": "pyon",
+"text": "いいよ！ おにと にげる ひと、どっちが いい？"
+},
+{
+"key": "yr_irete",
+"who": "pyon",
+"text": "いっしょに あそぼう！"
+},
+{
+"key": "yg_irete",
+"who": "gao",
+"text": "おれも いれて！"
+},
+{
+"key": "ya_mizu",
+"who": "wanko",
+"text": "あついね。かおが まっかだよ。"
+},
+{
+"key": "yb_mizu",
+"who": "wanko",
+"text": "すいとうは もってる？"
+},
+{
+"key": "yr_mizu",
+"who": "wanko",
+"text": "じゃあ、こかげで のもうね。"
+},
+{
+"key": "yg_mizu",
+"who": "gao",
+"text": "おみず のみたい！"
+},
+{
+"key": "ya_junban",
+"who": "chu",
+"text": "さきに すべっちゃお！"
+},
+{
+"key": "yb_junban",
+"who": "chu",
+"text": "ごめん。どこに ならべば いい？"
+},
+{
+"key": "yr_junban",
+"who": "chu",
+"text": "わかった。ならぶね！"
+},
+{
+"key": "yg_junban",
+"who": "gao",
+"text": "じゅんばんだぞ！"
+},
+{
+"key": "ya_kashite",
+"who": "pyon",
+"text": "つみき、たのしいなあ。"
+},
+{
+"key": "yb_kashite",
+"who": "pyon",
+"text": "いま つかってるから、ちょっと まってね。"
+},
+{
+"key": "yr_kashite",
+"who": "pyon",
+"text": "はい、どうぞ！"
+},
+{
+"key": "yg_kashite",
+"who": "gao",
+"text": "つみき かしてくれ！"
+},
+{
+"key": "ya_arigatou",
+"who": "mii",
+"text": "クレヨン、おとしたよ。はい。"
+},
+{
+"key": "yb_arigatou",
+"who": "mii",
+"text": "なにを かいてるの？"
+},
+{
+"key": "yr_arigatou",
+"who": "mii",
+"text": "じょうずに かけてるね！"
+},
+{
+"key": "yg_arigatou",
+"who": "gao",
+"text": "ありがとな！"
+},
+{
+"key": "ya_gomen",
+"who": "chu",
+"text": "あっ！ ぼくの おしろが こわれちゃった…"
+},
+{
+"key": "yb_gomen",
+"who": "chu",
+"text": "てつだって くれるの？"
+},
+{
+"key": "yr_gomen",
+"who": "chu",
+"text": "ありがとう！ まえより おおきく しよう！"
+},
+{
+"key": "yg_gomen",
+"who": "gao",
+"text": "ごめんな！"
+},
+{
+"key": "ya_oshiete",
+"who": "wanko",
+"text": "おりがみで ひこうきを つくりましょう。"
+},
+{
+"key": "yb_oshiete",
+"who": "wanko",
+"text": "どこが むずかしい？"
+},
+{
+"key": "yr_oshiete",
+"who": "wanko",
+"text": "いっしょに やって みようね。"
+},
+{
+"key": "yg_oshiete",
+"who": "gao",
+"text": "やりかた おしえて！"
+},
+{
+"key": "ya_kowai",
+"who": "wanko",
+"text": "かみなりが なってるね。だいじょうぶ？"
+},
+{
+"key": "yb_kowai",
+"who": "wanko",
+"text": "いまは どう？"
+},
+{
+"key": "yr_kowai",
+"who": "wanko",
+"text": "そうだね。そばに いるからね。"
+},
+{
+"key": "yg_kowai",
+"who": "gao",
+"text": "か、かみなりなんか こわくないぞ！"
+}
+]
