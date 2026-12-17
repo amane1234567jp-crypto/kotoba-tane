@@ -1,0 +1,80 @@
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/Relocations/aarch64/app.yml (deflated 87%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/DWARF/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/DWARF/app (deflated 69%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/Swift/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/Swift/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/Swift/aarch64/ExpoFileSystem.swiftinterface (deflated 63%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/Swift/aarch64/ExpoFont.swiftinterface (deflated 57%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Resources/Swift/aarch64/ExpoModulesCore.swiftinterface (deflated 83%)
+[RUN_FASTLANE] ▸   adding: app.app.dSYM/Contents/Info.plist (deflated 51%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Resources/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Resources/Relocations/aarch64/ExpoFileSystem.yml (deflated 85%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Resources/DWARF/ExpoFileSystem (deflated 67%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Resources/Swift/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Resources/Swift/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFileSystem.framework.dSYM/Contents/Info.plist (deflated 52%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Resources/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Resources/Relocations/aarch64/ExpoFont.yml (deflated 82%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Resources/DWARF/ExpoFont (deflated 61%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Resources/Swift/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Resources/Swift/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoFont.framework.dSYM/Contents/Info.plist (deflated 52%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/Contents/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/Contents/Resources/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/Contents/Resources/Relocations/aarch64/ExpoModulesCore.yml (deflated 86%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/Contents/Resources/DWARF/ExpoModulesCore (deflated 70%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesCore.framework.dSYM/Contents/Info.plist (deflated 52%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/Contents/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/Contents/Resources/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/Contents/Resources/Relocations/aarch64/ExpoModulesJSI.yml (deflated 85%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/Contents/Resources/DWARF/ExpoModulesJSI (deflated 68%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesJSI.framework.dSYM/Contents/Info.plist (deflated 52%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Resources/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Resources/Relocations/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Resources/Relocations/aarch64/ExpoModulesWorklets.yml (deflated 84%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Resources/DWARF/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Resources/DWARF/ExpoModulesWorklets (deflated 60%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Resources/Swift/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Resources/Swift/aarch64/ (stored 0%)
+[RUN_FASTLANE] ▸   adding: ExpoModulesWorklets.framework.dSYM/Contents/Info.plist (deflated 52%)
+[RUN_FASTLANE] 
+[RUN_FASTLANE] Successfully exported and compressed dSYM file
+[RUN_FASTLANE] Successfully exported and signed the ipa file:
+[RUN_FASTLANE] /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/eas-build-local-nodejs/b052876e-60d8-4669-827f-96310a6725cc/build/ios/build/app.ipa
+[RUN_FASTLANE] 
+› 0 error(s), and 3 warning(s)
+
+[CLEAN_UP_CREDENTIALS] Destroying keychain - /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/eas-build-54b9b039-2ea2-4ddd-b8d7-f7bd595de03c.keychain
+[CLEAN_UP_CREDENTIALS] Removing provisioning profile
+[PARSE_XCACTIVITYLOG] Local builds skip build performance analysis.
+[UPLOAD_APPLICATION_ARCHIVE] Application archives:
+[UPLOAD_APPLICATION_ARCHIVE]   - /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/eas-build-local-nodejs/b052876e-60d8-4669-827f-96310a6725cc/build/ios/build/app.ipa (222 MB)
+[UPLOAD_APPLICATION_ARCHIVE] Uploading application archive...
+[PREPARE_ARTIFACTS] Preparing artifacts
+[PREPARE_ARTIFACTS] Writing artifacts to /tmp/out/kotoba-tane.ipa
+[SAVE_CACHE] Local builds do not support saving cache.
+
+Build successful
+You can find the build artifacts in /tmp/out/kotoba-tane.ipa
