@@ -14,8 +14,9 @@ syn = Synthesizer(ort, OpenJtalk(str(VV / "open_jtalk_dic_utf_8-1.11")))
 for f in ["0.vvm", "2.vvm", "4.vvm", "9.vvm", "10.vvm", "12.vvm", "14.vvm", "21.vvm"]:
     with VoiceModelFile.open(str(VV / "vvmrepo/vvms" / f)) as m: syn.load_voice_model(m)
 
-FIX = json.loads(Path("sit/fix.json").read_text())
-S = {s["id"]: s for s in json.loads(Path("sit/sits.json").read_text())}
+# sit/ は 2026-12-11 に 非公開リポジトリへ うつした。ない ときは 空で うごく（新しい 試作の 声づくり用）
+FIX = json.loads(Path("sit/fix.json").read_text()) if Path("sit/fix.json").exists() else {}
+S = {s["id"]: s for s in json.loads(Path("sit/sits.json").read_text())} if Path("sit/sits.json").exists() else {}
 
 # 調整版の基本設定 (style, speed, pitch, intonation)
 BASE = {"metan": (2, .88, 0, 1.25), "meebaa": (109, .86, -.02, 1.28), "kamejii": (42, .86, 0, 1.18),
