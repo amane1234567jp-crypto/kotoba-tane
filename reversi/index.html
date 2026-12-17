@@ -88,13 +88,15 @@ footer a { color: var(--sub); }
   }
   const pass = new URLSearchParams(); if (reg) pass.set("m", "reg"); else pass.set("r", r); if (n) pass.set("n", n);
   for (const k of ["ring", "fd", "m"]) if (q.get(k) && !pass.has(k)) pass.set(k, q.get(k));
+  // お誘いの 番号も アプリへ（2026-12-17：ストアを 通っても さそった 本人の リンクと わかるように）
+  if (/^\d{6}$/.test(code) && reg) pass.set("c", code);
   // アプリを入れて はじめて開いたときに この招待へ つなげるよう、中継に「この端末で 入れに行った」と残す（1時間で消える）
   const ua2 = navigator.userAgent; let os = "";
   let m = ua2.match(/OS (\d+)_(\d+)/); if (m && /iPhone|iPad|iPod|Macintosh/.test(ua2)) os = "iOS " + m[1] + "." + m[2];
   m = ua2.match(/Android (\d+)/); if (m) os = "Android " + m[1];
   let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { }
   const fp = { os, w: String(screen.width), h: String(screen.height), dpr: String(window.devicePixelRatio || 1), tz, lang: (navigator.language || "").slice(0, 2) };
-  const hint = () => { try { fetch("https://rlqeoyvevaglwngxtvrw.supabase.co/functions/v1/rv-push", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "hint", r: reg ? "reg" : r, n, fd: q.get("fd") || "", fp }) }).catch(() => { }); } catch (e) { } };
+  const hint = () => { try { fetch("https://rlqeoyvevaglwngxtvrw.supabase.co/functions/v1/rv-push", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "hint", r: reg ? "reg" : r, n, fd: q.get("fd") || "", c: reg && /^\d{6}$/.test(code) ? code : "", fp }) }).catch(() => { }); } catch (e) { } };
   hint();
   for (const id of ["ios", "android"]) document.getElementById(id).addEventListener("click", hint);
   // Android（2026-11-29）：Google Play の リンクに お誘いを のせる（インストールリファラー）。アプリを 入れて ひらくと そのまま つながる
