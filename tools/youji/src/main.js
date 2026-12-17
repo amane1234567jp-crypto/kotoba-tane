@@ -364,12 +364,30 @@ const BG = {
     [[620, 820, "#FF6F91"], [700, 840, "#FFD25E"], [1500, 900, "#B68CF0"]].forEach(([x, y, c]) => tulip(bgG, x, y, 1.6, c));
   },
 };
+/* 場面ごとの こもの（セリフと 絵を そろえる） */
+function bolt(x, y, k = 1) { el("path", { d: `M${x} ${y} l${-40 * k} ${90 * k} h${34 * k} l${-26 * k} ${80 * k} l${80 * k} ${-110 * k} h${-36 * k} l${30 * k} ${-60 * k} Z`, fill: "#FFE27A", ...S6(5) }, bgG); }
+function blocks(x, y, broken) {
+  const cs = ["#FF8FA3", "#7FC8F8", "#FFD25E", "#8BD46E"];
+  if (broken) [[-80, 0, 20], [-10, 10, -30], [60, -4, 40], [20, -60, 10], [110, 6, -15]].forEach(([dx, dy, r], i) => el("rect", { x: x + dx - 30, y: y + dy - 50, width: 60, height: 54, rx: 6, fill: cs[i % 4], ...S6(5), transform: `rotate(${r} ${x + dx} ${y + dy})` }, bgG));
+  else [[-35, 0], [35, 0], [0, -56]].forEach(([dx, dy], i) => el("rect", { x: x + dx - 32, y: y + dy - 54, width: 64, height: 56, rx: 6, fill: cs[i], ...S6(5) }, bgG));
+}
+const PROPS = {
+  kowai(W, x0) { el("rect", { x: 560, y: 110, width: 480, height: 300, rx: 16, fill: "#56607A", ...S6(7) }, bgG); el("path", { d: "M800 110 V410 M560 260 H1040", ...S6(6) }, bgG); bolt(700, 140, .8); bolt(950, 280, .5); },
+  mizu() { el("circle", { cx: 1200, cy: 170, r: 90, fill: "#FFD25E", ...S6(6) }, bgG); },
+  okawari(W, x0) { const x = x0 + W * .56; el("ellipse", { cx: x, cy: 900, rx: 90, ry: 26, fill: "#FFFFFF", ...S6(5) }, bgG); [[-36, 0], [0, -14], [36, 0]].forEach(([dx, dy]) => el("circle", { cx: x + dx, cy: 884 + dy, r: 24, fill: "#E0A15E", ...S6(4) }, bgG)); },
+  kashite(W, x0) { blocks(x0 + W * .6, 900); },
+  gomen(W, x0) { blocks(x0 + W * .58, 910, true); },
+  arigatou(W, x0) { const x = x0 + W * .56; el("rect", { x: x - 70, y: 880, width: 140, height: 40, rx: 6, fill: "#FFFFFF", ...S6(4) }, bgG); ["#FF6F91", "#FFD25E", "#6FC3F2", "#8BD46E"].forEach((c, i) => el("rect", { x: x - 56 + i * 30, y: 888, width: 20, height: 24, rx: 4, fill: c }, bgG)); },
+  oshiete(W, x0) { const x = x0 + W * .56; el("path", { d: `M${x - 70} 880 L${x + 70} 850 L${x - 20} 900 Z M${x - 20} 900 L${x + 70} 850 L${x - 10} 920 Z`, fill: "#7FC8F8", ...S6(5) }, bgG); },
+  kutsu(W, x0) { const x = x0 + W * .56; [[-34, "#FF8FA3"], [34, "#FF8FA3"]].forEach(([dx, c]) => el("path", { d: `M${x + dx - 30} 920 q0 -40 20 -40 h20 q20 0 20 20 v20 Z`, fill: c, ...S6(5) }, bgG)); },
+  boushi(W, x0) { const x = x0 + W * .1, y = 420; el("path", { d: `M${x - 50} ${y} q50 -70 100 0 Z`, fill: "#FFD25E", ...S6(5) }, bgG); el("path", { d: `M${x - 70} ${y} H${x + 70}`, ...S6(8) }, bgG); },
+};
 const sceneChars = el("g", {}, ss);
 const listenRing = el("ellipse", { cx: 520, cy: 980, rx: 210, ry: 34, fill: "none", stroke: "#FF6F91", "stroke-width": 10, "stroke-dasharray": "22 16", opacity: 0 }, ss);
 let S_HERO = null, S_ANI = null, PONY_C = null;
 function listenOn(on) { listenRing.setAttribute("opacity", on ? 1 : 0); if (S_HERO) { S_HERO.listening = on; S_HERO.headRot.t = on ? -8 : 0; } }
 const SC = { pyon: .8, chu: .62, doshin: 1.0, mii: .8, wanko: .86, mama: .9, gaomama: .88, gao: .82, shima: .78 };
-function openScene(heroKind, partner, place) {
+function openScene(heroKind, partner, place, id) {
   sceneChars.innerHTML = ""; bgG.innerHTML = ""; (BG[place] || BG.heya)();
   for (let i = CH.length - 1; i >= 0; i--) if (CH[i].inScene) CH.splice(i, 1);
   const r = scene.getBoundingClientRect(); const W = Math.min(1600, 1000 * (r.width || 1600) / (r.height || 1000)), x0 = 800 - W / 2, k = Math.max(.82, Math.min(1, W / 1600));
@@ -377,6 +395,7 @@ function openScene(heroKind, partner, place) {
   PONY_C = makeIn("pony", sceneChars, x0 + W * .14, 980, .6 * k); PONY_C.inScene = true; PONY_C.face = 1;
   S_ANI = makeIn(partner, sceneChars, x0 + W * .76, 970, (SC[partner] || .8) * k); S_ANI.inScene = true; S_ANI.face = -1;
   if (partner === "doshin") { S_ANI.lean.t = -14; S_ANI.headRot.t = 18; } // ねている
+  if (PROPS[id]) PROPS[id](W, x0);
   listenRing.setAttribute("cx", x0 + W * .36); listenRing.setAttribute("rx", 210 * k);
   scene.classList.add("on");
 }
@@ -407,7 +426,7 @@ async function tryOne(s, j) {
 let lvUpNow = false;
 async function heroScene(s) {
   const lv = LV;
-  openScene("shima", s.who, s.place); await sleep(700);
+  openScene("shima", s.who, s.place, s.id); await sleep(700);
   wave(S_ANI); await speak(S_ANI, "ya_" + s.id, s.ask, { bub: bubA, keep: true });
   if (!maneSaid) { maneSaid = true; await speak(PONY_C, "yp_mane", SCRIPT.pony.yp_mane, { bub: bubP }); }
   const r1 = await tryOne(s, Math.min(lv, 3) - 1);
@@ -428,7 +447,7 @@ async function heroScene(s) {
   if (lvUpNow) { lvUpNow = false; await levelUp(); }
 }
 async function gaoScene(s) {
-  const partner = s.gwho, other = partner !== s.who; openScene("gao", partner, s.place); await sleep(700);
+  const partner = s.gwho, other = partner !== s.who; openScene("gao", partner, s.place, s.id); await sleep(700);
   wave(S_ANI); await speak(S_ANI, (other ? "yga_" : "ya_") + s.id, s.ask, { bub: bubA, keep: true });
   S_HERO.headRot.t = -6; await speak(S_HERO, "yg_" + s.id, s.gans, { bub: bubP, hero: true }); S_HERO.headRot.t = 0;
   bubA.classList.remove("on");
