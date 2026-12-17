@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ビデオ通話リバーシ ｜ ダウンロード</title>
+<meta name="description" content="はなれて暮らす家族と、ビデオ通話で顔を見ながらリバーシ。iPhone・Android対応。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amane1234567jp-crypto.github.io/kotoba-tane/reversi/get/">
+<meta property="og:title" content="ビデオ通話リバーシ">
+<meta property="og:description" content="はなれて暮らす家族と、ビデオ通話で顔を見ながらリバーシ。ビデオ通話対戦は10回まで無料。">
+<meta property="og:image" content="https://amane1234567jp-crypto.github.io/kotoba-tane/reversi/store/play-feature-1024x500.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+:root { --bg:#F7F1E6; --ink:#2B2A33; --sub:#5d5a66; --card:#FFFDF8; --glow:#FFD45C; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif; line-height:1.7; }
+main { max-width:520px; margin:0 auto; padding:calc(24px + env(safe-area-inset-top,0px)) 16px 40px; text-align:center; }
+.icon { width:88px; height:88px; border-radius:20px; box-shadow:0 6px 0 rgba(0,0,0,.12); }
+h1 { font-size:28px; margin:10px 0 2px; }
+.tag { margin:0 0 18px; color:var(--sub); font-size:16px; }
+video { width:100%; aspect-ratio:1/1; border:3px solid var(--ink); border-radius:18px; background:#000; display:block; }
+.btns { display:grid; gap:12px; margin:20px 0 8px; }
+.btn { display:block; padding:16px 12px; border:3px solid var(--ink); border-radius:16px; background:#fff; color:var(--ink); font-size:19px; font-weight:800; text-decoration:none; box-shadow:0 5px 0 var(--ink); }
+.btn.main { background:var(--glow); }
+.btn:active { transform:translateY(3px); box-shadow:0 2px 0 var(--ink); }
+.free { display:inline-block; margin:6px 0 0; padding:4px 14px; border-radius:999px; background:var(--ink); color:#fff; font-size:14px; font-weight:700; }
+.points { text-align:left; background:var(--card); border:3px solid var(--ink); border-radius:18px; padding:14px 18px; margin:22px 0 0; font-size:16px; }
+.points p { margin:4px 0; }
+.qr { display:none; margin:24px 0 0; }
+.qr img { width:150px; height:150px; image-rendering:pixelated; border:3px solid var(--ink); border-radius:12px; background:#fff; }
+.pc .qr { display:block; }
+footer { margin-top:28px; font-size:13px; color:var(--sub); }
+footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../icons/icon-512.png" alt="">
+  <h1>ビデオ通話リバーシ</h1>
+  <p class="tag">はなれて暮らす家族と、顔を見ながら対戦</p>
+
+  <video src="demo.mp4" poster="poster.jpg" controls playsinline muted autoplay loop preload="metadata"></video>
+
+  <div class="btns" id="btns">
+    <a class="btn" id="ios" href="https://apps.apple.com/jp/app/id6832225234">iPhone・iPad（App Store）</a>
+    <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.uchinoaji.marushima.reversi">Android（Google Play）</a>
+  </div>
+  <span class="free">ビデオ通話対戦 10回まで無料・広告なし</span>
+
+  <div class="points">
+    <p>・ビデオ通話をつないだまま、同じ盤でリバーシ</p>
+    <p>・相手の名前を押すだけで呼び出せます</p>
+    <p>・ひらがな中心で、子どもも高齢の方も迷いません</p>
+    <p>・つながるのは、お誘いを送り合った相手だけ</p>
+  </div>
+
+  <div class="qr">
+    <p>スマホで読み取ると、このページが開きます</p>
+    <img src="qr.png" alt="このページのQRコード">
+  </div>
+
+  <footer>
+    <a href="../legal/terms.html">利用規約</a>　<a href="../legal/privacy.html">プライバシーポリシー</a><br>
+    ※ 旧名「テレビ電話リバーシ」
+  </footer>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var box = document.getElementById("btns");
+  var ios = document.getElementById("ios"), and = document.getElementById("android");
+  if (isIOS) { ios.classList.add("main"); }
+  else if (isAndroid) { and.classList.add("main"); box.insertBefore(and, ios); }
+  else { document.body.classList.add("pc"); }
+})();
+</script>
+</body>
+</html>
