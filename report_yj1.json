@@ -1,0 +1,2594 @@
+[
+ {
+  "key": "yg_intro",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 5.0,
+  "text": "俺は、がお！ 先にゴールするのは、俺だ！",
+  "acc": "オレワ,[3] / ガオ![3] / サキニゴオルスルノワ,[4] / オレダ![3]"
+ },
+ {
+  "key": "yg_turn1",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "俺の番だ！",
+  "acc": "オレノバンダ![4]"
+ },
+ {
+  "key": "yg_turn2",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "いくぞー！",
+  "acc": "イクゾオ![1]"
+ },
+ {
+  "key": "yg_star",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "よっしゃ！",
+  "acc": "ヨッシャ![1]"
+ },
+ {
+  "key": "yg_win",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 2.3,
+  "text": "やったー！ 俺の勝ち！ 次も、負けないぞ！",
+  "acc": "ヤッタア![3] / オレノ[3] / カチ![2] / ツギモ,[2] / マケナイゾ![3]"
+ },
+ {
+  "key": "yg_lose",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "くっそー！ 次は、負けないぞ！",
+  "acc": "クッソオ![3] / ツギワ,[2] / マケナイゾ![3]"
+ },
+ {
+  "key": "ya_ohayou",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 3.7,
+  "text": "おはよう！",
+  "acc": "オハヨオ![4]"
+ },
+ {
+  "key": "yb_ohayou",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "今日は、誰と来たの？",
+  "acc": "キョオワ,[1] / ダレト[1] / キタノ?[1]"
+ },
+ {
+  "key": "yr_ohayou",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "今日も、いっぱい遊ぼうね。",
+  "acc": "キョオモ,[1] / イッパイ[4] / アソボオネ.[5]"
+ },
+ {
+  "key": "yg_ohayou",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "先生、おはよう！",
+  "acc": "センセエ,[3] / オハヨオ![4]"
+ },
+ {
+  "key": "ya_doite",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 4.4,
+  "text": "ぐうぐう… むにゃむにゃ…",
+  "acc": "グウグウ...[1] / ムニャ[1] / ムニャ...[1]"
+ },
+ {
+  "key": "yb_doite",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.7,
+  "text": "むにゃ… どこに行くの？",
+  "acc": "ムニャ...[2] / ドコニ[1] / イクノ?[2]"
+ },
+ {
+  "key": "yr_doite",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.7,
+  "text": "あっ、ごめんね。どうぞ。",
+  "acc": "アッ,[1] / ゴメンネ.[4] / ドオゾ.[1]"
+ },
+ {
+  "key": "yg_doite",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "どいてくれよ！",
+  "acc": "ドイテクレヨ![5]"
+ },
+ {
+  "key": "ya_sayonara",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "今日も、楽しかったね。",
+  "acc": "キョオモ,[1] / タノシカッタネ.[3]"
+ },
+ {
+  "key": "yb_sayonara",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 2.7,
+  "text": "明日は、何して遊びたい？",
+  "acc": "アシタワ,[3] / ナニ[1] / シテ[2] / アソビタイ?[4]"
+ },
+ {
+  "key": "yr_sayonara",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "また明日ね。",
+  "acc": "マタ[2] / アシタネ.[3]"
+ },
+ {
+  "key": "yg_sayonara",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "先生、さようなら！",
+  "acc": "センセエ,[3] / サヨオナラ![5]"
+ },
+ {
+  "key": "ya_omukae",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 4.7,
+  "text": "おかえり。今日は、何をしたの？",
+  "acc": "オカエリ.[4] / キョオワ,[1] / ナニオシタノ?[1]"
+ },
+ {
+  "key": "yb_omukae",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "誰と遊んだの？",
+  "acc": "ダレト[1] / アソンダノ?[4]"
+ },
+ {
+  "key": "yr_omukae",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.7,
+  "text": "楽しかったね。おうちに帰ろう。",
+  "acc": "タノシカッタネ.[3] / オオチニ[1] / カエロオ.[1]"
+ },
+ {
+  "key": "yg_omukae",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "砂場で、お山を作ったぜ！",
+  "acc": "スナバデ,[4] / オヤマオ[4] / ツクッタゼ![2]"
+ },
+ {
+  "key": "yga_omukae",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 4.6,
+  "text": "おかえり。今日は、何をしたの？",
+  "acc": "オカエリ.[4] / キョオワ,[1] / ナニオシタノ?[1]"
+ },
+ {
+  "key": "ygr_omukae",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.8,
+  "text": "楽しかったね。おうちに帰ろう。",
+  "acc": "タノシカッタネ.[3] / オオチニ[1] / カエロオ.[1]"
+ },
+ {
+  "key": "ya_toire",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.9,
+  "text": "もじもじして、どうしたの？",
+  "acc": "モジモジシテ,[1] / ドオシタノ?[1]"
+ },
+ {
+  "key": "yb_toire",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "一人で行ける？",
+  "acc": "ヒトリデ[2] / イケル?[3]"
+ },
+ {
+  "key": "yr_toire",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "偉いね。行ってらっしゃい。",
+  "acc": "エライネ.[2] / イッテラッシャイ.[7]"
+ },
+ {
+  "key": "yg_toire",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "トイレ、行きたい！",
+  "acc": "トイレ,[1] / イキタイ![3]"
+ },
+ {
+  "key": "ya_kutsu",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "お外に行く時間ですよ。",
+  "acc": "オソトニ[2] / イク[2] / ジカンデスヨ.[4]"
+ },
+ {
+  "key": "yb_kutsu",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "どっちの足から履く？",
+  "acc": "ドッチノ[1] / アシカラ[2] / ハク?[2]"
+ },
+ {
+  "key": "yr_kutsu",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.9,
+  "text": "かかとを、ぎゅっと入れてね。",
+  "acc": "カカトオ,[4] / ギュット[3] / イレテネ.[4]"
+ },
+ {
+  "key": "yg_kutsu",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "靴、履けないよう！",
+  "acc": "クツ,[2] / ハケナイヨオ![3]"
+ },
+ {
+  "key": "ya_okawari",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "おやつ、もっと食べたい？",
+  "acc": "オヤツ,[2] / モット[1] / タベタイ?[1]"
+ },
+ {
+  "key": "yb_okawari",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "何が美味しかった？",
+  "acc": "ナニガ[1] / オイシカッタ?[3]"
+ },
+ {
+  "key": "yr_okawari",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "はい、どうぞ。",
+  "acc": "ハイ,[1] / ドオゾ.[1]"
+ },
+ {
+  "key": "yg_okawari",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "もっと、欲しい！",
+  "acc": "モット,[1] / ホシイ![2]"
+ },
+ {
+  "key": "ya_boushi",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "何を探してるの？",
+  "acc": "ナニオ[1] / サガシテルノ?[5]"
+ },
+ {
+  "key": "yb_boushi",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "どこに置いたか、覚えてる？",
+  "acc": "ドコニ[1] / オイタカ,[3] / オボエテル?[2]"
+ },
+ {
+  "key": "yr_boushi",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "あった！ はい、どうぞ。",
+  "acc": "アッタ![1] / ハイ,[1] / ドオゾ.[1]"
+ },
+ {
+  "key": "yg_boushi",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "帽子、ないぞ！",
+  "acc": "ボオシ,[3] / ナイゾ![1]"
+ },
+ {
+  "key": "ya_itai",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "あらら、どうしたの？",
+  "acc": "アララ,[2] / ドオシタノ?[1]"
+ },
+ {
+  "key": "yb_itai",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "どこで転んだの？",
+  "acc": "ドコデ[1] / コロンダノ?[4]"
+ },
+ {
+  "key": "yr_itai",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 2.5,
+  "text": "見せてね。絆創膏、貼ろうね。",
+  "acc": "ミセテネ.[1] / バンソオコオ,[6] / ハロオネ.[4]"
+ },
+ {
+  "key": "yg_itai",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "転んで、いてえ！",
+  "acc": "コロンデ,[4] / イテエ![2]"
+ },
+ {
+  "key": "ya_irete",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 4.5,
+  "text": "みんなで、鬼ごっこしてるよ。",
+  "acc": "ミンナデ,[3] / オニゴッコシテルヨ.[3]"
+ },
+ {
+  "key": "yb_irete",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 3.9,
+  "text": "いいよ！ 鬼と、逃げる人、どっちがいい？",
+  "acc": "イイヨ![1] / オニト,[2] / ニゲル[2] / ヒト,[2] / ドッチガ[1] / イイ?[1]"
+ },
+ {
+  "key": "yr_irete",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.3,
+  "text": "一緒に遊ぼう！",
+  "acc": "イッショニ[4] / アソボオ![4]"
+ },
+ {
+  "key": "yg_irete",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "俺も入れて！",
+  "acc": "オレモ[3] / イレテ![3]"
+ },
+ {
+  "key": "ya_mizu",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "暑いね。顔が真っ赤だよ。",
+  "acc": "アツイネ.[2] / カオガ[3] / マッカダヨ.[3]"
+ },
+ {
+  "key": "yb_mizu",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "水筒は、持ってる？",
+  "acc": "スイトオワ,[5] / モッテル?[1]"
+ },
+ {
+  "key": "yr_mizu",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "じゃあ、木陰で飲もうね。",
+  "acc": "ジャア,[1] / コカゲデノモオネ.[5]"
+ },
+ {
+  "key": "yg_mizu",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "お水、飲みたい！",
+  "acc": "オミズ,[3] / ノミタイ![1]"
+ },
+ {
+  "key": "ya_junban",
+  "who": "chu",
+  "style": "標準",
+  "sec": 4.4,
+  "text": "先に、滑っちゃお！",
+  "acc": "サキニ,[3] / スベッチャオ![2]"
+ },
+ {
+  "key": "yb_junban",
+  "who": "chu",
+  "style": "標準",
+  "sec": 2.0,
+  "text": "ごめん。どこに並べばいい？",
+  "acc": "ゴメン.[3] / ドコニ[1] / ナラベバ[3] / イイ?[1]"
+ },
+ {
+  "key": "yr_junban",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.6,
+  "text": "分かった。並ぶね！",
+  "acc": "ワカッタ.[2] / ナラブネ![4]"
+ },
+ {
+  "key": "yg_junban",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "順番だぞ！",
+  "acc": "ジュンバンダゾ![5]"
+ },
+ {
+  "key": "ya_kashite",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.7,
+  "text": "積み木、楽しいなあ。",
+  "acc": "ツミキ,[3] / タノシイナア.[3]"
+ },
+ {
+  "key": "yb_kashite",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 2.1,
+  "text": "今、使ってるから、ちょっと待ってね。",
+  "acc": "イマ,[1] / ツカッテルカラ,[5] / チョット[1] / マッテネ.[1]"
+ },
+ {
+  "key": "yr_kashite",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.4,
+  "text": "はい、どうぞ！",
+  "acc": "ハイ,[1] / ドオゾ![1]"
+ },
+ {
+  "key": "yg_kashite",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "積み木、貸してくれ！",
+  "acc": "ツミキ,[3] / カシテクレ![5]"
+ },
+ {
+  "key": "ya_arigatou",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 4.8,
+  "text": "クレヨン、落としたよ。はい。",
+  "acc": "クレヨン,[2] / オトシタヨ.[2] / ハイ.[1]"
+ },
+ {
+  "key": "yb_arigatou",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 1.4,
+  "text": "何をかいてるの？",
+  "acc": "ナニオ[1] / カイテルノ?[1]"
+ },
+ {
+  "key": "yr_arigatou",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 1.5,
+  "text": "上手にかけてるね！",
+  "acc": "ジョオズニ[3] / カケテルネ![1]"
+ },
+ {
+  "key": "yg_arigatou",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "ありがとな！",
+  "acc": "アリガトナ![2]"
+ },
+ {
+  "key": "ya_gomen",
+  "who": "chu",
+  "style": "標準",
+  "sec": 2.9,
+  "text": "あっ！ 僕のおしろが、壊れちゃった…",
+  "acc": "アッ![1] / ボクノ[1] / オシロガ,[2] / コワレチャッタ...[2]"
+ },
+ {
+  "key": "yb_gomen",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.5,
+  "text": "手伝ってくれるの？",
+  "acc": "テツダッテクレルノ?[3]"
+ },
+ {
+  "key": "yr_gomen",
+  "who": "chu",
+  "style": "標準",
+  "sec": 2.3,
+  "text": "ありがとう！ 前より大きくしよう！",
+  "acc": "アリガトオ![2] / マエヨリ[4] / オオキク[1] / シヨオ![3]"
+ },
+ {
+  "key": "yg_gomen",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "ごめんな！",
+  "acc": "ゴメンナ![3]"
+ },
+ {
+  "key": "ya_oshiete",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 2.0,
+  "text": "折り紙で、飛行機を作りましょう。",
+  "acc": "オリガミデ,[2] / ヒコオキオ[2] / ツクリマショオ.[4]"
+ },
+ {
+  "key": "yb_oshiete",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "どこが難しい？",
+  "acc": "ドコガ[1] / ムズカシイ?[4]"
+ },
+ {
+  "key": "yr_oshiete",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "一緒にやってみようね。",
+  "acc": "イッショニ[4] / ヤッテミヨオネ.[4]"
+ },
+ {
+  "key": "yg_oshiete",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "やり方、教えて！",
+  "acc": "ヤリカタ,[4] / オシエテ![4]"
+ },
+ {
+  "key": "ya_kowai",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.9,
+  "text": "雷が鳴ってるね。大丈夫？",
+  "acc": "カミナリガ[3] / ナッテルネ.[5] / ダイジョオブ?[3]"
+ },
+ {
+  "key": "yb_kowai",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "今は、どう？",
+  "acc": "イマワ,[1] / ドオ?[1]"
+ },
+ {
+  "key": "yr_kowai",
+  "who": "wanko",
+  "style": "ノーマル",
+  "sec": 2.1,
+  "text": "そうだね。そばにいるからね。",
+  "acc": "ソオダネ.[4] / ソバニ[1] / イルカラネ.[2]"
+ },
+ {
+  "key": "yg_kowai",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "か、雷なんか、怖くないぞ！",
+  "acc": "カ,[2] / カミナリナンカ,[3] / コワクナイゾ![3]"
+ },
+ {
+  "key": "ya_okiru",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "おはよう。朝だよ。",
+  "acc": "オハヨオ.[4] / アサダヨ.[1]"
+ },
+ {
+  "key": "yb_okiru",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.7,
+  "text": "朝ご飯、何が食べたい？",
+  "acc": "アサ[1] / ゴハン,[1] / ナニガ[1] / タベタイ?[1]"
+ },
+ {
+  "key": "yr_okiru",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 2.9,
+  "text": "はーい。今作るね。",
+  "acc": "ハアイ.[1] / イマ[1] / ツクルネ.[2]"
+ },
+ {
+  "key": "yg_okiru",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "ママ、おはよう！",
+  "acc": "ママ,[1] / オハヨオ![4]"
+ },
+ {
+  "key": "yga_okiru",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "おはよう。朝だよ。",
+  "acc": "オハヨオ.[4] / アサダヨ.[1]"
+ },
+ {
+  "key": "ygr_okiru",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "はーい。今作るね。",
+  "acc": "ハアイ.[1] / イマ[1] / ツクルネ.[2]"
+ },
+ {
+  "key": "ya_itadaki",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "ご飯、できたよ。",
+  "acc": "ゴハン,[1] / デキタヨ.[1]"
+ },
+ {
+  "key": "yb_itadaki",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "何から食べる？",
+  "acc": "ナニカラ[1] / タベル?[2]"
+ },
+ {
+  "key": "yr_itadaki",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "どうぞ、召し上がれ。",
+  "acc": "ドオゾ,[1] / メシアガレ.[5]"
+ },
+ {
+  "key": "yg_itadaki",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "いただきまーす！",
+  "acc": "イタダキマアス![5]"
+ },
+ {
+  "key": "yga_itadaki",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "ご飯、できたよ。",
+  "acc": "ゴハン,[1] / デキタヨ.[1]"
+ },
+ {
+  "key": "ygr_itadaki",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "どうぞ、召し上がれ。",
+  "acc": "ドオゾ,[1] / メシアガレ.[5]"
+ },
+ {
+  "key": "ya_ofuro",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "お風呂、沸いたよ。",
+  "acc": "オフロ,[3] / ワイタヨ.[3]"
+ },
+ {
+  "key": "yb_ofuro",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "一人で服、脱げる？",
+  "acc": "ヒトリデ[2] / フク,[2] / ヌゲル?[2]"
+ },
+ {
+  "key": "yr_ofuro",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "偉いね。あったかいよ。",
+  "acc": "エライネ.[2] / アッタカイヨ.[4]"
+ },
+ {
+  "key": "yg_ofuro",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "お風呂、入るぜ！",
+  "acc": "オフロ,[3] / ハイルゼ![1]"
+ },
+ {
+  "key": "yga_ofuro",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "お風呂、沸いたよ。",
+  "acc": "オフロ,[3] / ワイタヨ.[3]"
+ },
+ {
+  "key": "ygr_ofuro",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "偉いね。あったかいよ。",
+  "acc": "エライネ.[2] / アッタカイヨ.[4]"
+ },
+ {
+  "key": "ya_oyasumi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "もう寝る時間よ。",
+  "acc": "モオ[1] / ネル[2] / ジカンヨ.[4]"
+ },
+ {
+  "key": "yb_oyasumi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "明日は、何をしたい？",
+  "acc": "アシタワ,[3] / ナニオシタイ?[1]"
+ },
+ {
+  "key": "yr_oyasumi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.7,
+  "text": "いいね。ぐっすり寝てね。",
+  "acc": "イイネ.[1] / グッスリ[3] / ネテネ.[1]"
+ },
+ {
+  "key": "yg_oyasumi",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "おやすみ！",
+  "acc": "オヤスミ![4]"
+ },
+ {
+  "key": "yga_oyasumi",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "もう寝る時間よ。",
+  "acc": "モオ[1] / ネル[2] / ジカンヨ.[4]"
+ },
+ {
+  "key": "ygr_oyasumi",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "いいね。ぐっすり寝てね。",
+  "acc": "イイネ.[1] / グッスリ[3] / ネテネ.[1]"
+ },
+ {
+  "key": "ya_denwa",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 4.8,
+  "text": "もしもし。元気かい？",
+  "acc": "モシモシ.[1] / ゲンキカイ?[1]"
+ },
+ {
+  "key": "yb_denwa",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.3,
+  "text": "今日は、何をしたのかな？",
+  "acc": "キョオワ,[1] / ナニオシタノカナ?[1]"
+ },
+ {
+  "key": "yr_denwa",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.7,
+  "text": "そうかい。今度、見せておくれ。",
+  "acc": "ソオカイ.[4] / コンド,[1] / ミセテ[1] / オクレ.[3]"
+ },
+ {
+  "key": "yg_denwa",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "元気だぜ！",
+  "acc": "ゲンキダゼ![1]"
+ },
+ {
+  "key": "yga_denwa",
+  "who": "gaojii",
+  "style": "Happy",
+  "sec": 4.5,
+  "text": "もしもし。元気かい？",
+  "acc": "モシモシ.[1] / ゲンキカイ?[1]"
+ },
+ {
+  "key": "ygr_denwa",
+  "who": "gaojii",
+  "style": "Happy",
+  "sec": 2.3,
+  "text": "そうかい。今度、見せておくれ。",
+  "acc": "ソオカイ.[4] / コンド,[1] / ミセテ[1] / オクレ.[3]"
+ },
+ {
+  "key": "ya_koboshita",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "あら、どうしたの？",
+  "acc": "アラ,[2] / ドオシタノ?[1]"
+ },
+ {
+  "key": "yb_koboshita",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "どうしたらいいかな？",
+  "acc": "ドオシタラ[1] / イイカナ?[1]"
+ },
+ {
+  "key": "yr_koboshita",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "そうね。一緒に拭こう。",
+  "acc": "ソオネ.[3] / イッショニ[4] / フコオ.[3]"
+ },
+ {
+  "key": "yg_koboshita",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "牛乳、こぼしちゃった！",
+  "acc": "ギュウニュウ,[4] / コボシチャッタ![2]"
+ },
+ {
+  "key": "yga_koboshita",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "あら、どうしたの？",
+  "acc": "アラ,[2] / ドオシタノ?[1]"
+ },
+ {
+  "key": "ygr_koboshita",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "そうね。一緒に拭こう。",
+  "acc": "ソオネ.[3] / イッショニ[4] / フコオ.[3]"
+ },
+ {
+  "key": "ya_hamigaki",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 5.3,
+  "text": "歯磨き、した？",
+  "acc": "ハミガキ,[2] / シタ?[2]"
+ },
+ {
+  "key": "yb_hamigaki",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "どこから磨く？",
+  "acc": "ドコカラ[1] / ミガク?[3]"
+ },
+ {
+  "key": "yr_hamigaki",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.9,
+  "text": "じゃあ、仕上げはパパがするね。",
+  "acc": "ジャア,[1] / シアゲワパパガスルネ.[5]"
+ },
+ {
+  "key": "yg_hamigaki",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "今からするぜ！",
+  "acc": "イマカラスルゼ![1]"
+ },
+ {
+  "key": "yga_hamigaki",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 4.6,
+  "text": "歯磨き、した？",
+  "acc": "ハミガキ,[2] / シタ?[2]"
+ },
+ {
+  "key": "ygr_hamigaki",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 2.4,
+  "text": "じゃあ、仕上げはパパがするね。",
+  "acc": "ジャア,[1] / シアゲワパパガスルネ.[5]"
+ },
+ {
+  "key": "ya_irasshai",
+  "who": "meebaa",
+  "style": "ノーマル",
+  "sec": 4.9,
+  "text": "こんにちは。遊びに来たよ。",
+  "acc": "コンニチワ.[5] / アソビニキタヨ.[5]"
+ },
+ {
+  "key": "yb_irasshai",
+  "who": "meebaa",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "何して遊ぼうか？",
+  "acc": "ナニ[1] / シテ[2] / アソボオカ?[3]"
+ },
+ {
+  "key": "yr_irasshai",
+  "who": "meebaa",
+  "style": "ノーマル",
+  "sec": 2.0,
+  "text": "いいわよ。たくさん遊ぼうね。",
+  "acc": "イイワヨ.[1] / タクサン[4] / アソボオネ.[5]"
+ },
+ {
+  "key": "yg_irasshai",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.0,
+  "text": "いらっしゃい！",
+  "acc": "イラッシャイ![4]"
+ },
+ {
+  "key": "ya_katazuke",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "おもちゃ、出しっぱなしよ。",
+  "acc": "オモチャ,[2] / ダシッパナシヨ.[4]"
+ },
+ {
+  "key": "yb_katazuke",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "どこにしまう？",
+  "acc": "ドコニ[1] / シマウ?[3]"
+ },
+ {
+  "key": "yr_katazuke",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "ぴかぴかになったね。",
+  "acc": "ピカピカニナッタネ.[6]"
+ },
+ {
+  "key": "yg_katazuke",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "今、片付けるよ！",
+  "acc": "イマ,[1] / カタズケルヨ![4]"
+ },
+ {
+  "key": "yga_katazuke",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "おもちゃ、出しっぱなしよ。",
+  "acc": "オモチャ,[2] / ダシッパナシヨ.[4]"
+ },
+ {
+  "key": "ygr_katazuke",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "ぴかぴかになったね。",
+  "acc": "ピカピカニナッタネ.[6]"
+ },
+ {
+  "key": "ya_ehon",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 1.9,
+  "text": "絵本、読もうか？",
+  "acc": "エホン,[2] / ヨモオカ?[1]"
+ },
+ {
+  "key": "yb_ehon",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 1.9,
+  "text": "どんなお話が好きかい？",
+  "acc": "ドンナ[1] / オハナシガ[5] / スキカイ?[2]"
+ },
+ {
+  "key": "yr_ehon",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.1,
+  "text": "よし、読んであげよう。",
+  "acc": "ヨシ,[1] / ヨンデアゲヨオ.[1]"
+ },
+ {
+  "key": "yg_ehon",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "絵本、読んでくれ！",
+  "acc": "エホン,[2] / ヨンデクレ![1]"
+ },
+ {
+  "key": "yga_ehon",
+  "who": "gaojii",
+  "style": "Happy",
+  "sec": 1.7,
+  "text": "絵本、読もうか？",
+  "acc": "エホン,[2] / ヨモオカ?[1]"
+ },
+ {
+  "key": "ygr_ehon",
+  "who": "gaojii",
+  "style": "Happy",
+  "sec": 1.7,
+  "text": "よし、読んであげよう。",
+  "acc": "ヨシ,[1] / ヨンデアゲヨオ.[1]"
+ },
+ {
+  "key": "ya_samui",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "なんだか震えてるね。",
+  "acc": "ナンダカ[1] / フルエテルネ.[6]"
+ },
+ {
+  "key": "yb_samui",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "どの上着にする？",
+  "acc": "ドノ[1] / ウワギニスル?[6]"
+ },
+ {
+  "key": "yr_samui",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "はい。これであったかいね。",
+  "acc": "ハイ.[1] / コレデアッタカイネ.[4]"
+ },
+ {
+  "key": "yg_samui",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "さ、寒くないぞ！",
+  "acc": "サ,[2] / サムクナイゾ![3]"
+ },
+ {
+  "key": "yga_samui",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "なんだか震えてるね。",
+  "acc": "ナンダカ[1] / フルエテルネ.[6]"
+ },
+ {
+  "key": "ygr_samui",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "はい。これであったかいね。",
+  "acc": "ハイ.[1] / コレデアッタカイネ.[4]"
+ },
+ {
+  "key": "ya_onaka",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "お腹押さえて、どうしたの？",
+  "acc": "オナカ[3] / オサエテ,[2] / ドオシタノ?[1]"
+ },
+ {
+  "key": "yb_onaka",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "何が食べたい？",
+  "acc": "ナニガ[1] / タベタイ?[1]"
+ },
+ {
+  "key": "yr_onaka",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "じゃあ、りんご剥こうね。",
+  "acc": "ジャア,[1] / リンゴ[3] / ムコオネ.[4]"
+ },
+ {
+  "key": "yg_onaka",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "腹、減ったー！",
+  "acc": "ハラ,[2] / ヘッタア![3]"
+ },
+ {
+  "key": "yga_onaka",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 2.8,
+  "text": "お腹押さえて、どうしたの？",
+  "acc": "オナカ[3] / オサエテ,[2] / ドオシタノ?[1]"
+ },
+ {
+  "key": "ygr_onaka",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "じゃあ、りんご剥こうね。",
+  "acc": "ジャア,[1] / リンゴ[3] / ムコオネ.[4]"
+ },
+ {
+  "key": "ya_atsui",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "あっ、どうしたの？",
+  "acc": "アッ,[1] / ドオシタノ?[1]"
+ },
+ {
+  "key": "yb_atsui",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "手を見せて。大丈夫？",
+  "acc": "テオ[1] / ミセテ.[1] / ダイジョオブ?[3]"
+ },
+ {
+  "key": "yr_atsui",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.7,
+  "text": "よかった。気をつけてね。",
+  "acc": "ヨカッタ.[1] / キオツケテネ.[3]"
+ },
+ {
+  "key": "yg_atsui",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "あちっ！",
+  "acc": "ア[1] / チッ![2]"
+ },
+ {
+  "key": "yga_atsui",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "あっ、どうしたの？",
+  "acc": "アッ,[1] / ドオシタノ?[1]"
+ },
+ {
+  "key": "ygr_atsui",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "よかった。気をつけてね。",
+  "acc": "ヨカッタ.[1] / キオツケテネ.[3]"
+ },
+ {
+  "key": "ya_ajimi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "味見、してみる？",
+  "acc": "アジミ,[3] / シテミル?[3]"
+ },
+ {
+  "key": "yb_ajimi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "もっと甘くする？",
+  "acc": "モット[1] / アマクスル?[5]"
+ },
+ {
+  "key": "yr_ajimi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "ふふ、ありがとう。",
+  "acc": "フフ,[1] / アリガトオ.[2]"
+ },
+ {
+  "key": "yg_ajimi",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "うまい！",
+  "acc": "ウマイ![2]"
+ },
+ {
+  "key": "yga_ajimi",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "味見、してみる？",
+  "acc": "アジミ,[3] / シテミル?[3]"
+ },
+ {
+  "key": "ygr_ajimi",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "ふふ、ありがとう。",
+  "acc": "フフ,[1] / アリガトオ.[2]"
+ },
+ {
+  "key": "ya_juice",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 2.0,
+  "text": "冷蔵庫を開けて、何を探してるの？",
+  "acc": "レエゾオコオ[3] / アケテ,[3] / ナニオ[1] / サガシテルノ?[5]"
+ },
+ {
+  "key": "yb_juice",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.8,
+  "text": "りんごとオレンジ、どっちにする？",
+  "acc": "リンゴト[4] / オレンジ,[2] / ドッチニスル?[1]"
+ },
+ {
+  "key": "yr_juice",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.1,
+  "text": "はい、どうぞ。",
+  "acc": "ハイ,[1] / ドオゾ.[1]"
+ },
+ {
+  "key": "yg_juice",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "ジュース、飲みたい！",
+  "acc": "ジュウス,[1] / ノミタイ![1]"
+ },
+ {
+  "key": "yga_juice",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 2.0,
+  "text": "冷蔵庫を開けて、何を探してるの？",
+  "acc": "レエゾオコオ[3] / アケテ,[3] / ナニオ[1] / サガシテルノ?[5]"
+ },
+ {
+  "key": "ygr_juice",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.1,
+  "text": "はい、どうぞ。",
+  "acc": "ハイ,[1] / ドオゾ.[1]"
+ },
+ {
+  "key": "ya_yasai",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "野菜、洗ってくれる？",
+  "acc": "ヤサイ,[3] / アラッテクレル?[7]"
+ },
+ {
+  "key": "yb_yasai",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "どうやって洗う？",
+  "acc": "ドオ[1] / ヤッテ[3] / アラウ?[3]"
+ },
+ {
+  "key": "yr_yasai",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "上手だね。ありがとう。",
+  "acc": "ジョオズダネ.[3] / アリガトオ.[2]"
+ },
+ {
+  "key": "yg_yasai",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "俺がやる！",
+  "acc": "オレガ[3] / ヤル![2]"
+ },
+ {
+  "key": "yga_yasai",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 2.0,
+  "text": "野菜、洗ってくれる？",
+  "acc": "ヤサイ,[3] / アラッテクレル?[7]"
+ },
+ {
+  "key": "ygr_yasai",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 2.6,
+  "text": "上手だね。ありがとう。",
+  "acc": "ジョオズダネ.[3] / アリガトオ.[2]"
+ },
+ {
+  "key": "ya_konnichiwa",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.3,
+  "text": "こんにちは。いい天気だね。",
+  "acc": "コンニチワ.[5] / イイ[1] / テンキダネ.[1]"
+ },
+ {
+  "key": "yb_konnichiwa",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "誰と来たのかな？",
+  "acc": "ダレト[1] / キタノカナ?[1]"
+ },
+ {
+  "key": "yr_konnichiwa",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.8,
+  "text": "そうかい。気をつけて遊ぶんだよ。",
+  "acc": "ソオカイ.[4] / キオツケテ[3] / アソブンダヨ.[3]"
+ },
+ {
+  "key": "yg_konnichiwa",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "こんにちは！",
+  "acc": "コンニチワ![5]"
+ },
+ {
+  "key": "ya_ball",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.7,
+  "text": "ボール、転がってきたよ。",
+  "acc": "ボオル,[3] / コロガッテキタヨ.[6]"
+ },
+ {
+  "key": "yb_ball",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.6,
+  "text": "一緒に遊んでもいい？",
+  "acc": "イッショニ[4] / アソンデモ[4] / イイ?[1]"
+ },
+ {
+  "key": "yr_ball",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.8,
+  "text": "はい、どうぞ。投げるよ！",
+  "acc": "ハイ,[1] / ドオゾ.[1] / ナゲルヨ![2]"
+ },
+ {
+  "key": "yg_ball",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "ボール、返してくれ！",
+  "acc": "ボオル,[3] / カエシテクレ![2]"
+ },
+ {
+  "key": "ya_motto",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "そろそろ帰る時間だよ。",
+  "acc": "ソロソロ[1] / カエル[1] / ジカンダヨ.[4]"
+ },
+ {
+  "key": "yb_motto",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "じゃあ、あと何回？",
+  "acc": "ジャア,[1] / アト[1] / ナンカイ?[3]"
+ },
+ {
+  "key": "yr_motto",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.9,
+  "text": "分かった。一回だけね。",
+  "acc": "ワカッタ.[2] / イッカイダケネ.[3]"
+ },
+ {
+  "key": "yg_motto",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "もっと遊びたい！",
+  "acc": "モット[1] / アソビタイ![4]"
+ },
+ {
+  "key": "yga_motto",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 3.2,
+  "text": "そろそろ帰る時間だよ。",
+  "acc": "ソロソロ[1] / カエル[1] / ジカンダヨ.[4]"
+ },
+ {
+  "key": "ygr_motto",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 2.3,
+  "text": "分かった。一回だけね。",
+  "acc": "ワカッタ.[2] / イッカイダケネ.[3]"
+ },
+ {
+  "key": "ya_tanoshikatta",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "公園、どうだった？",
+  "acc": "コオエン,[4] / ドオダッタ?[1]"
+ },
+ {
+  "key": "yb_tanoshikatta",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "また来たい？",
+  "acc": "マタキタイ?[3]"
+ },
+ {
+  "key": "yr_tanoshikatta",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "じゃあ、また来ようね。",
+  "acc": "ジャア,[1] / マタコヨオネ.[3]"
+ },
+ {
+  "key": "yg_tanoshikatta",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "ブランコに乗って、楽しかったぜ！",
+  "acc": "ブランコニ[1] / ノッテ,[3] / タノシカッタゼ![3]"
+ },
+ {
+  "key": "yga_tanoshikatta",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "公園、どうだった？",
+  "acc": "コオエン,[4] / ドオダッタ?[1]"
+ },
+ {
+  "key": "ygr_tanoshikatta",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 2.2,
+  "text": "じゃあ、また来ようね。",
+  "acc": "ジャア,[1] / マタコヨオネ.[3]"
+ },
+ {
+  "key": "ya_tearai",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.9,
+  "text": "砂だらけの手で、食べちゃだめよ。",
+  "acc": "スナダラケノ[3] / テデ,[1] / タベチャ[1] / ダメヨ.[2]"
+ },
+ {
+  "key": "yb_tearai",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "どこで洗う？",
+  "acc": "ドコデ[1] / アラウ?[3]"
+ },
+ {
+  "key": "yr_tearai",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "いってらっしゃい。",
+  "acc": "イッテラッシャイ.[7]"
+ },
+ {
+  "key": "yg_tearai",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "手、洗ってくる！",
+  "acc": "テ,[2] / アラッテクル![5]"
+ },
+ {
+  "key": "yga_tearai",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.9,
+  "text": "砂だらけの手で、食べちゃだめよ。",
+  "acc": "スナダラケノ[3] / テデ,[1] / タベチャ[1] / ダメヨ.[2]"
+ },
+ {
+  "key": "ygr_tearai",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.1,
+  "text": "いってらっしゃい。",
+  "acc": "イッテラッシャイ.[7]"
+ },
+ {
+  "key": "ya_chouchou",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 1.9,
+  "text": "見て！ 何か飛んでるよ。",
+  "acc": "ミテ![1] / ナニカ[1] / トンデルヨ.[3]"
+ },
+ {
+  "key": "yb_chouchou",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 1.5,
+  "text": "どこに止まったかな？",
+  "acc": "ドコニ[1] / トマッタカナ?[4]"
+ },
+ {
+  "key": "yr_chouchou",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 1.8,
+  "text": "本当だ。可愛いね。",
+  "acc": "ホントオダ.[5] / カワイイネ.[3]"
+ },
+ {
+  "key": "yg_chouchou",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.0,
+  "text": "ちょうちょだ！",
+  "acc": "チョオチョダ![1]"
+ },
+ {
+  "key": "ya_daijoubu",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.9,
+  "text": "えーん、転んじゃった…",
+  "acc": "エエン,[1] / コロンジャッタ...[4]"
+ },
+ {
+  "key": "yb_daijoubu",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.3,
+  "text": "膝が痛いよ…",
+  "acc": "ヒザガ[3] / イタイヨ...[2]"
+ },
+ {
+  "key": "yr_daijoubu",
+  "who": "chu",
+  "style": "標準",
+  "sec": 2.2,
+  "text": "ありがとう。ちょっと治ったよ。",
+  "acc": "アリガトオ.[2] / チョット[1] / ナオッタヨ.[2]"
+ },
+ {
+  "key": "yg_daijoubu",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "おい、大丈夫か？",
+  "acc": "オイ,[1] / ダイジョオブカ?[3]"
+ },
+ {
+  "key": "ya_namae",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 1.8,
+  "text": "ねえ、何ていう名前？",
+  "acc": "ネエ,[1] / ナンテイウ[5] / ナマエ?[3]"
+ },
+ {
+  "key": "yb_namae",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 2.0,
+  "text": "私は、みい。何歳？",
+  "acc": "ワタシワ,[4] / ミイ.[1] / ナンサイ?[1]"
+ },
+ {
+  "key": "yr_namae",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 1.3,
+  "text": "一緒に遊ぼう！",
+  "acc": "イッショニ[4] / アソボオ![4]"
+ },
+ {
+  "key": "yg_namae",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "俺は、がおだ！",
+  "acc": "オレワ,[3] / ガオダ![2]"
+ },
+ {
+  "key": "ya_mazete",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.8,
+  "text": "砂で、お山を作ってるの。",
+  "acc": "スナデ,[3] / オヤマオ[4] / ツクッテルノ.[2]"
+ },
+ {
+  "key": "yb_mazete",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.6,
+  "text": "いいよ。トンネル掘る？",
+  "acc": "イイヨ.[1] / トンネルホル?[5]"
+ },
+ {
+  "key": "yr_mazete",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.2,
+  "text": "一緒に作ろう！",
+  "acc": "イッショニ[4] / ツクロオ![2]"
+ },
+ {
+  "key": "yg_mazete",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "俺も混ぜて！",
+  "acc": "オレモマゼテ![4]"
+ },
+ {
+  "key": "ya_meni",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "目、こすってどうしたの？",
+  "acc": "メ,[2] / コスッテ[2] / ドオシタノ?[1]"
+ },
+ {
+  "key": "yb_meni",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.8,
+  "text": "見せて。こすっちゃだめよ。",
+  "acc": "ミセテ.[1] / コスッチャ[2] / ダメヨ.[2]"
+ },
+ {
+  "key": "yr_meni",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "お水で洗おうね。",
+  "acc": "オミズデ[4] / アラオオネ.[5]"
+ },
+ {
+  "key": "yg_meni",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "目、いてえ！",
+  "acc": "メ,[2] / イテエ![2]"
+ },
+ {
+  "key": "yga_meni",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "目、こすってどうしたの？",
+  "acc": "メ,[2] / コスッテ[2] / ドオシタノ?[1]"
+ },
+ {
+  "key": "ygr_meni",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "お水で洗おうね。",
+  "acc": "オミズデ[4] / アラオオネ.[5]"
+ },
+ {
+  "key": "ya_fumanaide",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.6,
+  "text": "よいしょ。通るよー。",
+  "acc": "ヨイショ.[1] / トオルヨオ.[1]"
+ },
+ {
+  "key": "yb_fumanaide",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 3.4,
+  "text": "ごめん。どこを通ればいい？",
+  "acc": "ゴメン.[3] / ドコオ[1] / トオレバ[1] / イイ?[1]"
+ },
+ {
+  "key": "yr_fumanaide",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.7,
+  "text": "分かった。気をつけるね。",
+  "acc": "ワカッタ.[2] / キオ[2] / ツケルネ.[2]"
+ },
+ {
+  "key": "yg_fumanaide",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "踏むなよ！",
+  "acc": "フムナヨ![2]"
+ },
+ {
+  "key": "ya_douzo",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.7,
+  "text": "スコップ、ないなあ…",
+  "acc": "スコップ,[2] / ナイナア...[1]"
+ },
+ {
+  "key": "yb_douzo",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.9,
+  "text": "ありがとう！ 一緒に使う？",
+  "acc": "アリガトオ![2] / イッショニ[4] / ツカウ?[3]"
+ },
+ {
+  "key": "yr_douzo",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.8,
+  "text": "優しいね。ありがとう。",
+  "acc": "ヤサシイネ.[5] / アリガトオ.[2]"
+ },
+ {
+  "key": "yg_douzo",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "ほら、使えよ。",
+  "acc": "ホラ,[1] / ツカエヨ.[3]"
+ },
+ {
+  "key": "ya_kawatte",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.6,
+  "text": "ブランコ、楽しいなあ。",
+  "acc": "ブランコ,[1] / タノシイナア.[3]"
+ },
+ {
+  "key": "yb_kawatte",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.7,
+  "text": "あと十、数えたらね。",
+  "acc": "アト[1] / ジュウ,[1] / カゾエタラネ.[2]"
+ },
+ {
+  "key": "yr_kawatte",
+  "who": "pyon",
+  "style": "Happy",
+  "sec": 1.4,
+  "text": "はい、どうぞ！",
+  "acc": "ハイ,[1] / ドオゾ![1]"
+ },
+ {
+  "key": "yg_kawatte",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "ブランコ、代わってくれ！",
+  "acc": "ブランコ,[1] / カワッテクレ![6]"
+ },
+ {
+  "key": "ya_oshite",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "ブランコ、乗る？",
+  "acc": "ブランコ,[1] / ノル?[2]"
+ },
+ {
+  "key": "yb_oshite",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "どのくらい高くする？",
+  "acc": "ドノクライ[1] / タカクスル?[2]"
+ },
+ {
+  "key": "yr_oshite",
+  "who": "papa",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "いくよー。それー！",
+  "acc": "イクヨオ.[4] / ソレエ![3]"
+ },
+ {
+  "key": "yg_oshite",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "背中、押してくれ！",
+  "acc": "セナカ,[3] / オシテクレ![5]"
+ },
+ {
+  "key": "yga_oshite",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 2.0,
+  "text": "ブランコ、乗る？",
+  "acc": "ブランコ,[1] / ノル?[2]"
+ },
+ {
+  "key": "ygr_oshite",
+  "who": "gaopapa",
+  "style": "ノーマル",
+  "sec": 2.1,
+  "text": "いくよー。それー！",
+  "acc": "イクヨオ.[4] / ソレエ![3]"
+ },
+ {
+  "key": "ya_takai",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 2.4,
+  "text": "ジャングルジムのてっぺんまで、登ろうよ。",
+  "acc": "ジャングルジムノ[5] / テッペンマデ,[3] / ノボロオヨ.[3]"
+ },
+ {
+  "key": "yb_takai",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 2.1,
+  "text": "じゃあ、真ん中まで一緒に行く？",
+  "acc": "ジャア,[1] / マンナカマデ[5] / イッショニ[4] / イク?[2]"
+ },
+ {
+  "key": "yr_takai",
+  "who": "mii",
+  "style": "ふつー",
+  "sec": 1.7,
+  "text": "偉い！ ゆっくり行こうね。",
+  "acc": "エライ![2] / ユックリ[3] / イコオネ.[2]"
+ },
+ {
+  "key": "yg_takai",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "こ、怖くなんかないぞ！",
+  "acc": "コ,[2] / コワク[2] / ナンカ[1] / ナイゾ![1]"
+ },
+ {
+  "key": "ya_yasumu",
+  "who": "chu",
+  "style": "標準",
+  "sec": 2.6,
+  "text": "ほら、走って！ もっと遊ぼうよ！",
+  "acc": "ホラ,[1] / ハシッテ![2] / モット[1] / アソボオヨ![3]"
+ },
+ {
+  "key": "yb_yasumu",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.9,
+  "text": "じゃあ、ベンチで休もうか？",
+  "acc": "ジャア,[1] / ベンチデ[1] / ヤスモオカ?[2]"
+ },
+ {
+  "key": "yr_yasumu",
+  "who": "chu",
+  "style": "標準",
+  "sec": 1.7,
+  "text": "お水飲んで、また遊ぼう！",
+  "acc": "オミズノンデ,[4] / マタ[2] / アソボオ![4]"
+ },
+ {
+  "key": "yg_yasumu",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "ちょっと待ってくれ！",
+  "acc": "チョット[1] / マッテクレ![1]"
+ },
+ {
+  "key": "ya_kudasai",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 3.9,
+  "text": "いらっしゃいませ。",
+  "acc": "イラッシャイマセ.[6]"
+ },
+ {
+  "key": "yb_kudasai",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "袋に入れますか？",
+  "acc": "フクロニ[3] / イレマスカ?[3]"
+ },
+ {
+  "key": "yr_kudasai",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 2.0,
+  "text": "はい、どうぞ。ありがとうございました。",
+  "acc": "ハイ,[1] / ドオゾ.[1] / アリガトオ[2] / ゴザイマシタ.[4]"
+ },
+ {
+  "key": "yg_kudasai",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "これ、くれ！",
+  "acc": "コレ,[2] / クレ![2]"
+ },
+ {
+  "key": "ya_shingou",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "信号、赤だよ。",
+  "acc": "シンゴオ,[4] / アカダヨ.[1]"
+ },
+ {
+  "key": "yb_shingou",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "いつ渡れるかな？",
+  "acc": "イツ[1] / ワタレルカナ?[5]"
+ },
+ {
+  "key": "yr_shingou",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.8,
+  "text": "そうね。手を繋いで渡ろう。",
+  "acc": "ソオネ.[3] / テオ[1] / ツナイデ[4] / ワタロオ.[4]"
+ },
+ {
+  "key": "yg_shingou",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "赤は止まるんだぜ！",
+  "acc": "アカワ[1] / トマルンダゼ![3]"
+ },
+ {
+  "key": "yga_shingou",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "信号、赤だよ。",
+  "acc": "シンゴオ,[4] / アカダヨ.[1]"
+ },
+ {
+  "key": "ygr_shingou",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 2.9,
+  "text": "そうね。手を繋いで渡ろう。",
+  "acc": "ソオネ.[3] / テオ[1] / ツナイデ[4] / ワタロオ.[4]"
+ },
+ {
+  "key": "ya_maigo",
+  "who": "inukei",
+  "style": "ノーマル",
+  "sec": 4.4,
+  "text": "僕、どうしたの？",
+  "acc": "ボク,[1] / ドオシタノ?[1]"
+ },
+ {
+  "key": "yb_maigo",
+  "who": "inukei",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "お名前、言えるかな？",
+  "acc": "オナマエ,[4] / イエルカナ?[4]"
+ },
+ {
+  "key": "yr_maigo",
+  "who": "inukei",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "よし。一緒に探そう。",
+  "acc": "ヨシ.[1] / イッショニ[4] / サガソオ.[4]"
+ },
+ {
+  "key": "yg_maigo",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "ママが、いなくなった！",
+  "acc": "ママガ,[1] / イナク[2] / ナッタ![1]"
+ },
+ {
+  "key": "ya_tadaima",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.6,
+  "text": "おかえり。どこに行ってきたのかな？",
+  "acc": "オカエリ.[4] / ドコニ[1] / イッテキタノカナ?[4]"
+ },
+ {
+  "key": "yb_tadaima",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.0,
+  "text": "何を買ったのかな？",
+  "acc": "ナニオ[1] / カッタノカナ?[3]"
+ },
+ {
+  "key": "yr_tadaima",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.1,
+  "text": "そうかい。良かったねえ。",
+  "acc": "ソオカイ.[4] / ヨカッタネエ.[1]"
+ },
+ {
+  "key": "yg_tadaima",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "スーパーに行ってきたぜ！",
+  "acc": "スウパアニ[1] / イッテキタゼ![4]"
+ },
+ {
+  "key": "yga_tadaima",
+  "who": "gaojii",
+  "style": "Happy",
+  "sec": 2.4,
+  "text": "おかえり。どこに行ってきたのかな？",
+  "acc": "オカエリ.[4] / ドコニ[1] / イッテキタノカナ?[4]"
+ },
+ {
+  "key": "ygr_tadaima",
+  "who": "gaojii",
+  "style": "Happy",
+  "sec": 1.9,
+  "text": "そうかい。良かったねえ。",
+  "acc": "ソオカイ.[4] / ヨカッタネエ.[1]"
+ },
+ {
+  "key": "ya_otsuri",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "はい、お釣りです。",
+  "acc": "ハイ,[1] / オツリデス.[4]"
+ },
+ {
+  "key": "yb_otsuri",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 1.8,
+  "text": "お買い物、偉いね。誰と来たの？",
+  "acc": "オカイモノ,[5] / エライネ.[2] / ダレト[1] / キタノ?[1]"
+ },
+ {
+  "key": "yr_otsuri",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "また来てね。",
+  "acc": "マタキテネ.[3]"
+ },
+ {
+  "key": "yg_otsuri",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "ありがとな！",
+  "acc": "アリガトナ![2]"
+ },
+ {
+  "key": "ya_butsukatta",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.5,
+  "text": "おっと、ごめんよ。",
+  "acc": "オット,[1] / ゴメンヨ.[3]"
+ },
+ {
+  "key": "yb_butsukatta",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.4,
+  "text": "怪我はないかい？",
+  "acc": "ケガワ[2] / ナイカイ?[1]"
+ },
+ {
+  "key": "yr_butsukatta",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.9,
+  "text": "良かった。気をつけてね。",
+  "acc": "ヨカッタ.[1] / キオツケテネ.[3]"
+ },
+ {
+  "key": "yg_butsukatta",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "悪い、ごめんな！",
+  "acc": "ワルイ,[2] / ゴメンナ![3]"
+ },
+ {
+  "key": "ya_tsukareta",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "たくさん歩いたね。",
+  "acc": "タクサン[4] / アルイタネ.[2]"
+ },
+ {
+  "key": "yb_tsukareta",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "どこかで座ろうか？",
+  "acc": "ドコカデ[1] / スワロオカ?[3]"
+ },
+ {
+  "key": "yr_tsukareta",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "いいよ。少し休もうね。",
+  "acc": "イイヨ.[1] / スコシ[2] / ヤスモオネ.[2]"
+ },
+ {
+  "key": "yg_tsukareta",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "足、疲れたー！",
+  "acc": "アシ,[2] / ツカレタア![2]"
+ },
+ {
+  "key": "yga_tsukareta",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "たくさん歩いたね。",
+  "acc": "タクサン[4] / アルイタネ.[2]"
+ },
+ {
+  "key": "ygr_tsukareta",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "いいよ。少し休もうね。",
+  "acc": "イイヨ.[1] / スコシ[2] / ヤスモオネ.[2]"
+ },
+ {
+  "key": "ya_hoshii",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.8,
+  "text": "おもちゃ売り場だよ。見るだけね。",
+  "acc": "オモチャウリバダヨ.[4] / ミルダケネ.[1]"
+ },
+ {
+  "key": "yb_hoshii",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.9,
+  "text": "じゃあ、お誕生日まで待てる？",
+  "acc": "ジャア,[1] / オタンジョウビマデ[4] / マテル?[2]"
+ },
+ {
+  "key": "yr_hoshii",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "偉いね。覚えておくね。",
+  "acc": "エライネ.[2] / オボエテオクネ.[2]"
+ },
+ {
+  "key": "yg_hoshii",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "これ、欲しい！",
+  "acc": "コレ,[2] / ホシイ![2]"
+ },
+ {
+  "key": "yga_hoshii",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.9,
+  "text": "おもちゃ売り場だよ。見るだけね。",
+  "acc": "オモチャウリバダヨ.[4] / ミルダケネ.[1]"
+ },
+ {
+  "key": "ygr_hoshii",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "偉いね。覚えておくね。",
+  "acc": "エライネ.[2] / オボエテオクネ.[2]"
+ },
+ {
+  "key": "ya_gyuunyuu",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "何かお探しですか？",
+  "acc": "ナニカオサガシデスカ?[5]"
+ },
+ {
+  "key": "yb_gyuunyuu",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "あちらですよ。お使いかな？",
+  "acc": "アチラデスヨ.[4] / オツカイカナ?[6]"
+ },
+ {
+  "key": "yr_gyuunyuu",
+  "who": "tenin",
+  "style": "ノーマル",
+  "sec": 1.1,
+  "text": "偉いねえ。",
+  "acc": "エライネエ.[2]"
+ },
+ {
+  "key": "yg_gyuunyuu",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 2.5,
+  "text": "牛乳、どこだ？",
+  "acc": "ギュウニュウ,[4] / ドコダ?[1]"
+ },
+ {
+  "key": "ya_cart",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.7,
+  "text": "カート、押してくれる？",
+  "acc": "カアト,[1] / オシテクレル?[6]"
+ },
+ {
+  "key": "yb_cart",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.3,
+  "text": "どっちに行く？",
+  "acc": "ドッチニ[1] / イク?[2]"
+ },
+ {
+  "key": "yr_cart",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "助かるわ。",
+  "acc": "タスカルワ.[3]"
+ },
+ {
+  "key": "yg_cart",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "俺が押す！",
+  "acc": "オレガ[3] / オス![2]"
+ },
+ {
+  "key": "yga_cart",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "カート、押してくれる？",
+  "acc": "カアト,[1] / オシテクレル?[6]"
+ },
+ {
+  "key": "ygr_cart",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.2,
+  "text": "助かるわ。",
+  "acc": "タスカルワ.[3]"
+ },
+ {
+  "key": "ya_omoi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "この袋、持てる？",
+  "acc": "コノ[2] / フクロ,[3] / モテル?[2]"
+ },
+ {
+  "key": "yb_omoi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.8,
+  "text": "じゃあ、半分ずつ持とうか。",
+  "acc": "ジャア,[1] / ハンブンズツ[5] / モトオカ.[1]"
+ },
+ {
+  "key": "yr_omoi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.7,
+  "text": "ありがとう。力持ちね。",
+  "acc": "アリガトオ.[2] / チカラモチネ.[3]"
+ },
+ {
+  "key": "yg_omoi",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "お、重くないぞ！",
+  "acc": "オ,[2] / オモクナイゾ![4]"
+ },
+ {
+  "key": "yga_omoi",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "この袋、持てる？",
+  "acc": "コノ[2] / フクロ,[3] / モテル?[2]"
+ },
+ {
+  "key": "ygr_omoi",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "ありがとう。力持ちね。",
+  "acc": "アリガトオ.[2] / チカラモチネ.[3]"
+ },
+ {
+  "key": "ya_okashi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "お菓子、一つ選んでいいよ。",
+  "acc": "オカシ,[2] / ヒトツ[2] / エランデイイヨ.[2]"
+ },
+ {
+  "key": "yb_okashi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "どうしてそれにしたの？",
+  "acc": "ドオシテ[1] / ソレニシタノ?[5]"
+ },
+ {
+  "key": "yr_okashi",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.7,
+  "text": "いいね。籠に入れてね。",
+  "acc": "イイネ.[1] / カゴニ[3] / イレテネ.[4]"
+ },
+ {
+  "key": "yg_okashi",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "これにするぜ！",
+  "acc": "コレニスルゼ![5]"
+ },
+ {
+  "key": "yga_okashi",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.7,
+  "text": "お菓子、一つ選んでいいよ。",
+  "acc": "オカシ,[2] / ヒトツ[2] / エランデイイヨ.[2]"
+ },
+ {
+  "key": "ygr_okashi",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "いいね。籠に入れてね。",
+  "acc": "イイネ.[1] / カゴニ[3] / イレテネ.[4]"
+ },
+ {
+  "key": "ya_yuzuru",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.4,
+  "text": "よっこいしょ…。混んでるねえ。",
+  "acc": "ヨッコイショ....[5] / コンデルネエ.[1]"
+ },
+ {
+  "key": "yb_yuzuru",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.6,
+  "text": "ありがとう。どこまで行くのかな？",
+  "acc": "アリガトオ.[2] / ドコマデ[1] / イクノカナ?[2]"
+ },
+ {
+  "key": "yr_yuzuru",
+  "who": "kamejii",
+  "style": "ノーマル",
+  "sec": 2.2,
+  "text": "そうかい。優しいねえ。",
+  "acc": "ソオカイ.[4] / ヤサシイネエ.[5]"
+ },
+ {
+  "key": "yg_yuzuru",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "ここ、座れよ。",
+  "acc": "ココ,[2] / スワレヨ.[3]"
+ },
+ {
+  "key": "ya_shizuka",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.8,
+  "text": "電車の中では、静かにね。",
+  "acc": "デンシャノナカデワ,[5] / シズカニネ.[1]"
+ },
+ {
+  "key": "yb_shizuka",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.4,
+  "text": "窓から何が見える？",
+  "acc": "マドカラ[1] / ナニガ[1] / ミエル?[2]"
+ },
+ {
+  "key": "yr_shizuka",
+  "who": "mama",
+  "style": "hutuu_hutuu",
+  "sec": 1.6,
+  "text": "本当だ。綺麗ね。",
+  "acc": "ホントオダ.[5] / キレエネ.[1]"
+ },
+ {
+  "key": "yg_shizuka",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.4,
+  "text": "静かにするぜ。",
+  "acc": "シズカニスルゼ.[1]"
+ },
+ {
+  "key": "yga_shizuka",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.9,
+  "text": "電車の中では、静かにね。",
+  "acc": "デンシャノナカデワ,[5] / シズカニネ.[1]"
+ },
+ {
+  "key": "ygr_shizuka",
+  "who": "gaomama",
+  "style": "hutuu_hutuu",
+  "sec": 1.5,
+  "text": "本当だ。綺麗ね。",
+  "acc": "ホントオダ.[5] / キレエネ.[1]"
+ },
+ {
+  "key": "ya_orimasu",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.5,
+  "text": "むぎゅー。混んでるなあ。",
+  "acc": "ムギュウ.[2] / コンデルナア.[1]"
+ },
+ {
+  "key": "yb_orimasu",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.9,
+  "text": "あっ、ごめんね。通れる？",
+  "acc": "アッ,[1] / ゴメンネ.[4] / トオレル?[3]"
+ },
+ {
+  "key": "yr_orimasu",
+  "who": "doshin",
+  "style": "Calm",
+  "sec": 1.3,
+  "text": "気をつけてね。",
+  "acc": "キオツケテネ.[3]"
+ },
+ {
+  "key": "yg_orimasu",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.2,
+  "text": "降りるぞー！",
+  "acc": "オリルゾオ![2]"
+ },
+ {
+  "key": "ya_kippu",
+  "who": "ekiin",
+  "style": "ノーマル",
+  "sec": 1.5,
+  "text": "切符は持ってるかな？",
+  "acc": "キップワモッテルカナ?[5]"
+ },
+ {
+  "key": "yb_kippu",
+  "who": "ekiin",
+  "style": "ノーマル",
+  "sec": 1.6,
+  "text": "どこまで行くのかな？",
+  "acc": "ドコマデ[1] / イクノカナ?[2]"
+ },
+ {
+  "key": "yr_kippu",
+  "who": "ekiin",
+  "style": "ノーマル",
+  "sec": 1.7,
+  "text": "いってらっしゃい。楽しんでね。",
+  "acc": "イッテラッシャイ.[7] / タノシンデネ.[3]"
+ },
+ {
+  "key": "yg_kippu",
+  "who": "gao",
+  "style": "ノーマル",
+  "sec": 1.3,
+  "text": "切符、あるぜ！",
+  "acc": "キップ,[3] / アルゼ![1]"
+ }
+]
