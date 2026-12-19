@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ことばすごろく ようちえん（しさく）</title>
+<title>ことばすごろく ようじばん</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@700&display=swap">
 <style>
 :root { --ink: #2B2A33; --display: "Mochiy Pop One", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif; --panel: 30dvh; }
@@ -41,6 +41,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #9FD487; fon
 #start .box { text-align: center; }
 #start h1 { margin: 0 0 .5em; font-size: clamp(30px, 8.5vw, 72px); font-weight: 400; color: #fff; -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; letter-spacing: .02em; line-height: 1.25; }
 #start h1 small { display: block; font-size: .5em; }
+#stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3vmin; width: min(92vw, 620px); margin: 0 auto; }
+button.stage { font-family: var(--display); font-size: clamp(16px, 4.4vw, 28px); color: var(--ink); background: #FFFFFF; border: 5px solid var(--ink); border-radius: 28px; box-shadow: 0 7px 0 var(--ink); padding: 1vmin 1vmin 1.6vmin; display: flex; flex-direction: column; align-items: center; }
+button.stage:nth-child(1) { background: #FFF1E6; } button.stage:nth-child(2) { background: #FFE6EE; } button.stage:nth-child(3) { background: #E6F7DD; } button.stage:nth-child(4) { background: #E3F3FF; }
+button.stage:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
+button.stage svg { width: 100%; height: auto; aspect-ratio: 300 / 280; }
 button.big { font-family: var(--display); font-size: clamp(26px, 7vw, 54px); padding: .45em 1.3em; border-radius: 999px; border: 6px solid var(--ink); background: #FFD25E; color: var(--ink); box-shadow: 0 8px 0 var(--ink); }
 button.big:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink); }
 #again { position: fixed; left: 50%; bottom: calc(var(--panel) + 4dvh); transform: translateX(-50%); display: none; z-index: 30; }
@@ -58,7 +63,7 @@ button.big:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink); 
 <div id="nar"></div>
 <div id="scene"><svg id="sceneSvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice"></svg>
   <div class="bub" id="bubP"></div><div class="bub" id="bubA"></div></div>
-<div id="start"><div class="box"><h1><small>ことばすごろく</small>ようちえん</h1><button class="big" id="go">▶ はじめる</button><div><button id="reset">レベルを もどす（おとなの かたへ）</button></div></div></div>
+<div id="start"><div class="box"><h1><small>ことばすごろく</small>ようじばん</h1><div id="stages"></div><div><button id="reset">レベルを もどす（おとなの かたへ）</button></div></div></div>
 <div id="again"><button class="big" id="againBtn">もういちど</button></div>
 <div id="credit">VOICEVOX:四国めたん／AivisSpeech</div>
 <script>

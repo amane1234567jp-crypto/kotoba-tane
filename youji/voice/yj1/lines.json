@@ -507,7 +507,7 @@
 {
 "key": "yb_denwa",
 "who": "kamejii",
-"text": "きょうは なにを したんだい？"
+"text": "きょうは なにを したのかな？"
 },
 {
 "key": "yr_denwa",
@@ -857,7 +857,7 @@
 {
 "key": "yb_konnichiwa",
 "who": "kamejii",
-"text": "だれと きたんだい？"
+"text": "だれと きたのかな？"
 },
 {
 "key": "yr_konnichiwa",
@@ -1292,12 +1292,12 @@
 {
 "key": "ya_tadaima",
 "who": "kamejii",
-"text": "おかえり。どこに いってきたんだい？"
+"text": "おかえり。どこに いってきたのかな？"
 },
 {
 "key": "yb_tadaima",
 "who": "kamejii",
-"text": "なにを かったんだい？"
+"text": "なにを かったのかな？"
 },
 {
 "key": "yr_tadaima",
@@ -1312,7 +1312,7 @@
 {
 "key": "yga_tadaima",
 "who": "gaojii",
-"text": "おかえり。どこに いってきたんだい？"
+"text": "おかえり。どこに いってきたのかな？"
 },
 {
 "key": "ygr_tadaima",
@@ -1537,7 +1537,7 @@
 {
 "key": "yb_yuzuru",
 "who": "kamejii",
-"text": "ありがとう。どこまで いくんだい？"
+"text": "ありがとう。どこまで いくのかな？"
 },
 {
 "key": "yr_yuzuru",

@@ -113,12 +113,43 @@ function heartHouse(g, x, y, s = 1) { // ゴール：おうち
   el("path", { d: `M${x} ${y + 14 * s} C${x - 22 * s} ${y - 2 * s} ${x - 14 * s} ${y - 20 * s} ${x} ${y - 8 * s} C${x + 14 * s} ${y - 20 * s} ${x + 22 * s} ${y - 2 * s} ${x} ${y + 14 * s} Z`, fill: "#FF6F91", ...S6(3) }, g);
 }
 function starPath(x, y, R, r) { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; d += (i ? "L" : "M") + (x + Math.cos(a) * rr).toFixed(1) + " " + (y + Math.sin(a) * rr).toFixed(1); } return d + "Z"; }
-kinder(gDecor, 760, 760, .78);
-slide(gDecor, 110, 500, .9);
-sandbox(gDecor, 480, 690, .8);
-tree(gDecor, 950, 1380, .9); tree(gDecor, 60, 1110, .9); tree(gDecor, 960, 650, .7);
-cloud(gDecor, 300, 330, .9); cloud(gDecor, 880, 120, .8);
-gate(gDecor, 130, 1230, .9);
+function bigHouse(g, x, y, s = 1) { // おうち（盤の かざり）
+  el("rect", { x: x - 130 * s, y: y - 150 * s, width: 260 * s, height: 150 * s, rx: 10, fill: "#FFF3E0", ...S6(6) }, g);
+  el("path", { d: `M${x - 160 * s} ${y - 140 * s} L${x} ${y - 260 * s} L${x + 160 * s} ${y - 140 * s} Z`, fill: "#FF8A7A", ...S6(6) }, g);
+  el("rect", { x: x - 96 * s, y: y - 120 * s, width: 70 * s, height: 60 * s, rx: 6, fill: "#CFEFFF", ...S6(5) }, g);
+  el("rect", { x: x + 30 * s, y: y - 90 * s, width: 60 * s, height: 90 * s, rx: 8, fill: "#C98B5A", ...S6(5) }, g);
+  el("rect", { x: x + 60 * s, y: y - 250 * s, width: 34 * s, height: 60 * s, fill: "#B07A45", ...S6(5) }, g);
+}
+function bench(g, x, y, s = 1) { el("rect", { x: x - 80 * s, y: y - 50 * s, width: 160 * s, height: 22 * s, rx: 6, fill: "#C98B5A", ...S6(5) }, g); el("rect", { x: x - 80 * s, y: y - 90 * s, width: 160 * s, height: 22 * s, rx: 6, fill: "#C98B5A", ...S6(5) }, g); el("path", { d: `M${x - 60 * s} ${y - 28 * s} V${y} M${x + 60 * s} ${y - 28 * s} V${y}`, ...S6(8 * s) }, g); }
+function swing(g, x, y, s = 1) {
+  el("path", { d: `M${x - 110 * s} ${y} L${x - 80 * s} ${y - 170 * s} H${x + 80 * s} L${x + 110 * s} ${y}`, fill: "none", stroke: "#7FC8F8", "stroke-width": 14 * s, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
+  el("path", { d: `M${x - 110 * s} ${y} L${x - 80 * s} ${y - 170 * s} H${x + 80 * s} L${x + 110 * s} ${y}`, fill: "none", ...S6(4 * s) }, g);
+  [-40, 40].forEach(dx => { el("path", { d: `M${x + (dx - 18) * s} ${y - 170 * s} V${y - 50 * s} M${x + (dx + 18) * s} ${y - 170 * s} V${y - 50 * s}`, ...S6(3 * s) }, g); el("rect", { x: x + (dx - 24) * s, y: y - 52 * s, width: 48 * s, height: 12 * s, rx: 4, fill: "#FFD25E", ...S6(3 * s) }, g); });
+}
+function shop(g, x, y, s = 1) {
+  el("rect", { x: x - 120 * s, y: y - 150 * s, width: 240 * s, height: 150 * s, fill: "#FFF3E0", ...S6(6) }, g);
+  for (let i = 0; i < 6; i++) el("path", { d: `M${x - 130 * s + i * 43 * s} ${y - 150 * s} h${43 * s} v${26 * s} a${21.5 * s} ${21.5 * s} 0 0 1 ${-43 * s} 0 Z`, fill: i % 2 ? "#FFFFFF" : "#FF6F91", ...S6(4) }, g);
+  el("rect", { x: x - 90 * s, y: y - 92 * s, width: 100 * s, height: 70 * s, rx: 6, fill: "#CFEFFF", ...S6(4) }, g);
+  [["#FF6F91", -66], ["#FFD25E", -40], ["#8BD46E", -14]].forEach(([c, dx]) => el("circle", { cx: x + dx * s, cy: y - 36 * s, r: 11 * s, fill: c, ...S6(3) }, g));
+  el("rect", { x: x + 30 * s, y: y - 90 * s, width: 60 * s, height: 90 * s, fill: "#CFEFFF", ...S6(4) }, g);
+}
+function train(g, x, y, s = 1) {
+  el("path", { d: `M${x - 200 * s} ${y + 10 * s} H${x + 200 * s}`, ...S6(8) }, g);
+  el("rect", { x: x - 170 * s, y: y - 110 * s, width: 340 * s, height: 110 * s, rx: 30 * s, fill: "#8BD46E", ...S6(6) }, g);
+  el("rect", { x: x - 170 * s, y: y - 40 * s, width: 340 * s, height: 16 * s, fill: "#FFD25E" }, g);
+  [-120, -50, 20, 90].forEach(dx => el("rect", { x: x + dx * s, y: y - 92 * s, width: 50 * s, height: 40 * s, rx: 8, fill: "#CFEFFF", ...S6(4) }, g));
+  [-110, 110].forEach(dx => el("circle", { cx: x + dx * s, cy: y + 2 * s, r: 18 * s, fill: "#666", ...S6(4) }, g));
+}
+function signal(g, x, y, s = 1) { el("path", { d: `M${x} ${y} V${y - 150 * s}`, ...S6(8 * s) }, g); el("rect", { x: x - 26 * s, y: y - 250 * s, width: 52 * s, height: 110 * s, rx: 14, fill: "#555", ...S6(5) }, g); el("circle", { cx: x, cy: y - 222 * s, r: 16 * s, fill: "#FF4D4D" }, g); el("circle", { cx: x, cy: y - 168 * s, r: 16 * s, fill: "#4FC36B" }, g); }
+const DECOR = {
+  youchien() { kinder(gDecor, 760, 760, .78); slide(gDecor, 110, 500, .9); sandbox(gDecor, 480, 690, .8);
+    tree(gDecor, 950, 1380, .9); tree(gDecor, 60, 1110, .9); tree(gDecor, 960, 650, .7); gate(gDecor, 130, 1230, .9); },
+  ouchi() { bigHouse(gDecor, 760, 800, .78); tree(gDecor, 480, 720, .8); tree(gDecor, 60, 1110, .9); tree(gDecor, 950, 1380, .9);
+    bench(gDecor, 120, 520, .7); el("rect", { x: 90, y: 1200, width: 90, height: 60, rx: 8, fill: "#FF8FA3", ...S6(5) }, gDecor); },
+  kouen() { swing(gDecor, 760, 790, .9); slide(gDecor, 110, 500, .9); sandbox(gDecor, 480, 690, .8); bench(gDecor, 960, 640, .6);
+    tree(gDecor, 950, 1380, .9); tree(gDecor, 60, 1110, .9); },
+  odekake() { shop(gDecor, 760, 790, .85); train(gDecor, 440, 720, .5); signal(gDecor, 70, 600, .8); tree(gDecor, 950, 1380, .9); tree(gDecor, 60, 1110, .9); },
+};
 
 /* --- マスの 絵 --- */
 function iconBubble(g, x, y) { el("path", { d: `M${x - 26} ${y - 18} h52 a10 10 0 0 1 10 10 v24 a10 10 0 0 1 -10 10 h-30 l-14 12 l2 -12 h-10 a10 10 0 0 1 -10 -10 v-24 a10 10 0 0 1 10 -10 z`, fill: "#FF8FA3", ...S6(4) }, g); [-14, 0, 14].forEach(dx => el("circle", { cx: x + dx, cy: y - 2, r: 4.5, fill: "#FFFFFF" }, g)); }
@@ -128,20 +159,45 @@ function iconMoon(g, x, y, s = 1) { el("path", { d: `M${x + 8 * s} ${y - 26 * s}
 function iconZzz(g, x, y) { const t = el("text", { x, y: y + 14, "text-anchor": "middle", "font-size": 40, "font-family": "Mochiy Pop One, sans-serif", fill: "#FFFFFF", stroke: INK, "stroke-width": 7, "paint-order": "stroke" }, g); t.textContent = "Zz"; }
 function iconBall(g, x, y, s = 1) { el("circle", { cx: x, cy: y, r: 22 * s, fill: "#FFFFFF", ...S6(4) }, g); el("path", { d: `M${x - 22 * s} ${y} Q${x} ${y - 14 * s} ${x + 22 * s} ${y} M${x - 22 * s} ${y} Q${x} ${y + 14 * s} ${x + 22 * s} ${y}`, fill: "none", stroke: "#FF6F91", "stroke-width": 4 * s }, g); }
 function iconBlocks(g, x, y, s = 1) { [["#FF8FA3", -18, 0], ["#7FC8F8", 18, 0], ["#FFD25E", 0, -30]].forEach(([c, dx, dy]) => el("rect", { x: x + dx * s - 16 * s, y: y + dy * s - 14 * s, width: 32 * s, height: 30 * s, rx: 4, fill: c, ...S6(4) }, g)); }
+function iconBowl(g, x, y) { el("path", { d: `M${x - 30} ${y - 4} h60 a30 30 0 0 1 -60 0 Z`, fill: "#FFFFFF", ...S6(4) }, g); el("path", { d: `M${x - 24} ${y - 4} q24 -26 48 0`, fill: "#FFFFFF", ...S6(4) }, g); el("path", { d: `M${x + 6} ${y - 34} l28 -16 M${x + 12} ${y - 26} l28 -16`, ...S6(4) }, g); }
+function iconTub(g, x, y) { el("path", { d: `M${x - 34} ${y - 6} h68 v10 a24 22 0 0 1 -24 22 h-20 a24 22 0 0 1 -24 -22 Z`, fill: "#7FC8F8", ...S6(4) }, g); [-14, 2, 18].forEach((dx, i) => el("circle", { cx: x + dx, cy: y - 18 - i * 4, r: 7, fill: "#FFFFFF", ...S6(3) }, g)); }
+function iconClock(g, x, y) { el("circle", { cx: x, cy: y, r: 28, fill: "#FFFFFF", ...S6(4) }, g); el("path", { d: `M${x} ${y - 16} V${y} L${x + 12} ${y + 8}`, ...S6(4) }, g); }
+function iconApple(g, x, y) { el("path", { d: `M${x} ${y - 16} C${x - 34} ${y - 30} ${x - 34} ${y + 28} ${x} ${y + 24} C${x + 34} ${y + 28} ${x + 34} ${y - 30} ${x} ${y - 16} Z`, fill: "#FF4D4D", ...S6(4) }, g); el("path", { d: `M${x} ${y - 16} q4 -14 14 -18`, ...S6(4) }, g); }
+function iconSignal(g, x, y) { el("rect", { x: x - 18, y: y - 30, width: 36, height: 60, rx: 10, fill: "#555", ...S6(4) }, g); el("circle", { cx: x, cy: y - 14, r: 9, fill: "#FF4D4D" }, g); el("circle", { cx: x, cy: y + 14, r: 9, fill: "#4FC36B" }, g); }
+function iconQ(g, x, y) { const t = el("text", { x, y: y + 18, "text-anchor": "middle", "font-size": 54, "font-family": "Mochiy Pop One, sans-serif", fill: "#FFFFFF", stroke: INK, "stroke-width": 7, "paint-order": "stroke" }, g); t.textContent = "？"; }
+function iconHand(g, x, y) { el("path", { d: `M${x - 16} ${y + 24} V${y - 6} M${x - 16} ${y - 6} V${y - 26} q8 -6 10 0 V${y - 6} V${y - 32} q8 -6 10 0 V${y - 6} V${y - 26} q8 -6 10 0 V${y + 4} q6 -12 14 -4 L${x + 8} ${y + 30} H${x - 12} Z`, fill: "#FFE0B8", ...S6(4) }, g); }
+function iconTV(g, x, y, s = 1) { el("rect", { x: x - 30 * s, y: y - 22 * s, width: 60 * s, height: 42 * s, rx: 6, fill: "#7FC8F8", ...S6(4) }, g); el("path", { d: `M${x - 12 * s} ${y - 34 * s} L${x} ${y - 22 * s} L${x + 12 * s} ${y - 34 * s}`, fill: "none", ...S6(4) }, g); }
+function iconPot(g, x, y, s = 1) { el("path", { d: `M${x - 28 * s} ${y - 12 * s} h56 v20 a12 12 0 0 1 -12 12 h-32 a12 12 0 0 1 -12 -12 Z`, fill: "#FF8A7A", ...S6(4) }, g); el("path", { d: `M${x - 40 * s} ${y - 6 * s} h12 M${x + 28 * s} ${y - 6 * s} h12 M${x - 10 * s} ${y - 20 * s} h20`, ...S6(4) }, g); }
+function iconBucket(g, x, y, s = 1) { el("path", { d: `M${x - 22 * s} ${y - 20 * s} h44 l-6 40 h-32 Z`, fill: "#FFD25E", ...S6(4) }, g); el("path", { d: `M${x - 22 * s} ${y - 20 * s} q22 -26 44 0`, fill: "none", ...S6(3) }, g); }
+function iconSwing(g, x, y, s = 1) { el("path", { d: `M${x - 28 * s} ${y + 26 * s} L${x - 20 * s} ${y - 28 * s} H${x + 20 * s} L${x + 28 * s} ${y + 26 * s} M${x - 10 * s} ${y - 28 * s} V${y + 6 * s} M${x + 10 * s} ${y - 28 * s} V${y + 6 * s}`, fill: "none", ...S6(4) }, g); el("rect", { x: x - 14 * s, y: y + 4 * s, width: 28 * s, height: 8 * s, rx: 3, fill: "#FFD25E", ...S6(3) }, g); }
+function iconCart(g, x, y, s = 1) { el("path", { d: `M${x - 34 * s} ${y - 24 * s} h10 l8 32 h40 l8 -24 h-52`, fill: "#FFFFFF", ...S6(4) }, g); [-10, 18].forEach(dx => el("circle", { cx: x + dx * s, cy: y + 16 * s, r: 6 * s, fill: INK }, g)); }
+function iconTrain(g, x, y, s = 1) { el("rect", { x: x - 32 * s, y: y - 22 * s, width: 64 * s, height: 40 * s, rx: 12 * s, fill: "#8BD46E", ...S6(4) }, g); [-16, 6].forEach(dx => el("rect", { x: x + dx * s, y: y - 14 * s, width: 14 * s, height: 12 * s, rx: 3, fill: "#CFEFFF", ...S6(2) }, g)); [-18, 18].forEach(dx => el("circle", { cx: x + dx * s, cy: y + 20 * s, r: 7 * s, fill: "#666", ...S6(3) }, g)); }
+const STOP_ICON = { ohayou: iconSun, doite: iconZzz, sayonara: (g, x, y) => iconMoon(g, x - 4, y + 4), okiru: iconSun, itadaki: iconBowl, ofuro: iconTub, konnichiwa: iconHand, ball: iconBall, motto: iconClock, kudasai: iconApple, shingou: iconSignal, maigo: iconQ };
+const GOAL_ICON = { oyasumi: (g, x, y) => { iconMoon(g, x - 4, y + 6, 1.2); } };
+const LANE_ICON = { youchien: [iconBall, iconBlocks], ouchi: [iconTV, iconPot], kouen: [iconBucket, iconSwing], odekake: [iconCart, iconTrain] };
 const SQ_FILL = { start: "#FFFFFF", n: "#FFFFFF", a: "#FFF0D2", b: "#FFE6EE", star: "#FFF6C2", stop: "#FF6B6B", goal: "#FFE27A" };
+let STAGE = "youchien";
+function buildBoard(stage) {
+  STAGE = stage; const cfg = SCRIPT.stages[stage];
+  [2, 6, 10].forEach((id, i) => N[id].scene = cfg.stops[i]); N[12].scene = cfg.goal;
+  gDecor.innerHTML = ""; gSq.innerHTML = "";
+  cloud(gDecor, 300, 330, .9); cloud(gDecor, 880, 120, .8);
+  DECOR[stage]();
+  const [ia, ib] = LANE_ICON[stage];
 NODES.forEach(n => {
   const g = el("g", {}, gSq);
   const R = n.t === "goal" ? 70 : n.t === "stop" ? 60 : 50;
   el("circle", { cx: n.x, cy: n.y + 7, r: R, fill: "#00000022" }, g);
   el("circle", { cx: n.x, cy: n.y, r: R, fill: SQ_FILL[n.t], ...S6(6) }, g);
   if (n.t === "stop") { el("circle", { cx: n.x, cy: n.y, r: R - 9, fill: "none", stroke: "#FFFFFF", "stroke-width": 5, "stroke-dasharray": "10 8" }, g);
-    ({ ohayou: () => iconSun(g, n.x, n.y, 1), doite: () => iconZzz(g, n.x, n.y), sayonara: () => iconMoon(g, n.x - 4, n.y + 4, 1) })[n.scene](); }
+    STOP_ICON[n.scene](g, n.x, n.y); }
   else if (n.t === "n" || n.t === "a" || n.t === "b") iconBubble(g, n.x, n.y);
   else if (n.t === "star") iconStar(g, n.x, n.y);
-  else if (n.t === "goal") heartHouse(g, n.x, n.y + 14, 1);
-  if (n.t === "a") iconBall(g, n.x + 34, n.y - 34, .7);
-  if (n.t === "b") iconBlocks(g, n.x + 36, n.y - 30, .55);
+  else if (n.t === "goal") (GOAL_ICON[n.scene] || ((g, x, y) => heartHouse(g, x, y + 14, 1)))(g, n.x, n.y);
+  if (n.t === "a") ia(g, n.x + 34, n.y - 34, .7);
+  if (n.t === "b") ib(g, n.x + 36, n.y - 30, .6);
 });
+}
 
 /* ---------- サイコロ ---------- */
 const dsvg = document.getElementById("dice");
@@ -364,6 +420,56 @@ const BG = {
     [[620, 820, "#FF6F91"], [700, 840, "#FFD25E"], [1500, 900, "#B68CF0"]].forEach(([x, y, c]) => tulip(bgG, x, y, 1.6, c));
   },
 };
+/* おうち・こうえん・おでかけ の 背景（2026-12-19） */
+function win(x, y, w, h, sky = "#CFEFFF") { el("rect", { x, y, width: w, height: h, rx: 14, fill: sky, ...S6(7) }, bgG); el("path", { d: `M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2} H${x + w}`, ...S6(6) }, bgG); }
+function curtain(x, y, h) { el("path", { d: `M${x - 40} ${y} h80 q-30 ${h / 2} 0 ${h} h-80 q30 ${-h / 2} 0 ${-h} Z`, fill: "#FFB3C1", ...S6(5) }, bgG); }
+function wall(col) { el("rect", { x: 0, y: 0, width: 1600, height: 1000, fill: col }, bgG); }
+function sky() { el("rect", { x: 0, y: 0, width: 1600, height: 1000, fill: "url(#nsky)" }, bgG); }
+Object.assign(BG, {
+  ima() { wall("#FFF4DC"); win(560, 120, 480, 300); curtain(520, 100, 340); curtain(1080, 100, 340);
+    el("rect", { x: 80, y: 560, width: 420, height: 170, rx: 40, fill: "#7FC8F8", ...S6(7) }, bgG); el("rect", { x: 60, y: 640, width: 460, height: 150, rx: 30, fill: "#6BB6E8", ...S6(7) }, bgG); // ソファ
+    el("rect", { x: 1180, y: 500, width: 300, height: 200, rx: 16, fill: "#444", ...S6(7) }, bgG); el("rect", { x: 1196, y: 516, width: 268, height: 168, rx: 10, fill: "#9ED8F5" }, bgG); el("rect", { x: 1220, y: 700, width: 220, height: 160, fill: "#D9A066", ...S6(6) }, bgG); // テレビ
+    floor("#E8C79A"); el("ellipse", { cx: 800, cy: 930, rx: 420, ry: 50, fill: "#FFD25E", opacity: .55 }, bgG); },
+  daidokoro() { wall("#F4FBF2"); for (let x = 0; x < 1600; x += 80) for (let y = 300; y < 560; y += 80) el("rect", { x: x + 4, y: y + 4, width: 72, height: 72, fill: "#FFFFFF", stroke: "#D8EDD3", "stroke-width": 4 }, bgG);
+    win(600, 90, 400, 200);
+    el("rect", { x: 60, y: 560, width: 700, height: 300, fill: "#FFE9C7", ...S6(7) }, bgG); el("path", { d: "M60 600 H760", ...S6(6) }, bgG); // ながし
+    el("rect", { x: 160, y: 470, width: 200, height: 90, rx: 10, fill: "#FF8A7A", ...S6(6) }, bgG); el("path", { d: "M140 490 h20 M360 490 h20", ...S6(7) }, bgG); // おなべ
+    el("rect", { x: 1260, y: 260, width: 260, height: 600, rx: 20, fill: "#FFFFFF", ...S6(7) }, bgG); el("path", { d: "M1260 470 H1520 M1290 330 v60 M1290 520 v80", ...S6(6) }, bgG); // れいぞうこ
+    floor("#D9C3A0"); },
+  furo() { wall("#E6F6FF"); for (let x = 0; x < 1600; x += 100) for (let y = 0; y < 860; y += 100) el("rect", { x: x + 4, y: y + 4, width: 92, height: 92, rx: 6, fill: "#F5FBFF", stroke: "#CFE9F5", "stroke-width": 4 }, bgG);
+    el("rect", { x: 100, y: 420, width: 420, height: 440, rx: 20, fill: "#FFFFFF", ...S6(7) }, bgG); el("rect", { x: 140, y: 120, width: 340, height: 280, rx: 140, fill: "#CFEFFF", ...S6(7) }, bgG); // かがみ
+    el("rect", { x: 220, y: 330, width: 70, height: 90, rx: 10, fill: "#FF8FA3", ...S6(5) }, bgG); el("path", { d: "M240 330 l-14 -80 M270 330 l14 -80", stroke: "#7FC8F8", "stroke-width": 12, "stroke-linecap": "round" }, bgG); // はぶらし
+    el("path", { d: "M1050 600 h480 v120 a80 80 0 0 1 -80 80 h-320 a80 80 0 0 1 -80 -80 Z", fill: "#7FC8F8", ...S6(7) }, bgG); [[1150, 580], [1260, 560], [1380, 585]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 30, fill: "#FFFFFF", ...S6(4) }, bgG));
+    floor("#BFE3F2"); },
+  shinshitsu() { wall("#EDE6FF"); win(600, 110, 400, 280, BGX.night ? "#2D3561" : "#CFEFFF"); if (BGX.night) { iconMoonBg(900, 190); } else el("circle", { cx: 900, cy: 190, r: 46, fill: "#FFD25E", ...S6(5) }, bgG);
+    el("rect", { x: 980, y: 620, width: 560, height: 200, rx: 20, fill: "#FFFFFF", ...S6(7) }, bgG); el("rect", { x: 980, y: 520, width: 60, height: 320, rx: 10, fill: "#C98B5A", ...S6(6) }, bgG);
+    el("rect", { x: 1060, y: 580, width: 140, height: 70, rx: 30, fill: "#FFFFFF", ...S6(5) }, bgG); el("path", { d: "M1220 640 h320 v120 h-320 Z", fill: "#B68CF0", ...S6(6) }, bgG); // ふとん
+    el("circle", { cx: 220, cy: 700, r: 70, fill: "#C98B5A", ...S6(6) }, bgG); el("circle", { cx: 170, cy: 640, r: 24, fill: "#C98B5A", ...S6(5) }, bgG); el("circle", { cx: 270, cy: 640, r: 24, fill: "#C98B5A", ...S6(5) }, bgG); // くまの ぬいぐるみ
+    floor("#D9C3A0"); },
+  kouen() { sky(); cloud(bgG, 300, 150, 2); el("path", { d: "M0 620 H1600 V1000 H0 Z", fill: "#B8E28E", ...S6(6) }, bgG);
+    tree(bgG, 200, 640, 2.2); tree(bgG, 1450, 640, 2); bench(bgG, 1150, 700, 1.4);
+    el("ellipse", { cx: 700, cy: 690, rx: 170, ry: 40, fill: "#7FC8F8", ...S6(6) }, bgG); el("path", { d: "M700 690 V600 M670 640 q30 -60 60 0", fill: "none", stroke: "#7FC8F8", "stroke-width": 14, "stroke-linecap": "round" }, bgG); // ふんすい
+    [[420, 860, "#FF6F91"], [960, 880, "#FFD25E"], [1500, 900, "#B68CF0"]].forEach(([x, y, c]) => tulip(bgG, x, y, 1.6, c)); },
+  suna() { sky(); cloud(bgG, 1200, 140, 1.6); el("path", { d: "M0 600 H1600 V1000 H0 Z", fill: "#B8E28E", ...S6(6) }, bgG); tree(bgG, 1450, 620, 2);
+    el("rect", { x: 140, y: 700, width: 1320, height: 300, rx: 30, fill: "#B07A45", ...S6(7) }, bgG); el("rect", { x: 170, y: 730, width: 1260, height: 280, rx: 20, fill: "#F3D9A4" }, bgG);
+    el("path", { d: "M560 900 Q680 720 800 900 Z", fill: "#E4BF7C", ...S6(6) }, bgG); iconBucketBg(1250, 880); },
+  buranko() { sky(); cloud(bgG, 300, 150, 1.8); el("path", { d: "M0 640 H1600 V1000 H0 Z", fill: "#B8E28E", ...S6(6) }, bgG); swing(bgG, 820, 860, 2.3);
+    el("path", { d: "M1300 860 V420 M1420 860 V420 M1300 520 H1420 M1300 620 H1420 M1300 720 H1420 M1300 420 H1420", stroke: "#FF8FA3", "stroke-width": 14, "stroke-linecap": "round" }, bgG); }, // ジャングルジム
+  super() { wall("#FFF8EC"); [[60, "#FF8FA3"], [560, "#8BD46E"], [1060, "#7FC8F8"]].forEach(([x, c]) => { el("rect", { x, y: 260, width: 460, height: 600, fill: "#FFFFFF", ...S6(7) }, bgG); [380, 520, 660].forEach(y => { el("path", { d: `M${x} ${y} H${x + 460}`, ...S6(6) }, bgG); for (let i = 0; i < 5; i++) el("rect", { x: x + 24 + i * 86, y: y - 70, width: 64, height: 66, rx: 8, fill: c, ...S6(4) }, bgG); }); el("rect", { x: x + 40, y: 160, width: 380, height: 70, rx: 35, fill: c, ...S6(6) }, bgG); });
+    floor("#E8E2D6"); },
+  densha() { wall("#F2F2F2"); [[120, 160], [620, 160], [1120, 160]].forEach(([x, y]) => { el("rect", { x, y, width: 380, height: 260, rx: 24, fill: "#BDE3F2", ...S6(7) }, bgG); el("path", { d: `M${x + 40} ${y + 200} q80 -60 160 -10 t160 -20`, fill: "none", stroke: "#8BD46E", "stroke-width": 16, "stroke-linecap": "round" }, bgG); });
+    for (let i = 0; i < 7; i++) el("path", { d: `M${140 + i * 220} 40 v60 a26 26 0 1 0 1 0`, fill: "none", ...S6(6) }, bgG); // つりかわ
+    el("rect", { x: 0, y: 640, width: 1600, height: 140, rx: 30, fill: "#4F7BD9", ...S6(7) }, bgG); el("rect", { x: 0, y: 560, width: 1600, height: 90, rx: 20, fill: "#6B95EA", ...S6(7) }, bgG); // ざせき
+    floor("#9C9C9C"); },
+  michi() { sky(); cloud(bgG, 1100, 130, 1.8); [[60, "#FFD6A5"], [420, "#CDE7B0"], [1180, "#FFC4D0"]].forEach(([x, c]) => { el("rect", { x, y: 260, width: 320, height: 420, fill: c, ...S6(7) }, bgG); win(x + 50, 320, 220, 160); });
+    el("rect", { x: 0, y: 680, width: 1600, height: 320, fill: "#9A9AA5" }, bgG); el("path", { d: "M0 680 H1600", ...S6(6) }, bgG);
+    for (let i = 0; i < 8; i++) el("rect", { x: 560 + i * 70, y: 760, width: 44, height: 220, fill: "#FFFFFF" }, bgG); // おうだんほどう
+    signalBg(1000, 680); },
+});
+const BGX = { night: false };
+function iconMoonBg(x, y) { el("path", { d: `M${x + 16} ${y - 52} A52 52 0 1 0 ${x + 44} ${y + 28} A40 40 0 1 1 ${x + 16} ${y - 52} Z`, fill: "#FFE27A", ...S6(5) }, bgG); }
+function iconBucketBg(x, y) { el("path", { d: `M${x - 60} ${y - 60} h120 l-16 110 h-88 Z`, fill: "#FFD25E", ...S6(6) }, bgG); el("path", { d: `M${x - 60} ${y - 60} q60 -70 120 0`, fill: "none", ...S6(5) }, bgG); }
+function signalBg(x, y) { el("path", { d: `M${x} ${y} V${y - 300}`, ...S6(14) }, bgG); el("rect", { x: x - 50, y: y - 520, width: 100, height: 230, rx: 26, fill: "#555", ...S6(7) }, bgG); el("circle", { cx: x, cy: y - 460, r: 34, fill: "#FF4D4D", ...S6(4) }, bgG); el("circle", { cx: x, cy: y - 350, r: 34, fill: "#3A5A40", ...S6(4) }, bgG); }
 /* 場面ごとの こもの（セリフと 絵を そろえる） */
 function bolt(x, y, k = 1) { el("path", { d: `M${x} ${y} l${-40 * k} ${90 * k} h${34 * k} l${-26 * k} ${80 * k} l${80 * k} ${-110 * k} h${-36 * k} l${30 * k} ${-60 * k} Z`, fill: "#FFE27A", ...S6(5) }, bgG); }
 function blocks(x, y, broken) {
@@ -380,15 +486,28 @@ const PROPS = {
   arigatou(W, x0) { const x = x0 + W * .56; el("rect", { x: x - 70, y: 880, width: 140, height: 40, rx: 6, fill: "#FFFFFF", ...S6(4) }, bgG); ["#FF6F91", "#FFD25E", "#6FC3F2", "#8BD46E"].forEach((c, i) => el("rect", { x: x - 56 + i * 30, y: 888, width: 20, height: 24, rx: 4, fill: c }, bgG)); },
   oshiete(W, x0) { const x = x0 + W * .56; el("path", { d: `M${x - 70} 880 L${x + 70} 850 L${x - 20} 900 Z M${x - 20} 900 L${x + 70} 850 L${x - 10} 920 Z`, fill: "#7FC8F8", ...S6(5) }, bgG); },
   kutsu(W, x0) { const x = x0 + W * .56; [[-34, "#FF8FA3"], [34, "#FF8FA3"]].forEach(([dx, c]) => el("path", { d: `M${x + dx - 30} 920 q0 -40 20 -40 h20 q20 0 20 20 v20 Z`, fill: c, ...S6(5) }, bgG)); },
+  koboshita(W, x0) { const x = x0 + W * .56; el("ellipse", { cx: x, cy: 930, rx: 110, ry: 26, fill: "#FFFFFF", ...S6(5) }, bgG); el("rect", { x: x + 40, y: 880, width: 40, height: 56, rx: 6, fill: "#CFEFFF", ...S6(4), transform: `rotate(80 ${x + 60} 908)` }, bgG); },
+  ehon(W, x0) { const x = x0 + W * .56; el("path", { d: `M${x - 80} 900 l80 -20 l80 20 v30 l-80 -20 l-80 20 Z`, fill: "#FF8FA3", ...S6(5) }, bgG); },
+  katazuke(W, x0) { blocks(x0 + W * .56, 920, true); },
+  atsui(W, x0) { const x = x0 + W * .56; el("rect", { x: x - 30, y: 860, width: 60, height: 70, rx: 8, fill: "#FFFFFF", ...S6(5) }, bgG); el("path", { d: `M${x - 14} 840 q-10 -20 0 -40 M${x + 14} 840 q10 -20 0 -40`, fill: "none", stroke: "#AAA", "stroke-width": 6, "stroke-linecap": "round" }, bgG); },
+  ball(W, x0) { iconBall(bgG, x0 + W * .6, 930, 2); },
+  chouchou(W, x0) { const x = x0 + W * .56, y = 560; [-1, 1].forEach(k => el("ellipse", { cx: x + k * 26, cy: y, rx: 26, ry: 34, fill: "#FFD25E", ...S6(4) }, bgG)); el("path", { d: `M${x} ${y - 30} V${y + 30}`, ...S6(6) }, bgG); },
+  douzo(W, x0) { const x = x0 + W * .56; el("path", { d: `M${x - 60} 930 l80 -60`, stroke: "#FF6F91", "stroke-width": 14, "stroke-linecap": "round" }, bgG); el("ellipse", { cx: x + 30, cy: 862, rx: 26, ry: 18, fill: "#FF6F91", ...S6(4) }, bgG); },
+  hoshii(W, x0) { const x = x0 + W * .56; el("rect", { x: x - 60, y: 880, width: 120, height: 40, rx: 14, fill: "#FF4D4D", ...S6(5) }, bgG); [-34, 34].forEach(dx => el("circle", { cx: x + dx, cy: 925, r: 14, fill: INK }, bgG)); },
+  cart(W, x0) { iconCart(bgG, x0 + W * .56, 900, 2.4); },
+  omoi(W, x0) { const x = x0 + W * .56; el("path", { d: `M${x - 50} 860 h100 l10 80 h-120 Z`, fill: "#FFFFFF", ...S6(5) }, bgG); el("path", { d: `M${x - 30} 860 q30 -50 60 0`, fill: "none", ...S6(5) }, bgG); },
+  okashi(W, x0) { const x = x0 + W * .56; el("rect", { x: x - 40, y: 870, width: 80, height: 50, rx: 6, fill: "#8B5A2B", ...S6(5) }, bgG); },
+  kudasai(W, x0) { const x = x0 + W * .56; el("rect", { x: x - 120, y: 820, width: 240, height: 40, fill: "#D9A066", ...S6(5) }, bgG); [-60, 0, 60].forEach(dx => iconApple(bgG, x + dx, 800)); },
+  kippu(W, x0) { const x = x0 + W * .56; el("rect", { x: x - 40, y: 860, width: 80, height: 50, rx: 6, fill: "#FFE27A", ...S6(5) }, bgG); },
   boushi(W, x0) { const x = x0 + W * .1, y = 420; el("path", { d: `M${x - 50} ${y} q50 -70 100 0 Z`, fill: "#FFD25E", ...S6(5) }, bgG); el("path", { d: `M${x - 70} ${y} H${x + 70}`, ...S6(8) }, bgG); },
 };
 const sceneChars = el("g", {}, ss);
 const listenRing = el("ellipse", { cx: 520, cy: 980, rx: 210, ry: 34, fill: "none", stroke: "#FF6F91", "stroke-width": 10, "stroke-dasharray": "22 16", opacity: 0 }, ss);
 let S_HERO = null, S_ANI = null, PONY_C = null;
 function listenOn(on) { listenRing.setAttribute("opacity", on ? 1 : 0); if (S_HERO) { S_HERO.listening = on; S_HERO.headRot.t = on ? -8 : 0; } }
-const SC = { pyon: .8, chu: .62, doshin: 1.0, mii: .8, wanko: .86, mama: .9, gaomama: .88, gao: .82, shima: .78 };
+const SC = { pyon: .8, chu: .62, doshin: 1.0, mii: .8, wanko: .86, mama: .9, gaomama: .88, papa: .92, gaopapa: .92, kamejii: .8, gaojii: .82, meebaa: .82, tenin: .86, ekiin: .9, inukei: .9, gao: .82, shima: .78 };
 function openScene(heroKind, partner, place, id) {
-  sceneChars.innerHTML = ""; bgG.innerHTML = ""; (BG[place] || BG.heya)();
+  sceneChars.innerHTML = ""; bgG.innerHTML = ""; BGX.night = id === "oyasumi"; (BG[place] || BG.heya)();
   for (let i = CH.length - 1; i >= 0; i--) if (CH[i].inScene) CH.splice(i, 1);
   const r = scene.getBoundingClientRect(); const W = Math.min(1600, 1000 * (r.width || 1600) / (r.height || 1000)), x0 = 800 - W / 2, k = Math.max(.82, Math.min(1, W / 1600));
   S_HERO = makeIn(heroKind, sceneChars, x0 + W * .36, 970, SC[heroKind] * k); S_HERO.inScene = true; S_HERO.face = 1;
@@ -481,13 +600,13 @@ function drawPick() {
   [["A1", "a"], ["B1", "b"]].forEach(([id, k]) => {
     const n = N[id], g = el("g", { style: "cursor:pointer" }, gPick); pickG[k] = g;
     el("circle", { cx: n.x, cy: n.y, r: 70, fill: "#FFFFFF", opacity: .6, stroke: "#FF6F91", "stroke-width": 10, "stroke-dasharray": "22 14", class: "pk" }, g);
-    if (k === "a") iconBall(g, n.x, n.y, 1.4); else iconBlocks(g, n.x, n.y, 1.2);
+    LANE_ICON[STAGE][k === "a" ? 0 : 1](g, n.x, n.y, 1.4);
   });
 }
 async function chooseBranch(who) {
   if (who === "gao") { await sleep(500); return Math.random() < .5 ? "a" : "b"; }
   camWho = "hero"; drawPick(); gPick.style.display = "";
-  const said = say("yp_branch");
+  const said = say("yp_branch_" + STAGE), cfg = SCRIPT.stages[STAGE];
   const pick = await new Promise(res => {
     let done = false; const fin = c => { if (done) return; done = true; h && h.stop(); listenRing.setAttribute("opacity", 0); res(c); };
     pickG.a.addEventListener("pointerdown", () => { audio(); fin("a"); }); pickG.b.addEventListener("pointerdown", () => { audio(); fin("b"); });
@@ -496,12 +615,12 @@ async function chooseBranch(who) {
       if (done) return;
       if (AUTO || DEMO) { later(600, () => fin(Math.random() < .5 ? "a" : "b")); return; }
       if (!srUsable) return;
-      const loop = () => { if (done) return; h = hear(ts => { for (const t of ts) { if (hasG(t, ["おにわ", "お庭", "にわ", "庭", "そと", "外"])) return fin("a"); if (hasG(t, ["おへや", "お部屋", "へや", "部屋"])) return fin("b"); } }, 9000); h.done.then(() => { if (!done) later(300, loop); }); };
+      const loop = () => { if (done) return; h = hear(ts => { for (const t of ts) { if (hasG(t, cfg.a)) return fin("a"); if (hasG(t, cfg.b)) return fin("b"); } }, 9000); h.done.then(() => { if (!done) later(300, loop); }); };
       loop();
     });
   });
   gPick.style.display = "none";
-  await said; await say(pick === "a" ? "yp_niwa" : "yp_heya");
+  await said; await say((pick === "a" ? "yp_la_" : "yp_lb_") + STAGE);
   return pick;
 }
 async function move(who, steps) {
@@ -520,8 +639,9 @@ async function move(who, steps) {
 /* ---------- マスの できごと ---------- */
 const used = new Set();
 function pickScene(kind) {
-  let pool = SCRIPT.scenes.filter(s => s.kind === kind && !used.has(s.id));
-  if (!pool.length) { SCRIPT.scenes.filter(s => s.kind === kind).forEach(s => used.delete(s.id)); pool = SCRIPT.scenes.filter(s => s.kind === kind); }
+  const all = SCRIPT.scenes.filter(s => s.kind === kind && s.stage === STAGE);
+  let pool = all.filter(s => !used.has(s.id));
+  if (!pool.length) { all.forEach(s => used.delete(s.id)); pool = all; }
   const s = pool[Math.floor(Math.random() * pool.length)]; used.add(s.id); return s;
 }
 const sceneById = id => SCRIPT.scenes.find(s => s.id === id);
@@ -591,16 +711,22 @@ function frame(now) {
   });
   requestAnimationFrame(frame);
 }
+buildBoard(store.get("youji-stage", "youchien") in SCRIPT.stages ? store.get("youji-stage", "youchien") : "youchien");
 showLv(); showProgress(); camSize(); requestAnimationFrame(frame);
 
 /* ---------- はじめ ---------- */
-const ALLKEYS = [...Object.keys(SCRIPT.pony), ...Object.keys(SCRIPT.gao)];
-SCRIPT.scenes.forEach(s => { ["ya_", "yb_", "yr_", "yg_"].forEach(p => ALLKEYS.push(p + s.id)); if (s.gwho !== s.who) ALLKEYS.push("yga_" + s.id, "ygr_" + s.id); s.mihon.forEach((_, j) => ALLKEYS.push(`ym_${s.id}_${j}`)); });
-async function begin() {
-  document.getElementById("start").style.display = "none"; audio(); micOpen();
-  ALLKEYS.forEach(loadAudio);
+const ALLKEYS = [...Object.keys(SCRIPT.pony).filter(k => !/_(youchien|ouchi|kouen|odekake)$/.test(k)), ...Object.keys(SCRIPT.gao)];
+const stageKeys = st => { const ks = ["yp_intro_", "yp_branch_", "yp_la_", "yp_lb_"].map(p => p + st); SCRIPT.scenes.filter(s => s.stage === st).forEach(s => { ["ya_", "yb_", "yr_", "yg_"].forEach(p => ks.push(p + s.id)); if (s.gwho !== s.who) ks.push("yga_" + s.id, "ygr_" + s.id); s.mihon.forEach((_, j) => ks.push(`ym_${s.id}_${j}`)); }); return ks; };
+let busy = false;
+async function begin(stage) {
+  if (busy) return; busy = true;
+  audio(); micOpen(); store.set("youji-stage", stage);
+  buildBoard(stage);
+  await say("yp_st_" + stage);
+  document.getElementById("start").style.display = "none";
+  ALLKEYS.forEach(loadAudio); stageKeys(stage).forEach(loadAudio);
   camAll = true; await sleep(600);
-  await say("yp_intro");
+  await say("yp_intro_" + stage);
   SPECIAL.gao(piece.gao.c); await gaoSay("yg_intro");
   await say("yp_rule");
   await sleep(300);
@@ -609,8 +735,21 @@ async function begin() {
     if (await turn("gao")) return finish("gao");
   }
 }
-document.getElementById("go").addEventListener("click", begin);
-document.getElementById("againBtn").addEventListener("click", () => location.reload());
+// メニュー：4つの ステージ（絵で えらぶ。おとな むけに 字も そえる）
+const MENU = [["youchien", "ようちえん", (g) => kinder(g, 150, 230, .62)], ["ouchi", "おうち", (g) => bigHouse(g, 150, 250, .62)],
+  ["kouen", "こうえん", (g) => { swing(g, 110, 250, .6); tree(g, 230, 250, .7); }], ["odekake", "おでかけ", (g) => { train(g, 150, 200, .38); iconCart(g, 150, 250, 1.3); }]];
+const menuBox = document.getElementById("stages");
+MENU.forEach(([id, label, draw]) => {
+  const b = document.createElement("button"); b.className = "stage";
+  const sv = document.createElementNS(NS, "svg"); sv.setAttribute("viewBox", "0 0 300 280"); draw(sv);
+  const t = document.createElement("span"); t.textContent = label;
+  b.appendChild(sv); b.appendChild(t); menuBox.appendChild(b);
+  b.addEventListener("click", () => begin(id));
+});
+if (Q.get("st") && SCRIPT.stages[Q.get("st")]) later(300, () => begin(Q.get("st")));
+let menuSaid = false;
+document.getElementById("start").addEventListener("pointerdown", () => { audio(); if (!menuSaid) { menuSaid = true; say("yp_menu"); } });
+document.getElementById("againBtn").addEventListener("click", () => { location.href = location.pathname + (AUTO ? "?auto&demo" + (FAST ? "&fast" : "") : ""); });
 // おとなの かたへ：レベルを はじめに もどす（はじめの 画面の ちいさい ボタン）
 document.getElementById("reset").addEventListener("click", e => { e.stopPropagation(); if (confirm("レベルを 1に もどしますか？")) { LV = 1; STREAK = 0; saveLv(); showLv(); } });
 gPick.style.display = "none";
