@@ -81,8 +81,14 @@ jobs:
       - name: submit
         if: steps.s.outputs.submit == 'yes' && steps.s.outputs.ext == 'aab'
         working-directory: /tmp/b
+        # 2026-12-20：Google Play の サービスアカウントの 鍵は secret PLAY_SA_JSON に おく（ファイルは この ジョブの 中だけ。ログには 出さない）
+        env: { PLAY_SA_JSON: "${{ secrets.PLAY_SA_JSON }}" }
         run: |
+          if [ -z "$PLAY_SA_JSON" ]; then echo "PLAY_SA_JSON が ない（Google Play へは 送れない。AAB は artifact から 手で 上げる）" | tee /tmp/out/submit.txt; exit 0; fi
+          printf '%s' "$PLAY_SA_JSON" > ./play-sa.json
+          node -e 'const j=require("./play-sa.json");console.log("鍵：", j.client_email)' || { echo "PLAY_SA_JSON が JSON として よめない" | tee /tmp/out/submit.txt; exit 1; }
           npx eas-cli submit -p android --profile production --path /tmp/out/kotoba-tane.aab --non-interactive 2>&1 | tee /tmp/out/submit.txt | tail -30
+          rm -f ./play-sa.json
       - name: aab artifact (1日で消える)
         if: steps.s.outputs.ext == 'aab'
         uses: actions/upload-artifact@v4
