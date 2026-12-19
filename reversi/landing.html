@@ -41,27 +41,45 @@ footer a { color: var(--sub); }
 </head><body>
 <main>
   <img class="icon" src="icons/icon-192.png" alt="">
-  <h1>ビデオ通話リバーシ</h1>
-  <p class="tag">はなれて暮らす家族と、顔を見ながらリバーシ</p>
+  <h1 id="title">ビデオ通話リバーシ</h1>
+  <p class="tag" id="tag">はなれて暮らす家族と、顔を見ながらリバーシ</p>
   <p class="from" id="from"></p>
-  <p class="code" id="codeBox" hidden>お誘いの番号<b id="codeNum"></b><small>アプリを開いて「お誘いの番号を入れる」が出たら、この番号を入れてください</small></p>
+  <p class="code" id="codeBox" hidden><span id="codeLbl">お誘いの番号</span><b id="codeNum"></b><small id="codeHelp">アプリを開いて「お誘いの番号を入れる」が出たら、この番号を入れてください</small></p>
   <!-- 大人が読む ページなので ふつうの漢字かなまじり。「まだ入れていない」「もう入っている」を はっきり分ける（2026-11-22 けい の件） -->
   <ol>
-    <li><span class="step">まだアプリを入れていない方</span>
+    <li><span class="step" id="s1">まだアプリを入れていない方</span>
       <a class="btn primary" id="ios" href="https://apps.apple.com/jp/app/id6832225234">App Storeで入れる（無料）</a>
       <a class="btn primary" id="android" href="https://play.google.com/store/apps/details?id=com.uchinoaji.marushima.reversi">Google Playで入れる（無料）</a>
       <p class="note" id="had">入れ終わったら、App Storeの「開く」を押してください。そのまま相手とつながります。</p></li>
-    <li id="openStep"><span class="step">もうアプリを入れている方</span>
+    <li id="openStep"><span class="step" id="s2">もうアプリを入れている方</span>
       <a class="btn" id="open" href="#">アプリで開く</a>
-      <p class="note">相手とつながって、ビデオ通話で遊べます。</p></li>
+      <p class="note" id="openNote">相手とつながって、ビデオ通話で遊べます。</p></li>
   </ol>
   <p class="note" id="lineNote" hidden>LINEの中で開いています。うまくいかないときは、右上の「…」から「ブラウザで開く」を選んでください。</p>
   <p class="note" id="androidNote" hidden>Android版は準備中です。もうしばらくお待ちください。</p>
-  <footer><a href="legal/support.html">サポート</a>　<a href="legal/privacy.html">プライバシーポリシー</a></footer>
+  <footer><a href="legal/support.html" id="supLink">サポート</a>　<a href="legal/privacy.html" id="privLink">プライバシーポリシー</a></footer>
 </main>
 <script>
 (() => {
   const q = new URLSearchParams(location.search);
+  // 英語版（2026-12-19）：ブラウザの 言語が 日本語で なければ 英語（?lang=en|ja で ためせる）
+  const EN = q.get("lang") ? q.get("lang") === "en" : !/^ja\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "ja");
+  const T = (ja, en) => (EN ? en : ja);
+  if (EN) {
+    document.documentElement.lang = "en"; document.title = "Video Call Reversi";
+    const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+    set("title", "Video Call Reversi"); set("tag", "Play Reversi face to face with family far away");
+    set("codeLbl", "Invite code"); set("codeHelp", "If the app asks for an invite code, enter this number.");
+    set("s1", "Don't have the app yet?"); set("s2", "Already have the app?");
+    set("ios", "Get it on the App Store (free)"); set("android", "Get it on Google Play (free)");
+    set("had", "After installing, tap Open in the App Store. You'll be connected right away.");
+    set("open", "Open in app"); set("openNote", "Connect and play over video call.");
+    set("lineNote", "If it doesn't work, open this page in your browser.");
+    set("androidNote", "The Android version is coming soon.");
+    set("supLink", "Support"); set("privLink", "Privacy Policy");
+    document.getElementById("ios").href = "https://apps.apple.com/app/id6832225234";
+    for (const a of ["supLink", "privLink"]) { const e = document.getElementById(a); e.href = e.getAttribute("href").replace(".html", "-en.html"); }
+  }
   const r = q.get("r"), n = (q.get("n") || "").slice(0, 20);
   const ua = navigator.userAgent;
   const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -70,7 +88,7 @@ footer a { color: var(--sub); }
   const PLAY_LIVE = true; // 2026-11-26 Google Play で公開
   if (isAndroid && !PLAY_LIVE) { document.getElementById("android").hidden = true; document.getElementById("openStep").hidden = true; document.getElementById("had").hidden = true; document.getElementById("androidNote").hidden = false; }
   if (isIOS) document.getElementById("android").hidden = true;
-  if (isAndroid) { document.getElementById("ios").hidden = true; const h = document.getElementById("had"); h.textContent = h.textContent.replace("App Store", "Google Play"); }
+  if (isAndroid) { document.getElementById("ios").hidden = true; const h = document.getElementById("had"); h.textContent = h.textContent.replace(/the App Store|App Store/, "Google Play"); }
   // さそい（とうろくだけ。2026-11-19）：?m=reg&n=名前&fd=端末番号（部屋なし）
   const fdOk = /^[A-Za-z0-9_-]{16,64}$/.test(q.get("fd") || "");
   const reg = !r && q.get("m") === "reg" && fdOk;
@@ -79,12 +97,14 @@ footer a { color: var(--sub); }
   const code = (q.get("c") || "").replace(/\D/g, "");
   if (/^\d{6}$/.test(code) && q.get("m") === "reg") { document.getElementById("codeNum").textContent = code; document.getElementById("codeBox").hidden = false; }
   const fromEl = document.getElementById("from");
-  fromEl.textContent = (n ? n + "さんから、" : "") + "ビデオ通話リバーシへのお誘いです";
+  fromEl.textContent = T((n ? n + "さんから、" : "") + "ビデオ通話リバーシへのお誘いです", (n ? n + " invited you to " : "You're invited to ") + "Video Call Reversi");
   if (/ Line\//i.test(ua)) document.getElementById("lineNote").hidden = false;
   if (reg) {
-    const who = n ? n + "さん" : "相手";
-    document.getElementById("had").textContent = "入れ終わったら、" + (isAndroid ? "Google Play" : "App Store") + "の「開く」を押して、お名前を入れてください。" + who + "とお互いに登録されます。";
-    document.querySelector("#openStep .note").textContent = "開いてお名前を入れると、" + who + "とお互いに登録されます。遊ぶときは、アプリの「とおくの ひとと あそぶ」から相手を選びます。";
+    const who = n ? n + "さん" : "相手", whoE = n || "them";
+    document.getElementById("had").textContent = T("入れ終わったら、" + (isAndroid ? "Google Play" : "App Store") + "の「開く」を押して、お名前を入れてください。" + who + "とお互いに登録されます。",
+      "After installing, tap Open in " + (isAndroid ? "Google Play" : "the App Store") + " and enter your name. You and " + whoE + " will be added to each other.");
+    document.querySelector("#openStep .note").textContent = T("開いてお名前を入れると、" + who + "とお互いに登録されます。遊ぶときは、アプリの「とおくの ひとと あそぶ」から相手を選びます。",
+      "Open it and enter your name, and you and " + whoE + " will be added to each other. To play, tap \"Play someone far away\" in the app and choose them.");
   }
   const pass = new URLSearchParams(); if (reg) pass.set("m", "reg"); else pass.set("r", r); if (n) pass.set("n", n);
   for (const k of ["ring", "fd", "m"]) if (q.get(k) && !pass.has(k)) pass.set(k, q.get(k));
@@ -111,11 +131,11 @@ footer a { color: var(--sub); }
   // あそぶ リンク（2026-11-26）：受けとるのは 登録ずみ＝アプリが入っている人。案内を見せずに すぐ アプリを ひらく。
   // ひらけなかったとき（LINE の中で止められた・アプリを消した）のために、「アプリで開く」を いちばん上に出しておく
   if (q.get("m") === "play" && r && (isIOS || isAndroid)) {
-    fromEl.textContent = (n ? n + "さんが" : "相手が") + "ビデオ通話リバーシで待っています";
+    fromEl.textContent = T((n ? n + "さんが" : "相手が") + "ビデオ通話リバーシで待っています", (n || "Someone") + " is waiting for you in Video Call Reversi");
     const ol = document.querySelector("ol"), step = document.getElementById("openStep");
     ol.insertBefore(step, ol.firstElementChild);
-    step.querySelector(".step").textContent = "アプリが開かないときは";
-    step.nextElementSibling.querySelector(".step").textContent = "まだアプリを入れていない方";
+    step.querySelector(".step").textContent = T("アプリが開かないときは", "If the app doesn't open");
+    step.nextElementSibling.querySelector(".step").textContent = T("まだアプリを入れていない方", "Don't have the app yet?");
     setTimeout(() => { location.href = open.href; }, 200);
   }
 })();
