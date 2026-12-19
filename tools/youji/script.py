@@ -9,13 +9,15 @@
 #   ・ライバル（がお）は 場面に 出さない
 # ぽにーの キーは ことばのたね の アクセント手直し（fix_pony3.json）と かさならない ように ぜんぶ「y」で はじめる。
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 ROOT = HERE.parents[1]
 
 PONY = {
-    "yp_intro": "ようちえんの すごろくだよ！",
+    "yp_menu": "どこで あそぶ？ えらんでね。",
     "yp_rule": "サイコロを ふって すすもう。さきに ゴールに ついた ほうが かち！",
     "yp_you": "まるシマの ばん！ サイコロを タッチしてね。",
     "yp_gao": "がおの ばんだよ。",
@@ -27,16 +29,42 @@ PONY = {
     "yp_good2": "じょうず！",
     "yp_good3": "ばっちり！",
     "yp_tried": "がんばったね！ つぎは きっと いえるよ。",
-    "yp_more": "つづきが あるよ。",
     "yp_lvup": "レベル アップ！ ながく いえるように なったね！",
     "yp_tomare": "とまれ マスだよ！",
     "yp_star": "ほし マス！ ひとつ すすむよ！",
-    "yp_branch": "わかれみちだよ。おにわと おへや、どっちに いく？",
-    "yp_niwa": "おにわに いこう！",
-    "yp_heya": "おへやに いこう！",
     "yp_goal_you": "ゴール！ まるシマの かち！ おめでとう！",
     "yp_goal_gao": "がおが さきに ゴール！ でも まるシマも、たくさん おはなし できたね！",
 }
+
+# ステージ：なまえ・はじめの ことば・わかれみち（a／b の ことばと 聞きとりの 目じるし）・とまれマス・ゴール
+STAGES = {
+    "youchien": {"name": "ようちえん", "intro": "ようちえんの すごろくだよ！",
+                 "branch": "わかれみちだよ。おにわと おへや、どっちに いく？",
+                 "a": ("おにわに いこう！", ["おにわ", "お庭", "にわ", "庭", "そと", "外"]),
+                 "b": ("おへやに いこう！", ["おへや", "お部屋", "へや", "部屋"]),
+                 "stops": ["ohayou", "doite", "sayonara"], "goal": "omukae"},
+    "ouchi": {"name": "おうち", "intro": "おうちの すごろくだよ！",
+              "branch": "わかれみちだよ。リビングと だいどころ、どっちに いく？",
+              "a": ("リビングに いこう！", ["リビング", "りびんぐ", "いま", "居間"]),
+              "b": ("だいどころに いこう！", ["だいどころ", "台所", "キッチン", "きっちん"]),
+              "stops": ["okiru", "itadaki", "ofuro"], "goal": "oyasumi"},
+    "kouen": {"name": "こうえん", "intro": "こうえんの すごろくだよ！",
+              "branch": "わかれみちだよ。すなばと ブランコ、どっちに いく？",
+              "a": ("すなばに いこう！", ["すなば", "砂場", "すな", "砂"]),
+              "b": ("ブランコに いこう！", ["ブランコ", "ぶらんこ"]),
+              "stops": ["konnichiwa", "ball", "motto"], "goal": "tanoshikatta"},
+    "odekake": {"name": "おでかけ", "intro": "おでかけの すごろくだよ！",
+                "branch": "わかれみちだよ。スーパーと でんしゃ、どっちに いく？",
+                "a": ("スーパーに いこう！", ["スーパー", "すーぱー"]),
+                "b": ("でんしゃに いこう！", ["でんしゃ", "電車"]),
+                "stops": ["kudasai", "shingou", "maigo"], "goal": "tadaima"},
+}
+for k, st in STAGES.items():
+    PONY["yp_st_" + k] = st["name"] + "！"
+    PONY["yp_intro_" + k] = st["intro"]
+    PONY["yp_branch_" + k] = st["branch"]
+    PONY["yp_la_" + k] = st["a"][0]
+    PONY["yp_lb_" + k] = st["b"][0]
 
 # がおの 声（AivisSpeech）。(かな, よみ)
 GAO = {
@@ -216,7 +244,11 @@ SCENES = [
      "reply": ("そうだね。そばに いるからね。", "そうだね。そばにいるからね。")},
 ]
 
-GWHO = {"mama": "gaomama"}
+GWHO = {"mama": "gaomama", "papa": "gaopapa"}
+for _s in SCENES: _s["stage"] = "youchien"
+from stages import STAGE_SCENES
+SCENES = SCENES + STAGE_SCENES
+_ids = [x["id"] for x in SCENES]; assert len(_ids) == len(set(_ids)), "場面の id が かさなっている"
 
 # ぽにーの アクセントの 手直し（カナ全体で 指定）。声を 聞いて から ふやす
 KANA = {
@@ -224,8 +256,8 @@ KANA = {
     "yn3": "サ'ン", "yn6": "ロ'ク",
     # 2026-12-18 イントネーション点検
     "yp_goal_gao": "ガ'オガ、サキニ'、ゴ'オル、デ'モ、マルシマモ'、タ_クサン'、オハナシ'、デキ'タネ",
-    "yp_branch": "ワカレミチダヨ'、オニワト'、オヘヤ'、ド'ッチニ、イ'ク？",
-    "yp_niwa": "オニワニ'、イコオ'", "yp_heya": "オヘヤニ'、イコオ'",
+    "yp_branch_youchien": "ワカレミチダヨ'、オニワト'、オヘヤ'、ド'ッチニ、イ'ク？",
+    "yp_la_youchien": "オニワニ'、イコオ'", "yp_lb_youchien": "オヘヤニ'、イコオ'",
     "omukae_3": "ピョ'ンチャント、アソンダヨ'",
     "mizu_2": "ノ'ドガ、カワイタ'ノデ、オミ'ズオ、ノミタ'イデ_ス",
     "kashite_2": "ソノ'、ツミキ'、カシテ'、クレル'？",
@@ -251,10 +283,10 @@ def main():
         add(f"yb_{i}", s["who"], s["ask2"])
         add(f"yr_{i}", s["who"], s["reply"])
         add(f"yg_{i}", "gao", s["gans"])
-        gw = GWHO.get(s["who"], s["who"])
+        gw = s.get("gwho") or GWHO.get(s["who"], s["who"])
         if gw != s["who"]:
             add(f"yga_{i}", gw, s["ask"]); add(f"ygr_{i}", gw, s["reply"])
-        out.append({"id": i, "kind": s["kind"], "who": s["who"], "gwho": gw, "place": s["place"],
+        out.append({"id": i, "stage": s["stage"], "kind": s["kind"], "who": s["who"], "gwho": gw, "place": s["place"],
                     "ask": s["ask"][0], "ask2": s["ask2"][0], "reply": s["reply"][0], "gans": s["gans"][0],
                     "mihon": mihon, "keys": [k for _, k in s["lv"]] + [s["keys2"]]})
     vd = ROOT / "youji/voice"; (vd / "yj1").mkdir(parents=True, exist_ok=True)
@@ -262,7 +294,8 @@ def main():
     (vd / "yj1/lines.json").write_text(json.dumps(lines, ensure_ascii=False, indent=0))
     (vd / "yj1/yomi.json").write_text(json.dumps(yomi, ensure_ascii=False, indent=0))
     (vd / "yj1/acc.json").write_text(json.dumps(ACC, ensure_ascii=False, indent=0))
-    data = {"pony": PONY, "gao": {k: v[0] for k, v in GAO.items()}, "scenes": out}
+    data = {"pony": PONY, "gao": {k: v[0] for k, v in GAO.items()}, "scenes": out,
+            "stages": {k: {"a": v["a"][1], "b": v["b"][1], "stops": v["stops"], "goal": v["goal"]} for k, v in STAGES.items()}}
     (HERE / "src").mkdir(exist_ok=True)
     (HERE / "src/data.js").write_text("const SCRIPT = " + json.dumps(data, ensure_ascii=False) + ";\n")
     print(len(pony), "pony /", len(lines), "aivis")
