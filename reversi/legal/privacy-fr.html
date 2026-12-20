@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversi en appel vidéo – Politique de confidentialité</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><img src="../icons/icon-192.png" alt=""><div><h1>Politique de confidentialité</h1><div class="sub">Reversi en appel vidéo (iPhone et Android)</div></div></header>
+<p>Cette politique explique comment UCHINOAJI (« nous ») traite les informations dans l’app de Reversi « Reversi en appel vidéo » (nom japonais : ビデオ通話リバーシ ; anciennement テレビ電話リバーシ et まるシマリバーシ ; l’« App »). L’App permet aux membres d’une famille qui vivent loin les uns des autres de jouer ensemble en se voyant. L’App n’affiche aucune publicité et ne fait ni analyse d’utilisation ni suivi.</p>
+<p>La version japonaise de cette politique se trouve <a href="privacy.html">ici</a>. En cas de différence, la version japonaise prévaut.</p>
+
+<h2>1. Informations conservées uniquement sur votre appareil</h2>
+<p>Les réglages du jeu, la liste des personnes avec qui vous avez joué et leurs noms, ainsi que votre historique de parties sont conservés uniquement sur votre appareil. Nous ne les voyons jamais. Ils sont supprimés quand vous supprimez l’App.</p>
+
+<h2>2. Informations conservées sur notre serveur</h2>
+<p>Pour que vous puissiez appeler directement depuis l’App les personnes avec qui vous vous êtes déjà connecté, nous conservons sur notre serveur :</p>
+<ul>
+<li>Un numéro d’identification que l’App crée automatiquement pour chaque appareil (non lié à votre nom, numéro de téléphone ou adresse e-mail)</li>
+<li>Le nom que vous choisissez (par exemple « Mamie »)</li>
+<li>L’adresse utilisée pour livrer les notifications d’appel (uniquement si vous activez les appels)</li>
+<li>La langue d’affichage de l’App (japonais, anglais, chinois traditionnel, coréen, espagnol, allemand, français ou russe), afin d’envoyer les notifications dans votre langue</li>
+<li>Le nombre d’appels, pour éviter les abus</li>
+<li>Quels appareils sont reliés entre eux (quels numéros sont associés)</li>
+<li>Les numéros de salle pendant que vous attendez quelqu’un dans « Avec qui voulez-vous jouer ? »</li>
+</ul>
+<p>Ces informations sont conservées sur des serveurs exploités par Supabase Inc. dans la région de Tokyo (Japon). Si vous utilisez l’App hors du Japon, vos informations sont transférées et traitées au Japon. Nous les utilisons uniquement pour la fonction d’appel et pour aucune autre finalité.</p>
+
+<h2>2-2. Connexion après installation via un lien d’invitation</h2>
+<p>Lorsque vous ouvrez la page d’invitation depuis un lien, afin que l’App puisse vous relier à cette invitation à sa première ouverture après installation, nous enregistrons temporairement sur notre serveur : votre adresse IP, la taille d’écran de votre appareil, le type et la version du système, le fuseau horaire et la langue, ainsi que le numéro de salle et le nom de l’invitation. Ces données sont supprimées dès que l’App s’ouvre et fait la correspondance, ou au bout d’une heure. Elles ne servent à rien d’autre.</p>
+
+<h2>2-3. Informations d’erreur (automatiques)</h2>
+<p>Lorsqu’une erreur se produit dans l’App, pour en trouver la cause et la corriger, l’App envoie automatiquement à notre serveur : le détail de l’erreur, ce qui se passait à ce moment (partie, connexion, etc.), le modèle de l’appareil et la version du système, la version de l’App, la date et l’heure, et votre adresse IP (pour éviter les envois excessifs). Seuls quelques rapports sont envoyés par lancement.</p>
+<p>Les noms, les informations sur l’autre joueur, les conversations, la vidéo, le son et les enregistrements de parties ne sont jamais envoyés. Uniquement sur les appareils que nous, le développeur, définissons comme « appareil de développeur », le déroulement de la connexion est aussi envoyé (jamais sur les appareils d’autres personnes).</p>
+<p>Ces données sont conservées sur le même serveur Supabase qu’à la section 2 et supprimées automatiquement après 90 jours. Elles servent uniquement à analyser et corriger les problèmes.</p>
+
+<h2>2-4. Parties à distance et abonnements (payants)</h2>
+<p>Pour gérer correctement les parties à distance gratuites (10 par appareil) et l’état de l’abonnement, nous conservons sur notre serveur :</p>
+<ul>
+<li>Le nombre de parties à distance commencées et leur heure de début (par numéro d’identification de la section 2)</li>
+<li>Un marqueur qui reconnaît le même appareil après réinstallation (sur iPhone, un numéro créé par l’App et stocké dans le trousseau de l’appareil ; sur Android, l’identifiant d’appareil Android). Il n’est conservé sur le serveur que sous une forme irréversible (hachage).</li>
+<li>L’état de l’abonnement (type, date d’expiration, numéro d’achat attribué par la boutique, et iPhone ou Android)</li>
+<li>Le nombre d’utilisations par heure, pour éviter les requêtes excessives</li>
+</ul>
+<p>Les paiements sont traités par Apple (App Store) ou Google (Google Play). Nous ne recevons jamais votre nom, votre adresse, votre carte bancaire ni d’autres informations de paiement. Ces données sont conservées sur le même serveur Supabase qu’à la section 2 et servent uniquement à gérer le nombre de parties et les abonnements.</p>
+
+<h2>3. Caméra et micro (appels vidéo)</h2>
+<p>« Jouer avec quelqu’un au loin » utilise la caméra et le micro pour un appel vidéo avec l’autre joueur. En principe, la vidéo et le son sont échangés directement (chiffrés) entre votre appareil et le sien. Si une connexion directe est impossible, ils passent par un serveur relais (Metered), mais ils y sont seulement relayés sous forme chiffrée et ne sont jamais enregistrés ni conservés. Nous ne voyons ni n’entendons jamais votre vidéo ou votre son.</p>
+<p>Pour trouver l’autre joueur et se connecter, nous utilisons un serveur de mise en relation (PeerJS). Il ne traite que les numéros de salle et les informations techniques nécessaires à la connexion.</p>
+
+<h2>4. Notifications</h2>
+<p>Pour livrer les notifications d’appel, nous utilisons les services de notification d’Apple (iPhone et iPad) ou de Google (Android) et le service de livraison de notifications d’Expo (650 Industries, Inc.). Les notifications contiennent seulement un court message comme « Mamie vous appelle ».</p>
+
+<h2>5. Partage avec des tiers</h2>
+<p>Sauf obligation légale, nous ne communiquons ni ne vendons les informations ci-dessus à des tiers.</p>
+
+<h2>6. Enfants</h2>
+<p>L’App est conçue pour que les enfants jouent avec leur famille. Pour se connecter avec quelqu’un, un parent ou un autre adulte doit lui envoyer un lien d’invitation (par message, e-mail, etc.). Aucune fonction ne met automatiquement en relation avec des inconnus. Nous ne collectons pas d’informations personnelles identifiantes sur les enfants.</p>
+
+<h2>7. Suppression de vos informations</h2>
+<p>Les <strong>informations sur votre appareil</strong> peuvent être supprimées à tout moment via « Réglages » → « Recommencer » dans l’App, ou en supprimant l’App.</p>
+<p>Pour demander la suppression des <strong>informations sur notre serveur</strong> (numéro d’identification, nom, adresse de notification, langue d’affichage, nombre d’appels, associations, numéros de salle d’attente, nombre de parties à distance, marqueur d’appareil et état de l’abonnement décrits aux sections 2 et 2-4), procédez ainsi :</p>
+<ol>
+<li>Envoyez un e-mail à l’adresse ci-dessous avec l’objet « Video Call Reversi data deletion request ».</li>
+<li>Indiquez dans l’e-mail le nom choisi dans l’App et votre type d’appareil (iPhone ou Android).</li>
+<li>Nous retrouverons les informations, les supprimerons entièrement dans les 30 jours suivant votre demande et vous en informerons par e-mail.</li>
+</ol>
+<p>La suppression de vos données ne résilie pas un abonnement (renouvellement automatique). Pour résilier, utilisez les réglages de votre compte App Store ou Google Play. Aucune information n’est conservée après la suppression. Les informations de connexion de la section 2-2 sont supprimées automatiquement en une heure, elles ne subsistent donc pas même sans demande. Les journaux de diagnostic du serveur (ne contenant que les 6 premiers caractères du numéro d’identification) sont supprimés automatiquement à la fin de la durée de conservation opérationnelle (7 jours au maximum). Les informations d’erreur de la section 2-3 sont conservées sous une forme qui ne peut pas être reliée à un appareil précis ; nous ne pouvons donc pas les retrouver individuellement, mais elles sont supprimées automatiquement après 90 jours.</p>
+
+<h2>8. Modifications</h2>
+<p>Si nous modifions cette politique, nous publierons la mise à jour sur cette page.</p>
+
+<div class="card"><strong>Contact</strong><br>UCHINOAJI<br>E-mail : <a href="mailto:info@uchinoaji.com">info@uchinoaji.com</a></div>
+<footer>Établie le 12 novembre 2026　Dernière mise à jour : 20 décembre 2026</footer>
+</main></body></html>

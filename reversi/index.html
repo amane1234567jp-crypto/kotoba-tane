@@ -63,16 +63,21 @@ footer a { color: var(--sub); }
 (() => {
   const q = new URLSearchParams(location.search);
   // 英語版（2026-12-19）・台湾華語／韓国語（2026-12-20）：ブラウザの 言語で（?lang=en|zh|ko|ja で ためせる）
-  const LG = (l => /^ja\b/i.test(l) ? "ja" : /^zh\b/i.test(l) ? "zh" : /^ko\b/i.test(l) ? "ko" : "en")(q.get("lang") || (navigator.languages && navigator.languages[0]) || navigator.language || "ja");
+  // 2026-12-20 スペイン語・ドイツ語・フランス語・ロシア語も
+  const LG = (l => /^ja\b/i.test(l) ? "ja" : /^zh\b/i.test(l) ? "zh" : /^ko\b/i.test(l) ? "ko" : /^(es|de|fr|ru)\b/i.test(l) ? l.slice(0, 2).toLowerCase() : "en")(q.get("lang") || (navigator.languages && navigator.languages[0]) || navigator.language || "ja");
   const EN = LG !== "ja";
-  const T = (ja, en, zh, ko) => LG === "ja" ? ja : LG === "zh" ? (zh ?? en) : LG === "ko" ? (ko ?? en) : en;
+  const T = (...a) => { const i = { ja: 0, en: 1, zh: 2, ko: 3, es: 4, de: 5, fr: 6, ru: 7 }[LG]; return a[i] ?? a[1]; };
   if (EN) {
     const W = {
       en: { name: "Video Call Reversi", tag: "Play Reversi face to face with family far away", codeLbl: "Invite code", codeHelp: "If the app asks for an invite code, enter this number.", s1: "Don't have the app yet?", s2: "Already have the app?", ios: "Get it on the App Store (free)", android: "Get it on Google Play (free)", had: "After installing, tap Open in the App Store. You'll be connected right away.", open: "Open in app", openNote: "Connect and play over video call.", lineNote: "If it doesn't work, open this page in your browser.", androidNote: "The Android version is coming soon.", sup: "Support", priv: "Privacy Policy" },
       zh: { name: "視訊黑白棋", tag: "和遠方的家人看著對方的臉玩黑白棋", codeLbl: "邀請碼", codeHelp: "如果 App 要求輸入邀請碼，請輸入這個號碼。", s1: "還沒有安裝 App 的人", s2: "已經安裝 App 的人", ios: "從 App Store 安裝（免費）", android: "從 Google Play 安裝（免費）", had: "安裝好後，按 App Store 的「打開」，就會馬上連線。", open: "用 App 開啟", openNote: "用視訊通話連線一起玩。", lineNote: "如果打不開，請用瀏覽器打開這個頁面。", androidNote: "Android 版即將推出。", sup: "支援", priv: "隱私權政策" },
+      es: { name: "Reversi por videollamada", tag: "Juega Reversi cara a cara con tu familia lejana", codeLbl: "Código de invitación", codeHelp: "Si la app pide un código de invitación, escribe este número.", s1: "¿Aún no tienes la app?", s2: "¿Ya tienes la app?", ios: "Descárgala en App Store (gratis)", android: "Descárgala en Google Play (gratis)", had: "Después de instalarla, toca Abrir en App Store. Se conectarán enseguida.", open: "Abrir en la app", openNote: "Conéctense y jueguen por videollamada.", lineNote: "Si no funciona, abre esta página en tu navegador.", androidNote: "La versión para Android llegará pronto.", sup: "Soporte", priv: "Política de privacidad" },
+      de: { name: "Videoanruf-Reversi", tag: "Reversi mit der Familie in der Ferne – von Angesicht zu Angesicht", codeLbl: "Einladungscode", codeHelp: "Wenn die App nach einem Einladungscode fragt, gib diese Nummer ein.", s1: "Noch keine App?", s2: "App schon installiert?", ios: "Im App Store laden (kostenlos)", android: "Bei Google Play laden (kostenlos)", had: "Tippe nach der Installation im App Store auf Öffnen. Ihr werdet sofort verbunden.", open: "In der App öffnen", openNote: "Per Videoanruf verbinden und spielen.", lineNote: "Falls es nicht klappt, öffne diese Seite im Browser.", androidNote: "Die Android-Version kommt bald.", sup: "Support", priv: "Datenschutzerklärung" },
+      fr: { name: "Reversi en appel vidéo", tag: "Jouez au Reversi face à face avec vos proches au loin", codeLbl: "Code d’invitation", codeHelp: "Si l’app demande un code d’invitation, saisissez ce numéro.", s1: "Vous n’avez pas encore l’app ?", s2: "Vous avez déjà l’app ?", ios: "Télécharger sur l’App Store (gratuit)", android: "Télécharger sur Google Play (gratuit)", had: "Après l’installation, touchez Ouvrir dans l’App Store. Vous serez connectés tout de suite.", open: "Ouvrir dans l’app", openNote: "Connectez-vous et jouez en appel vidéo.", lineNote: "Si cela ne marche pas, ouvrez cette page dans votre navigateur.", androidNote: "La version Android arrive bientôt.", sup: "Assistance", priv: "Politique de confidentialité" },
+      ru: { name: "Реверси по видеосвязи", tag: "Играйте в реверси лицом к лицу с родными, которые далеко", codeLbl: "Код приглашения", codeHelp: "Если приложение попросит код приглашения, введите этот номер.", s1: "Ещё нет приложения?", s2: "Приложение уже есть?", ios: "Загрузить в App Store (бесплатно)", android: "Загрузить в Google Play (бесплатно)", had: "После установки нажмите «Открыть» в App Store. Вы сразу соединитесь.", open: "Открыть в приложении", openNote: "Соединитесь и играйте по видеосвязи.", lineNote: "Если не открывается, откройте эту страницу в браузере.", androidNote: "Версия для Android скоро появится.", sup: "Поддержка", priv: "Политика конфиденциальности" },
       ko: { name: "영상통화 리버시", tag: "멀리 사는 가족과 얼굴을 보며 리버시 대결", codeLbl: "초대 번호", codeHelp: "앱에서 초대 번호를 물으면 이 번호를 입력해 주세요.", s1: "아직 앱이 없는 분", s2: "이미 앱이 있는 분", ios: "App Store에서 받기 (무료)", android: "Google Play에서 받기 (무료)", had: "설치가 끝나면 App Store의 ‘열기’를 눌러요. 바로 연결돼요.", open: "앱에서 열기", openNote: "영상통화로 연결해서 함께 해요.", lineNote: "열리지 않으면 이 페이지를 브라우저로 열어 주세요.", androidNote: "Android 버전은 곧 나와요.", sup: "고객 지원", priv: "개인정보 처리방침" },
     }[LG];
-    document.documentElement.lang = { en: "en", zh: "zh-Hant-TW", ko: "ko" }[LG]; document.title = W.name;
+    document.documentElement.lang = { en: "en", zh: "zh-Hant-TW", ko: "ko", es: "es", de: "de", fr: "fr", ru: "ru" }[LG]; document.title = W.name;
     const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
     set("title", W.name); set("tag", W.tag);
     set("codeLbl", W.codeLbl); set("codeHelp", W.codeHelp);
@@ -94,7 +99,7 @@ footer a { color: var(--sub); }
   const PLAY_LIVE = true; // 2026-11-26 Google Play で公開
   if (isAndroid && !PLAY_LIVE) { document.getElementById("android").hidden = true; document.getElementById("openStep").hidden = true; document.getElementById("had").hidden = true; document.getElementById("androidNote").hidden = false; }
   if (isIOS) document.getElementById("android").hidden = true;
-  if (isAndroid) { document.getElementById("ios").hidden = true; const h = document.getElementById("had"); h.textContent = h.textContent.replace(/the App Store|App Store/, "Google Play"); }
+  if (isAndroid) { document.getElementById("ios").hidden = true; const h = document.getElementById("had"); h.textContent = h.textContent.replace(/the App Store|l’App Store|im App Store|App Store/, m => m === "im App Store" ? "bei Google Play" : "Google Play"); }
   // さそい（とうろくだけ。2026-11-19）：?m=reg&n=名前&fd=端末番号（部屋なし）
   const fdOk = /^[A-Za-z0-9_-]{16,64}$/.test(q.get("fd") || "");
   const reg = !r && q.get("m") === "reg" && fdOk;
@@ -103,18 +108,26 @@ footer a { color: var(--sub); }
   const code = (q.get("c") || "").replace(/\D/g, "");
   if (/^\d{6}$/.test(code) && q.get("m") === "reg") { document.getElementById("codeNum").textContent = code; document.getElementById("codeBox").hidden = false; }
   const fromEl = document.getElementById("from");
-  fromEl.textContent = T((n ? n + "さんから、" : "") + "ビデオ通話リバーシへのお誘いです", (n ? n + " invited you to " : "You're invited to ") + "Video Call Reversi", (n ? n + "邀請你" : "邀請你") + "來玩「視訊黑白棋」", (n ? n + "님이 " : "") + "‘영상통화 리버시’에 초대했어요");
+  fromEl.textContent = T((n ? n + "さんから、" : "") + "ビデオ通話リバーシへのお誘いです", (n ? n + " invited you to " : "You're invited to ") + "Video Call Reversi", (n ? n + "邀請你" : "邀請你") + "來玩「視訊黑白棋」", (n ? n + "님이 " : "") + "‘영상통화 리버시’에 초대했어요", (n ? n + " te invita a " : "Te invitan a ") + "Reversi por videollamada", (n ? n + " lädt dich zu " : "Einladung zu ") + "Videoanruf-Reversi" + (n ? " ein" : ""), (n ? n + " vous invite à " : "Invitation à ") + "Reversi en appel vidéo", (n ? n + " приглашает вас в " : "Приглашение в ") + "«Реверси по видеосвязи»");
   if (/ Line\//i.test(ua)) document.getElementById("lineNote").hidden = false;
   if (reg) {
     const who = n ? n + "さん" : "相手", whoE = n || "them", whoZ = n || "對方", whoK = n ? n + "님" : "상대";
     document.getElementById("had").textContent = T("入れ終わったら、" + (isAndroid ? "Google Play" : "App Store") + "の「開く」を押して、お名前を入れてください。" + who + "とお互いに登録されます。",
       "After installing, tap Open in " + (isAndroid ? "Google Play" : "the App Store") + " and enter your name. You and " + whoE + " will be added to each other.",
       "安裝好後，按" + (isAndroid ? "Google Play" : "App Store") + "的「打開」，輸入你的名字。你和" + whoZ + "就會互相登錄。",
-      "설치가 끝나면 " + (isAndroid ? "Google Play" : "App Store") + "의 ‘열기’를 누르고 이름을 입력해요. " + whoK + "과(와) 서로 등록돼요.");
+      "설치가 끝나면 " + (isAndroid ? "Google Play" : "App Store") + "의 ‘열기’를 누르고 이름을 입력해요. " + whoK + "과(와) 서로 등록돼요.",
+      "Después de instalarla, toca Abrir en " + (isAndroid ? "Google Play" : "App Store") + " y escribe tu nombre. " + (n ? "Tú y " + n + " quedarán" : "Quedarán") + " agregados mutuamente.",
+      "Tippe nach der Installation " + (isAndroid ? "bei Google Play" : "im App Store") + " auf Öffnen und gib deinen Namen ein. " + (n ? "Du und " + n + " werdet" : "Ihr werdet") + " gegenseitig hinzugefügt.",
+      "Après l’installation, touchez Ouvrir dans " + (isAndroid ? "Google Play" : "l’App Store") + " et saisissez votre nom. " + (n ? "Vous et " + n + " serez" : "Vous serez") + " ajoutés l’un à l’autre.",
+      "После установки нажмите «Открыть» в " + (isAndroid ? "Google Play" : "App Store") + " и введите своё имя. " + (n ? "Вы и " + n + " добавитесь" : "Вы добавитесь") + " друг к другу.");
     document.querySelector("#openStep .note").textContent = T("開いてお名前を入れると、" + who + "とお互いに登録されます。遊ぶときは、アプリの「とおくの ひとと あそぶ」から相手を選びます。",
       "Open it and enter your name, and you and " + whoE + " will be added to each other. To play, tap \"Play someone far away\" in the app and choose them.",
       "打開後輸入名字，你和" + whoZ + "就會互相登錄。要玩的時候，在 App 裡按「和遠方的人玩」選擇對方。",
-      "열고 이름을 입력하면 " + whoK + "과(와) 서로 등록돼요. 할 때는 앱에서 ‘멀리 있는 사람과 하기’를 눌러 상대를 골라요.");
+      "열고 이름을 입력하면 " + whoK + "과(와) 서로 등록돼요. 할 때는 앱에서 ‘멀리 있는 사람과 하기’를 눌러 상대를 골라요.",
+      "Ábrela y escribe tu nombre; " + (n ? "tú y " + n + " quedarán" : "quedarán") + " agregados mutuamente. Para jugar, toca “Jugar con alguien lejos” en la app y elige a la persona.",
+      "Öffne sie und gib deinen Namen ein – " + (n ? "du und " + n + " werdet" : "ihr werdet") + " gegenseitig hinzugefügt. Zum Spielen tippe in der App auf „Aus der Ferne spielen“ und wähle die Person.",
+      "Ouvrez-la et saisissez votre nom : " + (n ? "vous et " + n + " serez" : "vous serez") + " ajoutés l’un à l’autre. Pour jouer, touchez « Jouer avec quelqu’un au loin » dans l’app et choisissez la personne.",
+      "Откройте его и введите имя — " + (n ? "вы и " + n + " добавитесь" : "вы добавитесь") + " друг к другу. Чтобы играть, нажмите в приложении «Играть с тем, кто далеко» и выберите человека.");
   }
   const pass = new URLSearchParams(); if (reg) pass.set("m", "reg"); else pass.set("r", r); if (n) pass.set("n", n);
   for (const k of ["ring", "fd", "m"]) if (q.get(k) && !pass.has(k)) pass.set(k, q.get(k));
@@ -141,11 +154,11 @@ footer a { color: var(--sub); }
   // あそぶ リンク（2026-11-26）：受けとるのは 登録ずみ＝アプリが入っている人。案内を見せずに すぐ アプリを ひらく。
   // ひらけなかったとき（LINE の中で止められた・アプリを消した）のために、「アプリで開く」を いちばん上に出しておく
   if (q.get("m") === "play" && r && (isIOS || isAndroid)) {
-    fromEl.textContent = T((n ? n + "さんが" : "相手が") + "ビデオ通話リバーシで待っています", (n || "Someone") + " is waiting for you in Video Call Reversi", (n || "對方") + "正在「視訊黑白棋」等你", (n ? n + "님이" : "상대가") + " ‘영상통화 리버시’에서 기다리고 있어요");
+    fromEl.textContent = T((n ? n + "さんが" : "相手が") + "ビデオ通話リバーシで待っています", (n || "Someone") + " is waiting for you in Video Call Reversi", (n || "對方") + "正在「視訊黑白棋」等你", (n ? n + "님이" : "상대가") + " ‘영상통화 리버시’에서 기다리고 있어요", (n || "Alguien") + " te espera en Reversi por videollamada", (n || "Jemand") + " wartet auf dich in Videoanruf-Reversi", (n || "Quelqu’un") + " vous attend dans Reversi en appel vidéo", (n || "Кто-то") + " ждёт вас в «Реверси по видеосвязи»");
     const ol = document.querySelector("ol"), step = document.getElementById("openStep");
     ol.insertBefore(step, ol.firstElementChild);
-    step.querySelector(".step").textContent = T("アプリが開かないときは", "If the app doesn't open", "App 打不開的時候", "앱이 열리지 않을 때");
-    step.nextElementSibling.querySelector(".step").textContent = T("まだアプリを入れていない方", "Don't have the app yet?", "還沒有安裝 App 的人", "아직 앱이 없는 분");
+    step.querySelector(".step").textContent = T("アプリが開かないときは", "If the app doesn't open", "App 打不開的時候", "앱이 열리지 않을 때", "Si la app no se abre", "Wenn sich die App nicht öffnet", "Si l’app ne s’ouvre pas", "Если приложение не открывается");
+    step.nextElementSibling.querySelector(".step").textContent = T("まだアプリを入れていない方", "Don't have the app yet?", "還沒有安裝 App 的人", "아직 앱이 없는 분", "¿Aún no tienes la app?", "Noch keine App?", "Vous n’avez pas encore l’app ?", "Ещё нет приложения?");
     setTimeout(() => { location.href = open.href; }, 200);
   }
 })();
