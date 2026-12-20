@@ -1,0 +1,2802 @@
+[
+{
+"key": "sq_yohayou",
+"who": "wanko",
+"text": "おはよう！"
+},
+{
+"key": "sr_yohayou",
+"who": "wanko",
+"text": "きょうも いっぱい あそぼうね。"
+},
+{
+"key": "sq2_yohayou_0",
+"who": "wanko",
+"text": "きょうは だれと きたの？"
+},
+{
+"key": "sr_yohayou_m",
+"who": "wanko",
+"text": "きょうも いっぱい あそぼうね。"
+},
+{
+"key": "sg_yohayou_0",
+"who": "gao",
+"text": "おはよう！"
+},
+{
+"key": "sg_yohayou_1",
+"who": "gao",
+"text": "せんせい、おはよう！"
+},
+{
+"key": "sg_yohayou_2",
+"who": "gao",
+"text": "せんせい、おはよう ございます！"
+},
+{
+"key": "sq_ysayonara",
+"who": "wanko",
+"text": "きょうも たのしかったね。"
+},
+{
+"key": "sr_ysayonara",
+"who": "wanko",
+"text": "また あしたね。"
+},
+{
+"key": "sq2_ysayonara_0",
+"who": "wanko",
+"text": "あしたは なにして あそびたい？"
+},
+{
+"key": "sr_ysayonara_m",
+"who": "wanko",
+"text": "また あしたね。"
+},
+{
+"key": "sg_ysayonara_0",
+"who": "gao",
+"text": "さようなら！"
+},
+{
+"key": "sg_ysayonara_1",
+"who": "gao",
+"text": "せんせい、さようなら！"
+},
+{
+"key": "sg_ysayonara_2",
+"who": "gao",
+"text": "せんせい、さようなら。また あした！"
+},
+{
+"key": "sq_yomukae",
+"who": "mama",
+"text": "おかえり。きょうは なにを したの？"
+},
+{
+"key": "sr_yomukae",
+"who": "mama",
+"text": "たのしかったね。おうちに かえろう。"
+},
+{
+"key": "sq2_yomukae_0",
+"who": "mama",
+"text": "だれと あそんだの？"
+},
+{
+"key": "sr_yomukae_m",
+"who": "mama",
+"text": "たのしかったね。おうちに かえろう。"
+},
+{
+"key": "sq_yomukae_gaomama",
+"who": "gaomama",
+"text": "おかえり。きょうは なにを したの？"
+},
+{
+"key": "sr_yomukae_gaomama",
+"who": "gaomama",
+"text": "たのしかったね。おうちに かえろう。"
+},
+{
+"key": "sq2_yomukae_0_gaomama",
+"who": "gaomama",
+"text": "だれと あそんだの？"
+},
+{
+"key": "sr_yomukae_m_gaomama",
+"who": "gaomama",
+"text": "たのしかったね。おうちに かえろう。"
+},
+{
+"key": "sg_yomukae_0",
+"who": "gao",
+"text": "すなあそび！"
+},
+{
+"key": "sg_yomukae_1",
+"who": "gao",
+"text": "すなあそび した。"
+},
+{
+"key": "sg_yomukae_2",
+"who": "gao",
+"text": "すなばで おやまを つくったよ。"
+},
+{
+"key": "sx_yomukae_2",
+"who": "gao",
+"text": "すなばで おやまが つくったよ。"
+},
+{
+"key": "sq_ytoire",
+"who": "wanko",
+"text": "もじもじして、どうしたの？"
+},
+{
+"key": "sr_ytoire",
+"who": "wanko",
+"text": "えらいね。いってらっしゃい。"
+},
+{
+"key": "sq2_ytoire_0",
+"who": "wanko",
+"text": "ひとりで いける？"
+},
+{
+"key": "sr_ytoire_m",
+"who": "wanko",
+"text": "えらいね。いってらっしゃい。"
+},
+{
+"key": "sg_ytoire_0",
+"who": "gao",
+"text": "トイレ！"
+},
+{
+"key": "sg_ytoire_1",
+"who": "gao",
+"text": "トイレ いきたい。"
+},
+{
+"key": "sg_ytoire_2",
+"who": "gao",
+"text": "せんせい、トイレに いきたいです。"
+},
+{
+"key": "sx_ytoire_2",
+"who": "gao",
+"text": "せんせい、トイレで いきたいです。"
+},
+{
+"key": "sq_ykutsu",
+"who": "wanko",
+"text": "おそとに いく じかんですよ。"
+},
+{
+"key": "sr_ykutsu",
+"who": "wanko",
+"text": "かかとを ぎゅっと いれてね。"
+},
+{
+"key": "sq2_ykutsu_0",
+"who": "wanko",
+"text": "どっちの あしから はく？"
+},
+{
+"key": "sr_ykutsu_m",
+"who": "wanko",
+"text": "かかとを ぎゅっと いれてね。"
+},
+{
+"key": "sg_ykutsu_0",
+"who": "gao",
+"text": "できない…"
+},
+{
+"key": "sg_ykutsu_1",
+"who": "gao",
+"text": "くつ はけない。"
+},
+{
+"key": "sg_ykutsu_2",
+"who": "gao",
+"text": "くつが はけないので、てつだって ください。"
+},
+{
+"key": "sq_yokawari",
+"who": "wanko",
+"text": "おやつ、もっと たべたい？"
+},
+{
+"key": "sr_yokawari",
+"who": "wanko",
+"text": "はい、どうぞ。"
+},
+{
+"key": "sq2_yokawari_0",
+"who": "wanko",
+"text": "なにが おいしかった？"
+},
+{
+"key": "sr_yokawari_m",
+"who": "wanko",
+"text": "はい、どうぞ。"
+},
+{
+"key": "sg_yokawari_0",
+"who": "gao",
+"text": "ほしい！"
+},
+{
+"key": "sg_yokawari_1",
+"who": "gao",
+"text": "もっと ほしい。"
+},
+{
+"key": "sg_yokawari_2",
+"who": "gao",
+"text": "おかわり、ください。"
+},
+{
+"key": "sq_yboushi",
+"who": "wanko",
+"text": "なにを さがしてるの？"
+},
+{
+"key": "sr_yboushi",
+"who": "wanko",
+"text": "あった！ はい、どうぞ。"
+},
+{
+"key": "sq2_yboushi_0",
+"who": "wanko",
+"text": "どこに おいたか おぼえてる？"
+},
+{
+"key": "sr_yboushi_m",
+"who": "wanko",
+"text": "あった！ はい、どうぞ。"
+},
+{
+"key": "sg_yboushi_0",
+"who": "gao",
+"text": "ぼうし！"
+},
+{
+"key": "sg_yboushi_1",
+"who": "gao",
+"text": "ぼうし ない。"
+},
+{
+"key": "sg_yboushi_2",
+"who": "gao",
+"text": "ぼうしが みつかりません。"
+},
+{
+"key": "sx_yboushi_2",
+"who": "gao",
+"text": "ぼうしを みつかりません。"
+},
+{
+"key": "sq_yitai",
+"who": "wanko",
+"text": "あらら、どうしたの？"
+},
+{
+"key": "sr_yitai",
+"who": "wanko",
+"text": "みせてね。ばんそうこう はろうね。"
+},
+{
+"key": "sq2_yitai_0",
+"who": "wanko",
+"text": "どこで ころんだの？"
+},
+{
+"key": "sr_yitai_m",
+"who": "wanko",
+"text": "みせてね。ばんそうこう はろうね。"
+},
+{
+"key": "sg_yitai_0",
+"who": "gao",
+"text": "いたい…"
+},
+{
+"key": "sg_yitai_1",
+"who": "gao",
+"text": "ころんで いたい。"
+},
+{
+"key": "sg_yitai_2",
+"who": "gao",
+"text": "ころんで、ひざが いたいです。"
+},
+{
+"key": "sx_yitai_2",
+"who": "gao",
+"text": "ころんで、ひざを いたいです。"
+},
+{
+"key": "sq_yirete",
+"who": "pyon",
+"text": "みんなで おにごっこ してるよ。"
+},
+{
+"key": "sr_yirete",
+"who": "pyon",
+"text": "いっしょに あそぼう！"
+},
+{
+"key": "sq2_yirete_0",
+"who": "pyon",
+"text": "いいよ！ おにと にげる ひと、どっちが いい？"
+},
+{
+"key": "sr_yirete_m",
+"who": "pyon",
+"text": "いっしょに あそぼう！"
+},
+{
+"key": "sg_yirete_0",
+"who": "gao",
+"text": "いれて！"
+},
+{
+"key": "sg_yirete_1",
+"who": "gao",
+"text": "ぼくも いれて！"
+},
+{
+"key": "sg_yirete_2",
+"who": "gao",
+"text": "ぼくも いれて くれる？"
+},
+{
+"key": "sq_ymizu",
+"who": "wanko",
+"text": "あついね。かおが まっかだよ。"
+},
+{
+"key": "sr_ymizu",
+"who": "wanko",
+"text": "じゃあ、こかげで のもうね。"
+},
+{
+"key": "sq2_ymizu_0",
+"who": "wanko",
+"text": "すいとうは もってる？"
+},
+{
+"key": "sr_ymizu_m",
+"who": "wanko",
+"text": "じゃあ、こかげで のもうね。"
+},
+{
+"key": "sg_ymizu_0",
+"who": "gao",
+"text": "おみず！"
+},
+{
+"key": "sg_ymizu_1",
+"who": "gao",
+"text": "おみず のみたい。"
+},
+{
+"key": "sg_ymizu_2",
+"who": "gao",
+"text": "のどが かわいたので、おみずを のみたいです。"
+},
+{
+"key": "sx_ymizu_2",
+"who": "gao",
+"text": "のどが かわいたので、おみずが のみたいです。"
+},
+{
+"key": "sq_yjunban",
+"who": "chu",
+"text": "さきに すべっちゃお！"
+},
+{
+"key": "sr_yjunban",
+"who": "chu",
+"text": "わかった。ならぶね！"
+},
+{
+"key": "sq2_yjunban_0",
+"who": "chu",
+"text": "ごめん。どこに ならべば いい？"
+},
+{
+"key": "sr_yjunban_m",
+"who": "chu",
+"text": "わかった。ならぶね！"
+},
+{
+"key": "sg_yjunban_0",
+"who": "gao",
+"text": "じゅんばん！"
+},
+{
+"key": "sg_yjunban_1",
+"who": "gao",
+"text": "じゅんばん まもって。"
+},
+{
+"key": "sg_yjunban_2",
+"who": "gao",
+"text": "じゅんばんだよ。うしろに ならんでね。"
+},
+{
+"key": "sx_yjunban_2",
+"who": "gao",
+"text": "じゅんばんだよ。うしろで ならんでね。"
+},
+{
+"key": "sq_ykashite",
+"who": "pyon",
+"text": "つみき、たのしいなあ。"
+},
+{
+"key": "sr_ykashite",
+"who": "pyon",
+"text": "はい、どうぞ！"
+},
+{
+"key": "sq2_ykashite_0",
+"who": "pyon",
+"text": "いま つかってるから、ちょっと まってね。"
+},
+{
+"key": "sr_ykashite_m",
+"who": "pyon",
+"text": "はい、どうぞ！"
+},
+{
+"key": "sg_ykashite_0",
+"who": "gao",
+"text": "かして！"
+},
+{
+"key": "sg_ykashite_1",
+"who": "gao",
+"text": "つみき かして！"
+},
+{
+"key": "sg_ykashite_2",
+"who": "gao",
+"text": "その つみき、かして くれる？"
+},
+{
+"key": "sq_yarigatou",
+"who": "mii",
+"text": "クレヨン、おとしたよ。はい。"
+},
+{
+"key": "sr_yarigatou",
+"who": "mii",
+"text": "じょうずに かけてるね！"
+},
+{
+"key": "sq2_yarigatou_0",
+"who": "mii",
+"text": "なにを かいてるの？"
+},
+{
+"key": "sr_yarigatou_m",
+"who": "mii",
+"text": "じょうずに かけてるね！"
+},
+{
+"key": "sg_yarigatou_0",
+"who": "gao",
+"text": "ありがとう！"
+},
+{
+"key": "sg_yarigatou_1",
+"who": "gao",
+"text": "みいちゃん、ありがとう！"
+},
+{
+"key": "sg_yarigatou_2",
+"who": "gao",
+"text": "ひろって くれて、ありがとう！"
+},
+{
+"key": "sq_ygomen",
+"who": "chu",
+"text": "あっ！ ぼくの おしろが こわれちゃった…"
+},
+{
+"key": "sr_ygomen",
+"who": "chu",
+"text": "ありがとう！ まえより おおきく しよう！"
+},
+{
+"key": "sq2_ygomen_0",
+"who": "chu",
+"text": "てつだって くれるの？"
+},
+{
+"key": "sr_ygomen_m",
+"who": "chu",
+"text": "ありがとう！ まえより おおきく しよう！"
+},
+{
+"key": "sg_ygomen_0",
+"who": "gao",
+"text": "ごめんね。"
+},
+{
+"key": "sg_ygomen_1",
+"who": "gao",
+"text": "こわして ごめんね。"
+},
+{
+"key": "sg_ygomen_2",
+"who": "gao",
+"text": "ぶつかって ごめんね。いっしょに なおそう。"
+},
+{
+"key": "sx_ygomen_2",
+"who": "gao",
+"text": "ぶつかって ごめんね。いっしょで なおそう。"
+},
+{
+"key": "sq_yoshiete",
+"who": "wanko",
+"text": "おりがみで ひこうきを つくりましょう。"
+},
+{
+"key": "sr_yoshiete",
+"who": "wanko",
+"text": "いっしょに やって みようね。"
+},
+{
+"key": "sq2_yoshiete_0",
+"who": "wanko",
+"text": "どこが むずかしい？"
+},
+{
+"key": "sr_yoshiete_m",
+"who": "wanko",
+"text": "いっしょに やって みようね。"
+},
+{
+"key": "sg_yoshiete_0",
+"who": "gao",
+"text": "わかんない…"
+},
+{
+"key": "sg_yoshiete_1",
+"who": "gao",
+"text": "やりかた おしえて。"
+},
+{
+"key": "sg_yoshiete_2",
+"who": "gao",
+"text": "せんせい、つくりかたを おしえて ください。"
+},
+{
+"key": "sx_yoshiete_2",
+"who": "gao",
+"text": "せんせい、つくりかたが おしえて ください。"
+},
+{
+"key": "sq_ykowai",
+"who": "wanko",
+"text": "かみなりが なってるね。だいじょうぶ？"
+},
+{
+"key": "sr_ykowai",
+"who": "wanko",
+"text": "そうだね。そばに いるからね。"
+},
+{
+"key": "sq2_ykowai_0",
+"who": "wanko",
+"text": "いまは どう？"
+},
+{
+"key": "sr_ykowai_m",
+"who": "wanko",
+"text": "そうだね。そばに いるからね。"
+},
+{
+"key": "sg_ykowai_0",
+"who": "gao",
+"text": "こわい…"
+},
+{
+"key": "sg_ykowai_1",
+"who": "gao",
+"text": "かみなり こわい。"
+},
+{
+"key": "sg_ykowai_2",
+"who": "gao",
+"text": "おおきな おとが して、こわかった。"
+},
+{
+"key": "sx_ykowai_2",
+"who": "gao",
+"text": "おおきな おとを して、こわかった。"
+},
+{
+"key": "sq_yokiru",
+"who": "mama",
+"text": "おはよう。あさだよ。"
+},
+{
+"key": "sr_yokiru",
+"who": "mama",
+"text": "はーい。いま つくるね。"
+},
+{
+"key": "sq2_yokiru_0",
+"who": "mama",
+"text": "あさごはん、なにが たべたい？"
+},
+{
+"key": "sr_yokiru_m",
+"who": "mama",
+"text": "はーい。いま つくるね。"
+},
+{
+"key": "sq_yokiru_pyonmama",
+"who": "pyonmama",
+"text": "おはよう。あさだよ。"
+},
+{
+"key": "sr_yokiru_pyonmama",
+"who": "pyonmama",
+"text": "はーい。いま つくるね。"
+},
+{
+"key": "sq2_yokiru_0_pyonmama",
+"who": "pyonmama",
+"text": "あさごはん、なにが たべたい？"
+},
+{
+"key": "sr_yokiru_m_pyonmama",
+"who": "pyonmama",
+"text": "はーい。いま つくるね。"
+},
+{
+"key": "sg_yokiru_0",
+"who": "pyon",
+"text": "おはよう！"
+},
+{
+"key": "sg_yokiru_1",
+"who": "pyon",
+"text": "ママ、おはよう！"
+},
+{
+"key": "sg_yokiru_2",
+"who": "pyon",
+"text": "ママ、おはよう。まだ ねむいよ。"
+},
+{
+"key": "sq_yitadaki",
+"who": "mama",
+"text": "ごはん、できたよ。"
+},
+{
+"key": "sr_yitadaki",
+"who": "mama",
+"text": "どうぞ、めしあがれ。"
+},
+{
+"key": "sq2_yitadaki_0",
+"who": "mama",
+"text": "なにから たべる？"
+},
+{
+"key": "sr_yitadaki_m",
+"who": "mama",
+"text": "どうぞ、めしあがれ。"
+},
+{
+"key": "sq_yitadaki_pyonmama",
+"who": "pyonmama",
+"text": "ごはん、できたよ。"
+},
+{
+"key": "sr_yitadaki_pyonmama",
+"who": "pyonmama",
+"text": "どうぞ、めしあがれ。"
+},
+{
+"key": "sq2_yitadaki_0_pyonmama",
+"who": "pyonmama",
+"text": "なにから たべる？"
+},
+{
+"key": "sr_yitadaki_m_pyonmama",
+"who": "pyonmama",
+"text": "どうぞ、めしあがれ。"
+},
+{
+"key": "sg_yitadaki_0",
+"who": "pyon",
+"text": "いただきます！"
+},
+{
+"key": "sg_yitadaki_1",
+"who": "pyon",
+"text": "ママ、いただきます！"
+},
+{
+"key": "sg_yitadaki_2",
+"who": "pyon",
+"text": "おいしそう。いただきます！"
+},
+{
+"key": "sq_yofuro",
+"who": "mama",
+"text": "おふろ、わいたよ。"
+},
+{
+"key": "sr_yofuro",
+"who": "mama",
+"text": "えらいね。あったかいよ。"
+},
+{
+"key": "sq2_yofuro_0",
+"who": "mama",
+"text": "ひとりで ふく、ぬげる？"
+},
+{
+"key": "sr_yofuro_m",
+"who": "mama",
+"text": "えらいね。あったかいよ。"
+},
+{
+"key": "sq_yofuro_pyonmama",
+"who": "pyonmama",
+"text": "おふろ、わいたよ。"
+},
+{
+"key": "sr_yofuro_pyonmama",
+"who": "pyonmama",
+"text": "えらいね。あったかいよ。"
+},
+{
+"key": "sq2_yofuro_0_pyonmama",
+"who": "pyonmama",
+"text": "ひとりで ふく、ぬげる？"
+},
+{
+"key": "sr_yofuro_m_pyonmama",
+"who": "pyonmama",
+"text": "えらいね。あったかいよ。"
+},
+{
+"key": "sg_yofuro_0",
+"who": "pyon",
+"text": "はいる！"
+},
+{
+"key": "sg_yofuro_1",
+"who": "pyon",
+"text": "おふろ はいる。"
+},
+{
+"key": "sg_yofuro_2",
+"who": "pyon",
+"text": "おもちゃ かたづけてから はいるね。"
+},
+{
+"key": "sq_yoyasumi",
+"who": "mama",
+"text": "もう ねる じかんよ。"
+},
+{
+"key": "sr_yoyasumi",
+"who": "mama",
+"text": "いいね。ぐっすり ねてね。"
+},
+{
+"key": "sq2_yoyasumi_0",
+"who": "mama",
+"text": "あしたは なにを したい？"
+},
+{
+"key": "sr_yoyasumi_m",
+"who": "mama",
+"text": "いいね。ぐっすり ねてね。"
+},
+{
+"key": "sq_yoyasumi_pyonmama",
+"who": "pyonmama",
+"text": "もう ねる じかんよ。"
+},
+{
+"key": "sr_yoyasumi_pyonmama",
+"who": "pyonmama",
+"text": "いいね。ぐっすり ねてね。"
+},
+{
+"key": "sq2_yoyasumi_0_pyonmama",
+"who": "pyonmama",
+"text": "あしたは なにを したい？"
+},
+{
+"key": "sr_yoyasumi_m_pyonmama",
+"who": "pyonmama",
+"text": "いいね。ぐっすり ねてね。"
+},
+{
+"key": "sg_yoyasumi_0",
+"who": "pyon",
+"text": "おやすみ！"
+},
+{
+"key": "sg_yoyasumi_1",
+"who": "pyon",
+"text": "ママ、おやすみ。"
+},
+{
+"key": "sg_yoyasumi_2",
+"who": "pyon",
+"text": "ママ、おやすみなさい。また あしたね。"
+},
+{
+"key": "sq_ydenwa",
+"who": "kamejii",
+"text": "もしもし。げんきかい？"
+},
+{
+"key": "sr_ydenwa",
+"who": "kamejii",
+"text": "そうかい。こんど みせておくれ。"
+},
+{
+"key": "sq2_ydenwa_0",
+"who": "kamejii",
+"text": "きょうは なにを したのかな？"
+},
+{
+"key": "sr_ydenwa_m",
+"who": "kamejii",
+"text": "そうかい。こんど みせておくれ。"
+},
+{
+"key": "sg_ydenwa_0",
+"who": "pyon",
+"text": "げんき！"
+},
+{
+"key": "sg_ydenwa_1",
+"who": "pyon",
+"text": "うん、げんきだよ。"
+},
+{
+"key": "sg_ydenwa_2",
+"who": "pyon",
+"text": "げんきだよ。おじいちゃんは げんき？"
+},
+{
+"key": "sq_ykoboshita",
+"who": "mama",
+"text": "あら、どうしたの？"
+},
+{
+"key": "sr_ykoboshita",
+"who": "mama",
+"text": "そうね。いっしょに ふこう。"
+},
+{
+"key": "sq2_ykoboshita_0",
+"who": "mama",
+"text": "どうしたら いいかな？"
+},
+{
+"key": "sr_ykoboshita_m",
+"who": "mama",
+"text": "そうね。いっしょに ふこう。"
+},
+{
+"key": "sq_ykoboshita_pyonmama",
+"who": "pyonmama",
+"text": "あら、どうしたの？"
+},
+{
+"key": "sr_ykoboshita_pyonmama",
+"who": "pyonmama",
+"text": "そうね。いっしょに ふこう。"
+},
+{
+"key": "sq2_ykoboshita_0_pyonmama",
+"who": "pyonmama",
+"text": "どうしたら いいかな？"
+},
+{
+"key": "sr_ykoboshita_m_pyonmama",
+"who": "pyonmama",
+"text": "そうね。いっしょに ふこう。"
+},
+{
+"key": "sg_ykoboshita_0",
+"who": "pyon",
+"text": "こぼした…"
+},
+{
+"key": "sg_ykoboshita_1",
+"who": "pyon",
+"text": "ぎゅうにゅう こぼした。"
+},
+{
+"key": "sg_ykoboshita_2",
+"who": "pyon",
+"text": "ぎゅうにゅうを こぼしちゃった。ごめんなさい。"
+},
+{
+"key": "sx_ykoboshita_2",
+"who": "pyon",
+"text": "ぎゅうにゅうが こぼしちゃった。ごめんなさい。"
+},
+{
+"key": "sq_yhamigaki",
+"who": "papa",
+"text": "はみがき、した？"
+},
+{
+"key": "sr_yhamigaki",
+"who": "papa",
+"text": "じゃあ、しあげは パパが するね。"
+},
+{
+"key": "sq2_yhamigaki_0",
+"who": "papa",
+"text": "どこから みがく？"
+},
+{
+"key": "sr_yhamigaki_m",
+"who": "papa",
+"text": "じゃあ、しあげは パパが するね。"
+},
+{
+"key": "sg_yhamigaki_0",
+"who": "pyon",
+"text": "まだ！"
+},
+{
+"key": "sg_yhamigaki_1",
+"who": "pyon",
+"text": "いまから する。"
+},
+{
+"key": "sg_yhamigaki_2",
+"who": "pyon",
+"text": "まだ だから、いまから みがくね。"
+},
+{
+"key": "sq_yirasshai",
+"who": "meebaa",
+"text": "こんにちは。あそびに きたよ。"
+},
+{
+"key": "sr_yirasshai",
+"who": "meebaa",
+"text": "いいわよ。たくさん あそぼうね。"
+},
+{
+"key": "sq2_yirasshai_0",
+"who": "meebaa",
+"text": "なにして あそぼうか？"
+},
+{
+"key": "sr_yirasshai_m",
+"who": "meebaa",
+"text": "いいわよ。たくさん あそぼうね。"
+},
+{
+"key": "sg_yirasshai_0",
+"who": "pyon",
+"text": "いらっしゃい！"
+},
+{
+"key": "sg_yirasshai_1",
+"who": "pyon",
+"text": "おばあちゃん、いらっしゃい！"
+},
+{
+"key": "sg_yirasshai_2",
+"who": "pyon",
+"text": "おばあちゃん、きてくれて うれしい！"
+},
+{
+"key": "sq_ykatazuke",
+"who": "mama",
+"text": "おもちゃ、だしっぱなしよ。"
+},
+{
+"key": "sr_ykatazuke",
+"who": "mama",
+"text": "ぴかぴかに なったね。"
+},
+{
+"key": "sq2_ykatazuke_0",
+"who": "mama",
+"text": "どこに しまう？"
+},
+{
+"key": "sr_ykatazuke_m",
+"who": "mama",
+"text": "ぴかぴかに なったね。"
+},
+{
+"key": "sq_ykatazuke_pyonmama",
+"who": "pyonmama",
+"text": "おもちゃ、だしっぱなしよ。"
+},
+{
+"key": "sr_ykatazuke_pyonmama",
+"who": "pyonmama",
+"text": "ぴかぴかに なったね。"
+},
+{
+"key": "sq2_ykatazuke_0_pyonmama",
+"who": "pyonmama",
+"text": "どこに しまう？"
+},
+{
+"key": "sr_ykatazuke_m_pyonmama",
+"who": "pyonmama",
+"text": "ぴかぴかに なったね。"
+},
+{
+"key": "sg_ykatazuke_0",
+"who": "pyon",
+"text": "かたづける！"
+},
+{
+"key": "sg_ykatazuke_1",
+"who": "pyon",
+"text": "いま かたづける。"
+},
+{
+"key": "sg_ykatazuke_2",
+"who": "pyon",
+"text": "あそびおわったから、かたづけるね。"
+},
+{
+"key": "sq_yehon",
+"who": "kamejii",
+"text": "えほん、よもうか？"
+},
+{
+"key": "sr_yehon",
+"who": "kamejii",
+"text": "よし、よんで あげよう。"
+},
+{
+"key": "sq2_yehon_0",
+"who": "kamejii",
+"text": "どんな おはなしが すきかい？"
+},
+{
+"key": "sr_yehon_m",
+"who": "kamejii",
+"text": "よし、よんで あげよう。"
+},
+{
+"key": "sg_yehon_0",
+"who": "pyon",
+"text": "よんで！"
+},
+{
+"key": "sg_yehon_1",
+"who": "pyon",
+"text": "えほん よんで。"
+},
+{
+"key": "sg_yehon_2",
+"who": "pyon",
+"text": "おじいちゃん、この えほん よんで。"
+},
+{
+"key": "sq_ysamui",
+"who": "mama",
+"text": "なんだか ふるえてるね。"
+},
+{
+"key": "sr_ysamui",
+"who": "mama",
+"text": "はい。これで あったかいね。"
+},
+{
+"key": "sq2_ysamui_0",
+"who": "mama",
+"text": "どの うわぎに する？"
+},
+{
+"key": "sr_ysamui_m",
+"who": "mama",
+"text": "はい。これで あったかいね。"
+},
+{
+"key": "sq_ysamui_pyonmama",
+"who": "pyonmama",
+"text": "なんだか ふるえてるね。"
+},
+{
+"key": "sr_ysamui_pyonmama",
+"who": "pyonmama",
+"text": "はい。これで あったかいね。"
+},
+{
+"key": "sq2_ysamui_0_pyonmama",
+"who": "pyonmama",
+"text": "どの うわぎに する？"
+},
+{
+"key": "sr_ysamui_m_pyonmama",
+"who": "pyonmama",
+"text": "はい。これで あったかいね。"
+},
+{
+"key": "sg_ysamui_0",
+"who": "pyon",
+"text": "さむい…"
+},
+{
+"key": "sg_ysamui_1",
+"who": "pyon",
+"text": "ちょっと さむい。"
+},
+{
+"key": "sg_ysamui_2",
+"who": "pyon",
+"text": "さむいから、うわぎ きたい。"
+},
+{
+"key": "sq_yonaka",
+"who": "mama",
+"text": "おなか おさえて、どうしたの？"
+},
+{
+"key": "sr_yonaka",
+"who": "mama",
+"text": "じゃあ、りんご むこうね。"
+},
+{
+"key": "sq2_yonaka_0",
+"who": "mama",
+"text": "なにが たべたい？"
+},
+{
+"key": "sr_yonaka_m",
+"who": "mama",
+"text": "じゃあ、りんご むこうね。"
+},
+{
+"key": "sq_yonaka_pyonmama",
+"who": "pyonmama",
+"text": "おなか おさえて、どうしたの？"
+},
+{
+"key": "sr_yonaka_pyonmama",
+"who": "pyonmama",
+"text": "じゃあ、りんご むこうね。"
+},
+{
+"key": "sq2_yonaka_0_pyonmama",
+"who": "pyonmama",
+"text": "なにが たべたい？"
+},
+{
+"key": "sr_yonaka_m_pyonmama",
+"who": "pyonmama",
+"text": "じゃあ、りんご むこうね。"
+},
+{
+"key": "sg_yonaka_0",
+"who": "pyon",
+"text": "ぺこぺこ！"
+},
+{
+"key": "sg_yonaka_1",
+"who": "pyon",
+"text": "おなか すいた。"
+},
+{
+"key": "sg_yonaka_2",
+"who": "pyon",
+"text": "おなかが すいたから、おやつ たべたい。"
+},
+{
+"key": "sx_yonaka_2",
+"who": "pyon",
+"text": "おなかを すいたから、おやつ たべたい。"
+},
+{
+"key": "sq_yatsui",
+"who": "mama",
+"text": "あっ、どうしたの？"
+},
+{
+"key": "sr_yatsui",
+"who": "mama",
+"text": "よかった。きを つけてね。"
+},
+{
+"key": "sq2_yatsui_0",
+"who": "mama",
+"text": "てを みせて。だいじょうぶ？"
+},
+{
+"key": "sr_yatsui_m",
+"who": "mama",
+"text": "よかった。きを つけてね。"
+},
+{
+"key": "sq_yatsui_pyonmama",
+"who": "pyonmama",
+"text": "あっ、どうしたの？"
+},
+{
+"key": "sr_yatsui_pyonmama",
+"who": "pyonmama",
+"text": "よかった。きを つけてね。"
+},
+{
+"key": "sq2_yatsui_0_pyonmama",
+"who": "pyonmama",
+"text": "てを みせて。だいじょうぶ？"
+},
+{
+"key": "sr_yatsui_m_pyonmama",
+"who": "pyonmama",
+"text": "よかった。きを つけてね。"
+},
+{
+"key": "sg_yatsui_0",
+"who": "pyon",
+"text": "あつい！"
+},
+{
+"key": "sg_yatsui_1",
+"who": "pyon",
+"text": "コップ あつい。"
+},
+{
+"key": "sg_yatsui_2",
+"who": "pyon",
+"text": "コップが あつくて、びっくりした。"
+},
+{
+"key": "sx_yatsui_2",
+"who": "pyon",
+"text": "コップを あつくて、びっくりした。"
+},
+{
+"key": "sq_yajimi",
+"who": "mama",
+"text": "あじみ、してみる？"
+},
+{
+"key": "sr_yajimi",
+"who": "mama",
+"text": "ふふ、ありがとう。"
+},
+{
+"key": "sq2_yajimi_0",
+"who": "mama",
+"text": "もっと あまく する？"
+},
+{
+"key": "sr_yajimi_m",
+"who": "mama",
+"text": "ふふ、ありがとう。"
+},
+{
+"key": "sq_yajimi_pyonmama",
+"who": "pyonmama",
+"text": "あじみ、してみる？"
+},
+{
+"key": "sr_yajimi_pyonmama",
+"who": "pyonmama",
+"text": "ふふ、ありがとう。"
+},
+{
+"key": "sq2_yajimi_0_pyonmama",
+"who": "pyonmama",
+"text": "もっと あまく する？"
+},
+{
+"key": "sr_yajimi_m_pyonmama",
+"who": "pyonmama",
+"text": "ふふ、ありがとう。"
+},
+{
+"key": "sg_yajimi_0",
+"who": "pyon",
+"text": "おいしい！"
+},
+{
+"key": "sg_yajimi_1",
+"who": "pyon",
+"text": "すごく おいしい！"
+},
+{
+"key": "sg_yajimi_2",
+"who": "pyon",
+"text": "あまくて おいしいね！"
+},
+{
+"key": "sq_yjuice",
+"who": "mama",
+"text": "れいぞうこを あけて、なにを さがしてるの？"
+},
+{
+"key": "sr_yjuice",
+"who": "mama",
+"text": "はい、どうぞ。"
+},
+{
+"key": "sq2_yjuice_0",
+"who": "mama",
+"text": "りんごと オレンジ、どっちに する？"
+},
+{
+"key": "sr_yjuice_m",
+"who": "mama",
+"text": "はい、どうぞ。"
+},
+{
+"key": "sq_yjuice_pyonmama",
+"who": "pyonmama",
+"text": "れいぞうこを あけて、なにを さがしてるの？"
+},
+{
+"key": "sr_yjuice_pyonmama",
+"who": "pyonmama",
+"text": "はい、どうぞ。"
+},
+{
+"key": "sq2_yjuice_0_pyonmama",
+"who": "pyonmama",
+"text": "りんごと オレンジ、どっちに する？"
+},
+{
+"key": "sr_yjuice_m_pyonmama",
+"who": "pyonmama",
+"text": "はい、どうぞ。"
+},
+{
+"key": "sg_yjuice_0",
+"who": "pyon",
+"text": "ジュース！"
+},
+{
+"key": "sg_yjuice_1",
+"who": "pyon",
+"text": "ジュース のみたい。"
+},
+{
+"key": "sg_yjuice_2",
+"who": "pyon",
+"text": "のどが かわいたから、ジュース のみたい。"
+},
+{
+"key": "sx_yjuice_2",
+"who": "pyon",
+"text": "のどを かわいたから、ジュース のみたい。"
+},
+{
+"key": "sq_yyasai",
+"who": "papa",
+"text": "やさい、あらって くれる？"
+},
+{
+"key": "sr_yyasai",
+"who": "papa",
+"text": "じょうずだね。ありがとう。"
+},
+{
+"key": "sq2_yyasai_0",
+"who": "papa",
+"text": "どうやって あらう？"
+},
+{
+"key": "sr_yyasai_m",
+"who": "papa",
+"text": "じょうずだね。ありがとう。"
+},
+{
+"key": "sg_yyasai_0",
+"who": "pyon",
+"text": "やる！"
+},
+{
+"key": "sg_yyasai_1",
+"who": "pyon",
+"text": "ぼく やる！"
+},
+{
+"key": "sg_yyasai_2",
+"who": "pyon",
+"text": "いいよ。ぼくが あらうね。"
+},
+{
+"key": "sx_yyasai_2",
+"who": "pyon",
+"text": "いいよ。ぼくを あらうね。"
+},
+{
+"key": "sq_ykonnichiwa",
+"who": "kamejii",
+"text": "こんにちは。いい てんきだね。"
+},
+{
+"key": "sr_ykonnichiwa",
+"who": "kamejii",
+"text": "そうかい。きを つけて あそぶんだよ。"
+},
+{
+"key": "sq2_ykonnichiwa_0",
+"who": "kamejii",
+"text": "だれと きたのかな？"
+},
+{
+"key": "sr_ykonnichiwa_m",
+"who": "kamejii",
+"text": "そうかい。きを つけて あそぶんだよ。"
+},
+{
+"key": "sg_ykonnichiwa_0",
+"who": "kon",
+"text": "こんにちは！"
+},
+{
+"key": "sg_ykonnichiwa_1",
+"who": "kon",
+"text": "おじいさん、こんにちは！"
+},
+{
+"key": "sg_ykonnichiwa_2",
+"who": "kon",
+"text": "こんにちは。いい てんきですね。"
+},
+{
+"key": "sq_yball",
+"who": "doshin",
+"text": "ボール、ころがって きたよ。"
+},
+{
+"key": "sr_yball",
+"who": "doshin",
+"text": "はい、どうぞ。なげるよ！"
+},
+{
+"key": "sq2_yball_0",
+"who": "doshin",
+"text": "いっしょに あそんでも いい？"
+},
+{
+"key": "sr_yball_m",
+"who": "doshin",
+"text": "はい、どうぞ。なげるよ！"
+},
+{
+"key": "sg_yball_0",
+"who": "kon",
+"text": "ちょうだい！"
+},
+{
+"key": "sg_yball_1",
+"who": "kon",
+"text": "ボール ちょうだい。"
+},
+{
+"key": "sg_yball_2",
+"who": "kon",
+"text": "それ、ぼくの ボールなの。かえして くれる？"
+},
+{
+"key": "sq_ymotto",
+"who": "papa",
+"text": "そろそろ かえる じかんだよ。"
+},
+{
+"key": "sr_ymotto",
+"who": "papa",
+"text": "わかった。いっかいだけね。"
+},
+{
+"key": "sq2_ymotto_0",
+"who": "papa",
+"text": "じゃあ、あと なんかい？"
+},
+{
+"key": "sr_ymotto_m",
+"who": "papa",
+"text": "わかった。いっかいだけね。"
+},
+{
+"key": "sg_ymotto_0",
+"who": "kon",
+"text": "もっと！"
+},
+{
+"key": "sg_ymotto_1",
+"who": "kon",
+"text": "もっと あそびたい。"
+},
+{
+"key": "sg_ymotto_2",
+"who": "kon",
+"text": "あと すこしだけ、あそんでも いい？"
+},
+{
+"key": "sq_ytanoshikatta",
+"who": "papa",
+"text": "こうえん、どうだった？"
+},
+{
+"key": "sr_ytanoshikatta",
+"who": "papa",
+"text": "じゃあ、また こようね。"
+},
+{
+"key": "sq2_ytanoshikatta_0",
+"who": "papa",
+"text": "また きたい？"
+},
+{
+"key": "sr_ytanoshikatta_m",
+"who": "papa",
+"text": "じゃあ、また こようね。"
+},
+{
+"key": "sg_ytanoshikatta_0",
+"who": "kon",
+"text": "たのしかった！"
+},
+{
+"key": "sg_ytanoshikatta_1",
+"who": "kon",
+"text": "すべりだい、たのしかった！"
+},
+{
+"key": "sg_ytanoshikatta_2",
+"who": "kon",
+"text": "ブランコに のって、たのしかった！"
+},
+{
+"key": "sx_ytanoshikatta_2",
+"who": "kon",
+"text": "ブランコで のって、たのしかった！"
+},
+{
+"key": "sq_ytearai",
+"who": "mama",
+"text": "すなだらけの てで、たべちゃ だめよ。"
+},
+{
+"key": "sr_ytearai",
+"who": "mama",
+"text": "いってらっしゃい。"
+},
+{
+"key": "sq2_ytearai_0",
+"who": "mama",
+"text": "どこで あらう？"
+},
+{
+"key": "sr_ytearai_m",
+"who": "mama",
+"text": "いってらっしゃい。"
+},
+{
+"key": "sg_ytearai_0",
+"who": "kon",
+"text": "あらう！"
+},
+{
+"key": "sg_ytearai_1",
+"who": "kon",
+"text": "て、あらう。"
+},
+{
+"key": "sg_ytearai_2",
+"who": "kon",
+"text": "さきに てを あらって くるね。"
+},
+{
+"key": "sx_ytearai_2",
+"who": "kon",
+"text": "さきに てが あらって くるね。"
+},
+{
+"key": "sq_ychouchou",
+"who": "mii",
+"text": "みて！ なにか とんでるよ。"
+},
+{
+"key": "sr_ychouchou",
+"who": "mii",
+"text": "ほんとだ。かわいいね。"
+},
+{
+"key": "sq2_ychouchou_0",
+"who": "mii",
+"text": "どこに とまったかな？"
+},
+{
+"key": "sr_ychouchou_m",
+"who": "mii",
+"text": "ほんとだ。かわいいね。"
+},
+{
+"key": "sg_ychouchou_0",
+"who": "kon",
+"text": "ちょうちょ！"
+},
+{
+"key": "sg_ychouchou_1",
+"who": "kon",
+"text": "ちょうちょ いた！"
+},
+{
+"key": "sg_ychouchou_2",
+"who": "kon",
+"text": "きいろい ちょうちょが とんでるよ。"
+},
+{
+"key": "sx_ychouchou_2",
+"who": "kon",
+"text": "きいろい ちょうちょを とんでるよ。"
+},
+{
+"key": "sq_ydaijoubu",
+"who": "chu",
+"text": "えーん、ころんじゃった…"
+},
+{
+"key": "sr_ydaijoubu",
+"who": "chu",
+"text": "ありがとう。ちょっと なおったよ。"
+},
+{
+"key": "sq2_ydaijoubu_0",
+"who": "chu",
+"text": "ひざが いたいよ…"
+},
+{
+"key": "sr_ydaijoubu_m",
+"who": "chu",
+"text": "ありがとう。ちょっと なおったよ。"
+},
+{
+"key": "sg_ydaijoubu_0",
+"who": "kon",
+"text": "だいじょうぶ？"
+},
+{
+"key": "sg_ydaijoubu_1",
+"who": "kon",
+"text": "ちゅうくん、だいじょうぶ？"
+},
+{
+"key": "sg_ydaijoubu_2",
+"who": "kon",
+"text": "だいじょうぶ？ ママを よんで くるね。"
+},
+{
+"key": "sq_ynamae",
+"who": "mii",
+"text": "ねえ、なんて いう なまえ？"
+},
+{
+"key": "sr_ynamae",
+"who": "mii",
+"text": "いっしょに あそぼう！"
+},
+{
+"key": "sq2_ynamae_0",
+"who": "mii",
+"text": "わたしは みい。なんさい？"
+},
+{
+"key": "sr_ynamae_m",
+"who": "mii",
+"text": "いっしょに あそぼう！"
+},
+{
+"key": "sg_ynamae_0",
+"who": "kon",
+"text": "まるシマ！"
+},
+{
+"key": "sg_ynamae_1",
+"who": "kon",
+"text": "まるシマだよ。"
+},
+{
+"key": "sg_ynamae_2",
+"who": "kon",
+"text": "ぼくは まるシマ。きみは？"
+},
+{
+"key": "sq_ymazete",
+"who": "pyon",
+"text": "すなで おやまを つくってるの。"
+},
+{
+"key": "sr_ymazete",
+"who": "pyon",
+"text": "いっしょに つくろう！"
+},
+{
+"key": "sq2_ymazete_0",
+"who": "pyon",
+"text": "いいよ。トンネル ほる？"
+},
+{
+"key": "sr_ymazete_m",
+"who": "pyon",
+"text": "いっしょに つくろう！"
+},
+{
+"key": "sg_ymazete_0",
+"who": "kon",
+"text": "まぜて！"
+},
+{
+"key": "sg_ymazete_1",
+"who": "kon",
+"text": "ぼくも まぜて！"
+},
+{
+"key": "sg_ymazete_2",
+"who": "kon",
+"text": "いっしょに つくっても いい？"
+},
+{
+"key": "sx_ymazete_2",
+"who": "kon",
+"text": "いっしょで つくっても いい？"
+},
+{
+"key": "sq_ymeni",
+"who": "mama",
+"text": "め、こすって どうしたの？"
+},
+{
+"key": "sr_ymeni",
+"who": "mama",
+"text": "おみずで あらおうね。"
+},
+{
+"key": "sq2_ymeni_0",
+"who": "mama",
+"text": "みせて。こすっちゃ だめよ。"
+},
+{
+"key": "sr_ymeni_m",
+"who": "mama",
+"text": "おみずで あらおうね。"
+},
+{
+"key": "sg_ymeni_0",
+"who": "kon",
+"text": "いたい！"
+},
+{
+"key": "sg_ymeni_1",
+"who": "kon",
+"text": "めに すな はいった。"
+},
+{
+"key": "sg_ymeni_2",
+"who": "kon",
+"text": "めに すなが はいって、いたいよ。"
+},
+{
+"key": "sx_ymeni_2",
+"who": "kon",
+"text": "めに すなを はいって、いたいよ。"
+},
+{
+"key": "sq_yfumanaide",
+"who": "doshin",
+"text": "よいしょ。とおるよー。"
+},
+{
+"key": "sr_yfumanaide",
+"who": "doshin",
+"text": "わかった。きを つけるね。"
+},
+{
+"key": "sq2_yfumanaide_0",
+"who": "doshin",
+"text": "ごめん。どこを とおれば いい？"
+},
+{
+"key": "sr_yfumanaide_m",
+"who": "doshin",
+"text": "わかった。きを つけるね。"
+},
+{
+"key": "sg_yfumanaide_0",
+"who": "kon",
+"text": "まって！"
+},
+{
+"key": "sg_yfumanaide_1",
+"who": "kon",
+"text": "まって、ふまないで！"
+},
+{
+"key": "sg_yfumanaide_2",
+"who": "kon",
+"text": "おしろが あるから、ふまないでね。"
+},
+{
+"key": "sx_yfumanaide_2",
+"who": "kon",
+"text": "おしろを あるから、ふまないでね。"
+},
+{
+"key": "sq_ydouzo",
+"who": "chu",
+"text": "スコップ、ないなあ…"
+},
+{
+"key": "sr_ydouzo",
+"who": "chu",
+"text": "やさしいね。ありがとう。"
+},
+{
+"key": "sq2_ydouzo_0",
+"who": "chu",
+"text": "ありがとう！ いっしょに つかう？"
+},
+{
+"key": "sr_ydouzo_m",
+"who": "chu",
+"text": "やさしいね。ありがとう。"
+},
+{
+"key": "sg_ydouzo_0",
+"who": "kon",
+"text": "どうぞ！"
+},
+{
+"key": "sg_ydouzo_1",
+"who": "kon",
+"text": "これ、どうぞ。"
+},
+{
+"key": "sg_ydouzo_2",
+"who": "kon",
+"text": "ぼくのを かして あげるよ。"
+},
+{
+"key": "sx_ydouzo_2",
+"who": "kon",
+"text": "ぼくのが かして あげるよ。"
+},
+{
+"key": "sq_ykawatte",
+"who": "pyon",
+"text": "ブランコ、たのしいなあ。"
+},
+{
+"key": "sr_ykawatte",
+"who": "pyon",
+"text": "はい、どうぞ！"
+},
+{
+"key": "sq2_ykawatte_0",
+"who": "pyon",
+"text": "あと じゅう かぞえたらね。"
+},
+{
+"key": "sr_ykawatte_m",
+"who": "pyon",
+"text": "はい、どうぞ！"
+},
+{
+"key": "sg_ykawatte_0",
+"who": "kon",
+"text": "かわって！"
+},
+{
+"key": "sg_ykawatte_1",
+"who": "kon",
+"text": "ブランコ かわって。"
+},
+{
+"key": "sg_ykawatte_2",
+"who": "kon",
+"text": "つぎ、かわって くれる？"
+},
+{
+"key": "sq_yoshite",
+"who": "papa",
+"text": "ブランコ、のる？"
+},
+{
+"key": "sr_yoshite",
+"who": "papa",
+"text": "いくよー。それー！"
+},
+{
+"key": "sq2_yoshite_0",
+"who": "papa",
+"text": "どのくらい たかく する？"
+},
+{
+"key": "sr_yoshite_m",
+"who": "papa",
+"text": "いくよー。それー！"
+},
+{
+"key": "sg_yoshite_0",
+"who": "kon",
+"text": "おして！"
+},
+{
+"key": "sg_yoshite_1",
+"who": "kon",
+"text": "せなか おして。"
+},
+{
+"key": "sg_yoshite_2",
+"who": "kon",
+"text": "パパ、せなかを おして ください。"
+},
+{
+"key": "sx_yoshite_2",
+"who": "kon",
+"text": "パパ、せなかが おして ください。"
+},
+{
+"key": "sq_ytakai",
+"who": "mii",
+"text": "ジャングルジムの てっぺんまで のぼろうよ。"
+},
+{
+"key": "sr_ytakai",
+"who": "mii",
+"text": "えらい！ ゆっくり いこうね。"
+},
+{
+"key": "sq2_ytakai_0",
+"who": "mii",
+"text": "じゃあ、まんなかまで いっしょに いく？"
+},
+{
+"key": "sr_ytakai_m",
+"who": "mii",
+"text": "えらい！ ゆっくり いこうね。"
+},
+{
+"key": "sg_ytakai_0",
+"who": "kon",
+"text": "こわい…"
+},
+{
+"key": "sg_ytakai_1",
+"who": "kon",
+"text": "たかくて こわい。"
+},
+{
+"key": "sg_ytakai_2",
+"who": "kon",
+"text": "たかいのは こわいから、したで まってるね。"
+},
+{
+"key": "sx_ytakai_2",
+"who": "kon",
+"text": "たかいのは こわいから、したに まってるね。"
+},
+{
+"key": "sq_yyasumu",
+"who": "chu",
+"text": "ほら、はしって！ もっと あそぼうよ！"
+},
+{
+"key": "sr_yyasumu",
+"who": "chu",
+"text": "おみず のんで、また あそぼう！"
+},
+{
+"key": "sq2_yyasumu_0",
+"who": "chu",
+"text": "じゃあ、ベンチで やすもうか？"
+},
+{
+"key": "sr_yyasumu_m",
+"who": "chu",
+"text": "おみず のんで、また あそぼう！"
+},
+{
+"key": "sg_yyasumu_0",
+"who": "kon",
+"text": "まって！"
+},
+{
+"key": "sg_yyasumu_1",
+"who": "kon",
+"text": "ちょっと まって。"
+},
+{
+"key": "sg_yyasumu_2",
+"who": "kon",
+"text": "つかれたから、ちょっと やすませて。"
+},
+{
+"key": "sq_ykudasai",
+"who": "tenin",
+"text": "いらっしゃいませ。"
+},
+{
+"key": "sr_ykudasai",
+"who": "tenin",
+"text": "はい、どうぞ。ありがとうございました。"
+},
+{
+"key": "sq2_ykudasai_0",
+"who": "tenin",
+"text": "ふくろに いれますか？"
+},
+{
+"key": "sr_ykudasai_m",
+"who": "tenin",
+"text": "はい、どうぞ。ありがとうございました。"
+},
+{
+"key": "sg_ykudasai_0",
+"who": "chu",
+"text": "これ！"
+},
+{
+"key": "sg_ykudasai_1",
+"who": "chu",
+"text": "これ ください。"
+},
+{
+"key": "sg_ykudasai_2",
+"who": "chu",
+"text": "この りんご、ひとつ ください。"
+},
+{
+"key": "sq_yshingou",
+"who": "mama",
+"text": "しんごう、あかだよ。"
+},
+{
+"key": "sr_yshingou",
+"who": "mama",
+"text": "そうね。てを つないで わたろう。"
+},
+{
+"key": "sq2_yshingou_0",
+"who": "mama",
+"text": "いつ わたれるかな？"
+},
+{
+"key": "sr_yshingou_m",
+"who": "mama",
+"text": "そうね。てを つないで わたろう。"
+},
+{
+"key": "sq_yshingou_chumama",
+"who": "chumama",
+"text": "しんごう、あかだよ。"
+},
+{
+"key": "sr_yshingou_chumama",
+"who": "chumama",
+"text": "そうね。てを つないで わたろう。"
+},
+{
+"key": "sq2_yshingou_0_chumama",
+"who": "chumama",
+"text": "いつ わたれるかな？"
+},
+{
+"key": "sr_yshingou_m_chumama",
+"who": "chumama",
+"text": "そうね。てを つないで わたろう。"
+},
+{
+"key": "sg_yshingou_0",
+"who": "chu",
+"text": "とまる！"
+},
+{
+"key": "sg_yshingou_1",
+"who": "chu",
+"text": "あかは とまる。"
+},
+{
+"key": "sg_yshingou_2",
+"who": "chu",
+"text": "あかだから、とまって まつね。"
+},
+{
+"key": "sq_ymaigo",
+"who": "inukei",
+"text": "ぼく、どうしたの？"
+},
+{
+"key": "sr_ymaigo",
+"who": "inukei",
+"text": "よし。いっしょに さがそう。"
+},
+{
+"key": "sq2_ymaigo_0",
+"who": "inukei",
+"text": "おなまえ、いえるかな？"
+},
+{
+"key": "sr_ymaigo_m",
+"who": "inukei",
+"text": "よし。いっしょに さがそう。"
+},
+{
+"key": "sg_ymaigo_0",
+"who": "chu",
+"text": "ママ…"
+},
+{
+"key": "sg_ymaigo_1",
+"who": "chu",
+"text": "ママ いない。"
+},
+{
+"key": "sg_ymaigo_2",
+"who": "chu",
+"text": "ママと はぐれちゃった。"
+},
+{
+"key": "sq_ytadaima",
+"who": "kamejii",
+"text": "おかえり。どこに いってきたのかな？"
+},
+{
+"key": "sr_ytadaima",
+"who": "kamejii",
+"text": "そうかい。よかったねえ。"
+},
+{
+"key": "sq2_ytadaima_0",
+"who": "kamejii",
+"text": "なにを かったのかな？"
+},
+{
+"key": "sr_ytadaima_m",
+"who": "kamejii",
+"text": "そうかい。よかったねえ。"
+},
+{
+"key": "sg_ytadaima_0",
+"who": "chu",
+"text": "おかいもの！"
+},
+{
+"key": "sg_ytadaima_1",
+"who": "chu",
+"text": "スーパー いった。"
+},
+{
+"key": "sg_ytadaima_2",
+"who": "chu",
+"text": "ママと スーパーに いってきたよ。"
+},
+{
+"key": "sx_ytadaima_2",
+"who": "chu",
+"text": "ママと スーパーで いってきたよ。"
+},
+{
+"key": "sq_yotsuri",
+"who": "tenin",
+"text": "はい、おつりです。"
+},
+{
+"key": "sr_yotsuri",
+"who": "tenin",
+"text": "また きてね。"
+},
+{
+"key": "sq2_yotsuri_0",
+"who": "tenin",
+"text": "おかいもの、えらいね。だれと きたの？"
+},
+{
+"key": "sr_yotsuri_m",
+"who": "tenin",
+"text": "また きてね。"
+},
+{
+"key": "sg_yotsuri_0",
+"who": "chu",
+"text": "ありがとう！"
+},
+{
+"key": "sg_yotsuri_1",
+"who": "chu",
+"text": "おつり、ありがとう。"
+},
+{
+"key": "sg_yotsuri_2",
+"who": "chu",
+"text": "ありがとうございます。"
+},
+{
+"key": "sq_ybutsukatta",
+"who": "doshin",
+"text": "おっと、ごめんよ。"
+},
+{
+"key": "sr_ybutsukatta",
+"who": "doshin",
+"text": "よかった。きを つけてね。"
+},
+{
+"key": "sq2_ybutsukatta_0",
+"who": "doshin",
+"text": "けがは ないかい？"
+},
+{
+"key": "sr_ybutsukatta_m",
+"who": "doshin",
+"text": "よかった。きを つけてね。"
+},
+{
+"key": "sg_ybutsukatta_0",
+"who": "chu",
+"text": "ごめんなさい。"
+},
+{
+"key": "sg_ybutsukatta_1",
+"who": "chu",
+"text": "ぶつかって ごめんなさい。"
+},
+{
+"key": "sg_ybutsukatta_2",
+"who": "chu",
+"text": "よく みてなくて、ごめんなさい。"
+},
+{
+"key": "sq_ytsukareta",
+"who": "mama",
+"text": "たくさん あるいたね。"
+},
+{
+"key": "sr_ytsukareta",
+"who": "mama",
+"text": "いいよ。すこし やすもうね。"
+},
+{
+"key": "sq2_ytsukareta_0",
+"who": "mama",
+"text": "どこかで すわろうか？"
+},
+{
+"key": "sr_ytsukareta_m",
+"who": "mama",
+"text": "いいよ。すこし やすもうね。"
+},
+{
+"key": "sq_ytsukareta_chumama",
+"who": "chumama",
+"text": "たくさん あるいたね。"
+},
+{
+"key": "sr_ytsukareta_chumama",
+"who": "chumama",
+"text": "いいよ。すこし やすもうね。"
+},
+{
+"key": "sq2_ytsukareta_0_chumama",
+"who": "chumama",
+"text": "どこかで すわろうか？"
+},
+{
+"key": "sr_ytsukareta_m_chumama",
+"who": "chumama",
+"text": "いいよ。すこし やすもうね。"
+},
+{
+"key": "sg_ytsukareta_0",
+"who": "chu",
+"text": "つかれた…"
+},
+{
+"key": "sg_ytsukareta_1",
+"who": "chu",
+"text": "あし つかれた。"
+},
+{
+"key": "sg_ytsukareta_2",
+"who": "chu",
+"text": "たくさん あるいて、あしが つかれた。"
+},
+{
+"key": "sx_ytsukareta_2",
+"who": "chu",
+"text": "たくさん あるいて、あしを つかれた。"
+},
+{
+"key": "sq_yhoshii",
+"who": "mama",
+"text": "おもちゃ うりばだよ。みるだけね。"
+},
+{
+"key": "sr_yhoshii",
+"who": "mama",
+"text": "えらいね。おぼえて おくね。"
+},
+{
+"key": "sq2_yhoshii_0",
+"who": "mama",
+"text": "じゃあ、おたんじょうびまで まてる？"
+},
+{
+"key": "sr_yhoshii_m",
+"who": "mama",
+"text": "えらいね。おぼえて おくね。"
+},
+{
+"key": "sq_yhoshii_chumama",
+"who": "chumama",
+"text": "おもちゃ うりばだよ。みるだけね。"
+},
+{
+"key": "sr_yhoshii_chumama",
+"who": "chumama",
+"text": "えらいね。おぼえて おくね。"
+},
+{
+"key": "sq2_yhoshii_0_chumama",
+"who": "chumama",
+"text": "じゃあ、おたんじょうびまで まてる？"
+},
+{
+"key": "sr_yhoshii_m_chumama",
+"who": "chumama",
+"text": "えらいね。おぼえて おくね。"
+},
+{
+"key": "sg_yhoshii_0",
+"who": "chu",
+"text": "ほしい！"
+},
+{
+"key": "sg_yhoshii_1",
+"who": "chu",
+"text": "これ ほしい。"
+},
+{
+"key": "sg_yhoshii_2",
+"who": "chu",
+"text": "この くるまが ほしいな。"
+},
+{
+"key": "sq_ygyuunyuu",
+"who": "tenin",
+"text": "なにか おさがしですか？"
+},
+{
+"key": "sr_ygyuunyuu",
+"who": "tenin",
+"text": "えらいねえ。"
+},
+{
+"key": "sq2_ygyuunyuu_0",
+"who": "tenin",
+"text": "あちらですよ。おつかいかな？"
+},
+{
+"key": "sr_ygyuunyuu_m",
+"who": "tenin",
+"text": "えらいねえ。"
+},
+{
+"key": "sg_ygyuunyuu_0",
+"who": "chu",
+"text": "ぎゅうにゅう！"
+},
+{
+"key": "sg_ygyuunyuu_1",
+"who": "chu",
+"text": "ぎゅうにゅう どこ？"
+},
+{
+"key": "sg_ygyuunyuu_2",
+"who": "chu",
+"text": "ぎゅうにゅうは どこに ありますか？"
+},
+{
+"key": "sx_ygyuunyuu_2",
+"who": "chu",
+"text": "ぎゅうにゅうは どこで ありますか？"
+},
+{
+"key": "sq_ycart",
+"who": "mama",
+"text": "カート、おして くれる？"
+},
+{
+"key": "sr_ycart",
+"who": "mama",
+"text": "たすかるわ。"
+},
+{
+"key": "sq2_ycart_0",
+"who": "mama",
+"text": "どっちに いく？"
+},
+{
+"key": "sr_ycart_m",
+"who": "mama",
+"text": "たすかるわ。"
+},
+{
+"key": "sq_ycart_chumama",
+"who": "chumama",
+"text": "カート、おして くれる？"
+},
+{
+"key": "sr_ycart_chumama",
+"who": "chumama",
+"text": "たすかるわ。"
+},
+{
+"key": "sq2_ycart_0_chumama",
+"who": "chumama",
+"text": "どっちに いく？"
+},
+{
+"key": "sr_ycart_m_chumama",
+"who": "chumama",
+"text": "たすかるわ。"
+},
+{
+"key": "sg_ycart_0",
+"who": "chu",
+"text": "おす！"
+},
+{
+"key": "sg_ycart_1",
+"who": "chu",
+"text": "ぼく おす。"
+},
+{
+"key": "sg_ycart_2",
+"who": "chu",
+"text": "いいよ。ゆっくり おすね。"
+},
+{
+"key": "sq_yomoi",
+"who": "mama",
+"text": "この ふくろ、もてる？"
+},
+{
+"key": "sr_yomoi",
+"who": "mama",
+"text": "ありがとう。ちからもちね。"
+},
+{
+"key": "sq2_yomoi_0",
+"who": "mama",
+"text": "じゃあ、はんぶんずつ もとうか。"
+},
+{
+"key": "sr_yomoi_m",
+"who": "mama",
+"text": "ありがとう。ちからもちね。"
+},
+{
+"key": "sq_yomoi_chumama",
+"who": "chumama",
+"text": "この ふくろ、もてる？"
+},
+{
+"key": "sr_yomoi_chumama",
+"who": "chumama",
+"text": "ありがとう。ちからもちね。"
+},
+{
+"key": "sq2_yomoi_0_chumama",
+"who": "chumama",
+"text": "じゃあ、はんぶんずつ もとうか。"
+},
+{
+"key": "sr_yomoi_m_chumama",
+"who": "chumama",
+"text": "ありがとう。ちからもちね。"
+},
+{
+"key": "sg_yomoi_0",
+"who": "chu",
+"text": "おもい…"
+},
+{
+"key": "sg_yomoi_1",
+"who": "chu",
+"text": "ふくろ、おもい。"
+},
+{
+"key": "sg_yomoi_2",
+"who": "chu",
+"text": "おもいから、いっしょに もって。"
+},
+{
+"key": "sx_yomoi_2",
+"who": "chu",
+"text": "おもいから、いっしょで もって。"
+},
+{
+"key": "sq_yokashi",
+"who": "mama",
+"text": "おかし、ひとつ えらんで いいよ。"
+},
+{
+"key": "sr_yokashi",
+"who": "mama",
+"text": "いいね。かごに いれてね。"
+},
+{
+"key": "sq2_yokashi_0",
+"who": "mama",
+"text": "どうして それに したの？"
+},
+{
+"key": "sr_yokashi_m",
+"who": "mama",
+"text": "いいね。かごに いれてね。"
+},
+{
+"key": "sq_yokashi_chumama",
+"who": "chumama",
+"text": "おかし、ひとつ えらんで いいよ。"
+},
+{
+"key": "sr_yokashi_chumama",
+"who": "chumama",
+"text": "いいね。かごに いれてね。"
+},
+{
+"key": "sq2_yokashi_0_chumama",
+"who": "chumama",
+"text": "どうして それに したの？"
+},
+{
+"key": "sr_yokashi_m_chumama",
+"who": "chumama",
+"text": "いいね。かごに いれてね。"
+},
+{
+"key": "sg_yokashi_0",
+"who": "chu",
+"text": "これ！"
+},
+{
+"key": "sg_yokashi_1",
+"who": "chu",
+"text": "これに する。"
+},
+{
+"key": "sg_yokashi_2",
+"who": "chu",
+"text": "ぼくは この チョコに する。"
+},
+{
+"key": "sx_yokashi_2",
+"who": "chu",
+"text": "ぼくは この チョコで する。"
+},
+{
+"key": "sq_yyuzuru",
+"who": "kamejii",
+"text": "よっこいしょ…。こんでるねえ。"
+},
+{
+"key": "sr_yyuzuru",
+"who": "kamejii",
+"text": "そうかい。やさしいねえ。"
+},
+{
+"key": "sq2_yyuzuru_0",
+"who": "kamejii",
+"text": "ありがとう。どこまで いくのかな？"
+},
+{
+"key": "sr_yyuzuru_m",
+"who": "kamejii",
+"text": "そうかい。やさしいねえ。"
+},
+{
+"key": "sg_yyuzuru_0",
+"who": "chu",
+"text": "どうぞ！"
+},
+{
+"key": "sg_yyuzuru_1",
+"who": "chu",
+"text": "ここ、どうぞ。"
+},
+{
+"key": "sg_yyuzuru_2",
+"who": "chu",
+"text": "おじいさん、ここに すわって ください。"
+},
+{
+"key": "sx_yyuzuru_2",
+"who": "chu",
+"text": "おじいさん、ここで すわって ください。"
+},
+{
+"key": "sq_yshizuka",
+"who": "mama",
+"text": "でんしゃの なかでは しずかにね。"
+},
+{
+"key": "sr_yshizuka",
+"who": "mama",
+"text": "ほんとだ。きれいね。"
+},
+{
+"key": "sq2_yshizuka_0",
+"who": "mama",
+"text": "まどから なにが みえる？"
+},
+{
+"key": "sr_yshizuka_m",
+"who": "mama",
+"text": "ほんとだ。きれいね。"
+},
+{
+"key": "sq_yshizuka_chumama",
+"who": "chumama",
+"text": "でんしゃの なかでは しずかにね。"
+},
+{
+"key": "sr_yshizuka_chumama",
+"who": "chumama",
+"text": "ほんとだ。きれいね。"
+},
+{
+"key": "sq2_yshizuka_0_chumama",
+"who": "chumama",
+"text": "まどから なにが みえる？"
+},
+{
+"key": "sr_yshizuka_m_chumama",
+"who": "chumama",
+"text": "ほんとだ。きれいね。"
+},
+{
+"key": "sg_yshizuka_0",
+"who": "chu",
+"text": "はーい。"
+},
+{
+"key": "sg_yshizuka_1",
+"who": "chu",
+"text": "しずかに する。"
+},
+{
+"key": "sg_yshizuka_2",
+"who": "chu",
+"text": "ちいさい こえで はなすね。"
+},
+{
+"key": "sx_yshizuka_2",
+"who": "chu",
+"text": "ちいさい こえに はなすね。"
+},
+{
+"key": "sq_yorimasu",
+"who": "doshin",
+"text": "むぎゅー。こんでるなあ。"
+},
+{
+"key": "sr_yorimasu",
+"who": "doshin",
+"text": "きを つけてね。"
+},
+{
+"key": "sq2_yorimasu_0",
+"who": "doshin",
+"text": "あっ、ごめんね。とおれる？"
+},
+{
+"key": "sr_yorimasu_m",
+"who": "doshin",
+"text": "きを つけてね。"
+},
+{
+"key": "sg_yorimasu_0",
+"who": "chu",
+"text": "おります！"
+},
+{
+"key": "sg_yorimasu_1",
+"who": "chu",
+"text": "すみません、おります。"
+},
+{
+"key": "sg_yorimasu_2",
+"who": "chu",
+"text": "すみません、つぎで おります。"
+},
+{
+"key": "sx_yorimasu_2",
+"who": "chu",
+"text": "すみません、つぎに おります。"
+},
+{
+"key": "sq_ykippu",
+"who": "ekiin",
+"text": "きっぷは もってるかな？"
+},
+{
+"key": "sr_ykippu",
+"who": "ekiin",
+"text": "いってらっしゃい。たのしんでね。"
+},
+{
+"key": "sq2_ykippu_0",
+"who": "ekiin",
+"text": "どこまで いくのかな？"
+},
+{
+"key": "sr_ykippu_m",
+"who": "ekiin",
+"text": "いってらっしゃい。たのしんでね。"
+},
+{
+"key": "sg_ykippu_0",
+"who": "chu",
+"text": "あるよ！"
+},
+{
+"key": "sg_ykippu_1",
+"who": "chu",
+"text": "きっぷ、あるよ。"
+},
+{
+"key": "sg_ykippu_2",
+"who": "chu",
+"text": "はい、ここに きっぷが あります。"
+},
+{
+"key": "sx_ykippu_2",
+"who": "chu",
+"text": "はい、ここに きっぷを あります。"
+},
+{
+"key": "rs_yj_youchien",
+"who": "doshin",
+"text": "あっ、ごめんね。どうぞ"
+},
+{
+"key": "rs_yj_ouchi",
+"who": "kamejii",
+"text": "ほっほ、ありがとう。たすかるよ"
+},
+{
+"key": "rs_yj_kouen",
+"who": "doshin",
+"text": "あっ、ごめんね。どうぞ"
+},
+{
+"key": "rs_yj_odekake",
+"who": "inukei",
+"text": "こんにちは。きを つけてね"
+}
+]

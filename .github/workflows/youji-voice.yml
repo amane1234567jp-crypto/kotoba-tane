@@ -40,7 +40,7 @@ jobs:
           ln -sfn "$PWD/$(find dl/dict -maxdepth 1 -type d -name 'open_jtalk_dic*' | head -1)" open_jtalk_dic_utf_8-1.11
           mkdir -p vvmrepo && ln -sfn "$PWD/$(dirname $(find dl/models -name '0.vvm' | head -1))" vvmrepo/vvms
           ls -la . vvmrepo/vvms | head -30
-          cd ../listen && python3 pony_gen.py ../../youji/voice/pony.json /tmp/out/pony 2>&1 | tee /tmp/out/pony_log.txt
+          cd ../listen && python3 pony_gen_y.py ../../youji/voice/pony.json /tmp/out/pony 2>&1 | tee /tmp/out/pony_log.txt
       - name: aivisspeech (どうぶつ)
         run: |
           set -x
@@ -50,9 +50,9 @@ jobs:
           for i in $(seq 1 120); do curl -sf 127.0.0.1:10101/version && break; sleep 10; done
           # 使うキャラだけの cast.json で synth.py を動かす（全キャラのモデルを入れないため）
           mkdir -p /tmp/mz && cp tools/aivis/synth.py tools/aivis/acc.json /tmp/mz/ 2>/dev/null; cp tools/aivis/synth.py /tmp/mz/
-          python3 -c "import json;c=json.load(open('tools/aivis/cast.json'));json.dump({'chars':{k:c['chars'][k] for k in ['gao','wanko','mama','gaomama','pyon','doshin','mii','chu','papa','gaopapa','kamejii','gaojii','meebaa','tenin','ekiin','inukei']},'lines':{}},open('/tmp/mz/cast.json','w'),ensure_ascii=False)"
-          cd /tmp/mz && python3 synth.py /tmp/out "$GITHUB_WORKSPACE/youji/voice/yj1" 2>&1 | tail -150 > /tmp/out/aivis_log.txt
-          ls /tmp/out/yj1 | wc -l
+          python3 -c "import json;c=json.load(open('tools/aivis/cast.json'));json.dump({'chars':{k:c['chars'][k] for k in ['chu','chumama','doshin','ekiin','gao','gaomama','inukei','kamejii','kon','mama','meebaa','mii','papa','pyon','pyonmama','tenin','wanko']},'lines':{}},open('/tmp/mz/cast.json','w'),ensure_ascii=False)"
+          cd /tmp/mz && python3 synth.py /tmp/out "$GITHUB_WORKSPACE/youji/voice/yj" 2>&1 | tail -150 > /tmp/out/aivis_log.txt
+          ls /tmp/out/yj | wc -l
       - name: publish
         if: always()
         run: |

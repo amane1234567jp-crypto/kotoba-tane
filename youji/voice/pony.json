@@ -1,3894 +1,1658 @@
 [
 [
-"yp_menu",
-"どこで あそぶ？ えらんでね。",
-{},
-null
-],
-[
-"yp_rule",
-"サイコロを ふって すすもう。さきに ゴールに ついた ほうが かち！",
-{},
-null
-],
-[
-"yp_you",
-"まるシマの ばん！ サイコロを タッチしてね。",
-{},
-null
-],
-[
-"yp_gao",
-"がおの ばんだよ。",
-{},
-"ガ'オノ、バ'ンダヨ"
-],
-[
-"yn1",
-"いち！",
-{},
-null
-],
-[
-"yn2",
-"に！",
-{},
-null
-],
-[
-"yn3",
-"さん！",
-{},
-"サ'ン"
-],
-[
-"yn4",
-"よん！",
-{},
-null
-],
-[
-"yn5",
-"ご！",
-{},
-null
-],
-[
-"yn6",
-"ろく！",
-{},
-"ロ'ク"
-],
-[
-"yp_mane",
-"ぽにーの まねを して いってね。",
-{},
-null
-],
-[
-"yp_slow",
-"もう いっかい。ゆっくり いうね。",
-{},
-null
-],
-[
-"yp_close",
-"おしい！",
-{},
-null
-],
-[
-"yp_good1",
-"いえたね！",
-{},
-null
-],
-[
-"yp_good2",
-"じょうず！",
-{},
-null
-],
-[
-"yp_good3",
-"ばっちり！",
-{},
-null
-],
-[
-"yp_tried",
-"がんばったね！ つぎは きっと いえるよ。",
-{},
-null
-],
-[
-"yp_lvup",
-"レベル アップ！ ながく いえるように なったね！",
-{},
-null
-],
-[
-"yp_tomare",
-"とまれ マスだよ！",
-{},
-null
-],
-[
-"yp_star",
-"ほし マス！ ひとつ すすむよ！",
-{},
-null
-],
-[
-"yp_goal_you",
-"ゴール！ まるシマの かち！ おめでとう！",
-{},
-null
-],
-[
-"yp_goal_gao",
-"がおが さきに ゴール！ でも まるシマも、たくさん おはなし できたね！",
-{},
-"ガ'オガ、サキニ'、ゴ'オル、デ'モ、マルシマモ'、タ_クサン'、オハナシ'、デキ'タネ"
-],
-[
-"yp_st_youchien",
-"ようちえん！",
-{},
-null
-],
-[
-"yp_intro_youchien",
-"ようちえんの すごろくだよ！",
-{},
-null
-],
-[
-"yp_branch_youchien",
-"わかれみちだよ。おにわと おへや、どっちに いく？",
-{},
-"ワカレミチダヨ'、オニワト'、オヘヤ'、ド'ッチニ、イ'ク？"
-],
-[
-"yp_la_youchien",
-"おにわに いこう！",
-{},
-"オニワニ'、イコオ'"
-],
-[
-"yp_lb_youchien",
-"おへやに いこう！",
-{},
-"オヘヤニ'、イコオ'"
-],
-[
-"yp_st_ouchi",
-"おうち！",
-{},
-null
-],
-[
-"yp_intro_ouchi",
-"おうちの すごろくだよ！",
-{},
-null
-],
-[
-"yp_branch_ouchi",
-"わかれみちだよ。リビングと だいどころ、どっちに いく？",
-{},
-null
-],
-[
-"yp_la_ouchi",
-"リビングに いこう！",
-{},
-null
-],
-[
-"yp_lb_ouchi",
-"だいどころに いこう！",
-{},
-null
-],
-[
-"yp_st_kouen",
-"こうえん！",
-{},
-null
-],
-[
-"yp_intro_kouen",
-"こうえんの すごろくだよ！",
-{},
-null
-],
-[
-"yp_branch_kouen",
-"わかれみちだよ。すなばと ブランコ、どっちに いく？",
-{},
-null
-],
-[
-"yp_la_kouen",
-"すなばに いこう！",
-{},
-null
-],
-[
-"yp_lb_kouen",
-"ブランコに いこう！",
-{},
-null
-],
-[
-"yp_st_odekake",
-"おでかけ！",
-{},
-null
-],
-[
-"yp_intro_odekake",
-"おでかけの すごろくだよ！",
-{},
-null
-],
-[
-"yp_branch_odekake",
-"わかれみちだよ。スーパーと でんしゃ、どっちに いく？",
-{},
-null
-],
-[
-"yp_la_odekake",
-"スーパーに いこう！",
-{},
-null
-],
-[
-"yp_lb_odekake",
-"でんしゃに いこう！",
-{},
-null
-],
-[
-"ym_ohayou_0",
+"sa_yohayou_0",
 "おはよう！",
 {},
 null
 ],
 [
-"ys_ohayou_0",
-"おはよう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ohayou_1",
+"sa_yohayou_1",
 "せんせい、おはよう！",
 {},
 null
 ],
 [
-"ys_ohayou_1",
-"せんせい、おはよう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ohayou_2",
+"sa_yohayou_2",
 "せんせい、おはよう ございます！",
 {},
 null
 ],
 [
-"ys_ohayou_2",
-"せんせい、おはよう ございます！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ohayou_3",
+"sa2_yohayou_0",
 "ママと きたよ。",
 {},
 null
 ],
 [
-"ys_ohayou_3",
-"ママと きたよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_doite_0",
-"どいて！",
-{},
-null
-],
-[
-"ys_doite_0",
-"どいて！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_doite_1",
-"どいて ください。",
-{},
-null
-],
-[
-"ys_doite_1",
-"どいて ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_doite_2",
-"とおりたいので、どいて ください。",
-{},
-null
-],
-[
-"ys_doite_2",
-"とおりたいので、どいて ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_doite_3",
-"ゴールまで いくよ。",
-{},
-null
-],
-[
-"ys_doite_3",
-"ゴールまで いくよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_sayonara_0",
+"sa_ysayonara_0",
 "さようなら！",
 {},
 null
 ],
 [
-"ys_sayonara_0",
-"さようなら！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_sayonara_1",
+"sa_ysayonara_1",
 "せんせい、さようなら！",
 {},
 null
 ],
 [
-"ys_sayonara_1",
-"せんせい、さようなら！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_sayonara_2",
+"sa_ysayonara_2",
 "せんせい、さようなら。また あした！",
 {},
 null
 ],
 [
-"ys_sayonara_2",
-"せんせい、さようなら。また あした！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_sayonara_3",
+"sa2_ysayonara_0",
 "おにごっこが したい！",
 {},
 null
 ],
 [
-"ys_sayonara_3",
-"おにごっこが したい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_omukae_0",
+"sa_yomukae_0",
 "すなあそび！",
 {},
 null
 ],
 [
-"ys_omukae_0",
-"すなあそび！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_omukae_1",
+"sa_yomukae_1",
 "すなあそび した。",
 {},
 null
 ],
 [
-"ys_omukae_1",
-"すなあそび した。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_omukae_2",
+"sa_yomukae_2",
 "すなばで おやまを つくったよ。",
 {},
 null
 ],
 [
-"ys_omukae_2",
-"すなばで おやまを つくったよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_omukae_3",
+"sa2_yomukae_0",
 "ぴょんちゃんと あそんだよ。",
 {},
 "ピョ'ンチャント、アソンダヨ'"
 ],
 [
-"ys_omukae_3",
-"ぴょんちゃんと あそんだよ。",
-{
-"speed": 0.75
-},
-"ピョ'ンチャント、アソンダヨ'"
-],
-[
-"ym_toire_0",
+"sa_ytoire_0",
 "トイレ！",
 {},
 null
 ],
 [
-"ys_toire_0",
-"トイレ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_toire_1",
+"sa_ytoire_1",
 "トイレ いきたい。",
 {},
 null
 ],
 [
-"ys_toire_1",
-"トイレ いきたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_toire_2",
+"sa_ytoire_2",
 "せんせい、トイレに いきたいです。",
 {},
 null
 ],
 [
-"ys_toire_2",
-"せんせい、トイレに いきたいです。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_toire_3",
+"sa2_ytoire_0",
 "うん、ひとりで いけるよ。",
 {},
 null
 ],
 [
-"ys_toire_3",
-"うん、ひとりで いけるよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kutsu_0",
+"sa_ykutsu_0",
 "できない…",
 {},
 null
 ],
 [
-"ys_kutsu_0",
-"できない…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kutsu_1",
+"sa_ykutsu_1",
 "くつ はけない。",
 {},
 null
 ],
 [
-"ys_kutsu_1",
-"くつ はけない。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kutsu_2",
+"sa_ykutsu_2",
 "くつが はけないので、てつだって ください。",
 {},
 null
 ],
 [
-"ys_kutsu_2",
-"くつが はけないので、てつだって ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kutsu_3",
+"sa2_ykutsu_0",
 "みぎの あしから。",
 {},
 null
 ],
 [
-"ys_kutsu_3",
-"みぎの あしから。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okawari_0",
+"sa_yokawari_0",
 "ほしい！",
 {},
 null
 ],
 [
-"ys_okawari_0",
-"ほしい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okawari_1",
+"sa_yokawari_1",
 "もっと ほしい。",
 {},
 null
 ],
 [
-"ys_okawari_1",
-"もっと ほしい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okawari_2",
+"sa_yokawari_2",
 "おかわり、ください。",
 {},
 null
 ],
 [
-"ys_okawari_2",
-"おかわり、ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okawari_3",
+"sa2_yokawari_0",
 "クッキーが おいしかった。",
 {},
 null
 ],
 [
-"ys_okawari_3",
-"クッキーが おいしかった。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_boushi_0",
+"sa_yboushi_0",
 "ぼうし！",
 {},
 null
 ],
 [
-"ys_boushi_0",
-"ぼうし！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_boushi_1",
+"sa_yboushi_1",
 "ぼうし ない。",
 {},
 null
 ],
 [
-"ys_boushi_1",
-"ぼうし ない。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_boushi_2",
+"sa_yboushi_2",
 "ぼうしが みつかりません。",
 {},
 null
 ],
 [
-"ys_boushi_2",
-"ぼうしが みつかりません。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_boushi_3",
+"sa2_yboushi_0",
 "くつばこの うえに おいた。",
 {},
 null
 ],
 [
-"ys_boushi_3",
-"くつばこの うえに おいた。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_itai_0",
+"sa_yitai_0",
 "いたい…",
 {},
 null
 ],
 [
-"ys_itai_0",
-"いたい…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_itai_1",
+"sa_yitai_1",
 "ころんで いたい。",
 {},
 null
 ],
 [
-"ys_itai_1",
-"ころんで いたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_itai_2",
+"sa_yitai_2",
 "ころんで、ひざが いたいです。",
 {},
 null
 ],
 [
-"ys_itai_2",
-"ころんで、ひざが いたいです。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_itai_3",
+"sa2_yitai_0",
 "すべりだいの ところ。",
 {},
 null
 ],
 [
-"ys_itai_3",
-"すべりだいの ところ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_irete_0",
+"sa_yirete_0",
 "いれて！",
 {},
 null
 ],
 [
-"ys_irete_0",
-"いれて！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_irete_1",
+"sa_yirete_1",
 "ぼくも いれて！",
 {},
 null
 ],
 [
-"ys_irete_1",
-"ぼくも いれて！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_irete_2",
+"sa_yirete_2",
 "ぼくも いれて くれる？",
 {},
 null
 ],
 [
-"ys_irete_2",
-"ぼくも いれて くれる？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_irete_3",
+"sa2_yirete_0",
 "にげる ほうが いい！",
 {},
 null
 ],
 [
-"ys_irete_3",
-"にげる ほうが いい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_mizu_0",
+"sa_ymizu_0",
 "おみず！",
 {},
 null
 ],
 [
-"ys_mizu_0",
-"おみず！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_mizu_1",
+"sa_ymizu_1",
 "おみず のみたい。",
 {},
 null
 ],
 [
-"ys_mizu_1",
-"おみず のみたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_mizu_2",
+"sa_ymizu_2",
 "のどが かわいたので、おみずを のみたいです。",
 {},
 "ノ'ドガ、カワイタ'ノデ、オミ'ズオ、ノミタ'イデ_ス"
 ],
 [
-"ys_mizu_2",
-"のどが かわいたので、おみずを のみたいです。",
-{
-"speed": 0.75
-},
-"ノ'ドガ、カワイタ'ノデ、オミ'ズオ、ノミタ'イデ_ス"
-],
-[
-"ym_mizu_3",
+"sa2_ymizu_0",
 "うん、かばんに あるよ。",
 {},
 null
 ],
 [
-"ys_mizu_3",
-"うん、かばんに あるよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_junban_0",
+"sa_yjunban_0",
 "じゅんばん！",
 {},
 null
 ],
 [
-"ys_junban_0",
-"じゅんばん！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_junban_1",
+"sa_yjunban_1",
 "じゅんばん まもって。",
 {},
 null
 ],
 [
-"ys_junban_1",
-"じゅんばん まもって。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_junban_2",
+"sa_yjunban_2",
 "じゅんばんだよ。うしろに ならんでね。",
 {},
 null
 ],
 [
-"ys_junban_2",
-"じゅんばんだよ。うしろに ならんでね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_junban_3",
+"sa2_yjunban_0",
 "ぼくの うしろだよ。",
 {},
 null
 ],
 [
-"ys_junban_3",
-"ぼくの うしろだよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kashite_0",
+"sa_ykashite_0",
 "かして！",
 {},
 null
 ],
 [
-"ys_kashite_0",
-"かして！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kashite_1",
+"sa_ykashite_1",
 "つみき かして！",
 {},
 null
 ],
 [
-"ys_kashite_1",
-"つみき かして！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kashite_2",
+"sa_ykashite_2",
 "その つみき、かして くれる？",
 {},
 "ソノ'、ツミキ'、カシテ'、クレル'？"
 ],
 [
-"ys_kashite_2",
-"その つみき、かして くれる？",
-{
-"speed": 0.75
-},
-"ソノ'、ツミキ'、カシテ'、クレル'？"
-],
-[
-"ym_kashite_3",
+"sa2_ykashite_0",
 "うん、まってるね。",
 {},
 null
 ],
 [
-"ys_kashite_3",
-"うん、まってるね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_arigatou_0",
+"sa_yarigatou_0",
 "ありがとう！",
 {},
 null
 ],
 [
-"ys_arigatou_0",
-"ありがとう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_arigatou_1",
+"sa_yarigatou_1",
 "みいちゃん、ありがとう！",
 {},
 null
 ],
 [
-"ys_arigatou_1",
-"みいちゃん、ありがとう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_arigatou_2",
+"sa_yarigatou_2",
 "ひろって くれて、ありがとう！",
 {},
 null
 ],
 [
-"ys_arigatou_2",
-"ひろって くれて、ありがとう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_arigatou_3",
+"sa2_yarigatou_0",
 "シマウマの えだよ。",
 {},
 null
 ],
 [
-"ys_arigatou_3",
-"シマウマの えだよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_gomen_0",
+"sa_ygomen_0",
 "ごめんね。",
 {},
 null
 ],
 [
-"ys_gomen_0",
-"ごめんね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_gomen_1",
+"sa_ygomen_1",
 "こわして ごめんね。",
 {},
 null
 ],
 [
-"ys_gomen_1",
-"こわして ごめんね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_gomen_2",
+"sa_ygomen_2",
 "ぶつかって ごめんね。いっしょに なおそう。",
 {},
 null
 ],
 [
-"ys_gomen_2",
-"ぶつかって ごめんね。いっしょに なおそう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_gomen_3",
+"sa2_ygomen_0",
 "うん、いっしょに つくろう。",
 {},
 null
 ],
 [
-"ys_gomen_3",
-"うん、いっしょに つくろう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oshiete_0",
+"sa_yoshiete_0",
 "わかんない…",
 {},
 null
 ],
 [
-"ys_oshiete_0",
-"わかんない…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oshiete_1",
+"sa_yoshiete_1",
 "やりかた おしえて。",
 {},
 null
 ],
 [
-"ys_oshiete_1",
-"やりかた おしえて。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oshiete_2",
+"sa_yoshiete_2",
 "せんせい、つくりかたを おしえて ください。",
 {},
 null
 ],
 [
-"ys_oshiete_2",
-"せんせい、つくりかたを おしえて ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oshiete_3",
+"sa2_yoshiete_0",
 "ここの おりかたが わからない。",
 {},
 null
 ],
 [
-"ys_oshiete_3",
-"ここの おりかたが わからない。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kowai_0",
+"sa_ykowai_0",
 "こわい…",
 {},
 null
 ],
 [
-"ys_kowai_0",
-"こわい…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kowai_1",
+"sa_ykowai_1",
 "かみなり こわい。",
 {},
 null
 ],
 [
-"ys_kowai_1",
-"かみなり こわい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kowai_2",
+"sa_ykowai_2",
 "おおきな おとが して、こわかった。",
 {},
 null
 ],
 [
-"ys_kowai_2",
-"おおきな おとが して、こわかった。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kowai_3",
+"sa2_ykowai_0",
 "せんせいが いるから だいじょうぶ。",
 {},
 null
 ],
 [
-"ys_kowai_3",
-"せんせいが いるから だいじょうぶ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okiru_0",
+"sa_yokiru_0",
 "おはよう！",
 {},
 null
 ],
 [
-"ys_okiru_0",
-"おはよう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okiru_1",
+"sa_yokiru_1",
 "ママ、おはよう！",
 {},
 null
 ],
 [
-"ys_okiru_1",
-"ママ、おはよう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okiru_2",
+"sa_yokiru_2",
 "ママ、おはよう。まだ ねむいよ。",
 {},
 null
 ],
 [
-"ys_okiru_2",
-"ママ、おはよう。まだ ねむいよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okiru_3",
+"sa2_yokiru_0",
 "パンが たべたい。",
 {},
 null
 ],
 [
-"ys_okiru_3",
-"パンが たべたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_itadaki_0",
+"sa_yitadaki_0",
 "いただきます！",
 {},
 null
 ],
 [
-"ys_itadaki_0",
-"いただきます！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_itadaki_1",
+"sa_yitadaki_1",
 "ママ、いただきます！",
 {},
 null
 ],
 [
-"ys_itadaki_1",
-"ママ、いただきます！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_itadaki_2",
+"sa_yitadaki_2",
 "おいしそう。いただきます！",
 {},
 null
 ],
 [
-"ys_itadaki_2",
-"おいしそう。いただきます！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_itadaki_3",
+"sa2_yitadaki_0",
 "たまごやきから たべる。",
 {},
 null
 ],
 [
-"ys_itadaki_3",
-"たまごやきから たべる。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ofuro_0",
+"sa_yofuro_0",
 "はいる！",
 {},
 null
 ],
 [
-"ys_ofuro_0",
-"はいる！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ofuro_1",
+"sa_yofuro_1",
 "おふろ はいる。",
 {},
 "オフロ'、ハ'イル"
 ],
 [
-"ys_ofuro_1",
-"おふろ はいる。",
-{
-"speed": 0.75
-},
-"オフロ'、ハ'イル"
-],
-[
-"ym_ofuro_2",
+"sa_yofuro_2",
 "おもちゃ かたづけてから はいるね。",
 {},
 "オモ'チャ、カタズケ'テカラ、ハ'イルネ"
 ],
 [
-"ys_ofuro_2",
-"おもちゃ かたづけてから はいるね。",
-{
-"speed": 0.75
-},
-"オモ'チャ、カタズケ'テカラ、ハ'イルネ"
-],
-[
-"ym_ofuro_3",
+"sa2_yofuro_0",
 "うん、じぶんで ぬげるよ。",
 {},
 null
 ],
 [
-"ys_ofuro_3",
-"うん、じぶんで ぬげるよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oyasumi_0",
+"sa_yoyasumi_0",
 "おやすみ！",
 {},
 null
 ],
 [
-"ys_oyasumi_0",
-"おやすみ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oyasumi_1",
+"sa_yoyasumi_1",
 "ママ、おやすみ。",
 {},
 null
 ],
 [
-"ys_oyasumi_1",
-"ママ、おやすみ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oyasumi_2",
+"sa_yoyasumi_2",
 "ママ、おやすみなさい。また あしたね。",
 {},
 null
 ],
 [
-"ys_oyasumi_2",
-"ママ、おやすみなさい。また あしたね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oyasumi_3",
+"sa2_yoyasumi_0",
 "こうえんに いきたい。",
 {},
 null
 ],
 [
-"ys_oyasumi_3",
-"こうえんに いきたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_denwa_0",
+"sa_ydenwa_0",
 "げんき！",
 {},
 null
 ],
 [
-"ys_denwa_0",
-"げんき！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_denwa_1",
+"sa_ydenwa_1",
 "うん、げんきだよ。",
 {},
 null
 ],
 [
-"ys_denwa_1",
-"うん、げんきだよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_denwa_2",
+"sa_ydenwa_2",
 "げんきだよ。おじいちゃんは げんき？",
 {},
 null
 ],
 [
-"ys_denwa_2",
-"げんきだよ。おじいちゃんは げんき？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_denwa_3",
+"sa2_ydenwa_0",
 "おえかきを したよ。",
 {},
 null
 ],
 [
-"ys_denwa_3",
-"おえかきを したよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_koboshita_0",
+"sa_ykoboshita_0",
 "こぼした…",
 {},
 null
 ],
 [
-"ys_koboshita_0",
-"こぼした…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_koboshita_1",
+"sa_ykoboshita_1",
 "ぎゅうにゅう こぼした。",
 {},
 null
 ],
 [
-"ys_koboshita_1",
-"ぎゅうにゅう こぼした。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_koboshita_2",
+"sa_ykoboshita_2",
 "ぎゅうにゅうを こぼしちゃった。ごめんなさい。",
 {},
 null
 ],
 [
-"ys_koboshita_2",
-"ぎゅうにゅうを こぼしちゃった。ごめんなさい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_koboshita_3",
+"sa2_ykoboshita_0",
 "ぞうきんで ふく。",
 {},
 null
 ],
 [
-"ys_koboshita_3",
-"ぞうきんで ふく。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_hamigaki_0",
+"sa_yhamigaki_0",
 "まだ！",
 {},
 null
 ],
 [
-"ys_hamigaki_0",
-"まだ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_hamigaki_1",
+"sa_yhamigaki_1",
 "いまから する。",
 {},
 null
 ],
 [
-"ys_hamigaki_1",
-"いまから する。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_hamigaki_2",
+"sa_yhamigaki_2",
 "まだ だから、いまから みがくね。",
 {},
 null
 ],
 [
-"ys_hamigaki_2",
-"まだ だから、いまから みがくね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_hamigaki_3",
+"sa2_yhamigaki_0",
 "まえの はから みがく。",
 {},
 "マ'エノ、ハ'カラ、ミガク'"
 ],
 [
-"ys_hamigaki_3",
-"まえの はから みがく。",
-{
-"speed": 0.75
-},
-"マ'エノ、ハ'カラ、ミガク'"
-],
-[
-"ym_irasshai_0",
+"sa_yirasshai_0",
 "いらっしゃい！",
 {},
 null
 ],
 [
-"ys_irasshai_0",
-"いらっしゃい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_irasshai_1",
+"sa_yirasshai_1",
 "おばあちゃん、いらっしゃい！",
 {},
 null
 ],
 [
-"ys_irasshai_1",
-"おばあちゃん、いらっしゃい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_irasshai_2",
+"sa_yirasshai_2",
 "おばあちゃん、きてくれて うれしい！",
 {},
 "オバ'アチャン、キ'テクレテ、ウレシ'イ"
 ],
 [
-"ys_irasshai_2",
-"おばあちゃん、きてくれて うれしい！",
-{
-"speed": 0.75
-},
-"オバ'アチャン、キ'テクレテ、ウレシ'イ"
-],
-[
-"ym_irasshai_3",
+"sa2_yirasshai_0",
 "つみきで あそぼう。",
 {},
 null
 ],
 [
-"ys_irasshai_3",
-"つみきで あそぼう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_katazuke_0",
+"sa_ykatazuke_0",
 "かたづける！",
 {},
 null
 ],
 [
-"ys_katazuke_0",
-"かたづける！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_katazuke_1",
+"sa_ykatazuke_1",
 "いま かたづける。",
 {},
 null
 ],
 [
-"ys_katazuke_1",
-"いま かたづける。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_katazuke_2",
+"sa_ykatazuke_2",
 "あそびおわったから、かたづけるね。",
 {},
 "アソビオワッ'タカラ、カタズケ'ルネ"
 ],
 [
-"ys_katazuke_2",
-"あそびおわったから、かたづけるね。",
-{
-"speed": 0.75
-},
-"アソビオワッ'タカラ、カタズケ'ルネ"
-],
-[
-"ym_katazuke_3",
+"sa2_ykatazuke_0",
 "あかい はこに しまう。",
 {},
 null
 ],
 [
-"ys_katazuke_3",
-"あかい はこに しまう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ehon_0",
+"sa_yehon_0",
 "よんで！",
 {},
 null
 ],
 [
-"ys_ehon_0",
-"よんで！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ehon_1",
+"sa_yehon_1",
 "えほん よんで。",
 {},
 null
 ],
 [
-"ys_ehon_1",
-"えほん よんで。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ehon_2",
+"sa_yehon_2",
 "おじいちゃん、この えほん よんで。",
 {},
 null
 ],
 [
-"ys_ehon_2",
-"おじいちゃん、この えほん よんで。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ehon_3",
+"sa2_yehon_0",
 "どうぶつの おはなしが すき。",
 {},
 null
 ],
 [
-"ys_ehon_3",
-"どうぶつの おはなしが すき。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_samui_0",
+"sa_ysamui_0",
 "さむい…",
 {},
 null
 ],
 [
-"ys_samui_0",
-"さむい…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_samui_1",
+"sa_ysamui_1",
 "ちょっと さむい。",
 {},
 null
 ],
 [
-"ys_samui_1",
-"ちょっと さむい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_samui_2",
+"sa_ysamui_2",
 "さむいから、うわぎ きたい。",
 {},
 null
 ],
 [
-"ys_samui_2",
-"さむいから、うわぎ きたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_samui_3",
+"sa2_ysamui_0",
 "あおい うわぎに する。",
 {},
 null
 ],
 [
-"ys_samui_3",
-"あおい うわぎに する。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_onaka_0",
+"sa_yonaka_0",
 "ぺこぺこ！",
 {},
 null
 ],
 [
-"ys_onaka_0",
-"ぺこぺこ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_onaka_1",
+"sa_yonaka_1",
 "おなか すいた。",
 {},
 null
 ],
 [
-"ys_onaka_1",
-"おなか すいた。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_onaka_2",
+"sa_yonaka_2",
 "おなかが すいたから、おやつ たべたい。",
 {},
 null
 ],
 [
-"ys_onaka_2",
-"おなかが すいたから、おやつ たべたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_onaka_3",
+"sa2_yonaka_0",
 "りんごが たべたい。",
 {},
 null
 ],
 [
-"ys_onaka_3",
-"りんごが たべたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_atsui_0",
+"sa_yatsui_0",
 "あつい！",
 {},
 null
 ],
 [
-"ys_atsui_0",
-"あつい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_atsui_1",
+"sa_yatsui_1",
 "コップ あつい。",
 {},
 null
 ],
 [
-"ys_atsui_1",
-"コップ あつい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_atsui_2",
+"sa_yatsui_2",
 "コップが あつくて、びっくりした。",
 {},
 "コップガ'、アツ'クテ、ビック'リシタ"
 ],
 [
-"ys_atsui_2",
-"コップが あつくて、びっくりした。",
-{
-"speed": 0.75
-},
-"コップガ'、アツ'クテ、ビック'リシタ"
-],
-[
-"ym_atsui_3",
+"sa2_yatsui_0",
 "うん、もう だいじょうぶ。",
 {},
 null
 ],
 [
-"ys_atsui_3",
-"うん、もう だいじょうぶ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ajimi_0",
+"sa_yajimi_0",
 "おいしい！",
 {},
 null
 ],
 [
-"ys_ajimi_0",
-"おいしい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ajimi_1",
+"sa_yajimi_1",
 "すごく おいしい！",
 {},
 null
 ],
 [
-"ys_ajimi_1",
-"すごく おいしい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ajimi_2",
+"sa_yajimi_2",
 "あまくて おいしいね！",
 {},
 null
 ],
 [
-"ys_ajimi_2",
-"あまくて おいしいね！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ajimi_3",
+"sa2_yajimi_0",
 "このままで いいよ。",
 {},
 "コノママデ'、イ'イヨ"
 ],
 [
-"ys_ajimi_3",
-"このままで いいよ。",
-{
-"speed": 0.75
-},
-"コノママデ'、イ'イヨ"
-],
-[
-"ym_juice_0",
+"sa_yjuice_0",
 "ジュース！",
 {},
 null
 ],
 [
-"ys_juice_0",
-"ジュース！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_juice_1",
+"sa_yjuice_1",
 "ジュース のみたい。",
 {},
 null
 ],
 [
-"ys_juice_1",
-"ジュース のみたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_juice_2",
+"sa_yjuice_2",
 "のどが かわいたから、ジュース のみたい。",
 {},
 null
 ],
 [
-"ys_juice_2",
-"のどが かわいたから、ジュース のみたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_juice_3",
+"sa2_yjuice_0",
 "オレンジが いい。",
 {},
 null
 ],
 [
-"ys_juice_3",
-"オレンジが いい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yasai_0",
+"sa_yyasai_0",
 "やる！",
 {},
 null
 ],
 [
-"ys_yasai_0",
-"やる！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yasai_1",
+"sa_yyasai_1",
 "ぼく やる！",
 {},
 null
 ],
 [
-"ys_yasai_1",
-"ぼく やる！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yasai_2",
+"sa_yyasai_2",
 "いいよ。ぼくが あらうね。",
 {},
 null
 ],
 [
-"ys_yasai_2",
-"いいよ。ぼくが あらうね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yasai_3",
+"sa2_yyasai_0",
 "おみずで ごしごし あらう。",
 {},
 null
 ],
 [
-"ys_yasai_3",
-"おみずで ごしごし あらう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_konnichiwa_0",
+"sa_ykonnichiwa_0",
 "こんにちは！",
 {},
 null
 ],
 [
-"ys_konnichiwa_0",
-"こんにちは！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_konnichiwa_1",
+"sa_ykonnichiwa_1",
 "おじいさん、こんにちは！",
 {},
 null
 ],
 [
-"ys_konnichiwa_1",
-"おじいさん、こんにちは！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_konnichiwa_2",
+"sa_ykonnichiwa_2",
 "こんにちは。いい てんきですね。",
 {},
 null
 ],
 [
-"ys_konnichiwa_2",
-"こんにちは。いい てんきですね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_konnichiwa_3",
+"sa2_ykonnichiwa_0",
 "パパと きました。",
 {},
 null
 ],
 [
-"ys_konnichiwa_3",
-"パパと きました。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ball_0",
+"sa_yball_0",
 "ちょうだい！",
 {},
 null
 ],
 [
-"ys_ball_0",
-"ちょうだい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ball_1",
+"sa_yball_1",
 "ボール ちょうだい。",
 {},
 null
 ],
 [
-"ys_ball_1",
-"ボール ちょうだい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ball_2",
+"sa_yball_2",
 "それ、ぼくの ボールなの。かえして くれる？",
 {},
 null
 ],
 [
-"ys_ball_2",
-"それ、ぼくの ボールなの。かえして くれる？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_ball_3",
+"sa2_yball_0",
 "いいよ。いっしょに あそぼう。",
 {},
 null
 ],
 [
-"ys_ball_3",
-"いいよ。いっしょに あそぼう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_motto_0",
+"sa_ymotto_0",
 "もっと！",
 {},
 null
 ],
 [
-"ys_motto_0",
-"もっと！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_motto_1",
+"sa_ymotto_1",
 "もっと あそびたい。",
 {},
 null
 ],
 [
-"ys_motto_1",
-"もっと あそびたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_motto_2",
+"sa_ymotto_2",
 "あと すこしだけ、あそんでも いい？",
 {},
 null
 ],
 [
-"ys_motto_2",
-"あと すこしだけ、あそんでも いい？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_motto_3",
+"sa2_ymotto_0",
 "あと いっかいだけ。",
 {},
 null
 ],
 [
-"ys_motto_3",
-"あと いっかいだけ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tanoshikatta_0",
+"sa_ytanoshikatta_0",
 "たのしかった！",
 {},
 null
 ],
 [
-"ys_tanoshikatta_0",
-"たのしかった！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tanoshikatta_1",
+"sa_ytanoshikatta_1",
 "すべりだい、たのしかった！",
 {},
 null
 ],
 [
-"ys_tanoshikatta_1",
-"すべりだい、たのしかった！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tanoshikatta_2",
+"sa_ytanoshikatta_2",
 "ブランコに のって、たのしかった！",
 {},
 null
 ],
 [
-"ys_tanoshikatta_2",
-"ブランコに のって、たのしかった！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tanoshikatta_3",
+"sa2_ytanoshikatta_0",
 "うん、また きたい！",
 {},
 null
 ],
 [
-"ys_tanoshikatta_3",
-"うん、また きたい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tearai_0",
+"sa_ytearai_0",
 "あらう！",
 {},
 null
 ],
 [
-"ys_tearai_0",
-"あらう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tearai_1",
+"sa_ytearai_1",
 "て、あらう。",
 {},
 null
 ],
 [
-"ys_tearai_1",
-"て、あらう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tearai_2",
+"sa_ytearai_2",
 "さきに てを あらって くるね。",
 {},
 null
 ],
 [
-"ys_tearai_2",
-"さきに てを あらって くるね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tearai_3",
+"sa2_ytearai_0",
 "あっちの すいどうで あらう。",
 {},
 null
 ],
 [
-"ys_tearai_3",
-"あっちの すいどうで あらう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_chouchou_0",
+"sa_ychouchou_0",
 "ちょうちょ！",
 {},
 null
 ],
 [
-"ys_chouchou_0",
-"ちょうちょ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_chouchou_1",
+"sa_ychouchou_1",
 "ちょうちょ いた！",
 {},
 null
 ],
 [
-"ys_chouchou_1",
-"ちょうちょ いた！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_chouchou_2",
+"sa_ychouchou_2",
 "きいろい ちょうちょが とんでるよ。",
 {},
 null
 ],
 [
-"ys_chouchou_2",
-"きいろい ちょうちょが とんでるよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_chouchou_3",
+"sa2_ychouchou_0",
 "おはなの うえに とまった。",
 {},
 null
 ],
 [
-"ys_chouchou_3",
-"おはなの うえに とまった。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_daijoubu_0",
+"sa_ydaijoubu_0",
 "だいじょうぶ？",
 {},
 null
 ],
 [
-"ys_daijoubu_0",
-"だいじょうぶ？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_daijoubu_1",
+"sa_ydaijoubu_1",
 "ちゅうくん、だいじょうぶ？",
 {},
 null
 ],
 [
-"ys_daijoubu_1",
-"ちゅうくん、だいじょうぶ？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_daijoubu_2",
+"sa_ydaijoubu_2",
 "だいじょうぶ？ ママを よんで くるね。",
 {},
 null
 ],
 [
-"ys_daijoubu_2",
-"だいじょうぶ？ ママを よんで くるね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_daijoubu_3",
+"sa2_ydaijoubu_0",
 "いたいの いたいの、とんでいけ！",
 {},
 "イタ'イノ、イタ'イノ、ト'ンデイケ"
 ],
 [
-"ys_daijoubu_3",
-"いたいの いたいの、とんでいけ！",
-{
-"speed": 0.75
-},
-"イタ'イノ、イタ'イノ、ト'ンデイケ"
-],
-[
-"ym_namae_0",
+"sa_ynamae_0",
 "まるシマ！",
 {},
 null
 ],
 [
-"ys_namae_0",
-"まるシマ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_namae_1",
+"sa_ynamae_1",
 "まるシマだよ。",
 {},
 null
 ],
 [
-"ys_namae_1",
-"まるシマだよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_namae_2",
+"sa_ynamae_2",
 "ぼくは まるシマ。きみは？",
 {},
 null
 ],
 [
-"ys_namae_2",
-"ぼくは まるシマ。きみは？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_namae_3",
+"sa2_ynamae_0",
 "ごさいだよ。",
 {},
 null
 ],
 [
-"ys_namae_3",
-"ごさいだよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_mazete_0",
+"sa_ymazete_0",
 "まぜて！",
 {},
 null
 ],
 [
-"ys_mazete_0",
-"まぜて！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_mazete_1",
+"sa_ymazete_1",
 "ぼくも まぜて！",
 {},
 null
 ],
 [
-"ys_mazete_1",
-"ぼくも まぜて！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_mazete_2",
+"sa_ymazete_2",
 "いっしょに つくっても いい？",
 {},
 null
 ],
 [
-"ys_mazete_2",
-"いっしょに つくっても いい？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_mazete_3",
+"sa2_ymazete_0",
 "うん、トンネル ほろう！",
 {},
 null
 ],
 [
-"ys_mazete_3",
-"うん、トンネル ほろう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_meni_0",
+"sa_ymeni_0",
 "いたい！",
 {},
 null
 ],
 [
-"ys_meni_0",
-"いたい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_meni_1",
+"sa_ymeni_1",
 "めに すな はいった。",
 {},
 null
 ],
 [
-"ys_meni_1",
-"めに すな はいった。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_meni_2",
+"sa_ymeni_2",
 "めに すなが はいって、いたいよ。",
 {},
 null
 ],
 [
-"ys_meni_2",
-"めに すなが はいって、いたいよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_meni_3",
+"sa2_ymeni_0",
 "うん、こすらない。",
 {},
 null
 ],
 [
-"ys_meni_3",
-"うん、こすらない。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_fumanaide_0",
+"sa_yfumanaide_0",
 "まって！",
 {},
 null
 ],
 [
-"ys_fumanaide_0",
-"まって！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_fumanaide_1",
+"sa_yfumanaide_1",
 "まって、ふまないで！",
 {},
 null
 ],
 [
-"ys_fumanaide_1",
-"まって、ふまないで！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_fumanaide_2",
+"sa_yfumanaide_2",
 "おしろが あるから、ふまないでね。",
 {},
 null
 ],
 [
-"ys_fumanaide_2",
-"おしろが あるから、ふまないでね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_fumanaide_3",
+"sa2_yfumanaide_0",
 "こっちの みちを とおってね。",
 {},
 null
 ],
 [
-"ys_fumanaide_3",
-"こっちの みちを とおってね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_douzo_0",
+"sa_ydouzo_0",
 "どうぞ！",
 {},
 null
 ],
 [
-"ys_douzo_0",
-"どうぞ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_douzo_1",
+"sa_ydouzo_1",
 "これ、どうぞ。",
 {},
 null
 ],
 [
-"ys_douzo_1",
-"これ、どうぞ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_douzo_2",
+"sa_ydouzo_2",
 "ぼくのを かして あげるよ。",
 {},
 null
 ],
 [
-"ys_douzo_2",
-"ぼくのを かして あげるよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_douzo_3",
+"sa2_ydouzo_0",
 "うん、じゅんばんこに つかおう。",
 {},
 null
 ],
 [
-"ys_douzo_3",
-"うん、じゅんばんこに つかおう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kawatte_0",
+"sa_ykawatte_0",
 "かわって！",
 {},
 null
 ],
 [
-"ys_kawatte_0",
-"かわって！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kawatte_1",
+"sa_ykawatte_1",
 "ブランコ かわって。",
 {},
 null
 ],
 [
-"ys_kawatte_1",
-"ブランコ かわって。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kawatte_2",
+"sa_ykawatte_2",
 "つぎ、かわって くれる？",
 {},
 null
 ],
 [
-"ys_kawatte_2",
-"つぎ、かわって くれる？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kawatte_3",
+"sa2_ykawatte_0",
 "いいよ。いっしょに かぞえよう。",
 {},
 null
 ],
 [
-"ys_kawatte_3",
-"いいよ。いっしょに かぞえよう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oshite_0",
+"sa_yoshite_0",
 "おして！",
 {},
 null
 ],
 [
-"ys_oshite_0",
-"おして！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oshite_1",
+"sa_yoshite_1",
 "せなか おして。",
 {},
 null
 ],
 [
-"ys_oshite_1",
-"せなか おして。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oshite_2",
+"sa_yoshite_2",
 "パパ、せなかを おして ください。",
 {},
 null
 ],
 [
-"ys_oshite_2",
-"パパ、せなかを おして ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_oshite_3",
+"sa2_yoshite_0",
 "もっと たかく！",
 {},
 null
 ],
 [
-"ys_oshite_3",
-"もっと たかく！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_takai_0",
+"sa_ytakai_0",
 "こわい…",
 {},
 null
 ],
 [
-"ys_takai_0",
-"こわい…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_takai_1",
+"sa_ytakai_1",
 "たかくて こわい。",
 {},
 null
 ],
 [
-"ys_takai_1",
-"たかくて こわい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_takai_2",
+"sa_ytakai_2",
 "たかいのは こわいから、したで まってるね。",
 {},
 "タカ'イノワ、コワ'イカラ、シタ'デ、マッテ'ルネ"
 ],
 [
-"ys_takai_2",
-"たかいのは こわいから、したで まってるね。",
-{
-"speed": 0.75
-},
-"タカ'イノワ、コワ'イカラ、シタ'デ、マッテ'ルネ"
-],
-[
-"ym_takai_3",
+"sa2_ytakai_0",
 "うん、まんなかまでなら いける。",
 {},
 null
 ],
 [
-"ys_takai_3",
-"うん、まんなかまでなら いける。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yasumu_0",
+"sa_yyasumu_0",
 "まって！",
 {},
 null
 ],
 [
-"ys_yasumu_0",
-"まって！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yasumu_1",
+"sa_yyasumu_1",
 "ちょっと まって。",
 {},
 null
 ],
 [
-"ys_yasumu_1",
-"ちょっと まって。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yasumu_2",
+"sa_yyasumu_2",
 "つかれたから、ちょっと やすませて。",
 {},
 null
 ],
 [
-"ys_yasumu_2",
-"つかれたから、ちょっと やすませて。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yasumu_3",
+"sa2_yyasumu_0",
 "うん、ベンチで やすもう。",
 {},
 null
 ],
 [
-"ys_yasumu_3",
-"うん、ベンチで やすもう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kudasai_0",
+"sa_ykudasai_0",
 "これ！",
 {},
 null
 ],
 [
-"ys_kudasai_0",
-"これ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kudasai_1",
+"sa_ykudasai_1",
 "これ ください。",
 {},
 null
 ],
 [
-"ys_kudasai_1",
-"これ ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kudasai_2",
+"sa_ykudasai_2",
 "この りんご、ひとつ ください。",
 {},
 null
 ],
 [
-"ys_kudasai_2",
-"この りんご、ひとつ ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kudasai_3",
+"sa2_ykudasai_0",
 "はい、いれて ください。",
 {},
 null
 ],
 [
-"ys_kudasai_3",
-"はい、いれて ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_shingou_0",
+"sa_yshingou_0",
 "とまる！",
 {},
 null
 ],
 [
-"ys_shingou_0",
-"とまる！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_shingou_1",
+"sa_yshingou_1",
 "あかは とまる。",
 {},
 null
 ],
 [
-"ys_shingou_1",
-"あかは とまる。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_shingou_2",
+"sa_yshingou_2",
 "あかだから、とまって まつね。",
 {},
 null
 ],
 [
-"ys_shingou_2",
-"あかだから、とまって まつね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_shingou_3",
+"sa2_yshingou_0",
 "あおに なったら わたれる。",
 {},
 null
 ],
 [
-"ys_shingou_3",
-"あおに なったら わたれる。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_maigo_0",
+"sa_ymaigo_0",
 "ママ…",
 {},
 null
 ],
 [
-"ys_maigo_0",
-"ママ…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_maigo_1",
+"sa_ymaigo_1",
 "ママ いない。",
 {},
 null
 ],
 [
-"ys_maigo_1",
-"ママ いない。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_maigo_2",
+"sa_ymaigo_2",
 "ママと はぐれちゃった。",
 {},
 null
 ],
 [
-"ys_maigo_2",
-"ママと はぐれちゃった。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_maigo_3",
+"sa2_ymaigo_0",
 "まるシマです。",
 {},
 null
 ],
 [
-"ys_maigo_3",
-"まるシマです。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tadaima_0",
+"sa_ytadaima_0",
 "おかいもの！",
 {},
 null
 ],
 [
-"ys_tadaima_0",
-"おかいもの！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tadaima_1",
+"sa_ytadaima_1",
 "スーパー いった。",
 {},
 null
 ],
 [
-"ys_tadaima_1",
-"スーパー いった。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tadaima_2",
+"sa_ytadaima_2",
 "ママと スーパーに いってきたよ。",
 {},
 "マ'マト、ス'ウパアニ、イッテキ'タヨ"
 ],
 [
-"ys_tadaima_2",
-"ママと スーパーに いってきたよ。",
-{
-"speed": 0.75
-},
-"マ'マト、ス'ウパアニ、イッテキ'タヨ"
-],
-[
-"ym_tadaima_3",
+"sa2_ytadaima_0",
 "バナナを かったよ。",
 {},
 null
 ],
 [
-"ys_tadaima_3",
-"バナナを かったよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_otsuri_0",
+"sa_yotsuri_0",
 "ありがとう！",
 {},
 null
 ],
 [
-"ys_otsuri_0",
-"ありがとう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_otsuri_1",
+"sa_yotsuri_1",
 "おつり、ありがとう。",
 {},
 null
 ],
 [
-"ys_otsuri_1",
-"おつり、ありがとう。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_otsuri_2",
+"sa_yotsuri_2",
 "ありがとうございます。",
 {},
 null
 ],
 [
-"ys_otsuri_2",
-"ありがとうございます。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_otsuri_3",
+"sa2_yotsuri_0",
 "ママと いっしょに きたよ。",
 {},
 null
 ],
 [
-"ys_otsuri_3",
-"ママと いっしょに きたよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_butsukatta_0",
+"sa_ybutsukatta_0",
 "ごめんなさい。",
 {},
 null
 ],
 [
-"ys_butsukatta_0",
-"ごめんなさい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_butsukatta_1",
+"sa_ybutsukatta_1",
 "ぶつかって ごめんなさい。",
 {},
 null
 ],
 [
-"ys_butsukatta_1",
-"ぶつかって ごめんなさい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_butsukatta_2",
+"sa_ybutsukatta_2",
 "よく みてなくて、ごめんなさい。",
 {},
 "ヨ'ク、ミテナ'クテ、ゴメンナサ'イ"
 ],
 [
-"ys_butsukatta_2",
-"よく みてなくて、ごめんなさい。",
-{
-"speed": 0.75
-},
-"ヨ'ク、ミテナ'クテ、ゴメンナサ'イ"
-],
-[
-"ym_butsukatta_3",
+"sa2_ybutsukatta_0",
 "はい、だいじょうぶです。",
 {},
 null
 ],
 [
-"ys_butsukatta_3",
-"はい、だいじょうぶです。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tsukareta_0",
+"sa_ytsukareta_0",
 "つかれた…",
 {},
 null
 ],
 [
-"ys_tsukareta_0",
-"つかれた…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tsukareta_1",
+"sa_ytsukareta_1",
 "あし つかれた。",
 {},
 null
 ],
 [
-"ys_tsukareta_1",
-"あし つかれた。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tsukareta_2",
+"sa_ytsukareta_2",
 "たくさん あるいて、あしが つかれた。",
 {},
 null
 ],
 [
-"ys_tsukareta_2",
-"たくさん あるいて、あしが つかれた。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_tsukareta_3",
+"sa2_ytsukareta_0",
 "あの ベンチに すわりたい。",
 {},
 null
 ],
 [
-"ys_tsukareta_3",
-"あの ベンチに すわりたい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_hoshii_0",
+"sa_yhoshii_0",
 "ほしい！",
 {},
 null
 ],
 [
-"ys_hoshii_0",
-"ほしい！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_hoshii_1",
+"sa_yhoshii_1",
 "これ ほしい。",
 {},
 null
 ],
 [
-"ys_hoshii_1",
-"これ ほしい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_hoshii_2",
+"sa_yhoshii_2",
 "この くるまが ほしいな。",
 {},
 null
 ],
 [
-"ys_hoshii_2",
-"この くるまが ほしいな。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_hoshii_3",
+"sa2_yhoshii_0",
 "うん、まてるよ。",
 {},
 null
 ],
 [
-"ys_hoshii_3",
-"うん、まてるよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_gyuunyuu_0",
+"sa_ygyuunyuu_0",
 "ぎゅうにゅう！",
 {},
 null
 ],
 [
-"ys_gyuunyuu_0",
-"ぎゅうにゅう！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_gyuunyuu_1",
+"sa_ygyuunyuu_1",
 "ぎゅうにゅう どこ？",
 {},
 null
 ],
 [
-"ys_gyuunyuu_1",
-"ぎゅうにゅう どこ？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_gyuunyuu_2",
+"sa_ygyuunyuu_2",
 "ぎゅうにゅうは どこに ありますか？",
 {},
 null
 ],
 [
-"ys_gyuunyuu_2",
-"ぎゅうにゅうは どこに ありますか？",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_gyuunyuu_3",
+"sa2_ygyuunyuu_0",
 "はい、おつかいです。",
 {},
 null
 ],
 [
-"ys_gyuunyuu_3",
-"はい、おつかいです。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_cart_0",
+"sa_ycart_0",
 "おす！",
 {},
 null
 ],
 [
-"ys_cart_0",
-"おす！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_cart_1",
+"sa_ycart_1",
 "ぼく おす。",
 {},
 null
 ],
 [
-"ys_cart_1",
-"ぼく おす。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_cart_2",
+"sa_ycart_2",
 "いいよ。ゆっくり おすね。",
 {},
 null
 ],
 [
-"ys_cart_2",
-"いいよ。ゆっくり おすね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_cart_3",
+"sa2_ycart_0",
 "やさいの ほうに いく。",
 {},
 null
 ],
 [
-"ys_cart_3",
-"やさいの ほうに いく。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_omoi_0",
+"sa_yomoi_0",
 "おもい…",
 {},
 null
 ],
 [
-"ys_omoi_0",
-"おもい…",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_omoi_1",
+"sa_yomoi_1",
 "ふくろ、おもい。",
 {},
 null
 ],
 [
-"ys_omoi_1",
-"ふくろ、おもい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_omoi_2",
+"sa_yomoi_2",
 "おもいから、いっしょに もって。",
 {},
 null
 ],
 [
-"ys_omoi_2",
-"おもいから、いっしょに もって。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_omoi_3",
+"sa2_yomoi_0",
 "うん、はんぶんずつ もとう。",
 {},
 "ウ'ン、ハンブンズ'ツ、モト'オ"
 ],
 [
-"ys_omoi_3",
-"うん、はんぶんずつ もとう。",
-{
-"speed": 0.75
-},
-"ウ'ン、ハンブンズ'ツ、モト'オ"
-],
-[
-"ym_okashi_0",
+"sa_yokashi_0",
 "これ！",
 {},
 null
 ],
 [
-"ys_okashi_0",
-"これ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okashi_1",
+"sa_yokashi_1",
 "これに する。",
 {},
 null
 ],
 [
-"ys_okashi_1",
-"これに する。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okashi_2",
+"sa_yokashi_2",
 "ぼくは この チョコに する。",
 {},
 null
 ],
 [
-"ys_okashi_2",
-"ぼくは この チョコに する。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_okashi_3",
+"sa2_yokashi_0",
 "あまくて すきだから。",
 {},
 null
 ],
 [
-"ys_okashi_3",
-"あまくて すきだから。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yuzuru_0",
+"sa_yyuzuru_0",
 "どうぞ！",
 {},
 null
 ],
 [
-"ys_yuzuru_0",
-"どうぞ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yuzuru_1",
+"sa_yyuzuru_1",
 "ここ、どうぞ。",
 {},
 null
 ],
 [
-"ys_yuzuru_1",
-"ここ、どうぞ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yuzuru_2",
+"sa_yyuzuru_2",
 "おじいさん、ここに すわって ください。",
 {},
 null
 ],
 [
-"ys_yuzuru_2",
-"おじいさん、ここに すわって ください。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_yuzuru_3",
+"sa2_yyuzuru_0",
 "つぎの えきで おります。",
 {},
 null
 ],
 [
-"ys_yuzuru_3",
-"つぎの えきで おります。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_shizuka_0",
+"sa_yshizuka_0",
 "はーい。",
 {},
 null
 ],
 [
-"ys_shizuka_0",
-"はーい。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_shizuka_1",
+"sa_yshizuka_1",
 "しずかに する。",
 {},
 null
 ],
 [
-"ys_shizuka_1",
-"しずかに する。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_shizuka_2",
+"sa_yshizuka_2",
 "ちいさい こえで はなすね。",
 {},
 null
 ],
 [
-"ys_shizuka_2",
-"ちいさい こえで はなすね。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_shizuka_3",
+"sa2_yshizuka_0",
 "かわが みえるよ。",
 {},
 null
 ],
 [
-"ys_shizuka_3",
-"かわが みえるよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_orimasu_0",
+"sa_yorimasu_0",
 "おります！",
 {},
 null
 ],
 [
-"ys_orimasu_0",
-"おります！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_orimasu_1",
+"sa_yorimasu_1",
 "すみません、おります。",
 {},
 null
 ],
 [
-"ys_orimasu_1",
-"すみません、おります。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_orimasu_2",
+"sa_yorimasu_2",
 "すみません、つぎで おります。",
 {},
 null
 ],
 [
-"ys_orimasu_2",
-"すみません、つぎで おります。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_orimasu_3",
+"sa2_yorimasu_0",
 "はい、とおれます。",
 {},
 null
 ],
 [
-"ys_orimasu_3",
-"はい、とおれます。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kippu_0",
+"sa_ykippu_0",
 "あるよ！",
 {},
 null
 ],
 [
-"ys_kippu_0",
-"あるよ！",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kippu_1",
+"sa_ykippu_1",
 "きっぷ、あるよ。",
 {},
 null
 ],
 [
-"ys_kippu_1",
-"きっぷ、あるよ。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kippu_2",
+"sa_ykippu_2",
 "はい、ここに きっぷが あります。",
 {},
 null
 ],
 [
-"ys_kippu_2",
-"はい、ここに きっぷが あります。",
-{
-"speed": 0.75
-},
-null
-],
-[
-"ym_kippu_3",
+"sa2_ykippu_0",
 "どうぶつえんまで いきます。",
 {},
 "ドオブツエンマ'デ、イキマ'ス"
 ],
 [
-"ys_kippu_3",
-"どうぶつえんまで いきます。",
-{
-"speed": 0.75
-},
-"ドオブツエンマ'デ、イキマ'ス"
+"p_blk_yj_youchien",
+"どしんが ねていて とおれない！ こえを かけよう",
+{},
+null
+],
+[
+"blk_yj_youchien",
+"どいて ください",
+{},
+null
+],
+[
+"p_blk_yj_ouchi",
+"おじいちゃんが せんたくものを たくさん もって いるよ",
+{},
+null
+],
+[
+"blk_yj_ouchi",
+"てつだうよ",
+{},
+null
+],
+[
+"p_blk_yj_kouen",
+"どしんが おおきな ボールで あそんでいて とおれない！",
+{},
+null
+],
+[
+"blk_yj_kouen",
+"とおして ください",
+{},
+null
+],
+[
+"p_blk_yj_odekake",
+"おまわりさんが いるよ。あいさつ しよう！",
+{},
+null
+],
+[
+"blk_yj_odekake",
+"こんにちは",
+{},
+null
+],
+[
+"ev_yj1f",
+"せんせいに ほめられた！ 2マス すすむよ",
+{},
+null
+],
+[
+"ev_yj1b",
+"くつを はきまちがえた！ 2マス もどるよ",
+{},
+null
+],
+[
+"ev_yj1h",
+"すいとうを わすれた！ スタートに もどるよ",
+{},
+null
+],
+[
+"ev_yj2f",
+"おてつだいで ほめられた！ 2マス すすむよ",
+{},
+null
+],
+[
+"ev_yj2b",
+"おもちゃを ふんじゃった！ 2マス もどるよ",
+{},
+null
+],
+[
+"ev_yj2h",
+"パジャマが うらがえし！ スタートに もどるよ",
+{},
+null
+],
+[
+"ev_yj3f",
+"すべりだいで しゅーっ！ 2マス すすむよ",
+{},
+null
+],
+[
+"ev_yj3b",
+"ボールが ころがって いった！ 2マス もどるよ",
+{},
+null
+],
+[
+"ev_yj3h",
+"ぼうしが とんで いった！ スタートに もどるよ",
+{},
+null
+],
+[
+"ev_yj4f",
+"あおしんごうが つづいた！ 2マス すすむよ",
+{},
+null
+],
+[
+"ev_yj4b",
+"かいものメモを おとした！ 2マス もどるよ",
+{},
+null
+],
+[
+"ev_yj4h",
+"おさいふを わすれた！ スタートに もどるよ",
+{},
+null
 ]
 ]
