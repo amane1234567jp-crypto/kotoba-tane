@@ -11,10 +11,10 @@
 ## 2026-12-20 ことばすごろく本体に よせた
 - あまねさん「すごろくの 構造や 場面の 仕組みは 既存の ことばすごろくに 寄せて」→ 本体を そのまま つかい、中身だけ さしかえる 方式に した。
   サイコロ・盤の 形（ステージごと）・とおせんぼ・＋−マス・ライバル（ステージごと）・場面の アニメ・がおの いいまちがい・レベル・2おうふくめ（MORE）は 本体の まま。
-- ソース（非公開 kotoba-tane-app）：tools/youji/（script.py・stages.py＝台本、make_youji.py＝本体の 形式へ、build.py＝組み立て）、tools/game/board/youji.js（ステージ・部屋・アニメ・盤・メニュー）。
-  build.py は 本体の board/build.py で ページを 作り、youji.js と 場面を 足して ここ（youji/）に index.html と packs/ を 書く。
-- 声：この リポジトリの youji-voice ワークフロー（youji/voice を push）→ youji-voice-out ブランチ → 非公開の tools/youji/audio/ に コピー → build.py。
-  （非公開リポジトリの Actions は 支払いの 設定で うごかないため、声づくりは こちらで する）
+- 2026-12-20 あまねさん「いったん公開に おいて ガンガン 進めて。ストアに 出す ときに 非公開へ」→ ソースは この 公開リポジトリの tools/youji/ に ある。
+  - tools/youji/script.py・stages.py＝台本、make_youji.py＝本体の 形式へ（声の ジョブは youji/voice/ に 書く）、build.py＝組み立て（`python3 tools/youji/build.py` → youji/index.html と youji/packs/）。
+  - tools/youji/engine/＝ことばすごろく本体の ようじばんに 要る 分だけの 写し。ことばすごろくの コースの 台本データ（*_data.js）は 中身を 空に し、場面の 声（sq_/sa_ など）も 入れて いない。ようじばんの ステージは engine/board/youji.js。
+  - 声：youji-voice ワークフロー（youji/voice を push）→ youji-voice-out ブランチ → tools/youji/audio/ に コピー → build.py。
   ぽにーは tools/listen/pony_gen_y.py：ことばすごろくで 手直しした アクセントを ことばごとに 流用（youji_accent.json）。
 - ステージ（ライバル）：ようちえん（がお）・おうち（ぴょん）・こうえん（こん）・おでかけ（ちゅう）。とおせんぼ：どしんが ねている「どいて ください」／おじいちゃん「てつだうよ」／どしん「とおして ください」／おまわりさん「こんにちは」。
 - 答えは 3段（ひとこと → 2語 → ていねい・わけ）＋ 2おうふくめ。いいまちがいは 段3に 助詞の とりかえ（まちがいに ならない ものは のぞく）。

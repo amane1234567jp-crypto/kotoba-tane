@@ -1,0 +1,2 @@
+/* かんがえて みよう！ の 作りかえ（sit/komatta_gen2.py が かく）：さいごに 相手に いう ことば と へんじ */
+const KM2 = {"say": {"kutsu": {}, "kobosu": {}, "game": {}, "purint": {}, "keshigomu": {}, "wakaranai": {}, "toire": {}, "nigate": {}, "buranko": {}, "kasa": {}, "suitou": {}, "kega": {}, "maigo": {}, "toriai": {}, "naiteru": {}}, "go": {"nobbo": "", "mama": "", "pyonmama": "", "gaomama": "", "miimama": "", "chumama": "", "doshinpapa": "", "tenin": "", "kon": "", "chu": ""}};

@@ -1,0 +1,2 @@
+/* 「じゅぎょうの いちにち」の ぽにーの ことば（sit/jugyou_gen.py が かく） */
+const JG = {"txt": {"sl_jugyou_blk": "", "jg_area1": "", "jg_area2": "", "jg_area3": "", "jg_area4": "", "jg_ev_sekigae": "", "jg_ev_kotai": "", "jg_ev_test100": "", "jg_ev_dodge": "", "jg_ev_toban": "", "jg_ev_chime": "", "jg_ev_wasure": "", "jg_ev_shukudai": "", "jg_sk_pick": "", "jg_sk_done": "", "jg_sk_same": "", "jg_kt_top": "", "jg_t100_top": "", "jg_t100_near": "", "jg_rank": "", "jg_goal": ""}};
