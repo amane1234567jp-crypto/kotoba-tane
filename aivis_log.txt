@@ -1,0 +1,150 @@
+{'key': 'sr_ykudasai_m', 'who': 'tenin', 'style': 'ノーマル', 'sec': 1.6, 'text': 'はい、どうぞ。ありがとうございました。', 'acc': 'ハイ,[1] / ドオゾ.[1] / アリガトオ[2] / ゴザイマシタ.[4]'}
+{'key': 'sg_ykudasai_0', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'これ！', 'acc': 'コレ![2]'}
+{'key': 'sg_ykudasai_1', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'これ ください。', 'acc': 'コレ[2] / クダサイ.[3]'}
+{'key': 'sg_ykudasai_2', 'who': 'chu', 'style': '標準', 'sec': 1.6, 'text': 'この りんご、ひとつ ください。', 'acc': 'コノ[2] / リンゴ,[3] / ヒトツ[2] / クダサイ.[3]'}
+{'key': 'sq_yshingou', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': '信号、赤だよ。', 'acc': 'シンゴオ,[4] / アカダヨ.[1]'}
+{'key': 'sr_yshingou', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.6, 'text': 'そうね。手を繋いで渡ろう。', 'acc': 'ソオネ.[3] / テオ[1] / ツナイデ[4] / ワタロオ.[4]'}
+{'key': 'sq2_yshingou_0', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': 'いつ渡れるかな？', 'acc': 'イツ[1] / ワタレルカナ?[5]'}
+{'key': 'sr_yshingou_m', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.5, 'text': 'そうね。手を繋いで渡ろう。', 'acc': 'ソオネ.[3] / テオ[1] / ツナイデ[4] / ワタロオ.[4]'}
+{'key': 'sq_yshingou_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 3.9, 'text': '信号、赤だよ。', 'acc': 'シンゴオ,[4] / アカダヨ.[1]'}
+{'key': 'sr_yshingou_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 2.2, 'text': 'そうね。手を繋いで渡ろう。', 'acc': 'ソオネ.[3] / テオ[1] / ツナイデ[4] / ワタロオ.[4]'}
+{'key': 'sq2_yshingou_0_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.4, 'text': 'いつ渡れるかな？', 'acc': 'イツ[1] / ワタレルカナ?[5]'}
+{'key': 'sr_yshingou_m_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 2.1, 'text': 'そうね。手を繋いで渡ろう。', 'acc': 'ソオネ.[3] / テオ[1] / ツナイデ[4] / ワタロオ.[4]'}
+{'key': 'sg_yshingou_0', 'who': 'chu', 'style': '標準', 'sec': 0.7, 'text': 'とまる！', 'acc': 'トマル![3]'}
+{'key': 'sg_yshingou_1', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'あかは とまる。', 'acc': 'アカワ[1] / トマル.[3]'}
+{'key': 'sg_yshingou_2', 'who': 'chu', 'style': '標準', 'sec': 1.7, 'text': 'あかだから、とまって まつね。', 'acc': 'アカダカラ,[1] / トマッテマツネ.[5]'}
+{'key': 'sq_ymaigo', 'who': 'inukei', 'style': 'ノーマル', 'sec': 3.8, 'text': '僕、どうしたの？', 'acc': 'ボク,[1] / ドオシタノ?[1]'}
+{'key': 'sr_ymaigo', 'who': 'inukei', 'style': 'ノーマル', 'sec': 1.4, 'text': 'よし。一緒に探そう。', 'acc': 'ヨシ.[1] / イッショニ[4] / サガソオ.[4]'}
+{'key': 'sq2_ymaigo_0', 'who': 'inukei', 'style': 'ノーマル', 'sec': 1.3, 'text': 'お名前、言えるかな？', 'acc': 'オナマエ,[4] / イエルカナ?[4]'}
+{'key': 'sr_ymaigo_m', 'who': 'inukei', 'style': 'ノーマル', 'sec': 1.3, 'text': 'よし。一緒に探そう。', 'acc': 'ヨシ.[1] / イッショニ[4] / サガソオ.[4]'}
+{'key': 'sg_ymaigo_0', 'who': 'chu', 'style': '標準', 'sec': 0.7, 'text': 'ママ…', 'acc': 'ママ...[1]'}
+{'key': 'sg_ymaigo_1', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'ママ いない。', 'acc': 'ママ[1] / イナイ.[2]'}
+{'key': 'sg_ymaigo_2', 'who': 'chu', 'style': '標準', 'sec': 1.2, 'text': 'ママと はぐれちゃった。', 'acc': 'ママトワ[1] / グレチャッタ.[1]'}
+{'key': 'sq_ytadaima', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 2.2, 'text': 'おかえり。どこに行ってきたのかな？', 'acc': 'オカエリ.[4] / ドコニ[1] / イッテキタノカナ?[4]'}
+{'key': 'sr_ytadaima', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 1.9, 'text': 'そうかい。良かったねえ。', 'acc': 'ソオカイ.[4] / ヨカッタネエ.[1]'}
+{'key': 'sq2_ytadaima_0', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 1.6, 'text': '何を買ったのかな？', 'acc': 'ナニオ[1] / カッタノカナ?[3]'}
+{'key': 'sr_ytadaima_m', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 1.9, 'text': 'そうかい。良かったねえ。', 'acc': 'ソオカイ.[4] / ヨカッタネエ.[1]'}
+{'key': 'sg_ytadaima_0', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'おかいもの！', 'acc': 'オカイモノ![5]'}
+{'key': 'sg_ytadaima_1', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'スーパー いった。', 'acc': 'スウパアイッタ.[1]'}
+{'key': 'sg_ytadaima_2', 'who': 'chu', 'style': '標準', 'sec': 1.5, 'text': 'ママと スーパーに いってきたよ。', 'acc': 'ママトスウパアニイッテキタヨ.[4]'}
+{'key': 'sx_ytadaima_2', 'who': 'chu', 'style': '標準', 'sec': 1.5, 'text': 'ママと スーパーで いってきたよ。', 'acc': 'ママトスウパアデイッテキタヨ.[4]'}
+{'key': 'sq_yotsuri', 'who': 'tenin', 'style': 'ノーマル', 'sec': 1.1, 'text': 'はい、お釣りです。', 'acc': 'ハイ,[1] / オツリデス.[4]'}
+{'key': 'sr_yotsuri', 'who': 'tenin', 'style': 'ノーマル', 'sec': 1.1, 'text': 'また来てね。', 'acc': 'マタキテネ.[3]'}
+{'key': 'sq2_yotsuri_0', 'who': 'tenin', 'style': 'ノーマル', 'sec': 1.6, 'text': 'お買い物、偉いね。誰と来たの？', 'acc': 'オカイモノ,[5] / エライネ.[2] / ダレト[1] / キタノ?[1]'}
+{'key': 'sr_yotsuri_m', 'who': 'tenin', 'style': 'ノーマル', 'sec': 1.1, 'text': 'また来てね。', 'acc': 'マタキテネ.[3]'}
+{'key': 'sg_yotsuri_0', 'who': 'chu', 'style': '標準', 'sec': 1.0, 'text': 'ありがとう！', 'acc': 'アリガトオ![2]'}
+{'key': 'sg_yotsuri_1', 'who': 'chu', 'style': '標準', 'sec': 1.3, 'text': 'おつり、ありがとう。', 'acc': 'オツリ,[3] / アリガトオ.[2]'}
+{'key': 'sg_yotsuri_2', 'who': 'chu', 'style': '標準', 'sec': 1.2, 'text': 'ありがとうございます。', 'acc': 'アリガトオ[2] / ゴザイマス.[4]'}
+{'key': 'sq_ybutsukatta', 'who': 'doshin', 'style': 'Calm', 'sec': 1.3, 'text': 'おっと、ごめんよ。', 'acc': 'オット,[1] / ゴメンヨ.[3]'}
+{'key': 'sr_ybutsukatta', 'who': 'doshin', 'style': 'Calm', 'sec': 1.6, 'text': '良かった。気をつけてね。', 'acc': 'ヨカッタ.[1] / キオツケテネ.[3]'}
+{'key': 'sq2_ybutsukatta_0', 'who': 'doshin', 'style': 'Calm', 'sec': 1.1, 'text': '怪我はないかい？', 'acc': 'ケガワ[2] / ナイカイ?[1]'}
+{'key': 'sr_ybutsukatta_m', 'who': 'doshin', 'style': 'Calm', 'sec': 1.6, 'text': '良かった。気をつけてね。', 'acc': 'ヨカッタ.[1] / キオツケテネ.[3]'}
+{'key': 'sg_ybutsukatta_0', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'ごめんなさい。', 'acc': 'ゴメンナサイ.[5]'}
+{'key': 'sg_ybutsukatta_1', 'who': 'chu', 'style': '標準', 'sec': 1.4, 'text': 'ぶつかって ごめんなさい。', 'acc': 'ブツカッテ[5] / ゴメンナサイ.[5]'}
+{'key': 'sg_ybutsukatta_2', 'who': 'chu', 'style': '標準', 'sec': 1.8, 'text': 'よく みてなくて、ごめんなさい。', 'acc': 'ヨク[1] / ミテ[1] / ナクテ,[1] / ゴメンナサイ.[5]'}
+{'key': 'sq_ytsukareta', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.1, 'text': 'たくさん歩いたね。', 'acc': 'タクサン[4] / アルイタネ.[2]'}
+{'key': 'sr_ytsukareta', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.3, 'text': 'いいよ。少し休もうね。', 'acc': 'イイヨ.[1] / スコシ[2] / ヤスモオネ.[2]'}
+{'key': 'sq2_ytsukareta_0', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': 'どこかで座ろうか？', 'acc': 'ドコカデ[1] / スワロオカ?[3]'}
+{'key': 'sr_ytsukareta_m', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.3, 'text': 'いいよ。少し休もうね。', 'acc': 'イイヨ.[1] / スコシ[2] / ヤスモオネ.[2]'}
+{'key': 'sq_ytsukareta_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.5, 'text': 'たくさん歩いたね。', 'acc': 'タクサン[4] / アルイタネ.[2]'}
+{'key': 'sr_ytsukareta_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.7, 'text': 'いいよ。少し休もうね。', 'acc': 'イイヨ.[1] / スコシ[2] / ヤスモオネ.[2]'}
+{'key': 'sq2_ytsukareta_0_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.5, 'text': 'どこかで座ろうか？', 'acc': 'ドコカデ[1] / スワロオカ?[3]'}
+{'key': 'sr_ytsukareta_m_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.8, 'text': 'いいよ。少し休もうね。', 'acc': 'イイヨ.[1] / スコシ[2] / ヤスモオネ.[2]'}
+{'key': 'sg_ytsukareta_0', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'つかれた…', 'acc': 'ツカレタ...[2]'}
+{'key': 'sg_ytsukareta_1', 'who': 'chu', 'style': '標準', 'sec': 1.0, 'text': 'あし つかれた。', 'acc': 'アシ[1] / ツカレタ.[2]'}
+{'key': 'sg_ytsukareta_2', 'who': 'chu', 'style': '標準', 'sec': 1.7, 'text': 'たくさん あるいて、あしが つかれた。', 'acc': 'タクサン[4] / アルイテ,[2] / アシガ[1] / ツカレタ.[2]'}
+{'key': 'sx_ytsukareta_2', 'who': 'chu', 'style': '標準', 'sec': 1.8, 'text': 'たくさん あるいて、あしを つかれた。', 'acc': 'タクサン[4] / アルイテ,[2] / アシオ[1] / ツカレタ.[2]'}
+{'key': 'sq_yhoshii', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.5, 'text': 'おもちゃ売り場だよ。見るだけね。', 'acc': 'オモチャウリバダヨ.[4] / ミルダケネ.[1]'}
+{'key': 'sr_yhoshii', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.4, 'text': '偉いね。覚えておくね。', 'acc': 'エライネ.[2] / オボエテオクネ.[2]'}
+{'key': 'sq2_yhoshii_0', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.5, 'text': 'じゃあ、お誕生日まで待てる？', 'acc': 'ジャア,[1] / オタンジョウビマデ[4] / マテル?[2]'}
+{'key': 'sr_yhoshii_m', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.3, 'text': '偉いね。覚えておくね。', 'acc': 'エライネ.[2] / オボエテオクネ.[2]'}
+{'key': 'sq_yhoshii_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 2.3, 'text': 'おもちゃ売り場だよ。見るだけね。', 'acc': 'オモチャウリバダヨ.[4] / ミルダケネ.[1]'}
+{'key': 'sr_yhoshii_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.9, 'text': '偉いね。覚えておくね。', 'acc': 'エライネ.[2] / オボエテオクネ.[2]'}
+{'key': 'sq2_yhoshii_0_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 2.0, 'text': 'じゃあ、お誕生日まで待てる？', 'acc': 'ジャア,[1] / オタンジョウビマデ[4] / マテル?[2]'}
+{'key': 'sr_yhoshii_m_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.9, 'text': '偉いね。覚えておくね。', 'acc': 'エライネ.[2] / オボエテオクネ.[2]'}
+{'key': 'sg_yhoshii_0', 'who': 'chu', 'style': '標準', 'sec': 0.7, 'text': 'ほしい！', 'acc': 'ホシイ![2]'}
+{'key': 'sg_yhoshii_1', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'これ ほしい。', 'acc': 'コレ[2] / ホシイ.[2]'}
+{'key': 'sg_yhoshii_2', 'who': 'chu', 'style': '標準', 'sec': 1.2, 'text': 'この くるまが ほしいな。', 'acc': 'コノ[2] / クルマガ[4] / ホシイナ.[2]'}
+{'key': 'sq_ygyuunyuu', 'who': 'tenin', 'style': 'ノーマル', 'sec': 1.2, 'text': '何かお探しですか？', 'acc': 'ナニカオサガシデスカ?[5]'}
+{'key': 'sr_ygyuunyuu', 'who': 'tenin', 'style': 'ノーマル', 'sec': 1.0, 'text': '偉いねえ。', 'acc': 'エライネエ.[2]'}
+{'key': 'sq2_ygyuunyuu_0', 'who': 'tenin', 'style': 'ノーマル', 'sec': 1.4, 'text': 'あちらですよ。お使いかな？', 'acc': 'アチラデスヨ.[4] / オツカイカナ?[6]'}
+{'key': 'sr_ygyuunyuu_m', 'who': 'tenin', 'style': 'ノーマル', 'sec': 0.9, 'text': '偉いねえ。', 'acc': 'エライネエ.[2]'}
+{'key': 'sg_ygyuunyuu_0', 'who': 'chu', 'style': '標準', 'sec': 0.8, 'text': 'ぎゅうにゅう！', 'acc': 'ギュウニュウ![4]'}
+{'key': 'sg_ygyuunyuu_1', 'who': 'chu', 'style': '標準', 'sec': 1.0, 'text': 'ぎゅうにゅう どこ？', 'acc': 'ギュウニュウドコ?[3]'}
+{'key': 'sg_ygyuunyuu_2', 'who': 'chu', 'style': '標準', 'sec': 1.4, 'text': 'ぎゅうにゅうは どこに ありますか？', 'acc': 'ギュウニュウワドコニ[6] / アリマスカ?[3]'}
+{'key': 'sx_ygyuunyuu_2', 'who': 'chu', 'style': '標準', 'sec': 1.5, 'text': 'ぎゅうにゅうは どこで ありますか？', 'acc': 'ギュウニュウワドコデアリマスカ?[6]'}
+{'key': 'sq_ycart', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.3, 'text': 'カート、押してくれる？', 'acc': 'カアト,[1] / オシテクレル?[6]'}
+{'key': 'sr_ycart', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.0, 'text': '助かるわ。', 'acc': 'タスカルワ.[3]'}
+{'key': 'sq2_ycart_0', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.0, 'text': 'どっちに行く？', 'acc': 'ドッチニ[1] / イク?[2]'}
+{'key': 'sr_ycart_m', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.0, 'text': '助かるわ。', 'acc': 'タスカルワ.[3]'}
+{'key': 'sq_ycart_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.6, 'text': 'カート、押してくれる？', 'acc': 'カアト,[1] / オシテクレル?[6]'}
+{'key': 'sr_ycart_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.3, 'text': '助かるわ。', 'acc': 'タスカルワ.[3]'}
+{'key': 'sq2_ycart_0_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': 'どっちに行く？', 'acc': 'ドッチニ[1] / イク?[2]'}
+{'key': 'sr_ycart_m_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': '助かるわ。', 'acc': 'タスカルワ.[3]'}
+{'key': 'sg_ycart_0', 'who': 'chu', 'style': '標準', 'sec': 0.6, 'text': 'おす！', 'acc': 'オス![1]'}
+{'key': 'sg_ycart_1', 'who': 'chu', 'style': '標準', 'sec': 0.8, 'text': 'ぼく おす。', 'acc': 'ボク[1] / オス.[1]'}
+{'key': 'sg_ycart_2', 'who': 'chu', 'style': '標準', 'sec': 1.4, 'text': 'いいよ。ゆっくり おすね。', 'acc': 'イイヨ.[1] / ユックリ[3] / オスネ.[1]'}
+{'key': 'sq_yomoi', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': 'この袋、持てる？', 'acc': 'コノ[2] / フクロ,[3] / モテル?[2]'}
+{'key': 'sr_yomoi', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.7, 'text': 'ありがとう。力持ちね。', 'acc': 'アリガトオ.[2] / チカラモチネ.[3]'}
+{'key': 'sq2_yomoi_0', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.4, 'text': 'じゃあ、半分ずつ持とうか。', 'acc': 'ジャア,[1] / ハンブンズツ[5] / モトオカ.[1]'}
+{'key': 'sr_yomoi_m', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.5, 'text': 'ありがとう。力持ちね。', 'acc': 'アリガトオ.[2] / チカラモチネ.[3]'}
+{'key': 'sq_yomoi_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.8, 'text': 'この袋、持てる？', 'acc': 'コノ[2] / フクロ,[3] / モテル?[2]'}
+{'key': 'sr_yomoi_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 2.0, 'text': 'ありがとう。力持ちね。', 'acc': 'アリガトオ.[2] / チカラモチネ.[3]'}
+{'key': 'sq2_yomoi_0_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 2.0, 'text': 'じゃあ、半分ずつ持とうか。', 'acc': 'ジャア,[1] / ハンブンズツ[5] / モトオカ.[1]'}
+{'key': 'sr_yomoi_m_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 2.0, 'text': 'ありがとう。力持ちね。', 'acc': 'アリガトオ.[2] / チカラモチネ.[3]'}
+{'key': 'sg_yomoi_0', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'おもい…', 'acc': 'オモイ...[3]'}
+{'key': 'sg_yomoi_1', 'who': 'chu', 'style': '標準', 'sec': 1.2, 'text': 'ふくろ、おもい。', 'acc': 'フクロ,[3] / オモイ.[3]'}
+{'key': 'sg_yomoi_2', 'who': 'chu', 'style': '標準', 'sec': 1.6, 'text': 'おもいから、いっしょに もって。', 'acc': 'オモイカラ,[3] / イッショニモッテ.[4]'}
+{'key': 'sx_yomoi_2', 'who': 'chu', 'style': '標準', 'sec': 1.6, 'text': 'おもいから、いっしょで もって。', 'acc': 'オモイカラ,[3] / イッショデモッテ.[4]'}
+{'key': 'sq_yokashi', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.4, 'text': 'お菓子、一つ選んでいいよ。', 'acc': 'オカシ,[2] / ヒトツ[2] / エランデイイヨ.[2]'}
+{'key': 'sr_yokashi', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.4, 'text': 'いいね。籠に入れてね。', 'acc': 'イイネ.[1] / カゴニ[3] / イレテネ.[4]'}
+{'key': 'sq2_yokashi_0', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': 'どうしてそれにしたの？', 'acc': 'ドオシテ[1] / ソレニシタノ?[5]'}
+{'key': 'sr_yokashi_m', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.5, 'text': 'いいね。籠に入れてね。', 'acc': 'イイネ.[1] / カゴニ[3] / イレテネ.[4]'}
+{'key': 'sq_yokashi_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.9, 'text': 'お菓子、一つ選んでいいよ。', 'acc': 'オカシ,[2] / ヒトツ[2] / エランデイイヨ.[2]'}
+{'key': 'sr_yokashi_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.9, 'text': 'いいね。籠に入れてね。', 'acc': 'イイネ.[1] / カゴニ[3] / イレテネ.[4]'}
+{'key': 'sq2_yokashi_0_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.5, 'text': 'どうしてそれにしたの？', 'acc': 'ドオシテ[1] / ソレニシタノ?[5]'}
+{'key': 'sr_yokashi_m_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.9, 'text': 'いいね。籠に入れてね。', 'acc': 'イイネ.[1] / カゴニ[3] / イレテネ.[4]'}
+{'key': 'sg_yokashi_0', 'who': 'chu', 'style': '標準', 'sec': 0.7, 'text': 'これ！', 'acc': 'コレ![2]'}
+{'key': 'sg_yokashi_1', 'who': 'chu', 'style': '標準', 'sec': 0.8, 'text': 'これに する。', 'acc': 'コレニスル.[5]'}
+{'key': 'sg_yokashi_2', 'who': 'chu', 'style': '標準', 'sec': 1.4, 'text': 'ぼくは この チョコに する。', 'acc': 'ボクワ[1] / コノチョコニスル.[3]'}
+{'key': 'sx_yokashi_2', 'who': 'chu', 'style': '標準', 'sec': 1.3, 'text': 'ぼくは この チョコで する。', 'acc': 'ボクワ[1] / コノチョコデスル.[3]'}
+{'key': 'sq_yyuzuru', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 2.0, 'text': 'よっこいしょ…。混んでるねえ。', 'acc': 'ヨッコイショ....[5] / コンデルネエ.[1]'}
+{'key': 'sr_yyuzuru', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 1.9, 'text': 'そうかい。優しいねえ。', 'acc': 'ソオカイ.[4] / ヤサシイネエ.[5]'}
+{'key': 'sq2_yyuzuru_0', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 2.1, 'text': 'ありがとう。どこまで行くのかな？', 'acc': 'アリガトオ.[2] / ドコマデ[1] / イクノカナ?[2]'}
+{'key': 'sr_yyuzuru_m', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 2.0, 'text': 'そうかい。優しいねえ。', 'acc': 'ソオカイ.[4] / ヤサシイネエ.[5]'}
+{'key': 'sg_yyuzuru_0', 'who': 'chu', 'style': '標準', 'sec': 0.8, 'text': 'どうぞ！', 'acc': 'ドオゾ![1]'}
+{'key': 'sg_yyuzuru_1', 'who': 'chu', 'style': '標準', 'sec': 1.1, 'text': 'ここ、どうぞ。', 'acc': 'ココ,[2] / ドオゾ.[1]'}
+{'key': 'sg_yyuzuru_2', 'who': 'chu', 'style': '標準', 'sec': 1.9, 'text': 'おじいさん、ここに すわって ください。', 'acc': 'オジイサン,[2] / ココニ[3] / スワッテクダサイ.[7]'}
+{'key': 'sx_yyuzuru_2', 'who': 'chu', 'style': '標準', 'sec': 1.9, 'text': 'おじいさん、ここで すわって ください。', 'acc': 'オジイサン,[2] / ココデ[3] / スワッテクダサイ.[7]'}
+{'key': 'sq_yshizuka', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.6, 'text': '電車の中では、静かにね。', 'acc': 'デンシャノナカデワ,[5] / シズカニネ.[1]'}
+{'key': 'sr_yshizuka', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.3, 'text': '本当だ。綺麗ね。', 'acc': 'ホントオダ.[5] / キレエネ.[1]'}
+{'key': 'sq2_yshizuka_0', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': '窓から何が見える？', 'acc': 'マドカラ[1] / ナニガ[1] / ミエル?[2]'}
+{'key': 'sr_yshizuka_m', 'who': 'mama', 'style': 'hutuu_hutuu', 'sec': 1.2, 'text': '本当だ。綺麗ね。', 'acc': 'ホントオダ.[5] / キレエネ.[1]'}
+{'key': 'sq_yshizuka_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 2.3, 'text': '電車の中では、静かにね。', 'acc': 'デンシャノナカデワ,[5] / シズカニネ.[1]'}
+{'key': 'sr_yshizuka_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.8, 'text': '本当だ。綺麗ね。', 'acc': 'ホントオダ.[5] / キレエネ.[1]'}
+{'key': 'sq2_yshizuka_0_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.6, 'text': '窓から何が見える？', 'acc': 'マドカラ[1] / ナニガ[1] / ミエル?[2]'}
+{'key': 'sr_yshizuka_m_chumama', 'who': 'chumama', 'style': 'hutuu_hutuu', 'sec': 1.7, 'text': '本当だ。綺麗ね。', 'acc': 'ホントオダ.[5] / キレエネ.[1]'}
+{'key': 'sg_yshizuka_0', 'who': 'chu', 'style': '標準', 'sec': 0.8, 'text': 'はーい。', 'acc': 'ハアイ.[1]'}
+{'key': 'sg_yshizuka_1', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'しずかに する。', 'acc': 'シズカニスル.[1]'}
+{'key': 'sg_yshizuka_2', 'who': 'chu', 'style': '標準', 'sec': 1.4, 'text': 'ちいさい こえで はなすね。', 'acc': 'チイサイ[3] / コエデ[1] / ハナスネ.[2]'}
+{'key': 'sx_yshizuka_2', 'who': 'chu', 'style': '標準', 'sec': 1.3, 'text': 'ちいさい こえに はなすね。', 'acc': 'チイサイ[3] / コエニ[3] / ハナスネ.[2]'}
+{'key': 'sq_yorimasu', 'who': 'doshin', 'style': 'Calm', 'sec': 1.4, 'text': 'むぎゅー。混んでるなあ。', 'acc': 'ムギュウ.[2] / コンデルナア.[1]'}
+{'key': 'sr_yorimasu', 'who': 'doshin', 'style': 'Calm', 'sec': 1.1, 'text': '気をつけてね。', 'acc': 'キオツケテネ.[3]'}
+{'key': 'sq2_yorimasu_0', 'who': 'doshin', 'style': 'Calm', 'sec': 1.6, 'text': 'あっ、ごめんね。通れる？', 'acc': 'アッ,[1] / ゴメンネ.[4] / トオレル?[3]'}
+{'key': 'sr_yorimasu_m', 'who': 'doshin', 'style': 'Calm', 'sec': 1.1, 'text': '気をつけてね。', 'acc': 'キオツケテネ.[3]'}
+{'key': 'sg_yorimasu_0', 'who': 'chu', 'style': '標準', 'sec': 0.9, 'text': 'おります！', 'acc': 'オリマス![3]'}
+{'key': 'sg_yorimasu_1', 'who': 'chu', 'style': '標準', 'sec': 1.3, 'text': 'すみません、おります。', 'acc': 'スミマセン,[4] / オリマス.[3]'}
+{'key': 'sg_yorimasu_2', 'who': 'chu', 'style': '標準', 'sec': 1.6, 'text': 'すみません、つぎで おります。', 'acc': 'スミマセン,[4] / ツギデ[2] / オリマス.[3]'}
+{'key': 'sx_yorimasu_2', 'who': 'chu', 'style': '標準', 'sec': 1.6, 'text': 'すみません、つぎに おります。', 'acc': 'スミマセン,[4] / ツギニ[2] / オリマス.[3]'}
+{'key': 'sq_ykippu', 'who': 'ekiin', 'style': 'ノーマル', 'sec': 3.8, 'text': '切符は持ってるかな？', 'acc': 'キップワモッテルカナ?[5]'}
+{'key': 'sr_ykippu', 'who': 'ekiin', 'style': 'ノーマル', 'sec': 1.5, 'text': 'いってらっしゃい。楽しんでね。', 'acc': 'イッテラッシャイ.[7] / タノシンデネ.[3]'}
+{'key': 'sq2_ykippu_0', 'who': 'ekiin', 'style': 'ノーマル', 'sec': 1.3, 'text': 'どこまで行くのかな？', 'acc': 'ドコマデ[1] / イクノカナ?[2]'}
+{'key': 'sr_ykippu_m', 'who': 'ekiin', 'style': 'ノーマル', 'sec': 1.5, 'text': 'いってらっしゃい。楽しんでね。', 'acc': 'イッテラッシャイ.[7] / タノシンデネ.[3]'}
+{'key': 'sg_ykippu_0', 'who': 'chu', 'style': '標準', 'sec': 0.8, 'text': 'あるよ！', 'acc': 'アルヨ![1]'}
+{'key': 'sg_ykippu_1', 'who': 'chu', 'style': '標準', 'sec': 1.2, 'text': 'きっぷ、あるよ。', 'acc': 'キップ,[3] / アルヨ.[1]'}
+{'key': 'sg_ykippu_2', 'who': 'chu', 'style': '標準', 'sec': 1.7, 'text': 'はい、ここに きっぷが あります。', 'acc': 'ハイ,[1] / ココニキップガ[4] / アリマス.[3]'}
+{'key': 'sx_ykippu_2', 'who': 'chu', 'style': '標準', 'sec': 1.8, 'text': 'はい、ここに きっぷを あります。', 'acc': 'ハイ,[1] / ココニキップオ[4] / アリマス.[3]'}
+{'key': 'rs_yj_youchien', 'who': 'doshin', 'style': 'Calm', 'sec': 1.5, 'text': 'あっ、ごめんね。どうぞ', 'acc': 'アッ,[1] / ゴメンネ.[4] / ドオゾ[1]'}
+{'key': 'rs_yj_ouchi', 'who': 'kamejii', 'style': 'ノーマル', 'sec': 2.4, 'text': 'ほっほ、ありがとう。助かるよ', 'acc': 'ホッホ,[1] / アリガトオ.[2] / タスカルヨ[3]'}
+{'key': 'rs_yj_kouen', 'who': 'doshin', 'style': 'Calm', 'sec': 1.7, 'text': 'あっ、ごめんね。どうぞ', 'acc': 'アッ,[1] / ゴメンネ.[4] / ドオゾ[1]'}
+{'key': 'rs_yj_odekake', 'who': 'inukei', 'style': 'ノーマル', 'sec': 1.4, 'text': 'こんにちは。気をつけてね', 'acc': 'コンニチワ.[5] / キオツケテネ[3]'}
