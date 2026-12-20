@@ -32,8 +32,10 @@ for key, text, ov, kana in jobs:
     if not kana:
         k0 = g.syn.create_audio_query(text, st).kana
         parts = re.split(r"([、/])", k0); ch = False
+        last = max(i for i, ph in enumerate(parts) if ph not in ("、", "/", ""))
         for i, ph in enumerate(parts):
             if ph in ("、", "/") or not ph: continue
+            if i == last and not ph.endswith("？"): continue  # 文の おわり（きく とき いがい）は もとの アクセントの まま
             q = ph.endswith("？"); base = ph.replace("？", "")
             b = BEST.get(plain(base))
             if b and b.replace("_", "") != base.replace("_", ""):
