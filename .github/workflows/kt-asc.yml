@@ -1,0 +1,36 @@
+# ことばすごろく：App Store の 版・説明・スクショ・提出を API で（2026-12-23）。手順は 非公開 kotoba-tane-app の app/scripts/kt_asc.py
+name: kt-asc
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "inspect / prep / attach / submit", default: "inspect" }
+permissions:
+  contents: read
+concurrency:
+  group: kt-asc
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: key
+        id: k
+        env: { K: "${{ secrets.KT_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_KTKEY'; cat $T; echo 'EOF_KTKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/kotoba-tane-app, ssh-key: "${{ steps.k.outputs.key }}" }
+      - name: run
+        env:
+          ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          ASC_KEY_ID: MKX36V742D
+          ASC_ISSUER_ID: 2fa8da34-49c0-4c52-aae7-77f748a041f7
+          MODE: ${{ inputs.mode }}
+        run: |
+          printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > /tmp/asc.p8
+          if ! head -1 /tmp/asc.p8 | grep -q BEGIN; then B=$(tr -d ' \n' < /tmp/asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$B" | fold -w 64)" > /tmp/asc.p8; fi
+          pip install -q pyjwt cryptography
+          ASC_P8_PATH=/tmp/asc.p8 python3 app/scripts/kt_asc.py
+          rm -f /tmp/asc.p8
