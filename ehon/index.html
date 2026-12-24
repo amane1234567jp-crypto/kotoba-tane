@@ -127,7 +127,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #6B4A36; col
     <div id="flag"><svg viewBox="0 0 80 100"><path d="M14 96 V8" stroke="#3B2E2A" stroke-width="6" stroke-linecap="round"/><path d="M16 10 L72 24 L16 40 Z" fill="#E5655A" stroke="#3B2E2A" stroke-width="5" stroke-linejoin="round"/><text x="34" y="31" font-size="14" font-family="Mochiy Pop One" fill="#fff">ゴール</text></svg></div></div>
 </div>
 <canvas id="fw"></canvas><div id="swArrow"></div>
-<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div><div id="ver">2026-12-08c</div>
+<div class="cover" id="start"><div id="menu"><div id="menuTitle">おんどく えほん</div><div id="menuSub">ほんだな　<span id="menuCount">0</span>さつ</div><div id="ver">2026-12-24a</div>
   <div id="shelfBox" class="top"><div id="shelf"></div><button id="shelfMore">▼ まだ あるよ</button></div>
 </div></div>
 <div id="sky"><svg id="skySvg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg><button id="skyClose">とじる</button></div>
@@ -2728,7 +2728,7 @@ function pirateShip(g, x, y, s = 1) { const S = { x, y, s, rock: 1, k: el("g", {
 function neverIsland(g, x, y, s = 1) { const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); el("path", { d: "M-520 40 Q-420 -120 -260 -150 Q-160 -330 0 -360 Q140 -300 220 -180 Q400 -170 520 40 Z", fill: "#5E9A4E", ...SK(6) }, k);
   el("path", { d: "M-160 -150 Q0 -330 80 -260 Q20 -200 -40 -150 Z", fill: "#7AB25E" }, k); [[-320, -120], [-200, -170], [260, -150], [380, -90], [120, -230]].forEach(([tx, ty]) => roundTree(k, tx, ty, .5));
   el("path", { d: "M-80 30 Q0 -30 100 20", fill: "#7EC4E8", ...SK(4) }, k); return k; }
-function burstRays(g, x, y, n = 16, col = "#FFF1A8", op = .5, hold = 1.8) { const r = rays(g, x, y, n, col); tw(r, "op", op, .5).then(() => wait(hold)).then(() => tw(r, "op", 0, 1)); return r; }
+function burstRays(g, x, y, n = 16, col = "#FFF1A8", op = .5, hold = 1.8) { const r = rays(g, x, y, n, col); fadeRays(g, col); tw(r, "op", op * .8, .5).then(() => wait(hold)).then(() => tw(r, "op", 0, 1)); return r; }
 function swordFlash(g, x, y) { sparkleBurst(g, x, y, 8, ["#FFFFFF", "#DDE6F0", "#FFE27A"]); blip(1800, 2600, .08, "square", .06); }
 
 /* ---- ひみつの はなぞの ---- */
@@ -4774,30 +4774,23 @@ function bigMountain(g, x = 1150) { const k = el("g", {}, g); el("path", { d: `M
   el("path", { d: `M${x - 150} 300 Q${x} 230 ${x + 150} 300 L${x + 90} 340 L${x + 30} 310 L${x - 40} 345 L${x - 100} 320 Z`, fill: "#F4F1EA", ...SK(4) }, k);
   el("path", { d: `M${x - 500} 880 L${x - 60} 300`, ...NOF, stroke: "#5A4A44", "stroke-width": 8, "stroke-dasharray": "22 14" }, k); return k; }
 const SCENES11 = {
-  eg_run(g0) { const g = el("g", {}, g0); egBack(g, "skyEg1"); [[150, 860], [1450, 870]].forEach(([x, y]) => roundTree(g, x, y, 1));
-    const far = el("g", {}, g); const town = el("g", { transform: "translate(1150 690) scale(.5)" }, far); [[-80, "#E5655A"], [0, "#F2C64E"], [80, "#7EC4E8"]].forEach(([x, c]) => { el("rect", { x: x - 34, y: -80, width: 68, height: 80, fill: "#F4F1EA", ...SK(4) }, town); el("path", { d: `M${x - 44} -80 L${x} -130 L${x + 44} -80 Z`, fill: c, ...SK(4) }, town); });
-    rails(g, -200, 1800, 920); const eng = makeEngine({ col: "#6E6E7A", faceCol: "#DCD8D0" }); const T = toyTrain(g, eng, ["toys", "food"]); T.x = -300; T.y = 920; T.s = .78;
+  eg_run(g0) { const g = el("g", {}, g0); const town = el("g", {}, g); rails(g, -200, 1800, 920); const eng = makeEngine({ col: "#6E6E7A", faceCol: "#DCD8D0" }); const T = toyTrain(g, eng, ["toys", "food"]); T.x = -300; T.y = 920; T.s = .78;
     [[400, 1010], [1200, 1015]].forEach(([x, y]) => tuft(g, x, y, 1.2)); return { T, eng, town, fx: el("g", {}, g0), top: el("g", {}, g0), cam: camera(g) }; },
-  eg_stop(g0) { const g = el("g", {}, g0); egBack(g, "skyEg2"); bigMountain(g); roundTree(g, 120, 860, 1.1);
-    rails(g, -200, 1800, 730, "#8A6A4E"); const back = el("g", {}, g); rails(g, -200, 1800, 940);
+  eg_stop(g0) { const g = el("g", {}, g0); rails(g, -200, 1800, 730, "#8A6A4E"); const back = el("g", {}, g); rails(g, -200, 1800, 940);
     const eng = makeEngine({ col: "#6E6E7A", faceCol: "#DCD8D0" }); const T = toyTrain(g, eng, ["toys", "food"]); T.x = 700; T.y = 940; T.s = .7; eng.mood = "sad"; eng.puff = 0;
     const vis = { shiny: makeEngine({ col: "#C9353E", gold: 1, faceCol: "#F4EEDF" }), freight: makeEngine({ col: "#3B3B46", cargo: 1, long: 1.15, faceCol: "#D6D2CC" }), old: makeEngine({ col: "#8A6A54", rust: 1, tired: 1, faceCol: "#D9CFC0", smokeCol: "#C9C4BC" }), blue: makeEngine({ col: "#4E86C9" }) };
     Object.values(vis).forEach(e => { back.appendChild(e.root); e.x = 2000; e.y = 730; e.s = .5; e.dir = -1; }); vis.blue.s = .48; vis.blue.y = 940; g.appendChild(vis.blue.root);
     vis.shiny.mood = "smug"; vis.freight.mood = "angry"; vis.old.mood = "sleepy";
     return { T, eng, ...vis, fx: el("g", {}, g0), top: el("g", {}, g0), cam: camera(g) }; },
-  eg_climb(g0) { const g = el("g", {}, g0); sky(g, "skyEg3", "#8FC6E6", "#FBEBD0"); driftClouds(g, [[300, 200, .9, 12], [1200, 160, .8, 9]]); mountains(g, [[640, 180, "#B8C8D8", 2]]);
-    el("path", { d: "M-200 1100 L-200 1060 L1800 360 L1800 1100 Z", fill: "#7FA86A", ...SK(6) }, g); const sl = el("g", { transform: "translate(800 710) rotate(-19.3)" }, g); rails(sl, -1200, 1200, 0);
-    [[200, 1020], [1400, 610], [900, 790]].forEach(([x, y]) => pine(g, x, y - 20, .8));
+  eg_climb(g0) { const g = el("g", {}, g0); el("path", { d: "M-200 1100 L-200 1060 L1800 360 L1800 1100 Z", fill: texFill("t_grass.jpg", 0, 0, 1600, 390), ...SK(6) }, g); const sl = el("g", { transform: "translate(800 710) rotate(-19.3)" }, g); rails(sl, -1200, 1200, 0);
+    
     const tr = el("g", { transform: "translate(800 710) rotate(-19.3)" }, g); const eng = makeEngine({ col: "#4E86C9" }); const T = toyTrain(tr, eng, ["toys", "food"]); T.x = -700; T.y = 0; T.s = .62; eng.mood = "effort";
     return { T, eng, fx: el("g", {}, g0), top: el("g", {}, g0), cam: camera(g) }; },
-  eg_top(g0) { const g = el("g", {}, g0); sky(g, "skyEg4", "#F7C27A", "#FFF1D0"); const rayG = el("g", {}, g); const sun = el("circle", { cx: 800, cy: 520, r: 120, fill: "#FFE27A", ...SK(5) }, g);
-    mountains(g, [[780, 200, "#C9B8D8", 4], [840, 120, "#B5A8C8", 6]]); el("path", { d: "M-200 1100 L-200 980 Q300 900 800 860 Q1300 900 1800 980 L1800 1100 Z", fill: "#7FA86A", ...SK(6) }, g); rails(g, -200, 1800, 870);
+  eg_top(g0) { const g = el("g", {}, g0); const rayG = el("g", {}, g); const sun = el("g", {}, g);
+    rails(g, -200, 1800, 870);
     const eng = makeEngine({ col: "#4E86C9" }); const T = toyTrain(g, eng, ["toys", "food"]); T.x = 300; T.y = 872; T.s = .66; eng.mood = "effort";
-    return { T, eng, sun, ray: rays(rayG, 800, 520), fx: el("g", {}, g0), top: el("g", {}, g0), cam: camera(g) }; },
-  eg_town(g0) { const g = el("g", {}, g0); sky(g, "skyEg5", "#9FD3EE", "#FDF0DA"); driftClouds(g, [[400, 260, 1, 8]]);
-    el("path", { d: "M-200 760 Q400 600 900 700 L900 1100 L-200 1100 Z", fill: "#8CC266", ...SK(5) }, g);
-    const town = el("g", {}, g); [[1000, "#E5655A"], [1180, "#F2C64E"], [1360, "#7EC4E8"], [1530, "#B48EE0"]].forEach(([x, c]) => { el("rect", { x: x - 70, y: 580, width: 140, height: 210, fill: "#F4F1EA", ...SK(5) }, town); el("path", { d: `M${x - 90} 580 L${x} 480 L${x + 90} 580 Z`, fill: c, ...SK(5) }, town); el("rect", { x: x - 22, y: 700, width: 44, height: 90, fill: "#8A6A44", ...SK(4) }, town); });
-    el("path", { d: "M-200 1100 L-200 900 Q800 860 1800 900 L1800 1100 Z", fill: "#A8D27A", ...SK(5) }, g); rails(g, -200, 1800, 930);
+    return { T, eng, sun, ray: (r => (fadeRays(rayG, "#FFF1A8"), r))(rays(rayG, 806, 390)), fx: el("g", {}, g0), top: el("g", {}, g0), cam: camera(g) }; },
+  eg_town(g0) { const g = el("g", {}, g0); rails(g, -200, 1800, 930);
     const eng = makeEngine({ col: "#4E86C9" }); const T = toyTrain(g, eng, ["toys", "food"]); T.x = -600; T.y = 930; T.s = .6;
     const kidsG = el("g", {}, g); const kids = [[1100, () => makeLadyE({ hair: "#7A5232", dress: "#F29A3E" })], [1260, () => makeTown(1, "#3B2E2A")], [1420, () => makeLadyE({ hair: "#E8C25E", dress: "#8FB8E0" })], [1560, () => makeTown(2, "#B07A4A")]].map(([x, mk]) => pup(kidsG, mk, x, 1010, .55, -1));
     return { T, eng, kids, fx: el("g", {}, g0), top: el("g", {}, g0), cam: camera(g) }; },
@@ -4828,7 +4821,7 @@ const ACTS_E = [
   async st => { const T = st.T, C = st.cam; T.x = 60; T.eng.v = .9; T.eng.sweat = 1; C.cx = 950; C.cy = 600; await tw(C, "z", 1.3, 1); popWord(st.top, 1000, 450, "あと ひといき！", "#E5404F", 84); C.shake = .5; await tw(T, "x", 180, 2.4, ease.lin); },
   async st => { // てっぺん！（山場）
     const T = st.T, C = st.cam; T.eng.v = 1; await tw(T, "x", 740, 1.2, ease.out); T.eng.v = .2; T.eng.mood = "big"; T.eng.sweat = 0; T.eng.bob = -40; await wait(.12); T.eng.bob = 0;
-    flash(st.top, .9); chime(); st.ray.op = .9; C.shake = .8; await tw(C, "z", 1.25, .4); popWord(st.top, 800, 450, "てっぺんだ！", "#E5404F", 140, true); for (let i = 0; i < 4; i++) { sparkleBurst(st.fx, 300 + i * 340, 560 + (i % 2) * 120, 16); await wait(.25); } T.cars[0].hop = 2; },
+    flash(st.top, .9); chime(); st.ray.op = .5; C.shake = .8; await tw(C, "z", 1.25, .4); popWord(st.top, 800, 450, "てっぺんだ！", "#E5404F", 140, true); for (let i = 0; i < 4; i++) { sparkleBurst(st.fx, 300 + i * 340, 560 + (i % 2) * 120, 16); await wait(.25); } T.cars[0].hop = 2; },
   async st => { const T = st.T; T.eng.v = 2; T.eng.mood = "big"; await tw(T, "x", 560, 3, ease.out); T.eng.v = .3; for (let i = 0; i < 5; i++) { note(st.fx, 600 + i * 40, 620); await wait(.35); } popWord(st.top, 800, 450, "できると おもった！", "#4E86C9", 80); },
   async st => { const T = st.T; T.x = 560; T.eng.mood = "big"; T.cars[0].hop = 2; for (const k of st.kids) { k.happy = 1; k.hop(.6); await wait(.15); } sparkleBurst(st.fx, 1300, 800, 18); popWord(st.top, 1300, 460, "わーい！", "#E5655A", 110); chime(); },
   async st => { const T = st.T; T.x = 560; T.eng.mood = "smile"; st.kids.forEach(k => k.happy = 1); const C = st.cam; C.cx = 560; C.cy = 760; await tw(C, "z", 1.5, 1.6); hearts(st.fx); sparkleBurst(st.fx, 560, 640, 14); },
@@ -4844,102 +4837,81 @@ function armchair(g, x, y, c = "#8E2F2F") { el("rect", { x: x - 80, y: y - 160, 
 function seaBand(g, y, col = "#4E7E9E", col2 = "#9CC2D6") { seaWaves(g, y, col, col2); }
 function boatSmall(g) { const k = el("g", {}, g); el("path", { d: "M-160 -20 L160 -20 L120 40 L-130 40 Z", fill: "#8A5A3A", ...SK(5) }, k); el("path", { d: "M0 -20 V-300", ...NOF, ...SK(7) }, k); el("path", { d: "M8 -290 Q140 -170 8 -40 Z", fill: "#F4F1EA", ...SK(5) }, k); return k; }
 function mkCrew(g, list) { return list.map(([mk, x, y, s, f]) => pup(g, mk, x, y, s, f)); }
+function torchFire(g, x, y, ph) { // かがり火（かごと 三本足、ほのおは 3まい かさね）
+  const k = el("g", { transform: `translate(${x} ${y})` }, g); el("circle", { cy: -170, r: 190, fill: gradR("tfG", [[0, "#FFB45E", .55], [1, "#FFB45E", 0]]) }, k);
+  el("path", { d: "M-30 60 L-6 -110 M30 60 L6 -110 M0 66 V-110", ...NOF, ...SK(9) }, k); const f = [["#E5662E", 1], ["#F9A83A", .7], ["#FFE79A", .4]].map(([c, s]) => [el("path", { fill: c }, k), s]);
+  el("path", { d: "M-42 -150 L42 -150 L26 -104 L-26 -104 Z", fill: "#3A2A26", ...SK(4) }, k); el("path", { d: "M-20 -150 L-14 -104 M0 -150 V-104 M20 -150 L14 -104", ...NOF, stroke: "#6E5248", "stroke-width": 4 }, k);
+  TICK.add(() => { const t = now() * 7 + ph; f.forEach(([e, s], i) => { const w = 40 * s, h = (120 + Math.sin(t + i) * 14 + Math.sin(t * 1.7) * 8) * s, l = Math.sin(t * .8 + i) * 12 * s; e.setAttribute("d", `M${-w} -146 C${-w * 1.3} ${-146 - h * .45} ${l - w * .5} ${-146 - h * .55} ${l} ${-146 - h} C${l + w * .4} ${-146 - h * .6} ${w * 1.4} ${-146 - h * .4} ${w} -146 Z`); }); }); }
+function hkMorning(st) { st.dayG.setAttribute("opacity", 1); if (st.vgn) st.vgn.setAttribute("opacity", .3); (st.pups2 || []).forEach(p => p.root.removeAttribute("filter")); } // よるが あけて あさの みなとに
 const SCENES12 = {
-  s_club(g0) { const g = el("g", {}, g0); room(g, "#5E3A2E", "#4A2E22"); fireplace(g, 1300); const clk = wallClock(g, 800, 380, 1.1); clk.hh = 8; clk.mm = 40;
-    armchair(g, 320, 940); armchair(g, 1500, 950, "#2F5A44"); el("rect", { x: 560, y: 820, width: 480, height: 26, rx: 6, fill: "#8A5A3A", ...SK(4) }, g); el("path", { d: "M600 846 V960 M1000 846 V960", ...NOF, ...SK(8) }, g);
+  s_club(g0) { const g = el("g", {}, g0); const clk = wallClock(g, 800, 400, 1); clk.hh = 8; clk.mm = 40;
+    el("rect", { x: 560, y: 820, width: 480, height: 26, rx: 6, fill: "#8A5A3A", ...SK(4) }, g); el("path", { d: "M600 846 V960 M1000 846 V960", ...NOF, ...SK(8) }, g);
     [[650, 812], [730, 812], [870, 812]].forEach(([x, y]) => el("rect", { x: x - 22, y: y - 30, width: 44, height: 60, rx: 4, fill: "#F4F1EA", ...SK(3), transform: `rotate(${x % 7 - 3} ${x} ${y})` }, g));
     const mem = mkCrew(g, [[() => makeClub(0), 420, 1000, .9, 1], [() => makeClub(1), 1150, 1000, .9, -1], [() => makeClub(2), 1350, 1000, .88, -1]]);
     const fg = pup(g, makeFogg, 760, 1000, .95, 1); return { clk, mem, fg, ...wb(g0), cam: camera(g) }; },
-  s_home(g0) { const g = el("g", {}, g0); room(g, "#C9B89C", "#8A6A4A"); el("rect", { x: 560, y: 300, width: 360, height: 320, fill: "#BFE1EE", ...SK(5) }, g); el("path", { d: "M740 300 V620 M560 460 H920", ...NOF, stroke: "#8A6A4A", "stroke-width": 12 }, g);
-    const clk = wallClock(g, 1320, 380, .9); clk.hh = 8; clk.mm = 0; const bag = el("g", { opacity: 0 }, g); el("rect", { x: 1000, y: 880, width: 150, height: 110, rx: 14, fill: "#7A4E2E", ...SK(5) }, bag); el("path", { d: "M1040 880 Q1075 840 1110 880", ...NOF, ...SK(7) }, bag);
+  s_home(g0) { const g = el("g", {}, g0); const clk = wallClock(g, 1210, 450, .9); clk.hh = 8; clk.mm = 0; const bag = el("g", { opacity: 0 }, g); el("rect", { x: 1000, y: 880, width: 150, height: 110, rx: 14, fill: "#7A4E2E", ...SK(5) }, bag); el("path", { d: "M1040 880 Q1075 840 1110 880", ...NOF, ...SK(7) }, bag);
     const fg = pup(g, makeFogg, 500, 1000, .95, 1), ps = pup(g, makePass, 1500, 1000, .95, -1); return { fg, ps, bag, clk, ...wb(g0), cam: camera(g) }; },
-  s_station(g0) { const g = el("g", {}, g0); bgEngland(g); el("path", { d: "M-200 200 L1800 200 L1800 260 L-200 260 Z", fill: "#5A4A44", ...SK(5) }, g); [200, 800, 1400].forEach(x => el("rect", { x: x - 14, y: 250, width: 28, height: 650, fill: "#5A4A44", ...SK(4) }, g));
-    rails(g, -200, 1800, 900); const eng = makeEngine({ col: "#2F4A3A", noFace: 1, long: 1.1 }); const tg = el("g", {}, g); const T = toyTrain(tg, eng, ["food", "food"]); T.cars.forEach(c => c.root.setAttribute("opacity", .0)); T.x = 1100; T.y = 900; T.s = .62;
+  s_station(g0) { const g = el("g", {}, g0); el("rect", { x: -200, y: 884, width: 2000, height: 50, fill: "#5A5048", opacity: .55 }, g); rails(g, -200, 1800, 900); const eng = makeEngine({ col: "#2F4A3A", noFace: 1, long: 1.1 }); const tg = el("g", {}, g); const T = toyTrain(tg, eng, ["food", "food"]); T.cars.forEach(c => c.root.setAttribute("opacity", .0)); T.x = 1100; T.y = 900; T.s = .62;
     [0, 1].forEach(i => { const c = el("g", { transform: `translate(${-440 - i * 340} 0)` }, T.g); T.g.insertBefore(c, T.g.firstChild); el("rect", { x: -160, y: -210, width: 320, height: 150, rx: 14, fill: "#6E2F2F", ...SK(5) }, c); [-100, -30, 40, 110].forEach(x => el("rect", { x: x - 24, y: -190, width: 48, height: 50, rx: 6, fill: "#FFF6D6", ...SK(3) }, c)); [-110, 110].forEach(x => el("circle", { cx: x, cy: -40, r: 30, fill: "#3B2E2A", ...SK(4) }, c)); });
     const fg = pup(g, makeFogg, 200, 1010, .95, 1), ps = pup(g, makePass, 60, 1010, .92, 1); const bag = el("g", {}, ps.armR.hand); el("rect", { x: 20, y: -100, width: 70, height: 54, rx: 8, fill: "#7A4E2E", ...SK(4) }, bag);
     return { T, eng, fg, ps, ...wb(g0), cam: camera(g) }; },
-  s_ship(g0) { const g = el("g", {}, g0); sky(g, "skySh", "#9FD3EE", "#FDF0DA"); driftClouds(g, [[300, 200, 1, 12], [1100, 160, .8, 16]]); birds(g); const back = el("g", {}, g); seaBand(g, 760);
+  s_ship(g0) { const g = el("g", {}, g0); const back = el("g", {}, g); 
     const sh = el("g", {}, g); steamer(sh, 0, 0, 1); const S = { x: 800, y: 780, rock: 1 }; const smk = el("g", {}, g); let pt = 0; const puffs = [];
     TICK.add(dt => { const t = now(); sh.setAttribute("transform", `translate(${S.x.toFixed(1)} ${(S.y + Math.sin(t * 1.6) * 8 * S.rock).toFixed(1)}) rotate(${(Math.sin(t * 1.2) * 1.5 * S.rock).toFixed(2)})`); pt -= dt; if (pt < 0 && S.smoke !== 0) { pt = .3; [-60, 60].forEach(fx => puffs.push({ c: el("circle", { fill: "#B8B8C0", opacity: .8 }, smk), x: S.x + fx, y: S.y - 250, k: 0 })); }
       for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i]; p.k += dt * .5; p.x -= 60 * dt; p.y -= 50 * dt; p.c.setAttribute("cx", p.x.toFixed(1)); p.c.setAttribute("cy", p.y.toFixed(1)); p.c.setAttribute("r", (16 + p.k * 60).toFixed(1)); p.c.setAttribute("opacity", Math.max(0, .8 - p.k).toFixed(2)); if (p.k > .8) { p.c.remove(); puffs.splice(i, 1); } } });
     const crew = el("g", {}, sh); const fg = pup(crew, makeFogg, -120, -128, .5, 1), ps = pup(crew, makePass, -40, -128, .48, 1), au = pup(crew, makeAouda, 40, -128, .46, 1); au.root.setAttribute("opacity", 0); const fixC = pup(crew, makeFix, 130, -128, .48, -1); fixC.root.setAttribute("opacity", 0);
-    const front = el("g", {}, g); seaWaves(front, 1000, "#4E7E9E", "#9CC2D6"); return { S, sh, fg, ps, au, fixC, back, ...wb(g0), cam: camera(g) }; },
-  s_suez(g0) { const g = el("g", {}, g0); sky(g, "skySu", "#F7D9A0", "#FFF3DA"); el("circle", { cx: 1300, cy: 220, r: 90, fill: "#FFE27A", ...SK(4) }, g); seaBand(g, 700, "#3E8EBE", "#BFE1EE");
-    el("path", { d: "M-200 820 Q800 780 1800 820 L1800 1200 L-200 1200 Z", fill: "#E8C890", ...SK(5) }, g); palm(g, 150, 860, 1); palm(g, 1500, 850, .9);
-    [[380, "#F4F1EA"], [560, "#EAD9B8"]].forEach(([x, c]) => { el("rect", { x: x - 80, y: 560, width: 160, height: 260, fill: c, ...SK(5) }, g); el("path", { d: `M${x - 80} 560 Q${x} 480 ${x + 80} 560 Z`, fill: c, ...SK(5) }, g); el("rect", { x: x - 24, y: 720, width: 48, height: 100, fill: "#8A6A44", ...SK(4) }, g); });
-    const fx_ = pup(g, makeFix, 1350, 1000, .95, -1), fg = pup(g, makeFogg, -200, 1000, .95, 1), ps = pup(g, makePass, -360, 1000, .92, 1); return { fix: fx_, fg, ps, ...wb(g0), cam: camera(g) }; },
-  s_train(g0) { const g = el("g", {}, g0); sky(g, "skyIn", "#A8D8EE", "#FFF3DA"); driftClouds(g, [[400, 200, 1, 8]]); mountains(g, [[700, 120, "#B8D4A8", 2]]);
-    el("path", { d: "M-200 840 Q800 800 1800 840 L1800 1200 L-200 1200 Z", fill: "#9CC266", ...SK(5) }, g); [100, 1450].forEach(x => palm(g, x, 860, .9)); rails(g, -200, 1150, 920);
+    const front = el("g", {}, g); frontWave(front, 830, "s_sea.jpg"); return { S, sh, fg, ps, au, fixC, back, ...wb(g0), cam: camera(g) }; },
+  s_suez(g0) { const g = el("g", {}, g0); const fx_ = pup(g, makeFix, 1350, 1000, .95, -1), fg = pup(g, makeFogg, -200, 1000, .95, 1), ps = pup(g, makePass, -360, 1000, .92, 1); return { fix: fx_, fg, ps, ...wb(g0), cam: camera(g) }; },
+  s_train(g0) { const g = el("g", {}, g0); rails(g, -200, 1150, 920);
     const stop = el("g", {}, g); el("path", { d: "M1180 920 L1300 920", ...NOF, ...SK(8) }, stop); el("rect", { x: 1190, y: 840, width: 120, height: 40, fill: "#F4F1EA", ...SK(4) }, stop); el("path", { d: "M1200 880 V920 M1300 880 V920", ...NOF, ...SK(6) }, stop);
     const eng = makeEngine({ col: "#3E5A3E", noFace: 1 }); const T = toyTrain(g, eng, ["food"]); T.cars[0].root.innerHTML = ""; const c = T.cars[0].root; el("rect", { x: -160, y: -210, width: 320, height: 150, rx: 14, fill: "#8A5A3A", ...SK(5) }, c); [-100, -30, 40, 110].forEach(x => el("rect", { x: x - 24, y: -190, width: 48, height: 50, rx: 6, fill: "#FFF6D6", ...SK(3) }, c)); [-110, 110].forEach(x => el("circle", { cx: x, cy: -40, r: 30, fill: "#3B2E2A", ...SK(4) }, c));
     T.x = -300; T.y = 920; T.s = .62; const ppl = el("g", { opacity: 0 }, g); const fg = pup(ppl, makeFogg, 600, 1010, .9, 1), ps = pup(ppl, makePass, 450, 1010, .88, 1);
     return { T, eng, ppl, fg, ps, ...wb(g0), cam: camera(g) }; },
-  s_jungle(g0) { const g = el("g", {}, g0); el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: "#5E9A5A" }, g); for (let i = 0; i < 9; i++) roundTree(g, -100 + i * 220, 700 + (i % 2) * 60, 1.4, ["#3E7A3E", "#4E8A4A", "#2E6A3A"]);
-    el("path", { d: "M-200 900 Q800 860 1800 900 L1800 1200 L-200 1200 Z", fill: "#7AAE5A", ...SK(5) }, g); const Z = makeElephant(g, -300, 1000, .9); const riders = el("g", {}, Z.seat);
+  s_jungle(g0) { const g = el("g", {}, g0); const Z = makeElephant(g, -300, 1000, .9); const riders = el("g", {}, Z.seat);
     const fg = pup(riders, makeFogg, -40, 0, .55, 1), ps = pup(riders, makePass, 50, 0, .55, 1), au = pup(riders, makeAouda, 120, 0, .5, 1); au.root.setAttribute("opacity", 0);
-    const front = el("g", {}, g); [[100, 1080], [700, 1090], [1300, 1085]].forEach(([x, y]) => el("path", { d: `M${x - 120} ${y} Q${x - 60} ${y - 140} ${x} ${y - 40} Q${x + 60} ${y - 150} ${x + 120} ${y}`, fill: "#2E6A3A", ...SK(4) }, front));
+    const front = el("g", {}, g); 
     return { Z, fg, ps, au, ...wb(g0), cam: camera(g) }; },
-  s_temple(g0) { const g = el("g", {}, g0); sky(g, "skyTe", "#1A2244", "#4A3A5A"); [[300, 160], [700, 90], [1200, 140], [1450, 80]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 4, fill: "#FFFFFF" }, g)); el("circle", { cx: 1350, cy: 200, r: 70, fill: "#FFF1C8", ...SK(4) }, g);
-    const tp = el("g", {}, g); el("path", { d: "M500 860 L500 520 L600 400 L700 300 L800 200 L900 300 L1000 400 L1100 520 L1100 860 Z", fill: "#5A4A5E", ...SK(6) }, tp); el("rect", { x: 740, y: 660, width: 120, height: 200, rx: 60, fill: "#1E1828", ...SK(4) }, tp);
-    el("path", { d: "M-200 860 L1800 860 L1800 1200 L-200 1200 Z", fill: "#3A4A3A", ...SK(5) }, g); const glow = glowAt(g, 800, 820, 360);
-    const fire = el("path", { fill: "#F29A3E", ...SK(3) }, g); TICK.add(() => { const t = now(), h = 120 + Math.sin(t * 8) * 20; fire.setAttribute("d", `M700 900 Q720 ${900 - h} 760 ${900 - h * .6} Q800 ${900 - h * 1.4} 840 ${900 - h * .6} Q880 ${900 - h} 900 900 Z`); });
+  s_temple(g0) { const g = el("g", {}, g0); const glow = glowAt(g, 800, 820, 360);
+    const fire = el("g", {}, g); [560, 1010].forEach((x, i) => torchFire(fire, x, 900, i * 2.1)); // 石だんの りょうわきの かがり火
     const au = pup(g, makeAouda, 800, 1000, .9, 1); au.sp.armL.t = 40; au.sp.armR.t = -40; const bad = mkCrew(g, [[() => makeEuro({ hair: "#2B2326", style: "bald", beard: "full", skin: "#C89A70", outfit: "night" }), 1100, 1000, .9, -1], [() => makeEuro({ hair: "#2B2326", style: "short", beard: "mous", skin: "#C89A70", outfit: "night" }), 1300, 1000, .9, -1]]);
-    const ps = pup(g, makePass, -200, 1000, .9, 1); const bushes = el("g", {}, g); [200, 450].forEach(x => el("path", { d: `M${x - 140} 1020 Q${x - 70} 840 ${x} 960 Q${x + 70} 830 ${x + 140} 1020 Z`, fill: "#1E3A2A", ...SK(4) }, bushes));
+    const ps = pup(g, makePass, -200, 1000, .9, 1); const bushes = el("g", {}, g); [200, 450].forEach(x => el("image", { href: PAINT_DIR + "s_bush.webp", x: x - 190, y: 800, width: 380, height: 270 }, bushes));
     return { au, bad, ps, fire, ...wb(g0), cam: camera(g) }; },
-  s_hk(g0) { const g = el("g", {}, g0); sky(g, "skyHk", "#1E2A55", "#5A4A7A"); el("circle", { cx: 300, cy: 200, r: 60, fill: "#FFF1C8", ...SK(4) }, g);
-    const city = el("g", {}, g); [[900, 420], [1040, 360], [1180, 450], [1320, 380], [1460, 430]].forEach(([x, y]) => { el("rect", { x: x - 60, y, width: 120, height: 720 - y, fill: "#3A3A5A", ...SK(4) }, city); for (let wy = y + 30; wy < 690; wy += 60) el("rect", { x: x - 30, y: wy, width: 20, height: 26, fill: "#FFD27A" }, city); });
-    seaBand(g, 720, "#2B3C66", "#7F96C9"); lanternStr(g, -100, 800, 300); const sh = el("g", {}, g); steamer(sh, 1100, 760, .7, "#2B2B36"); const ship = { x: 0 }; TICK.add(() => sh.setAttribute("transform", `translate(${ship.x.toFixed(1)} 0)`));
-    el("path", { d: "M-200 880 L1800 880 L1800 1200 L-200 1200 Z", fill: "#6E5A4A", ...SK(5) }, g);
-    const fg = pup(g, makeFogg, 400, 1000, .95, 1), fix = pup(g, makeFix, 1450, 1000, .95, -1), au = pup(g, makeAouda, 250, 1000, .9, 1); const boat = el("g", { opacity: 0 }, g); const bt = boatSmall(boat); boat.setAttribute("transform", "translate(1000 890) scale(.8)");
-    return { fg, fix, au, ship, boat, ...wb(g0), cam: camera(g) }; },
-  s_inn(g0) { const g = el("g", {}, g0); room(g, "#7A3A2E", "#4A2A22"); lanternStr(g, 100, 1500, 120); el("rect", { x: 500, y: 820, width: 600, height: 28, rx: 6, fill: "#8A5A3A", ...SK(4) }, g); el("path", { d: "M540 848 V960 M1060 848 V960", ...NOF, ...SK(8) }, g);
+  s_hk(g0) { const g = el("g", {}, g0); const dayG = bgLayer(g, "s_hk2.jpg"); dayG.setAttribute("opacity", 0); const sh = el("g", {}, g); steamer(sh, 1100, 760, .7, "#2B2B36"); foam(sh, 1100, 786, 215); const ship = { x: 0 }; TICK.add(() => sh.setAttribute("transform", `translate(${ship.x.toFixed(1)} 0)`));
+    const fg = pup(g, makeFogg, 400, 1000, .95, 1), fix = pup(g, makeFix, 1450, 1000, .95, -1), au = pup(g, makeAouda, 250, 1000, .9, 1); const boat = el("g", { opacity: 0 }, g); const bt = boatSmall(boat); boat.setAttribute("transform", "translate(1000 800) scale(.8)");
+    return { fg, fix, au, ship, boat, dayG, ...wb(g0), cam: camera(g) }; },
+  s_inn(g0) { const g = el("g", {}, g0); el("rect", { x: 500, y: 820, width: 600, height: 28, rx: 6, fill: "#8A5A3A", ...SK(4) }, g); el("path", { d: "M540 848 V960 M1060 848 V960", ...NOF, ...SK(8) }, g);
     const cup = el("g", {}, g); el("path", { d: "M690 820 L700 760 L740 760 L750 820 Z", fill: "#F4F1EA", ...SK(4) }, cup); const zz = el("g", { opacity: 0 }, g);
     const ps = pup(g, makePass, 600, 1000, .95, 1), fix = pup(g, makeFix, 1000, 1000, .95, -1); return { ps, fix, cup, zz, ...wb(g0), cam: camera(g) }; },
-  s_storm(g0) { const g = el("g", {}, g0); el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: "#2B3044" }, g); el("path", { d: "M-200 -200 L1800 -200 L1800 300 Q800 260 -200 320 Z", fill: "#1E2030", ...SK(5) }, g);
-    const rain = el("g", { stroke: "#9AB4E8", "stroke-width": 3, opacity: .7 }, g); TICK.add(() => { const t = now(); rain.innerHTML = ""; for (let i = 0; i < 36; i++) { const x = (i * 97 + t * 500) % 1900 - 150, y = (i * 61 + t * 900) % 900; el("path", { d: `M${x} ${y} l-24 60` }, rain); } });
-    seaWaves(g, 700, "#2B3C56", "#7F96C9"); const bg = el("g", {}, g); boatSmall(bg); const crew = el("g", {}, bg); bg.insertBefore(crew, bg.firstChild); const fg = pup(crew, makeFogg, -60, -20, .55, 1), au = pup(crew, makeAouda, 30, -20, .5, 1), cap = pup(crew, () => makeEuro({ hair: "#B8A88C", style: "short", beard: "full", outfit: "sailor" }), 110, -20, .56, -1);
+  s_storm(g0) { const g = el("g", {}, g0); const rain = el("g", { stroke: "#9AB4E8", "stroke-width": 3, opacity: .7 }, g); TICK.add(() => { const t = now(); rain.innerHTML = ""; for (let i = 0; i < 36; i++) { const x = (i * 97 + t * 500) % 1900 - 150, y = (i * 61 + t * 900) % 900; el("path", { d: `M${x} ${y} l-24 60` }, rain); } });
+     const bg = el("g", {}, g); boatSmall(bg); const crew = el("g", {}, bg); bg.insertBefore(crew, bg.firstChild); const fg = pup(crew, makeFogg, -60, -20, .55, 1), au = pup(crew, makeAouda, 30, -20, .5, 1), cap = pup(crew, () => makeEuro({ hair: "#B8A88C", style: "short", beard: "full", outfit: "sailor" }), 110, -20, .56, -1);
     const B = { x: 800, y: 880, amp: 1 }; TICK.add(() => { const t = now(); bg.setAttribute("transform", `translate(${B.x.toFixed(1)} ${(B.y + Math.sin(t * 3) * 34 * B.amp).toFixed(1)}) rotate(${(Math.sin(t * 2.3) * 14 * B.amp).toFixed(2)})`); });
-    const front = el("g", {}, g); seaWaves(front, 980, "#2B3C56", "#7F96C9"); return { B, fg, au, cap, ...wb(g0), cam: camera(g) }; },
+    const front = el("g", {}, g); frontWave(front, 925, "s_storm.jpg"); return { B, fg, au, cap, ...wb(g0), cam: camera(g) }; },
   s_sea(g0) { const g = SCENES12.s_ship(g0); g.au.root.setAttribute("opacity", 1); return g; },
-  s_yokohama(g0) { const g = el("g", {}, g0); sky(g, "skyYo", "#BFE1EE", "#FDF0DA"); driftClouds(g, [[300, 200, 1, 9]]); mountains(g, [[620, 200, "#B8C8D8", 5]]);
-    el("path", { d: "M900 620 L1100 300 L1300 620 Z", fill: "#8A9AB8", ...SK(5) }, g); el("path", { d: "M1040 400 L1100 300 L1160 400 L1130 380 L1100 410 L1070 380 Z", fill: "#FFFFFF", ...SK(3.5) }, g);
-    [[200, "#5A4A44"], [560, "#6E5A4A"], [1350, "#5A4A44"]].forEach(([x, c]) => { el("rect", { x: x - 140, y: 600, width: 280, height: 260, fill: "#F4E8D0", ...SK(5) }, g); el("path", { d: `M${x - 180} 610 L${x} 500 L${x + 180} 610 Z`, fill: c, ...SK(5) }, g); el("path", { d: `M${x - 140} 700 H${x + 140} M${x} 610 V860`, ...NOF, ...SK(4) }, g); });
-    const tent = el("g", {}, g); el("path", { d: "M900 860 L900 660 L1050 520 L1200 660 L1200 860 Z", fill: "#E5404F", ...SK(5) }, tent); el("path", { d: "M960 860 L960 680 M1020 860 L1020 640 M1080 860 L1080 640 M1140 860 L1140 680", ...NOF, stroke: "#FFFFFF", "stroke-width": 14 }, tent); flagPole(g, 1050, 520, 120, "#F2C64E");
-    el("path", { d: "M-200 860 L1800 860 L1800 1200 L-200 1200 Z", fill: "#C9B89C", ...SK(5) }, g); const ps = pup(g, makePass, 300, 1000, .95, 1); return { ps, ...wb(g0), cam: camera(g) }; },
-  s_circus(g0) { const g = el("g", {}, g0); el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: "#5A2A3A" }, g); for (let x = -200; x < 1800; x += 200) el("path", { d: `M800 -200 L${x} 900 L${x + 100} 900 Z`, fill: "#7A3A4A" }, g);
-    const lights = glowAt(g, 600, 700, 420); el("path", { d: "M-200 900 L1800 900 L1800 1200 L-200 1200 Z", fill: "#C9A07A", ...SK(5) }, g);
-    const pyr = el("g", {}, g); const P = { x: 600, y: 1000 }; const acro = []; const rows = [[-160, 0], [-55, 0], [55, 0], [160, 0], [-105, -200], [0, -200], [105, -200], [-55, -400], [55, -400], [0, -600]];
+  s_yokohama(g0) { const g = el("g", {}, g0); const tent = el("g", {}, g); el("path", { d: "M900 860 L900 660 L1050 520 L1200 660 L1200 860 Z", fill: "#E5404F", ...SK(5) }, tent); el("path", { d: "M960 860 L960 680 M1020 860 L1020 640 M1080 860 L1080 640 M1140 860 L1140 680", ...NOF, stroke: "#FFFFFF", "stroke-width": 14 }, tent); flagPole(g, 1050, 520, 120, "#F2C64E");
+    const ps = pup(g, makePass, 300, 1000, .95, 1); return { ps, ...wb(g0), cam: camera(g) }; },
+  s_circus(g0) { const g = el("g", {}, g0); const lights = glowAt(g, 600, 700, 420); const pyr = el("g", {}, g); const P = { x: 600, y: 1000 }; const acro = []; const rows = [[-160, 0], [-55, 0], [55, 0], [160, 0], [-105, -200], [0, -200], [105, -200], [-55, -400], [55, -400], [0, -600]];
     rows.forEach(([x, y], i) => { const a = i === 1 ? makePass("tengu") : makeEuro({ hair: "#2B2326", style: "short", skin: "#EBC3A0", outfit: "tengu" }); pyr.appendChild(a.root); place2(a, x, y, .55, 1); tenguMask(a); a.sp.armL.t = 140; a.sp.armR.t = -140; acro.push(a); });
     TICK.add(() => pyr.setAttribute("transform", `translate(${P.x} ${P.y})`));
-    const seats = el("g", {}, g); el("path", { d: "M1050 1200 L1100 900 L1800 900 L1800 1200 Z", fill: "#3A2230", ...SK(5) }, seats);
+    const seats = el("g", {}, g); el("path", { d: "M1050 1200 L1100 900 L1800 900 L1800 1200 Z", fill: texFill("t_deck.jpg", 1000, 860, 700, 420), ...SK(5) }, seats);
     const fg = pup(g, makeFogg, 1250, 1040, .9, -1), au = pup(g, makeAouda, 1410, 1040, .86, -1); return { acro, pass: acro[1], P, fg, au, ...wb(g0), cam: camera(g) }; },
-  s_prairie(g0) { const g = el("g", {}, g0); sky(g, "skyPr", "#A8D8EE", "#FFF1D0"); driftClouds(g, [[300, 200, 1, 10], [1200, 160, .8, 14]]); mountains(g, [[720, 180, "#C9B8A8", 7]]);
-    el("path", { d: "M-200 820 Q800 790 1800 820 L1800 1200 L-200 1200 Z", fill: "#C9B878", ...SK(5) }, g); const herd = el("g", { opacity: 0 }, g); for (let i = 0; i < 9; i++) bison(herd, 100 + i * 180, 900 + (i % 3) * 30, .9 - (i % 3) * .1);
+  s_prairie(g0) { const g = el("g", {}, g0); const herd = el("g", { opacity: 0 }, g); for (let i = 0; i < 9; i++) bison(herd, 100 + i * 180, 900 + (i % 3) * 30, .9 - (i % 3) * .1);
     rails(g, -200, 1800, 980); const eng = makeEngine({ col: "#2F2F3A", noFace: 1 }); const T = toyTrain(g, eng, ["food", "food"]); T.cars.forEach(c => { c.root.innerHTML = ""; el("rect", { x: -160, y: -210, width: 320, height: 150, rx: 14, fill: "#6E5A3A", ...SK(5) }, c.root); [-100, -30, 40, 110].forEach(x => el("rect", { x: x - 24, y: -190, width: 48, height: 50, rx: 6, fill: "#FFF6D6", ...SK(3) }, c.root)); [-110, 110].forEach(x => el("circle", { cx: x, cy: -40, r: 30, fill: "#3B2E2A", ...SK(4) }, c.root)); });
     T.x = 1100; T.y = 980; T.s = .6; const rob = el("g", { opacity: 0 }, g); const robs = mkCrew(rob, [[() => makeEuro({ hair: "#3B2E2A", style: "short", beard: "full", outfit: "night" }), 1450, 1060, .8, -1], [() => makeEuro({ hair: "#5A3A22", style: "slick", beard: "mous", outfit: "night" }), 1580, 1060, .8, -1]]);
     const ps = pup(g, makePass, -200, 1060, .8, 1); return { herd, T, eng, rob, robs, ps, ...wb(g0), cam: camera(g) }; },
-  s_bridge(g0) { const g = el("g", {}, g0); sky(g, "skyBr", "#A8D8EE", "#FFF1D0"); mountains(g, [[640, 220, "#B8A898", 3]]);
-    el("path", { d: "M-200 820 L450 820 L520 1200 L-200 1200 Z M1150 820 L1800 820 L1800 1200 L1080 1200 Z", fill: "#B8986A", ...SK(5) }, g); el("path", { d: "M520 1200 L800 1100 L1080 1200 Z", fill: "#5E8EBE" }, g);
-    const br = el("g", {}, g); const beams = []; for (let x = 470; x <= 1130; x += 110) { const b = el("path", { d: `M${x} 830 L${x + 40} 1150 M${x + 110} 830 L${x + 70} 1150 M${x} 830 L${x + 110} 830`, ...NOF, stroke: "#8A6A44", "stroke-width": 14, "stroke-linecap": "round" }, br); beams.push({ b, x, dy: 0, vy: 0, r: 0 }); }
+  s_bridge(g0) { const g = el("g", {}, g0); el("path", { d: "M-200 820 L450 820 L520 1200 L-200 1200 Z M1150 820 L1800 820 L1800 1200 L1080 1200 Z", fill: texFill("t_rock.jpg", -200, 818, 800, 420), ...SK(5) }, g); const br = el("g", {}, g); const beams = []; for (let x = 470; x <= 1130; x += 110) { const b = el("path", { d: `M${x} 830 L${x + 40} 1150 M${x + 110} 830 L${x + 70} 1150 M${x} 830 L${x + 110} 830`, ...NOF, stroke: "#8A6A44", "stroke-width": 14, "stroke-linecap": "round" }, br); beams.push({ b, x, dy: 0, vy: 0, r: 0 }); }
     rails(g, -200, 450, 820); rails(g, 1150, 1800, 820); const deck = el("g", {}, br); rails(deck, 450, 1150, 820);
     const eng = makeEngine({ col: "#2F2F3A", noFace: 1 }); const T = toyTrain(g, eng, ["food"]); T.cars[0].root.innerHTML = ""; const c = T.cars[0].root; el("rect", { x: -160, y: -210, width: 320, height: 150, rx: 14, fill: "#6E5A3A", ...SK(5) }, c); [-110, 110].forEach(x => el("circle", { cx: x, cy: -40, r: 30, fill: "#3B2E2A", ...SK(4) }, c));
     T.x = 200; T.y = 820; T.s = .55; const fall = { on: 0 }; TICK.add(dt => { if (!fall.on) return; beams.forEach((b, i) => { b.vy += 900 * dt; b.dy += b.vy * dt * (0.6 + i * .08); b.r += dt * (i % 2 ? 30 : -30); b.b.setAttribute("transform", `translate(0 ${b.dy.toFixed(1)}) rotate(${b.r.toFixed(1)} ${b.x + 55} 990)`); }); deck.setAttribute("transform", `translate(0 ${beams[3].dy.toFixed(1)})`); });
     return { T, eng, fall, ...wb(g0), cam: camera(g) }; },
-  s_snow(g0) { const g = el("g", {}, g0); sky(g, "skySn", "#C9D9E6", "#F4F6F8"); mountains(g, [[700, 160, "#DCE6EE", 2]]); el("path", { d: "M-200 820 Q800 790 1800 820 L1800 1200 L-200 1200 Z", fill: "#F4F6F8", ...SK(5) }, g);
-    const snow = el("g", {}, g); const fl = []; for (let i = 0; i < 40; i++) fl.push({ c: el("circle", { r: 4 + (i % 3) * 2, fill: "#FFFFFF", stroke: "#C9D9E6", "stroke-width": 2 }, snow), x: Math.random() * 1700, y: Math.random() * 1000 });
+  s_snow(g0) { const g = el("g", {}, g0); const snow = el("g", {}, g); const fl = []; for (let i = 0; i < 40; i++) fl.push({ c: el("circle", { r: 4 + (i % 3) * 2, fill: "#FFFFFF", stroke: "#C9D9E6", "stroke-width": 2 }, snow), x: Math.random() * 1700, y: Math.random() * 1000 });
     TICK.add(dt => fl.forEach(f => { f.y += 80 * dt; f.x -= 120 * dt * (S.v || .3); if (f.y > 1100) f.y = -20; if (f.x < -100) f.x = 1700; f.c.setAttribute("cx", f.x.toFixed(1)); f.c.setAttribute("cy", f.y.toFixed(1)); }));
     const sl = el("g", {}, g); const sd = sailSled(sl); const crew = el("g", {}, sl); sl.insertBefore(crew, sl.lastChild); mkCrew(crew, [[makeFogg, -120, -60, .5, 1], [makeAouda, -30, -60, .46, 1], [makePass, 60, -60, .5, 1], [makeFix, 140, -60, .5, 1]]);
     const S = { x: -400, y: 980, v: .3 }; TICK.add(() => sl.setAttribute("transform", `translate(${S.x.toFixed(1)} ${(S.y + Math.sin(now() * 10) * 3).toFixed(1)})`)); return { S, ...wb(g0), cam: camera(g) }; },
-  s_ny(g0) { const g = el("g", {}, g0); sky(g, "skyNy", "#C9D6E2", "#EEF0EC"); const city = el("g", {}, g); [[150, 380], [330, 300], [520, 420], [1250, 360], [1450, 300]].forEach(([x, y]) => { el("rect", { x: x - 70, y, width: 140, height: 720 - y, fill: "#8A8A9A", ...SK(4) }, city); for (let wy = y + 30; wy < 690; wy += 60) el("rect", { x: x - 34, y: wy, width: 24, height: 26, fill: "#F4F1EA" }, city); });
-    seaBand(g, 720, "#4E7E9E", "#9CC2D6"); const sh = el("g", {}, g); steamer(sh, 0, 0, .7); const ship = { x: 900 }; TICK.add(() => sh.setAttribute("transform", `translate(${ship.x.toFixed(1)} 760)`)); el("path", { d: "M-200 880 L1800 880 L1800 1200 L-200 1200 Z", fill: "#7A6A5A", ...SK(5) }, g);
-    const crew = mkCrew(g, [[makeFogg, -200, 1000, .95, 1], [makeAouda, -340, 1000, .9, 1], [makePass, -480, 1000, .92, 1]]); return { ship, crew, ...wb(g0), cam: camera(g) }; },
-  s_liverpool(g0) { const g = el("g", {}, g0); bgEngland(g); el("path", { d: "M-200 880 L1800 880 L1800 1200 L-200 1200 Z", fill: "#8A8A8A", ...SK(5) }, g);
-    const fg = pup(g, makeFogg, 600, 1010, .95, 1), au = pup(g, makeAouda, 440, 1010, .9, 1), ps = pup(g, makePass, 300, 1010, .92, 1), fix = pup(g, makeFix, 1500, 1010, .95, -1), pol = pup(g, () => makeEuro({ hair: "#5A4232", style: "short", beard: "mous", outfit: "police" }), 1650, 1010, .95, -1);
+  s_ny(g0) { const g = el("g", {}, g0); const sh = el("g", {}, g); steamer(sh, 0, 0, .7); foam(sh, 0, 26, 215); const ship = { x: 900 }; TICK.add(() => sh.setAttribute("transform", `translate(${ship.x.toFixed(1)} 760)`)); const crew = mkCrew(g, [[makeFogg, -200, 1000, .95, 1], [makeAouda, -340, 1000, .9, 1], [makePass, -480, 1000, .92, 1]]); return { ship, crew, ...wb(g0), cam: camera(g) }; },
+  s_liverpool(g0) { const g = el("g", {}, g0); const fg = pup(g, makeFogg, 600, 1010, .95, 1), au = pup(g, makeAouda, 440, 1010, .9, 1), ps = pup(g, makePass, 300, 1010, .92, 1), fix = pup(g, makeFix, 1500, 1010, .95, -1), pol = pup(g, () => makeEuro({ hair: "#5A4232", style: "short", beard: "mous", outfit: "police" }), 1650, 1010, .95, -1);
     const bars = el("g", { opacity: 0 }, g); el("rect", { x: 440, y: 560, width: 320, height: 460, fill: "none", ...SK(10) }, bars); for (let x = 480; x < 760; x += 50) el("path", { d: `M${x} 560 V1020`, ...NOF, ...SK(10) }, bars);
     return { fg, au, ps, fix, pol, bars, ...wb(g0), cam: camera(g) }; },
-  s_home2(g0) { const g = el("g", {}, g0); room(g, "#8A7A6A", "#5A4A3A"); el("rect", { x: 560, y: 300, width: 360, height: 320, fill: "#2B3A5A", ...SK(5) }, g); el("circle", { cx: 820, cy: 380, r: 30, fill: "#FFF1C8" }, g); el("path", { d: "M740 300 V620 M560 460 H920", ...NOF, stroke: "#5A4A3A", "stroke-width": 12 }, g);
-    const lamp = glowAt(g, 1300, 700, 300); el("rect", { x: 1260, y: 640, width: 80, height: 220, fill: "#8A5A3A", ...SK(4) }, g); el("path", { d: "M1220 640 L1380 640 L1340 560 L1260 560 Z", fill: "#F2C64E", ...SK(4) }, g);
-    const cal = el("g", {}, g); el("rect", { x: 160, y: 360, width: 200, height: 220, rx: 10, fill: "#FFFFFF", ...SK(5) }, cal); el("rect", { x: 160, y: 360, width: 200, height: 56, rx: 10, fill: "#E5404F", ...SK(5) }, cal); const calT = el("text", { x: 260, y: 520, "text-anchor": "middle", "font-size": 90, "font-family": "Mochiy Pop One, sans-serif", fill: EI }, cal); calT.textContent = "22";
+  s_home2(g0) { const g = el("g", {}, g0); const lamp = glowAt(g, 1300, 540, 300); const cal = el("g", {}, g); el("rect", { x: 160, y: 360, width: 200, height: 220, rx: 10, fill: "#FFFFFF", ...SK(5) }, cal); el("rect", { x: 160, y: 360, width: 200, height: 56, rx: 10, fill: "#E5404F", ...SK(5) }, cal); const calT = el("text", { x: 260, y: 520, "text-anchor": "middle", "font-size": 90, "font-family": "Mochiy Pop One, sans-serif", fill: EI }, cal); calT.textContent = "22";
     const fg = pup(g, makeFogg, 700, 1000, .95, 1), au = pup(g, makeAouda, 950, 1000, .9, -1), ps = pup(g, makePass, 1500, 1000, .92, -1); return { fg, au, ps, calT, ...wb(g0), cam: camera(g) }; },
 };
 /* ---------- うごき ---------- */
@@ -4973,8 +4945,8 @@ const ACTS_S2 = [
   async st => { const X = st.fix; X.x = 1200; X.face = 1; await wait(.4); X.face = -1; X.sp.head.t = 10; popWord(st.top, 1200, 480, "ふふふ……", "#8A6A44", 80); },
   async st => { const X = st.fix, P = st.ps; X.sp.armR.t = -80; talk(X, 1.4); await wait(.8); P.sp.armR.t = -100; await wait(.6); popWord(st.top, 720, 600, "ごくごく", "#7A3A2E", 70); },
   async st => { const P = st.ps; P.sp.lean.t = 30; P.sp.eye.t = .1; for (let i = 0; i < 3; i++) { popWord(st.top, 640 + i * 60, 600 - i * 70, "Z", "#3E5A8A", 60 + i * 12); await wait(.5); } popWord(st.top, 640, 450, "ぐうぐう", "#3E5A8A", 70); },
-  async st => { const F = st.fg; await F.walkTo(800, 2); await tw(st.ship, "x", 900, 2, ease.io); F.sp.eye.t = 1.5; popWord(st.top, 1300, 500, "でたあと！", "#E5404F", 90); },
-  async st => { const F = st.fg; F.x = 800; st.boat.setAttribute("opacity", 1); F.sp.armR.t = -120; await wait(.4); popWord(st.top, 1000, 520, "ほかけぶねで！", "#3E6E9A", 70); sparkleBurst(st.fx, 1000, 700, 8); },
+  async st => { const F = st.fg; hkMorning(st); await F.walkTo(800, 2); await tw(st.ship, "x", 900, 2, ease.io); F.sp.eye.t = 1.5; popWord(st.top, 1300, 500, "でたあと！", "#E5404F", 90); },
+  async st => { const F = st.fg; F.x = 800; hkMorning(st); st.boat.setAttribute("opacity", 1); F.sp.armR.t = -120; await wait(.4); popWord(st.top, 1000, 520, "ほかけぶねで！", "#3E6E9A", 70); sparkleBurst(st.fx, 1000, 700, 8); },
   async st => { const B = st.B; B.amp = .6; await wait(.4); flash(st.top, .7); boom(); st.cam.shake = .8; popWord(st.top, 800, 450, "ゴロゴロ！", "#F2C64E", 110); B.amp = 1.2; },
   async st => { const B = st.B; B.amp = 1.6; for (let i = 0; i < 2; i++) { st.cam.shake = 1; popWord(st.top, 500 + i * 600, 560, "ざぶーん！", "#7F96C9", 100); smokeBurst(st.fx, 500 + i * 600, 900, 1); await wait(.9); } },
   async st => { const B = st.B; B.amp = 1.2; st.cap.sp.armL.t = 60; st.cap.sp.armR.t = 60; await wait(.6); popWord(st.top, 900, 520, "まもりぬけ！", "#2F4A7A", 80); await tw(B, "amp", .5, 2); },
@@ -5010,7 +4982,7 @@ const ACTS_S3 = [
   async st => { st.bars.setAttribute("opacity", 1); const X = st.fix, Po = st.pol; X.x = 800; await Po.walkTo(1000, 1.4); talk(Po, 1.4); await wait(1); st.bars.setAttribute("opacity", 0); X.sp.eye.t = 1.6; sweat(st.fx, 860, 620); popWord(st.top, 900, 450, "えっ……", "#8A6A44", 90); },
   async st => { const F = st.fg; F.sp.head.t = 16; F.sp.lean.t = 6; await wait(.6); popWord(st.top, 700, 450, "まにあわなかった……", "#5A4A3A", 60); },
   async st => { const A = st.au, F = st.fg; F.sp.head.t = 0; await A.walkTo(830, 1.4); A.happy = 1; F.happy = 1; hearts(st.fx); popWord(st.top, 780, 450, "けっこん しましょう", "#E5655A", 64); },
-  async st => { const P = st.ps; await P.walkTo(1700, 1.4); await wait(.3); await P.walkTo(1300, 1); P.hop(1); st.cam.shake = .6; popWord(st.top, 1300, 450, "どようび！？", "#E5404F", 110); },
+  async st => { const P = st.ps; await P.walkTo(1700, 1.4); await wait(.3); await P.walkTo(1300, 1); P.hop(1); st.cam.shake = .6; popWord(st.top, 860, 450, "どようび！？", "#E5404F", 110); },
   async st => { const t = st.calT; t.textContent = "21"; sparkleBurst(st.fx, 260, 470, 14); popWord(st.top, 260, 450, "いちにち とく！", "#E5404F", 80); st.fg.sp.eye.t = 1.6; st.fg.hop(.8); },
   async st => { // とけいが なる ちょうど その とき（山場）
     const C = st.clk, F = st.fg; C.hh = 8; C.mm = 44; F.x = -200; st.mem.forEach(m => m.face = 1); const zoom = st.cam; zoom.cx = 800; zoom.cy = 380; await tw(zoom, "z", 1.6, .8);
@@ -5025,25 +4997,20 @@ function reveal(st, P, x, y, word) { // のっぺらぼう：かげを はらっ
   const C = st.cam; P.shade.v = 0; P.nf.v = 1; flash(st.top, .95); boom(); C.cx = x; C.cy = y; C.z = 1.9; C.shake = 1.2;
   popWord(st.top, x, Math.max(300, y - 260), word, "#B8C8FF", 120); blip(180, 60, .9, "sawtooth", .08); }
 const SCENES13 = {
-  n_saka(g0) { const g = el("g", {}, g0); nightBase(g, "nsG"); el("path", { d: "M-200 430 Q300 400 800 420 Q1300 400 1800 430 L1800 470 L-200 470 Z", fill: "#14182A" }, g); // つつみの しげみ
-    ishigaki(g, 460, 650); el("rect", { x: -200, y: 650, width: 2000, height: 160, fill: "#141C34" }, g); // おほり
-    const rip = el("g", {}, g); for (let i = 0; i < 9; i++) el("path", { d: `M${1210 + (i % 3) * 30 - 40} ${670 + i * 14} h${80 - i * 6}`, ...NOF, stroke: "#FFF3B8", "stroke-width": 4, opacity: .5 - i * .04 }, rip);
-    TICK.add(() => rip.setAttribute("transform", `translate(${(Math.sin(now() * 1.3) * 10).toFixed(1)} 0)`));
-    el("path", { d: "M-200 800 L1800 770 L1800 1200 L-200 1200 Z", fill: "#3A3228", ...SK(5) }, g); el("path", { d: "M-200 812 L1800 782", ...NOF, stroke: "#2A2420", "stroke-width": 10 }, g); // さかみち
-    willow(g, 260, 820, 1.1); const dark = fadeRect(el("g", {}, g), "#05060F", .25);
+  n_saka(g0) { const g = el("g", {}, g0); const dark = fadeRect(el("g", {}, g), "#05060F", .1);
     const w = pup(g, makeHaha, 1080, 905, 1.05, -1); w.root.setAttribute("opacity", 0); noFace(w, -206); shadeHead(w, -206); w.sp.lean.t = 14; w.sp.sq.t = .86; const sl = el("g", {}, w.head.g); el("path", { d: "M-46 -214 Q-10 -236 50 -206 Q58 -170 30 -156 Q-20 -150 -50 -170 Z", fill: "#A0704A", ...SK(4) }, sl); [[-20, -190], [20, -180]].forEach(([x, y]) => el("path", { d: `M${x - 7} ${y} l14 0 M${x} ${y - 7} l0 14`, stroke: "#E8D2B0", "stroke-width": 3 }, sl)); w.sleeve = sl;
     const m = pup(g, makeUra, -260, 1000, 1.1, 1); chochin(m); noFace(m, -206); m.walkSpd = 10;
     return { m, w, dark, ...wb(g0), cam: camera(g) }; },
-  n_yatai(g0) { const g = el("g", {}, g0); nightBase(g, "nyG"); mountains(g, [[620, 50, "#141A30", 3]]); el("path", { d: "M-200 760 L1800 760 L1800 1200 L-200 1200 Z", fill: "#2E2A26", ...SK(5) }, g);
-    const yt = yatai(g, 1150, 930, .95); const dark = fadeRect(el("g", {}, g), "#05060F", .2);
-    const sb = pup(g, makeJii, 1000, 1000, 1.05, 1); noFace(sb, -208, 60, 84, "#F2C9A0", 24); shadeHead(sb, -208); backHead(sb, -208); sb.back.v = 1;
+  n_yatai(g0) { const g = el("g", {}, g0); const far = el("g", {}, g); const yt = yatai(far, 1150, 930, .95); const dark = fadeRect(el("g", {}, g), "#05060F", .1); g.appendChild(far);
+    const sb = pup(far, makeJii, 1000, 1000, 1.05, 1); noFace(sb, -208, 60, 84, "#F2C9A0", 24); shadeHead(sb, -208); backHead(sb, -208); sb.back.v = 1;
     const m = pup(g, makeUra, -260, 1000, 1.1, 1); chochin(m); m.walkSpd = 12;
     const mj = mujina(g, 1150, 1000); mj.root.setAttribute("opacity", 0); const black = fadeRect(el("g", {}, g0), "#020205", 0);
-    return { yt, sb, m, mj, dark, black, ...wb(g0), cam: camera(g) }; },
+    const farS = { v: 1 }; TICK.add(() => far.setAttribute("transform", `translate(1120 850) scale(${farS.v.toFixed(3)}) translate(-1120 -850)`));
+    return { farS, yt, sb, m, mj, dark, black, ...wb(g0), cam: camera(g) }; },
 };
 const ACTS_N = [
   async st => { const C = st.cam; C.z = 1.25; C.cx = 300; C.cy = 700; await tw(C, "cx", 1100, 3, ease.io); popWord(st.top, 800, 380, "きのくにざか", "#B8C8FF", 84); blip(220, 160, .8, "sine", .05); },
-  async st => { const C = st.cam; C.cx = 1100; C.z = 1.25; await tw(C, "z", 1, 1.4); await tw(st.dark, "v", .5, 1.2); popWord(st.top, 800, 420, "しーん……", "#8A96C8", 70); },
+  async st => { const C = st.cam; C.cx = 1100; C.z = 1.25; await tw(C, "z", 1, 1.4); await tw(st.dark, "v", .26, 1.2); popWord(st.top, 800, 420, "しーん……", "#8A96C8", 70); },
   async st => { const M = st.m; await M.walkTo(500, 2.2); M.sp.head.t = 6; popWord(st.top, 500, 520, "いそげ いそげ", "#FFD27A", 56); },
   async st => { const M = st.m, W = st.w; M.x = 500; await tw({ v: 0 }, "v", 1, .1); let o = { v: 0 }; TICK.add(() => { W.root.setAttribute("opacity", o.v.toFixed(2)); if (o.v >= 1) return false; }); await tw(o, "v", 1, 1.4);
     M.surprise(); popWord(st.top, 520, 520, "おや？", "#FFD27A", 70); },
@@ -5054,14 +5021,14 @@ const ACTS_N = [
   async st => { const W = st.w, C = st.cam; W.sleeve.setAttribute("opacity", 0); W.sp.sq.t = 1; W.shade.v = 1; W.nf.v = 1; await wait(.4); W.sp.lean.t = 0; await wait(.6); W.face = -1; W.sp.head.t = -10; C.cx = 1000; C.cy = 750; await tw(C, "z", 1.35, 2); blip(140, 110, 1.2, "sine", .06); },
   async st => { const W = st.w; W.root.setAttribute("opacity", 1); reveal(st, W, 1080, 680, "つるり……"); st.m.bigSurprise(st.top, 800, 560); },
   async st => { const M = st.m, C = st.cam; tw(C, "z", 1, .6); popWord(st.top, 760, 480, "ぎゃあああっ！", "#FF6B5E", 110); C.shake = .8; M.walkSpd = 18; M.face = 1; await M.walkTo(1900, 1.6); },
-  async st => { const M = st.m, W = st.w, C = st.cam; C.z = 1; W.root.setAttribute("opacity", 0); M.x = -260; st.dark.v = .65; M.walkSpd = 18; for (let k = 0; k < 2; k++) { M.x = -260; await M.walkTo(1900, 1.5); } popWord(st.top, 800, 520, "はあ、はあ……", "#FFD27A", 72); },
+  async st => { const M = st.m, W = st.w, C = st.cam; C.z = 1; W.root.setAttribute("opacity", 0); M.x = -260; st.dark.v = .36; M.walkSpd = 18; for (let k = 0; k < 2; k++) { M.x = -260; await M.walkTo(1900, 1.5); } popWord(st.top, 800, 520, "はあ、はあ……", "#FFD27A", 72); },
   // そばやの やたい
-  async st => { const C = st.cam, Y = st.yt; C.cx = 1150; C.cy = 700; C.z = .8; Y.lamp.v = .6; st.m.x = -300; await tw(C, "z", 1, 2); popWord(st.top, 1100, 420, "ぽつん", "#FFD27A", 72); },
+  async st => { const C = st.cam, Y = st.yt; C.z = 1; st.farS.v = .22; Y.lamp.v = 1; st.m.x = -300; await wait(.5); await tw(st.farS, "v", 1, 2.6, ease.io); popWord(st.top, 1100, 420, "ぽつん", "#FFD27A", 72); },
   async st => { const M = st.m; await M.walkTo(640, 2); M.face = 1; popWord(st.top, 640, 520, "た、たすかった……", "#FFD27A", 56); },
   async st => { const M = st.m; M.x = 640; M.sp.lean.t = 30; await tw(M, "y", 1060, .5); M.sp.armR.t = -70; talk(M, 1.6); popWord(st.top, 640, 520, "へなへな……", "#FFD27A", 64); },
   async st => { const S = st.sb; S.face = 1; talk(S, 2); popWord(st.top, 1000, 520, "どう しなすった", "#C9B8A0", 56); },
   async st => { const M = st.m; M.sp.lean.t = 0; M.y = 1000; M.sp.armR.t = -150; M.sp.armL.t = 80; talk(M, 2); sweat(st.fx, 700, 640); M.hop(.5); popWord(st.top, 640, 500, "でたんだ！", "#FF6B5E", 80); },
-  async st => { const S = st.sb; talk(S, 1.2); S.sp.head.t = 10; await tw(st.dark, "v", .45, 1.6); blip(120, 90, 1.4, "sine", .06); },
+  async st => { const S = st.sb; talk(S, 1.2); S.sp.head.t = 10; await tw(st.dark, "v", .3, 1.6); blip(120, 90, 1.4, "sine", .06); },
   async st => { const S = st.sb, C = st.cam; talk(S, 1.4); await wait(1.2); S.back.v = 0; S.shade.v = 1; S.nf.v = 1; S.face = -1; C.cx = 1000; C.cy = 760; await tw(C, "z", 1.35, 1.4); },
   async st => { const S = st.sb; reveal(st, S, 1000, 700, "つるーん！"); st.m.bigSurprise(st.top, 640, 560); },
   async st => { const C = st.cam; tw(C, "z", 1, .4); await wait(.4); st.yt.lamp.v = 0; st.m.lamp.v = 0; popWord(st.top, 800, 480, "ふっ……", "#8A96C8", 90); await tw(st.black, "v", .93, .5); },
@@ -5074,8 +5041,8 @@ function flyOn(P, on = 1, lean = 22) { // そらを とぶ：P.fy を うごか�
   if (P.fy == null) { P.fy = P.y; P.fph = Math.random() * 6; P.extra.push(() => { if (P.flying) P.y = P.fy + Math.sin(now() * 3 + P.fph) * 12; }); }
   P.flying = on; if (on) P.fy = P.y; P.sp.lean.t = on ? lean : 0; P.sp.legL.t = on ? 20 : 0; P.sp.legR.t = on ? -10 : 0; }
 async function flyTo(P, x, y, dur) { P.face = x < P.x ? -1 : 1; await Promise.all([tw(P, "x", x, dur, ease.io), tw(P, "fy", y, dur, ease.io)]); }
-function sleepIn(c, x, y = 860) { c.x = x; c.y = y; c.sp.lean.t = 82; c.happy = 1; }
-function wakeUp(c, x) { c.sp.lean.t = 0; c.y = 1000; if (x != null) c.x = x; c.happy = 0; }
+function sleepIn(c) { const b = c.bed; if (c.s0 == null) c.s0 = c.s; c.x = b.x; c.y = b.y; c.s = b.s; c.face = 1; c.walking = 0; c.sp.lean.t = c.sp.lean.v = 0; c.happy = 1; b.quilt.before(c.root); if (c.hat) c.hat.setAttribute("opacity", 0); } // ベッドで ねる：まくらに あたま、からだは 描いた ふとんの した
+function wakeUp(c, x) { if (c.s0 != null) c.s = c.s0; c.sp.lean.t = 0; c.y = 1000; if (x != null) c.x = x; c.happy = 0; c.bed.quilt.after(c.root); if (c.hat) c.hat.setAttribute("opacity", 1); }
 function show(p, on = 1) { (p.root || p.k || p).setAttribute("opacity", on); }
 function ropes(g, x0, x1) { const k = el("g", {}, g); for (let y = 780; y < 940; y += 36) el("path", { d: `M${x0} ${y} Q${(x0 + x1) / 2} ${y + 18} ${x1} ${y}`, ...NOF, stroke: "#C9A25E", "stroke-width": 9, "stroke-linecap": "round" }, k); return k; }
 function cozyHouse(g, x, y) { const k = el("g", { transform: `translate(${x} ${y}) scale(0)` }, g); el("rect", { x: -120, y: -170, width: 240, height: 170, fill: "#C9955E", ...SK(5) }, k); el("path", { d: "M-150 -160 L0 -280 L150 -160 Z", fill: "#8A5A3A", ...SK(5) }, k);
@@ -5085,43 +5052,43 @@ function denRoom(g) { el("rect", { x: -200, y: -200, width: 2000, height: 1400, 
   fireplace(g, 820); el("rect", { x: 1180, y: 760, width: 260, height: 80, rx: 14, fill: "#C9B89C", ...SK(5) }, g); el("ellipse", { cx: 1230, cy: 752, rx: 44, ry: 18, fill: "#FFFFFF", ...SK(4) }, g); // ベッド
   [[300, 520], [1300, 500]].forEach(([x, y]) => { el("circle", { cx: x, cy: y, r: 60, fill: "#FFD27A", opacity: .25 }, g); }); }
 function bigClaps(st, n = 10) { for (let i = 0; i < n; i++) setTimeout(() => { popWord(st.top, 300 + Math.random() * 1000, 420 + Math.random() * 360, "パチ", ["#FFD25E", "#FF9EB3", "#7FCBF0"][i % 3], 60 + Math.random() * 30); blip(900 + Math.random() * 600, 300, .05, "square", .05); }, i * 110); }
+function holdSword(p, arm) { if (p.sword) return; const h = arm.hand, x = arm.hx, y = arm.hy; p.sword = el("g", { transform: `translate(${x} ${y})` }, h); // うでを まえに だすと けんが まえを むく
+  el("path", { d: "M-5 6 V118 L0 132 L5 118 V6 Z", fill: "#DDE4EC", ...SK(3) }, p.sword); el("rect", { x: -17, y: 0, width: 34, height: 9, rx: 4, fill: "#E2B84E", ...SK(3) }, p.sword); el("rect", { x: -5, y: -18, width: 10, height: 20, rx: 4, fill: "#6E4428", ...SK(3) }, p.sword); }
 const SCENES14 = {
-  p_room(g0) { const g = el("g", {}, g0); nursery(g); const back = el("g", {}, g);
+  p_room(g0) { const g = el("g", {}, g0);  const back = el("g", {}, g);
     const mom = pup(g, () => makeLadyE({ hair: "#8A5A32", dress: "#E8C8D0" }), 1120, 1000, .95, -1); show(mom, 0);
     const wen = pup(g, makeWendy, 300, 1000, .72, 1), jo = pup(g, makeJohn, 500, 1000, .66, 1), mi = pup(g, makeMikey, 1300, 1000, .85, -1);
+    const quilt = (id, pts) => { const c = el("clipPath", { id }, defs); el("polygon", { points: pts.map(([x, y]) => `${-48 + x * 1.65625},${-30 + y * 1.65625}`).join(" ") }, c); const q = el("g", { "clip-path": `url(#${id})` }, g); bgLayer(q, "pp_room.jpg"); return q; };
+    const qL = quilt("quiltL", [[0, 456], [120, 453], [225, 452], [246, 462], [248, 520], [146, 610], [0, 610]]), qR = quilt("quiltR", [[838, 455], [900, 452], [985, 450], [1024, 460], [1024, 610], [957, 605], [846, 510]]);
+    wen.bed = { x: 190, y: 815, s: .55, quilt: qL }; jo.bed = { x: 285, y: 815, s: .52, quilt: qL }; mi.bed = { x: 1440, y: 812, s: .62, quilt: qR }; jo.hat = [...jo.head.g.children].filter(n => n.tagName === "g").pop();
     const nana = pup(g, makeInu, 1900, 1000, 1.35, -1); const lost = [0, 1, 2, 3].map(k => pup(g, () => makeLost(k), -250 - k * 130, 1000, .62, 1));
     const shadow = pup(g, makePeter, 1000, 1000, .68, -1); shadow.root.setAttribute("style", "filter: brightness(0)"); shadow.root.setAttribute("opacity", 0);
     const pe = pup(g, makePeter, 800, 360, .68, 1); show(pe, 0); const tk = tinkLight(g, 800, 260); tk.v = 0;
     return { mom, wen, jo, mi, nana, lost, shadow, pe, tk, back, ...wb(g0), cam: camera(g) }; },
-  p_sky(g0) { const g = el("g", {}, g0); sky(g, "psG", "#0A1236", "#2E3A6E"); starField(g, 90, 800); moonNight(g, 300, 250); const star = bigStar(g, 1250, 260, 36); star.setAttribute("opacity", 0);
-    const roofs = londonRoofs(g, 1010); const seaG = el("g", { opacity: 0 }, g); seaWaves(seaG, 820, "#1E3458", "#3E5A8A"); const isl = el("g", { opacity: 0 }, g); neverIsland(isl, 1250, 840, .55);
-    const cl = el("g", {}, g); [[500, 480], [1100, 520]].forEach(([x, y]) => cloud(cl, x, y, 1.4));
-    const fl = [makePeter, makeWendy, makeJohn, makeMikey].map((mk, i) => { const p = pup(g, mk, -200 - i * 150, 520 + i * 60, mk === makeMikey ? .55 : .48, 1); flyOn(p, 1, 28); return p; }); const tk = tinkLight(g, -100, 460);
+  p_sky(g0) { const g = el("g", {}, g0); const isl = bgLayer(g, "pp_isle2.jpg"), roofs = bgLayer(g, "pp_sky.jpg"), seaG = el("g", {}, g); const star = bigStar(g, 1250, 260, 36); star.setAttribute("opacity", 0);
+    const cl = el("g", {}, g); softClouds(cl, [[300, 520, 1.3, 14], [1100, 600, 1.5, 20]]); const fl = [makePeter, makeWendy, makeJohn, makeMikey].map((mk, i) => { const p = pup(g, mk, -200 - i * 150, 520 + i * 60, mk === makeMikey ? .55 : .48, 1); flyOn(p, 1, 28); return p; }); const tk = tinkLight(g, -100, 460);
     return { star, roofs, seaG, isl, cl, fl, tk, ...wb(g0), cam: camera(g) }; },
-  p_isle(g0) { const g = el("g", {}, g0); sky(g, "piG", "#F2A86A", "#FDE6C0"); driftClouds(g, [[300, 200, 1, 10], [1200, 150, .8, 14]]); seaWaves(g, 700, "#3E7E9E", "#8CC2D6");
-    neverIsland(g, 620, 760, 1.15); const ship = pirateShip(g, 1280, 830, .32); const fx2 = el("g", {}, g);
+  p_isle(g0) { const g = el("g", {}, g0); const ship = pirateShip(g, 1280, 830, .32); foam(g, 1280, 848, 158); const fx2 = el("g", {}, g);
     const fl = [makePeter, makeWendy, makeJohn, makeMikey].map((mk, i) => { const p = pup(g, mk, -150 - i * 120, 320 + i * 50, .4, 1); flyOn(p, 1, 28); return p; }); const tk = tinkLight(g, -100, 300);
     return { ship, fl, tk, fx2, ...wb(g0), cam: camera(g) }; },
-  p_forest(g0) { const g = el("g", {}, g0); bgForest(g, "pfG"); const hs = cozyHouse(g, 800, 900);
+  p_forest(g0) { const g = el("g", {}, g0);  const hs = cozyHouse(g, 800, 900);
     const wen = pup(g, makeWendy, 800, 1010, .72, 1); wen.sp.lean.t = 84; const lost = [0, 1, 2, 3].map(k => pup(g, () => makeLost(k), k < 2 ? -200 - k * 120 : 1800 + k * 120, 1000, .62, k < 2 ? 1 : -1));
     return { hs, hsS: { v: 0 }, wen, lost, ...wb(g0), cam: camera(g) }; },
-  p_den(g0) { const g = el("g", {}, g0); denRoom(g); const cup = el("g", { transform: "translate(1080 830)" }, g); el("rect", { x: -40, y: -10, width: 80, height: 60, fill: "#8A5A3A", ...SK(4) }, cup); el("path", { d: "M-16 -10 L-20 -60 L20 -60 L16 -10 Z", fill: "#F4F1EA", ...SK(4) }, cup);
+  p_den(g0) { const g = el("g", {}, g0);  const cup = el("g", { transform: "translate(1080 830)" }, g); el("rect", { x: -40, y: -10, width: 80, height: 60, fill: "#8A5A3A", ...SK(4) }, cup); el("path", { d: "M-16 -10 L-20 -60 L20 -60 L16 -10 Z", fill: "#F4F1EA", ...SK(4) }, cup);
     const drop = el("path", { d: "M0 -16 Q10 2 0 8 Q-10 2 0 -16 Z", fill: "#5ED36A", ...SK(2.5), opacity: 0 }, g);
     const wen = pup(g, makeWendy, 560, 1000, .74, 1), lost = [0, 1, 2, 3].map(k => pup(g, () => makeLost(k), [250, 370, 1040, 1180][k], 1000, .62, k < 2 ? 1 : -1));
     const jo = pup(g, makeJohn, 700, 1000, .66, -1), mi = pup(g, makeMikey, 900, 1000, .8, -1), pe = pup(g, makePeter, 1330, 1000, .7, -1);
     const hk = pup(g, makeHook, -300, 1000, .95, 1); const pir = [0, 1, 2].map(k => pup(g, () => makePirate(k), 1900 + k * 140, 1000, .9, -1)); const tk = tinkLight(g, 1300, 620); const night = fadeRect(el("g", {}, g0), "#0A0E24", 0);
     return { cup, drop, wen, lost, jo, mi, pe, hk, pir, tk, night, ...wb(g0), cam: camera(g) }; },
-  p_lagoon(g0) { const g = el("g", {}, g0); sky(g, "plG", "#8FD0EE", "#E6F6FA"); driftClouds(g, [[400, 180, 1, 10]]); seaWaves(g, 640, "#2E8E9E", "#8CD6DE");
-    const back = el("g", {}, g); const crocL = el("g", {}, g); const cr = crocodile(crocL, 1900, 820, .9);
-    [[420, 860, 1.3], [1000, 800, 1]].forEach(([x, y, s]) => rock(g, x, y, s * 3, "#8A8A92")); mermaid(g, 380, 790, "#E5655A", "#3EA8A0"); mermaid(g, 520, 800, "#F2C64E", "#7E8AD6", -1); mermaid(g, 1010, 740, "#7A4E2E", "#D6709E");
+  p_lagoon(g0) { const g = el("g", {}, g0); const back = el("g", {}, g); const crocL = el("g", {}, g); const cr = crocodile(crocL, 1900, 820, .9);
+    [[420, 860, 1.3], [1000, 800, 1]].forEach(([x, y, s]) => { const k = el("g", {}, g); rock(k, x, y, s * 3, "#8A8A92"); [...k.querySelectorAll("*")].forEach(n => { if (n.getAttribute("fill") === "#8A8A92") n.setAttribute("fill", texFill("t_stone.jpg", 0, 0, 260, 170)); }); foam(g, x, y + 4, 135 * s); }); mermaid(g, 380, 790, "#E5655A", "#3EA8A0"); mermaid(g, 520, 800, "#F2C64E", "#7E8AD6", -1); mermaid(g, 1010, 740, "#7A4E2E", "#D6709E");
     const boat = el("g", {}, g); const B = { x: -500 }; const hull = boatSmall(boat); hull.setAttribute("transform", "scale(1.6)"); const hk = pup(boat, makeHook, 60, -20, .62, 1), p1 = pup(boat, () => makePirate(0), -120, -20, .56, 1), p2 = pup(boat, () => makePirate(1), -40, -20, .56, 1);
     TICK.add(() => boat.setAttribute("transform", `translate(${B.x.toFixed(1)} ${(880 + Math.sin(now() * 2) * 6).toFixed(1)})`));
-    const pe = pup(g, makePeter, 1420, 980, .7, -1); el("path", { d: "M1300 1010 Q1310 860 1420 840 Q1560 860 1580 1010 Z", fill: "#7E7E88", ...SK(6) }, g); pe.y = 1100; // いわかげ
+    const pe = pup(g, makePeter, 1420, 980, .7, -1); el("path", { d: "M1300 1010 Q1310 860 1420 840 Q1560 860 1580 1010 Z", fill: texFill("t_stone.jpg", 1280, 830, 320, 200), ...SK(6) }, g); foam(g, 1440, 1000, 170); pe.y = 1100; // いわかげ
     return { cr, boat, B, hk, p1, p2, pe, ...wb(g0), cam: camera(g) }; },
-  p_ship(g0) { const g = el("g", {}, g0); sky(g, "phG", "#1E2A5A", "#E8A06A"); starField(g, 30, 300); const seaL = el("g", {}, g); seaWaves(seaL, 600, "#24405E", "#4E6E8E");
-    const water = el("g", {}, g); const cr = crocodile(water, 2000, 640, .6); const fallL = el("g", {}, g);
-    el("path", { d: "M-200 700 L1800 700 L1800 760 L-200 760 Z", fill: "#7A4E30", ...SK(5) }, g); for (let x = -160; x < 1800; x += 120) el("rect", { x, y: 640, width: 26, height: 120, fill: "#6E4428", ...SK(4) }, g); el("rect", { x: -200, y: 620, width: 2000, height: 26, fill: "#8A5E3A", ...SK(4) }, g); // てすり
-    el("path", { d: "M-200 760 L1800 760 L1800 1200 L-200 1200 Z", fill: "#A07A52", ...SK(5) }, g); for (let x = -200; x < 1800; x += 140) el("path", { d: `M${x} 760 L${x - 60} 1200`, ...NOF, stroke: "#8A6442", "stroke-width": 5 }, g);
+  p_ship(g0) { const g = el("g", {}, g0); const water = el("g", {}, g); const cr = crocodile(water, 2000, 640, .6); const fallL = el("g", {}, g);
+    el("path", { d: "M-200 700 L1800 700 L1800 760 L-200 760 Z", fill: "#5E3A24", ...SK(5) }, g); for (let x = -160; x < 1800; x += 120) el("rect", { x, y: 640, width: 26, height: 120, fill: "#6E4428", ...SK(4) }, g); el("rect", { x: -200, y: 620, width: 2000, height: 26, fill: "#8A5E3A", ...SK(4) }, g); // てすり
+    el("path", { d: "M-200 760 L1800 760 L1800 1200 L-200 1200 Z", fill: texFill("t_deck.jpg", -200, 740, 2000, 480), ...SK(5) }, g); 
     el("rect", { x: 1210, y: -200, width: 60, height: 1000, fill: "#6E4428", ...SK(6) }, g); el("path", { d: "M1000 -150 Q1240 -60 1480 -150 L1460 300 Q1240 360 1020 300 Z", fill: "#E8DFC8", ...SK(5) }, g);
     const plank = el("g", { transform: "translate(1500 0) scale(0 1)" }, g); el("rect", { x: 0, y: 610, width: 330, height: 26, rx: 4, fill: "#B88A5A", ...SK(4) }, plank); const pk = { v: 0 }; TICK.add(() => plank.setAttribute("transform", `translate(1500 0) scale(${pk.v.toFixed(3)} 1)`));
     const kids = [[makeWendy, 1060, .72], [makeJohn, 1150, .66], [makeMikey, 1350, .82], [() => makeLost(0), 1440, .6]].map(([mk, x, s]) => pup(g, mk, x, 1000, s, -1)); const rp = ropes(g, 1000, 1500);
@@ -5133,7 +5100,7 @@ const SCENES14 = {
 const ACTS_PP1 = [
   async st => { [[st.wen, "ウェンディ"], [st.jo, "ジョン"], [st.mi, "マイケル"]].forEach(([c, n], i) => setTimeout(() => { c.hop(.6); popWord(st.top, c.x, 560, n, "#5B6EA8", 56); blip(600 + i * 200, 900 + i * 200, .12, "triangle", .06); }, i * 700)); await wait(2.4); },
   async st => { const N = st.nana; N.x = 1900; await N.walkTo(1080, 1.8); N.face = -1; N.wag = 2; popWord(st.top, 1080, 560, "ナナ", "#C9853E", 70); N.hop(.5); },
-  async st => { const P = st.pe, N = st.nana; N.walkTo(1900, 1.4); sleepIn(st.wen, 200); sleepIn(st.jo, 290, 870); sleepIn(st.mi, 1400); show(P); P.x = 800; P.y = 360; flyOn(P, 1); popWord(st.top, 800, 440, "ひゅうっ！", "#6EA454", 80); blip(400, 1400, .4, "sine", .06);
+  async st => { const P = st.pe, N = st.nana; N.walkTo(1900, 1.4); sleepIn(st.wen); sleepIn(st.jo); sleepIn(st.mi); show(P); P.x = 800; P.y = 360; flyOn(P, 1); popWord(st.top, 800, 440, "ひゅうっ！", "#6EA454", 80); blip(400, 1400, .4, "sine", .06);
     await tw(P, "fy", 900, 1.6, ease.io); flyOn(P, 0); P.y = 1000; P.hop(.4); },
   async st => { const P = st.pe, S = st.shadow; P.flying = 0; P.y = 1000; show(S, .55); S.x = 1100; S.walkSpd = 14; await P.walkTo(500, 1.2); P.sp.head.t = 14; S.walkTo(1300, 1); await P.walkTo(950, 1.3); popWord(st.top, 900, 520, "ぼくの かげ……", "#6EA454", 56); },
   async st => { const P = st.pe, S = st.shadow; P.x = 950; S.x = 1300; show(S, .55); await S.walkTo(1000, .8); P.sp.armR.t = -60; await wait(.5); S.walkTo(1340, .6); await wait(.5); for (let i = 0; i < 3; i++) { tear(st.fx, 960, 700); await wait(.35); } P.sp.armR.t = 0; popWord(st.top, 950, 520, "しくしく", "#8EC8F0", 64); },
@@ -5176,7 +5143,7 @@ const ACTS_PP2 = [
   // かくれが
   async st => { const W = st.wen; W.x = 560; think(st.top, 700, 420, k => { el("rect", { x: 620, y: 400, width: 160, height: 110, fill: "#E9DCC6", ...SK(4) }, k); el("path", { d: "M600 404 L700 330 L800 404 Z", fill: "#8A4A3A", ...SK(4) }, k); el("rect", { x: 680, y: 430, width: 40, height: 50, fill: "#FFD27A", ...SK(3) }, k); el("circle", { cx: 760, cy: 470, r: 16, fill: "#E8C8D0", ...SK(3) }, k); }); W.sp.head.t = 10; },
   async st => { const W = st.wen; talk(W, 1.6); popWord(st.top, 560, 500, "かえりましょう", "#C9607A", 60); await wait(1); st.lost.concat([st.jo, st.mi]).forEach(c => c.hop(.6)); popWord(st.top, 1000, 560, "かえろう！", "#C9853E", 70); },
-  async st => { const kids = [st.wen, st.jo, st.mi, ...st.lost]; kids.forEach(c => c.walkTo(1500, 1.6)); await wait(1.4); st.pir.forEach((p, i) => { p.x = 1900 + i * 140; p.walkTo(1350 + i * 80, .6); }); await wait(.7); const cl = fightCloud(st.top, 1450, 820); st.cam.shake = .8; popWord(st.top, 1300, 480, "つかまった！", "#E5404F", 90); await wait(1.4); cl.remove();
+  async st => { const kids = [st.wen, st.jo, st.mi, ...st.lost]; kids.forEach(c => c.walkTo(1500, 1.6)); await wait(1.4); st.pir.forEach((p, i) => { p.x = 1900 + i * 140; p.walkTo(1350 + i * 80, .6); }); await wait(.7); const cl = fightCloud(st.top, 1450, 820); st.cam.shake = .8; popWord(st.top, 1140, 480, "つかまった！", "#E5404F", 90); await wait(1.4); cl.remove();
     kids.concat(st.pir).forEach(c => { c.x = 2200; }); },
   async st => { const P = st.pe, H = st.hk, N = st.night; [st.wen, st.jo, st.mi, ...st.lost, ...st.pir].forEach(c => c.x = 2200); P.x = 1260; P.y = 760; P.sp.lean.t = -80; P.happy = 1; st.tk.tx = 1360; st.tk.ty = 620; await tw(N, "v", .45, .8);
     H.x = -300; H.walkSpd = 4; await H.walkTo(940, 3); popWord(st.top, 900, 520, "そろり……", "#9E2A34", 60); },
@@ -5197,14 +5164,14 @@ const ACTS_PP3 = [
   async st => { const P = st.pe; P.x = 220; P.fy = 580; flyOn(P, 1); await flyTo(P, 1200, 860, 1.3); flyOn(P, 0); P.y = 1000; P.sp.armR.t = -100; for (const k of st.kids) { swordFlash(st.fx, k.x, 840); await wait(.2); } st.rp.setAttribute("opacity", 0); st.kids.forEach(k => { k.sp.eye.t = 1; k.hop(.7); }); P.sp.armR.t = 0; popWord(st.top, 1250, 500, "ほどけた！", "#5B8DD6", 80); },
   async st => { st.rp.setAttribute("opacity", 0); const cl = fightCloud(st.top, 760, 820); st.cam.shake = 1; for (let i = 0; i < 6; i++) { swordFlash(st.fx, 500 + Math.random() * 600, 700 + Math.random() * 200); await wait(.25); }
     cl.remove(); popWord(st.top, 800, 480, "わーっ！", "#E5404F", 100); await Promise.all(st.pir.map((p, i) => Promise.all([tw(p, "x", [-300, 1900, -300][i], 1), tw(p, "y", 400, 1)]))); },
-  async st => { const P = st.pe, H = st.hk; st.pir.forEach(p => p.x = 2200); H.sp.sq.t = 1; H.x = 700; H.face = 1; P.x = 1000; P.face = -1; P.y = 1000; flyOn(P, 0); for (let i = 0; i < 4; i++) { P.sp.armR.t = -90; H.sp.armR.t = -90; swordFlash(st.fx, 850, 820); popWord(st.top, 850, 560 - i * 20, "カキン！", "#5B6EA8", 70); await wait(.35); P.sp.armR.t = 0; H.sp.armR.t = 0; await wait(.2); } },
-  async st => { const P = st.pe, H = st.hk; H.x = 700; await Promise.all([tw(H, "x", 1450, 1.4), P.walkTo(1150, 1.4)]); H.face = -1; st.fallL.appendChild(H.root); await tw(H, "y", 1500, .6, ease.in); splashAt(st, 1450, 640); popWord(st.top, 1400, 500, "ざぶーん！", "#3E7E9E", 100); },
+  async st => { const P = st.pe, H = st.hk; st.pir.forEach(p => p.x = 2200); st.kids.forEach((k, i) => { k.x = 1180 + i * 105; }); holdSword(P, P.armR); holdSword(H, H.armL); H.sp.sq.t = 1; H.x = 700; H.face = 1; P.x = 940; P.face = -1; P.y = 1000; flyOn(P, 0); for (let i = 0; i < 4; i++) { P.sp.armR.t = -95; H.sp.armL.t = -95; swordFlash(st.fx, 820, 800); popWord(st.top, 850, 560 - i * 20, "カキン！", "#5B6EA8", 70); await wait(.35); P.sp.armR.t = -50; H.sp.armL.t = -50; await wait(.2); } P.sp.armR.t = -80; H.sp.armL.t = -80; },
+  async st => { const P = st.pe, H = st.hk; H.x = 700; [P, H].forEach(c => { c.sp.armR.t = 0; c.sp.armL.t = 0; }); await Promise.all([tw(H, "x", 1450, 1.4), P.walkTo(1080, 1.4)]); [P, H].forEach(c => c.sword && c.sword.setAttribute("opacity", 0)); H.face = -1; st.fallL.appendChild(H.root); await tw(H, "y", 1500, .6, ease.in); splashAt(st, 1450, 640); popWord(st.top, 1130, 500, "ざぶーん！", "#3E7E9E", 100); },
   async st => { const R = st.cr, H = st.hk; st.fallL.appendChild(H.root); H.y = 1180; H.x = 1100; H.face = 1; R.x = 700; R.face = 1; R.y = 650; await Promise.all([tw(H, "x", 2000, 2.6, ease.lin), tw(R, "x", 1800, 2.6, ease.lin), (async () => { for (let i = 0; i < 5; i++) { R.jaw = i % 2; await wait(.5); } })()]); popWord(st.top, 1300, 500, "たすけてー！", "#9E2A34", 70); },
   async st => { const P = st.pe; P.x = 1240; flyOn(P, 1, 0); await tw(P, "fy", 520, 1.4, ease.out); P.sp.armR.t = -160; P.sp.armL.t = 160; burstRays(st.fx, 1240, 360, 16, undefined, .5); popWord(st.top, 1000, 400, "コケコッコー！", "#E5404F", 100); chime(); st.kids.forEach(k => k.hop(.8)); },
   async st => { const C = st.cl; C.setAttribute("opacity", 1); let x = 0; TICK.add(dt => { x -= dt * 260; C.setAttribute("transform", `translate(${x.toFixed(0)} 0)`); if (x < -1400) return false; }); st.kids.forEach(k => k.hop(.6)); popWord(st.top, 800, 480, "ロンドンへ！", "#5B8DD6", 90); await wait(2); },
   // ダーリングけ
   async st => { const M = st.mom; show(M); [st.wen, st.jo, st.mi].forEach(c => show(c, 0)); M.x = 1120; M.face = -1; await wait(.6); M.sp.head.t = -10; popWord(st.top, 1060, 520, "まだかしら……", "#C9607A", 56); },
-  async st => { const M = st.mom; show(M); M.happy = 1; M.sp.head.t = 20; const kids = [[st.wen, 300], [st.jo, 500], [st.mi, 1300]]; for (const [c, x] of kids) { show(c); c.x = 800; c.y = 400; flyOn(c, 1); flyTo(c, x, 900, 1.2); await wait(.4); } await wait(1); kids.forEach(([c, x]) => { flyOn(c, 0); }); sleepIn(st.wen, 200); sleepIn(st.jo, 290, 870); sleepIn(st.mi, 1400); popWord(st.top, 800, 520, "そーっと", "#5B6EA8", 60); },
+  async st => { const M = st.mom; show(M); M.happy = 1; M.sp.head.t = 20; const kids = [[st.wen, 300], [st.jo, 500], [st.mi, 1300]]; for (const [c, x] of kids) { show(c); c.x = 800; c.y = 400; flyOn(c, 1); flyTo(c, x, 900, 1.2); await wait(.4); } await wait(1); kids.forEach(([c, x]) => { flyOn(c, 0); }); sleepIn(st.wen); sleepIn(st.jo); sleepIn(st.mi); popWord(st.top, 800, 520, "そーっと", "#5B6EA8", 60); },
   async st => { const M = st.mom; show(M); M.happy = 0; M.sp.head.t = 0; M.hop(.6); await wait(.4); for (let i = 0; i < 3; i++) { tear(st.fx, 1120, 700); await wait(.3); } [[st.wen, 300], [st.jo, 500], [st.mi, 1300]].forEach(([c, x]) => { show(c); flyOn(c, 0); wakeUp(c, x); c.walkTo(820 + Math.random() * 180, 1); }); await wait(1.1); hearts(st.top); chime(); popWord(st.top, 1000, 480, "おかえり！", "#E5607A", 90); },
   async st => { const L = st.lost; L.forEach((c, i) => { c.x = -200 - i * 120; c.walkTo(260 + i * 120, 1.8); }); await wait(1.9); L.forEach(c => c.hop(.7)); st.mom.hop(.5); popWord(st.top, 500, 520, "ようこそ！", "#C9853E", 80); },
   async st => { const P = st.pe, W = st.wen; show(P); P.x = 800; P.y = 560; flyOn(P, 1, 0); P.s = .5; W.x = 760; await W.walkTo(700, .6); W.face = 1; talk(W, 1.6); popWord(st.top, 620, 520, "いっしょに くらそう", "#C9607A", 56); },
@@ -5231,38 +5198,35 @@ function gardenIn(g, bloom) { sky(g, bloom ? "gbG" : "gdG", bloom ? "#9FD8F0" : 
   else { for (let i = 0; i < 18; i++) el("path", { d: `M${(i * 107) % 1800 - 100} 640 q-20 -70 10 -140 q20 -60 -10 -110`, ...NOF, stroke: "#6E5E4E", "stroke-width": 6, "stroke-linecap": "round" }, g); for (let i = 0; i < 40; i++) el("path", { d: "M0 -12 Q14 0 0 12 Q-14 0 0 -12 Z", fill: i % 2 ? "#5E7A4A" : "#6E8A5A", ...SK(2), transform: `translate(${(i * 83) % 1900 - 150} ${400 + (i * 29) % 230}) rotate(${i * 31})` }, g); }
 }
 const SCENES15 = {
-  g_manor(g0) { const g = el("g", {}, g0); sky(g, "gmG", "#A8B8C8", "#E8E4DA"); driftClouds(g, [[300, 200, 1.2, 14], [1100, 240, 1, 18]]); const mn = el("g", {}, g); manor(mn, 1150, 700, .55); moor(g, 720);
-    el("path", { d: "M-200 960 Q600 900 1000 820 Q1100 790 1150 700 L1180 700 Q1150 820 1060 880 Q700 1000 -200 1060 Z", fill: "#C9B89A", ...SK(4) }, g);
-    const ma = pup(g, makeMary, 420, 1000, .74, 1), mt = pup(g, makeMartha, 1900, 1000, .9, -1), cv = pup(g, makeCraven, 1900, 1000, .95, -1); const bag = el("g", {}, cv.armR.hand); el("rect", { x: 30, y: -100, width: 70, height: 50, rx: 8, fill: "#5A3A22", ...SK(4) }, bag);
-    const brow = el("path", { d: "M-24 -268 L-6 -260 M24 -268 L6 -260", ...NOF, ...SK(4) }, ma.head.g); return { ma, mt, cv, mn, brow, ...wb(g0), cam: camera(g) }; },
-  g_wall(g0) { const g = el("g", {}, g0); sky(g, "gwG", "#BFD8E6", "#F4EEDC"); driftClouds(g, [[500, 150, 1, 12]]); const W = gardenWall(g, 900, 900); el("path", { d: "M-200 900 L1800 900 L1800 1200 L-200 1200 Z", fill: "#7EA85A", ...SK(5) }, g); for (let i = 0; i < 14; i++) tuft(g, (i * 131) % 1800 - 100, 920 + (i * 23) % 60, .8);
-    const ky = rustyKey(g, 640, 990, 1); ky.setAttribute("opacity", 0); const ben = pup(g, makeBen, 1320, 1000, .92, -1); const sp = el("g", {}, ben.armR.hand); el("path", { d: "M46 -120 V20", ...NOF, stroke: "#8A6A44", "stroke-width": 9 }, sp); el("path", { d: "M30 20 L62 20 L58 60 L34 60 Z", fill: "#9AA0A8", ...SK(3) }, sp);
+  g_manor(g0) { const g = el("g", {}, g0); const ma = pup(g, makeMary, 420, 1000, .74, 1), mt = pup(g, makeMartha, 1900, 1000, .9, -1), cv = pup(g, makeCraven, 1900, 1000, .95, -1); const bag = el("g", {}, cv.armR.hand); el("rect", { x: 30, y: -100, width: 70, height: 50, rx: 8, fill: "#5A3A22", ...SK(4) }, bag);
+    const brow = el("path", { d: "M-24 -268 L-6 -260 M24 -268 L6 -260", ...NOF, ...SK(4) }, ma.head.g); return { ma, mt, cv, brow, ...wb(g0), cam: camera(g) }; },
+  g_wall(g0) { const g = el("g", {}, g0); const W = gardenDoor(g, 900, 900); const ky = rustyKey(g, 640, 990, 1); ky.setAttribute("opacity", 0); const ben = pup(g, makeBen, 1320, 1000, .92, -1); const sp = el("g", {}, ben.armR.hand); el("path", { d: "M46 -120 V20", ...NOF, stroke: "#8A6A44", "stroke-width": 9 }, sp); el("path", { d: "M30 20 L62 20 L58 60 L34 60 Z", fill: "#9AA0A8", ...SK(3) }, sp);
     const rb = robin(g, 1180, 700, 1.1); rb.face = -1; const ma = pup(g, makeMary, 380, 1000, .74, 1), cv = pup(g, makeCraven, -300, 1000, .95, 1), co = pup(g, makeColin, 900, 1000, .7, 1), dk = pup(g, makeDickon, 900, 1000, .72, 1); [co, dk].forEach(c => show(c, 0));
     return { W, ky, ben, rb, ma, cv, co, dk, ...wb(g0), cam: camera(g) }; },
-  g_dead(g0) { const g = el("g", {}, g0); gardenIn(g, 0); const spr = el("g", {}, g); const sprouts = [300, 450, 620, 780, 960, 1120, 1250].map((x, i) => { const k = sprout(spr, x, 760 + (i % 3) * 60, 0); return { k, x, y: 760 + (i % 3) * 60, s: { v: 0 } }; });
+  g_dead(g0) { const g = el("g", {}, g0);  const spr = el("g", {}, g); const sprouts = [300, 450, 620, 780, 960, 1120, 1250].map((x, i) => { const k = sprout(spr, x, 760 + (i % 3) * 60, 0); return { k, x, y: 760 + (i % 3) * 60, s: { v: 0 } }; });
     TICK.add(() => sprouts.forEach(S => S.k.setAttribute("transform", `translate(${S.x} ${S.y}) scale(${S.s.v.toFixed(3)})`)));
     const ma = pup(g, makeMary, -200, 1000, .74, 1), dk = pup(g, makeDickon, 1900, 1000, .72, -1); const sq = el("g", { opacity: 0 }, g); squirrel(sq, 0, 0, 1, -1); const sqS = { x: 1900 }; TICK.add(() => sq.setAttribute("transform", `translate(${sqS.x} 1000)`));
     const rb = robin(g, 1300, 300, .9); rb.face = -1; rb.k.setAttribute("opacity", 0);
     return { sprouts, ma, dk, sq, sqS, rb, ...wb(g0), cam: camera(g) }; },
-  g_hall(g0) { const g = el("g", {}, g0); el("rect", { x: -200, y: -200, width: 2000, height: 1400, fill: "#3A2E34" }, g); for (let x = -100; x < 1800; x += 420) { el("rect", { x, y: 420, width: 180, height: 400, rx: 8, fill: "#2A2026", ...SK(5) }, g); el("rect", { x: x + 230, y: 380, width: 120, height: 160, fill: "#5A4A3E", ...SK(4) }, g); el("ellipse", { cx: x + 290, cy: 450, rx: 34, ry: 44, fill: "#8A7A6A" }, g); }
-    el("path", { d: "M-200 860 L1800 860 L1800 1200 L-200 1200 Z", fill: "#5A2E34", ...SK(5) }, g); const win = el("rect", { x: 1300, y: 200, width: 160, height: 220, fill: "#1E2440", ...SK(5) }, g);
-    const dark = fadeRect(el("g", {}, g), "#05040A", .45); const ma = pup(g, makeMary, -200, 1000, .74, 1); candle(ma); return { ma, dark, win, ...wb(g0), cam: camera(g) }; },
-  g_colin(g0) { const g = el("g", {}, g0); room(g, "#5A4A5E", "#4A3A3E"); el("rect", { x: 820, y: 360, width: 560, height: 40, fill: "#7A3A4A", ...SK(5) }, g); el("path", { d: "M820 400 Q860 600 840 760 M1380 400 Q1340 600 1360 760", ...NOF, stroke: "#9A4A5A", "stroke-width": 30 }, g);
-    el("rect", { x: 820, y: 760, width: 560, height: 140, rx: 16, fill: "#E8DCD2", ...SK(5) }, g); el("ellipse", { cx: 1300, cy: 760, rx: 70, ry: 30, fill: "#FFFFFF", ...SK(4) }, g);
-    const co = pup(g, makeColin, 1180, 820, .7, -1); co.sp.lean.t = -80; el("rect", { x: 900, y: 790, width: 380, height: 90, rx: 18, fill: "#C9B8D9", ...SK(5) }, g); // かけぶとん
-    const dark = fadeRect(el("g", {}, g), "#05040A", .35); const ma = pup(g, makeMary, 300, 1000, .74, 1); candle(ma); return { co, ma, dark, ...wb(g0), cam: camera(g) }; },
-  g_bloom(g0) { const g = el("g", {}, g0); gardenIn(g, 1); const ch = { k: wheelchair(g, 0, 0, .9), on: 1 };
+  g_hall(g0) { const g = el("g", {}, g0); const win = el("path", { d: "M1262 70 Q1240 60 1232 160 V496 H1318 V120 Q1300 60 1262 70 Z", fill: "none", opacity: .75 }, g);
+    const dark = fadeRect(el("g", {}, g), "#05040A", .04); const ma = pup(g, makeMary, -200, 1000, .74, 1); candle(ma); ma.noTint = 1; return { ma, dark, win, ...wb(g0), cam: camera(g) }; },
+  g_colin(g0) { const g = el("g", {}, g0); const wood = texFill("t_deck.jpg", 700, 560, 760, 460); // りっぱな ベッド
+    el("path", { d: "M1372 960 V600 Q1404 556 1436 600 V960 Z", fill: wood, ...SK(5) }, g); el("circle", { cx: 1404, cy: 570, r: 20, fill: "#8A5230", ...SK(4) }, g);
+    el("rect", { x: 812, y: 868, width: 580, height: 62, rx: 8, fill: wood, ...SK(5) }, g); el("rect", { x: 830, y: 780, width: 556, height: 100, rx: 22, fill: "#EFE6DA", ...SK(5) }, g); el("path", { d: "M1230 786 Q1222 730 1290 728 Q1376 724 1374 786 Z", fill: "#FFFFFF", ...SK(4) }, g);
+    const co = pup(g, makeColin, 1180, 820, .7, -1); co.sp.lean.t = -80; const bk = el("g", {}, g); el("path", { d: "M836 800 Q850 752 960 760 Q1090 742 1200 768 Q1236 780 1230 900 L836 900 Z", fill: "#7E5E9A", ...SK(5) }, bk); el("path", { d: "M836 800 Q850 752 960 760 Q1090 742 1200 768 L1204 792 Q1080 768 960 784 Q860 780 838 822 Z", fill: "#D9C6E6", ...SK(3) }, bk);
+    for (let i = 0; i < 7; i++) el("path", { d: `M${860 + i * 54} 896 l40 -90 M${860 + i * 54} 806 l40 90`, ...NOF, stroke: "#C9A8DC", "stroke-width": 3, opacity: .55 }, bk);
+    el("path", { d: "M800 960 V700 Q824 668 848 700 V960 Z", fill: wood, ...SK(5) }, g); // かけぶとん
+    const dark = fadeRect(el("g", {}, g), "#05040A", .14); const ma = pup(g, makeMary, 300, 1000, .74, 1); candle(ma); ma.noTint = 1; return { co, ma, dark, ...wb(g0), cam: camera(g) }; },
+  g_bloom(g0) { const g = el("g", {}, g0);  const ch = { k: wheelchair(g, 0, 0, .9), on: 1 };
     const co = pup(g, makeColin, 600, 1000, .7, 1), dk = pup(g, makeDickon, 420, 1000, .72, 1), ma = pup(g, makeMary, 900, 1000, .74, -1), cv = pup(g, makeCraven, 1900, 1000, .95, -1); co.baseY = 1000; sitDown(co, 1, 40); chairFollow(co, ch, -10);
     const rb = robin(g, 1200, 560, .9); rb.face = -1; return { co, dk, ma, cv, ch, rb, ...wb(g0), cam: camera(g) }; },
-  g_lake(g0) { const g = el("g", {}, g0); sky(g, "glG", "#E8906A", "#FDE0B8"); mountains(g, [[560, 120, "#8A7AA0", 2], [620, 80, "#6E6A8E", 5]]); el("rect", { x: -200, y: 640, width: 2000, height: 200, fill: "#6E8AB0" }, g);
-    for (let i = 0; i < 10; i++) el("path", { d: `M${200 + i * 140} ${680 + (i % 3) * 40} h70`, ...NOF, stroke: "#FFE0B0", "stroke-width": 4, opacity: .6 }, g); el("path", { d: "M-200 820 L1800 820 L1800 1200 L-200 1200 Z", fill: "#7A8A5E", ...SK(5) }, g);
-    el("rect", { x: 560, y: 900, width: 300, height: 24, rx: 6, fill: "#7A4E2E", ...SK(4) }, g); el("path", { d: "M590 924 V1000 M830 924 V1000", ...NOF, ...SK(8) }, g);
+  g_lake(g0) { const g = el("g", {}, g0); el("rect", { x: 560, y: 900, width: 300, height: 24, rx: 6, fill: "#7A4E2E", ...SK(4) }, g); el("path", { d: "M590 924 V1000 M830 924 V1000", ...NOF, ...SK(8) }, g);
     const cv = pup(g, makeCraven, 700, 1000, .95, 1); cv.baseY = 1000; sitDown(cv, 1, 60); cv.happy = 1; return { cv, ...wb(g0), cam: camera(g) }; },
 };
 const ACTS_HZ1 = [
   async st => { const M = st.ma; M.sp.armL.t = 40; M.sp.armR.t = -40; M.sp.head.t = -10; popWord(st.top, 420, 520, "ぷんっ", "#7A6E9A", 80); await wait(.8); M.face = -1; await wait(.6); M.face = 1; },
   async st => { const M = st.ma; M.sp.armL.t = 0; M.sp.armR.t = 0; await M.walkTo(760, 2.2); M.sp.head.t = 10; popWord(st.top, 1100, 480, "おおきな やしき……", "#5A5A6E", 56); },
-  async st => { const C = st.cam; C.cx = 1150; C.cy = 600; await tw(C, "z", 1.6, 1.4); for (let i = 0; i < 6; i++) { sparkleBurst(st.fx, 900 + Math.random() * 500, 460 + Math.random() * 160, 3, ["#FFD27A"]); await wait(.2); } popWord(st.top, 1150, 420, "へやが ひゃく！", "#5A5A6E", 64); await wait(.6); tw(C, "z", 1, .8); },
+  async st => { const C = st.cam; show(st.ma, 0); C.cx = 1270; C.cy = 520; await tw(C, "z", 1.6, 1.4); for (let i = 0; i < 6; i++) { sparkleBurst(st.fx, 1000 + Math.random() * 540, 420 + Math.random() * 160, 3, ["#FFD27A"]); await wait(.2); } popWord(st.top, 1150, 420, "へやが ひゃく！", "#5A5A6E", 64); await wait(.6); await tw(C, "z", 1, .8); show(st.ma); },
   async st => { const V = st.cv; V.x = 1500; await V.walkTo(1950, 2.2); popWord(st.top, 1300, 520, "また たびへ……", "#2B2B36", 56); },
   async st => { const T = st.mt; T.x = 1900; await T.walkTo(1050, 1.8); T.face = -1; T.hop(.6); T.happy = 1; popWord(st.top, 1050, 520, "マーサ", "#5A6E8A", 70); },
   async st => { const T = st.mt; T.x = 1050; talk(T, 2.2); T.sp.armR.t = -120; windGust(st.top); popWord(st.top, 1050, 480, "そとで あそびなせえ", "#5A6E8A", 56); st.ma.sp.head.t = 12; },
@@ -5293,7 +5257,7 @@ const ACTS_HZ2 = [
   async st => { const D = st.dk; talk(D, 2); D.sp.armR.t = -60; for (const S of st.sprouts.slice(4)) { tw(S.s, "v", 1, .5, ease.back); await wait(.3); } popWord(st.top, 1100, 500, "よみがえるよ", "#7A8E4E", 64); },
   async st => { const M = st.ma, D = st.dk; st.sprouts.forEach(S => S.s.v = 1); for (let i = 0; i < 4; i++) { M.sp.lean.t = 40; D.sp.lean.t = 40; weedFly(st.fx, M.x + 20, 900); weedFly(st.fx, D.x - 20, 900); await wait(.4); M.sp.lean.t = 0; D.sp.lean.t = 0; await wait(.25); }
     st.sprouts.forEach(S => tw(S.s, "v", 1.6, .6, ease.back)); popWord(st.top, 800, 480, "ないしょの にわしごと", "#5E9A4E", 60); },
-  async st => { const D = st.dark; for (let i = 0; i < 2; i++) { st.win.setAttribute("fill", "#E8F0FF"); flash(st.top, .5); boom(); await wait(.15); st.win.setAttribute("fill", "#1E2440"); await wait(.8); } popWord(st.top, 1300, 520, "えーん……", "#8EC8F0", 70); },
+  async st => { const D = st.dark; for (let i = 0; i < 2; i++) { st.win.setAttribute("fill", "#E8F0FF"); flash(st.top, .5); boom(); await wait(.15); st.win.setAttribute("fill", "none"); await wait(.8); } popWord(st.top, 1300, 520, "えーん……", "#8EC8F0", 70); },
   async st => { const M = st.ma; M.walkSpd = 5; await M.walkTo(1100, 3.2); M.sp.head.t = 10; popWord(st.top, 900, 520, "そろり、そろり", "#FFD27A", 56); },
   async st => { const C = st.cam, Co = st.co; C.z = 1.2; C.cx = 1100; C.cy = 760; await tw(C, "z", 1, 1.4); popWord(st.top, 1100, 520, "だれか いる……", "#FFD27A", 60); },
   async st => { const Co = st.co, M = st.ma; Co.sp.lean.t = -40; Co.sp.eye.t = 1.5; Co.hop(.4); talk(Co, 1.2); await wait(1.4); talk(M, 1.2); popWord(st.top, 1000, 480, "ゆうれい？", "#C9B8D9", 70); await wait(1); popWord(st.top, 360, 520, "メアリよ", "#C9607A", 70); },
@@ -5316,7 +5280,7 @@ const ACTS_HZ3 = [
   async st => { const Co = st.co; sitDown(Co, 0); st.ch.on = 0; [-1, 1].forEach(sd => el("circle", { cx: sd * 26, cy: -232, r: 12, fill: "#FF8FA3", opacity: .7 }, Co.head.g)); Co.happy = 1; sparkleBurst(st.fx, Co.x, 620, 12, ["#FFB3C1", "#FFE27A"]); popWord(st.top, Co.x, 460, "ばらいろ", "#E5607A", 70); },
   async st => { [st.co, st.dk, st.ma].forEach(c => { c.sp.armR.t = -150; }); sitDown(st.co, 0); st.ch.on = 0; popWord(st.top, 800, 460, "しーっ！ ないしょ", "#5B6EA8", 70); await wait(1.2); [st.co, st.dk, st.ma].forEach(c => { c.sp.armR.t = 0; c.happy = 1; }); },
   async st => { const C = st.cam; C.z = 1.2; C.cx = 900; C.cy = 700; await tw(C, "z", 1, 2); for (let i = 0; i < 2; i++) { popWord(st.top, 760, 640, "すう……", "#6E6A8E", 50); await wait(.8); } },
-  async st => { const V = st.cv; think(st.top, 880, 440, k => { el("rect", { x: 700, y: 380, width: 360, height: 200, rx: 20, fill: "#C9E8B0", ...SK(3) }, k); for (let i = 0; i < 6; i++) rose(k, 740 + i * 56, 520 - (i % 2) * 40, .8, ["#E5607A", "#F2C64E"][i % 2]); }); await wait(.8); popWord(st.top, 760, 700, "にわに いますよ", "#C9607A", 56); },
+  async st => { const V = st.cv; think(st.top, 880, 440, k => { const c = el("clipPath", { id: "dreamC" }, k); el("rect", { x: 690, y: 370, width: 380, height: 220, rx: 60 }, c); el("image", { href: PAINT_DIR + "hz_bloom.jpg", x: 680, y: 362, width: 400, height: 250, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#dreamC)" }, k); }); await wait(.8); popWord(st.top, 760, 700, "にわに いますよ", "#C9607A", 56); },
   async st => { const V = st.cv; V.happy = 0; V.sp.eye.t = 1.4; V.hop(.4); await wait(.4); sitDown(V, 0); V.y = 1000; await V.walkTo(1900, 2); },
   async st => { const W = st.W, V = st.cv; W.lift = 1; [st.ma].forEach(c => show(c, 0)); show(st.ben, 0); st.rb.k.setAttribute("opacity", 0); V.x = -300; await V.walkTo(520, 2); V.face = 1; for (let i = 0; i < 3; i++) { popWord(st.top, 900 + i * 80, 560 - i * 40, "あはは", "#E5A04E", 56); await wait(.4); } V.sp.head.t = 10; },
   async st => { const W = st.W, Co = st.co; W.lift = 1; show(st.ma, 0); show(st.ben, 0); st.rb.k.setAttribute("opacity", 0); st.cv.x = 520; st.cv.face = 1; W.door.setAttribute("transform", "translate(810 900) scale(.15 1)"); popWord(st.top, 900, 480, "ばたん！", "#6E4A2E", 90); boom(); show(Co); Co.x = 900; Co.face = -1; Co.walkSpd = 12; await Co.walkTo(680, .9); },
@@ -5324,7 +5288,7 @@ const ACTS_HZ3 = [
   async st => { const V = st.cv; show(st.ma, 0); show(st.ben, 0); show(st.co); V.bigSurprise(st.top, 520, 560); await wait(.6); popWord(st.top, 520, 520, "コリン……！？", "#2B2B36", 64); },
   async st => { const Co = st.co, M = st.ma, D = st.dk; show(st.ben, 0); show(Co); talk(Co, 1.8); popWord(st.top, 700, 460, "はしれるんだよ！", "#E5607A", 70); show(M); show(D); M.x = 900; D.x = 900; await Promise.all([M.walkTo(1000, .8), D.walkTo(1160, 1)]); M.face = -1; D.face = -1; M.hop(.5); D.hop(.5); },
   async st => { const V = st.cv, Co = st.co; show(st.ben, 0); show(Co); show(st.ma); show(st.dk); Co.x = 680; await Promise.all([V.walkTo(600, .6)]); V.face = 1; Co.face = -1; V.sp.armR.t = -60; V.sp.armL.t = 60; for (let i = 0; i < 2; i++) { tear(st.fx, 600, 700); await wait(.3); } hearts(st.top); chime(); popWord(st.top, 640, 460, "ぎゅっ", "#E5607A", 90); },
-  async st => { const Co = st.co, V = st.cv; sitDown(Co, 0); Co.y = 1000; st.ch.on = 0; show(V); V.x = 1150; V.face = -1; Co.x = 900; hearts(st.top); burstRays(st.fx, 800, 500, 20, "#FFF6C8", .5); sparkleBurst(st.fx, 800, 600, 24); chime(); popWord(st.top, 800, 440, "よみがえった！", "#5E9A4E", 90); },
+  async st => { const Co = st.co, V = st.cv; sitDown(Co, 0); Co.y = 1000; st.ch.on = 0; show(V); V.x = 1180; V.face = -1; Co.x = 1040; Co.face = 1; st.ma.x = 860; hearts(st.top); burstRays(st.fx, 800, 500, 20, "#FFF6C8", .5); sparkleBurst(st.fx, 800, 600, 24); chime(); popWord(st.top, 800, 440, "よみがえった！", "#5E9A4E", 90); },
   async st => { const Co = st.co, V = st.cv, M = st.ma, D = st.dk; sitDown(Co, 0); Co.y = 1000; st.ch.on = 0; show(V); [[M, 300], [Co, 440], [V, 600], [D, 140]].forEach(([c, x]) => { c.x = x; }); hearts(st.top); await Promise.all([M, Co, V, D].map(c => c.walkTo(c.x + 900, 4))); },
 ];
 
@@ -5691,6 +5655,93 @@ Object.assign(PAINT_CFG, {
     post: g => [...g.children].forEach(n => { const d = n.getAttribute && (n.getAttribute("d") || ""); if (/^M-200 900 Q300 860|^M40 910|^M640 905/.test(d) || (n.tagName === "ellipse" && n.getAttribute("fill") === "#8AA65E")) n.setAttribute("display", "none"); }) },
   hamburg: { f: "z_eikoku.jpg", tex: ["bunting"], fx: { ...FX_EU, clouds: null, petals: 8 } },
 });
+
+/* ================= 描いた 背景 その2（きかんしゃ・せかいいっしゅう・のっぺらぼう・ピーター・はなぞの） =================
+   場面の 関数から ベクターの 背景は けして ある。ここで 絵・足もとの かげ・光の いろ・空気の うごきを たす。
+   絵は カメラの グループ（g0 の さいしょの g）の なかに いれるので、ズームや ゆれにも ついて くる。 */
+function texFill(file, x, y, w, h) { // 質感の 絵を 塗りに つかう（甲板・がけ・くさ）
+  const id = "tx_" + file.replace(/\W/g, "_") + [x, y, w, h].join("_").replace(/-/g, "m"); if (!document.getElementById(id)) { const p = el("pattern", { id, patternUnits: "userSpaceOnUse", x, y, width: w, height: h }, defs); el("image", { href: PAINT_DIR + file, x: 0, y: 0, width: w, height: h, preserveAspectRatio: "none" }, p); }
+  return `url(#${id})`; }
+function bgLayer(g, file, box = [-48, -30, 1696, 1060]) { const k = el("g", {}, g); el("image", { href: PAINT_DIR + file, x: box[0], y: box[1], width: box[2], height: box[3], preserveAspectRatio: "xMidYMid slice" }, k); return k; }
+function frontWave(g, y, file) { // てまえの 波：描いた 海の 下の ほうを 波がたに きって ゆらす（船の 足もとを かくす）
+  const p = el("path", { fill: paintPattern(file), stroke: "#FFFFFF", "stroke-opacity": .55, "stroke-width": 5 }, g);
+  TICK.add(() => { const t = now(); let d = `M-260 1300 L-260 ${y}`; for (let i = 0; i < 9; i++) { const x = -260 + i * 240; d += ` q120 ${(-46 - Math.sin(t * 1.4 + i) * 18).toFixed(1)} 240 0`; } p.setAttribute("d", d + " L1900 1300 Z"); p.setAttribute("transform", `translate(${(Math.sin(t * .7) * 40).toFixed(1)} ${(Math.sin(t * 1.3) * 8).toFixed(1)})`); }); return p; }
+function fadeRays(g, col) { // ひかりの すじを そとへ いくほど うすく（rays() の すぐ あとに よぶ）
+  const id = "rf" + col.replace("#", ""); if (!document.getElementById(id)) { const r = el("radialGradient", { id, gradientUnits: "userSpaceOnUse", cx: 0, cy: 0, r: 950 }, defs); [[0, 1], [.25, .75], [1, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": col, "stop-opacity": a }, r)); }
+  g.lastElementChild.querySelectorAll("path").forEach(p => p.setAttribute("fill", `url(#${id})`)); }
+function foam(g, x, y, w) { // 船の 水ぎわの しろい 泡
+  const p = el("path", { fill: "#FFFFFF", opacity: .75 }, g); TICK.add(() => { const t = now(); let d = `M${x - w} ${y}`; const n = 8, s = w * 2 / n; for (let i = 0; i < n; i++) d += ` q${s / 2} ${(-13 - Math.sin(t * 3 + i * 1.7) * 5).toFixed(1)} ${s} 0`; p.setAttribute("d", d + ` Q${x} ${y + 26} ${x - w} ${y} Z`); }); return p; }
+function gardenDoor(g, y, doorX) { // ひみつの はなぞのの とびら（かべは 描いた 絵）。W.lift で ツタが めくれる
+  const id = "gdoor", arch = `M${doorX - 90} ${y} V${y - 260} Q${doorX} ${y - 330} ${doorX + 90} ${y - 260} V${y} Z`;
+  if (!document.getElementById(id)) { const c = el("clipPath", { id }, defs); el("path", { d: arch }, c); }
+  const k = el("g", {}, g); el("path", { d: `M${doorX - 116} ${y} V${y - 268} Q${doorX} ${y - 366} ${doorX + 116} ${y - 268} V${y} Z`, fill: "#8E8578", ...SK(5) }, k); // 石の わく
+  const inn = el("g", { "clip-path": `url(#${id})` }, k); el("image", { href: PAINT_DIR + "hz_bloom.jpg", x: doorX - 330, y: y - 350, width: 600, height: 375, preserveAspectRatio: "xMidYMid slice" }, inn);
+  const door = el("g", { transform: `translate(${doorX} ${y})` }, k); el("path", { d: "M-90 0 V-260 Q0 -330 90 -260 V0 Z", fill: texFill("t_deck.jpg", -260, -340, 420, 420), ...SK(6) }, door); el("path", { d: "M-90 0 V-260 Q0 -330 90 -260 V0 Z", fill: "#3E2412", opacity: .38 }, door);
+  [-210, -60].forEach(yy => el("path", { d: `M-86 ${yy} H34 q18 -2 24 -14`, ...NOF, stroke: "#2E2A2E", "stroke-width": 11, "stroke-linecap": "round" }, door));
+  el("circle", { cx: 58, cy: -138, r: 13, fill: "#C9A25E", ...SK(3) }, door); el("rect", { x: 50, y: -112, width: 14, height: 24, rx: 5, fill: EI }, door);
+  const curtain = el("g", {}, k); el("image", { href: PAINT_DIR + "hz_ivy.webp", x: doorX - 208, y: y - 440, width: 417, height: 500 }, curtain); // かべの 絵の ツタを 葉の かたちに 切りぬいた もの
+  const W = { door, curtain, lift: 0, doorX, y }; TICK.add(() => { const sw = Math.sin(now() * 2) * 4; curtain.setAttribute("transform", `translate(${(W.lift * 170 + sw).toFixed(1)} ${(-W.lift * 120).toFixed(1)}) rotate(${(W.lift * 24).toFixed(1)} ${doorX + 110} ${y - 330})`); }); return W; }
+const T_NIGHT = "0.74 0 0 0 0  0 .80 0 0 .01  0 0 1.02 0 .05  0 0 0 1 0", T_DIM = "0.88 0 0 0 0  0 .84 0 0 0  0 0 .90 0 .01  0 0 0 1 0", T_FOG = "0.95 0 0 0 0  0 .97 0 0 0  0 0 1.02 0 .01  0 0 0 1 0";
+const V_NIGHT = ["#070B22", .42], V_ROOM = ["#2A1A0E", .38], M_NIGHT = [14, [0, 450, 1600, 500], "#E9F59A", [2, 4]], M_DUST = [20, [100, 260, 1400, 700], "#FFF6D6", [2, 4.5]];
+const PAINT2 = {
+  eg_run: { f: "eg_run.jpg", fx: { clouds: [[500, 120, .9, 10]], motes: [12, [0, 300, 1600, 650]], grass: [[-40, 1660, 1045, 46, GRASS]] } },
+  eg_stop: { f: "eg_stop.jpg", fx: { clouds: [[700, 170, .9, 9]], motes: [10, [0, 300, 1600, 650]] } },
+  eg_climb: { f: "eg_climb.jpg", fx: { clouds: [[300, 120, 1, 12], [1200, 170, .9, 16]] } },
+  eg_top: { f: "eg_top.jpg", fx: { motes: [22, [0, 300, 1600, 600], "#FFF0B0", [2, 5]], tint: TINT_EVE } },
+  eg_town: { f: "eg_town.jpg", fx: { clouds: [[500, 130, 1, 9]], motes: [12, [0, 300, 1600, 650]], grass: [[-40, 1660, 1050, 40, GRASS]] } },
+  s_club: { f: "s_club.jpg", fx: { motes: M_DUST, tint: TINT_ROOM, vig: V_ROOM } },
+  s_home: { f: "s_home.jpg", fx: { beams: [560, 160, [[.95, .1, 1200], [1.15, .08, 1200]], "#FFF6D0", .3], motes: M_DUST, vig: ["#5A4028", .26] } },
+  s_station: { f: "s_station.jpg", fx: { beams: [800, 60, [[1.35, .08, 1100], [1.65, .1, 1100], [1.95, .07, 1100]], "#FFF6E0", .24], motes: M_DUST } },
+  s_ship: { f: "s_sea.jpg", fx: { clouds: [[600, 110, .9, 14]], glints: [-40, 1660, 640, 980, 26] } },
+  s_suez: { f: "s_suez.jpg", fx: { glints: [500, 1560, 540, 670, 16], motes: [16, [0, 300, 1600, 650], "#FFE9B0", [2, 4]] } },
+  s_train: { f: "s_india.jpg", fx: { motes: [12, [0, 300, 1600, 650]], grass: [[-40, 1660, 1050, 40, GRASS]] } },
+  s_jungle: { f: "s_jungle.jpg", fx: { beams: [900, 60, [[1.75, .08, 1200], [1.95, .1, 1200], [2.15, .07, 1200]], "#FFF8D0", .3], leaves: 9, motes: [22, [200, 260, 1200, 700]], grass: [[-40, 1660, 1055, 36, ["#3E7A4A", "#4E8A52", "#2E6A44"]]] } },
+  s_temple: { f: "s_temple.jpg", fx: { tint: "0.92 .04 0 0 .01  0 .82 0 0 0  0 0 .86 0 .02  0 0 0 1 0", motes: [18, [500, 500, 600, 500], "#FFB45E", [2, 4]], vig: V_NIGHT } },
+  s_hk: { f: "s_hk.jpg", fx: { glints: [-40, 1660, 540, 800, 18], tint: T_DIM, vig: V_NIGHT } },
+  s_inn: { f: "s_inn.jpg", fx: { motes: [16, [200, 260, 1200, 700], "#FFD9A0", [2, 4]], tint: TINT_ROOM, vig: V_ROOM } },
+  s_storm: { f: "s_storm.jpg", fx: { tint: T_DIM, vig: ["#0A0E1A", .45] }, shadow: false },
+  s_yokohama: { f: "s_yokohama.jpg", fx: { clouds: [[600, 110, .8, 8]], motes: [10, [0, 300, 1600, 650]] } },
+  s_circus: { f: "s_circus.jpg", fx: { motes: M_DUST, tint: TINT_ROOM, vig: V_ROOM } },
+  s_prairie: { f: "s_prairie.jpg", fx: { motes: [14, [0, 400, 1600, 550]], grass: [[-40, 1660, 1070, 60, ["#D9A94E", "#C98F3E", "#E8C878"]]] } },
+  s_bridge: { f: "s_bridge.jpg", fx: { clouds: [[600, 130, .9, 12]] } },
+  s_snow: { f: "s_snow.jpg", fx: { tint: T_FOG, vig: ["#6A7A96", .26] } },
+  s_ny: { f: "s_ny.jpg", fx: { glints: [-40, 1660, 520, 800, 22] } },
+  s_liverpool: { f: "s_liverpool.jpg", fx: { tint: T_FOG, vig: ["#3A4454", .32] } },
+  s_home2: { f: "s_home2.jpg", fx: { motes: M_DUST, tint: TINT_ROOM, vig: V_ROOM } },
+  n_saka: { f: "np_saka.jpg", fx: { glints: [400, 1660, 660, 790, 14], tint: "0.90 .02 0 0 .01  0 .88 0 0 .01  0 0 .98 0 .04  0 0 0 1 0", vig: ["#04060F", .38] } },
+  n_yatai: { f: "np_yatai.jpg", fx: { tint: "0.90 .03 0 0 .01  0 .84 0 0 0  0 0 .88 0 .02  0 0 0 1 0", vig: ["#04060F", .4] } },
+  p_room: { f: "pp_room.jpg", fx: { motes: [18, [500, 260, 600, 600], "#FFF6C8", [2, 4]], tint: TINT_ROOM, vig: ["#2A1A3E", .34] } },
+  p_sky: { fx: { tint: T_DIM, vig: V_NIGHT }, shadow: false },
+  p_isle: { f: "pp_isle.jpg", fx: { glints: [500, 1660, 640, 1000, 26], tint: TINT_EVE }, shadow: false },
+  p_forest: { f: "pp_forest.jpg", fx: { beams: [800, 40, [[1.4, .08, 1100], [1.65, .1, 1100]], "#FBFFD8", .3], motes: [24, [200, 300, 1200, 650], "#F4FFB8", [2, 5]], leaves: 7 } },
+  p_den: { f: "pp_den.jpg", fx: { motes: M_DUST, tint: TINT_ROOM, vig: V_ROOM } },
+  p_lagoon: { f: "pp_lagoon.jpg", fx: { clouds: [[600, 140, .8, 9]], glints: [-40, 1660, 640, 1040, 30] }, shadow: false },
+  p_ship: { f: "pp_sea.jpg", fx: { tint: "1 .03 0 0 .01  0 .90 0 0 .01  0 0 .92 0 .02  0 0 0 1 0", vig: ["#1A1436", .4] } },
+  g_manor: { f: "hz_manor.jpg", fx: { tint: T_FOG, vig: ["#3A3E54", .32], grass: [[-40, 1660, 1060, 44, ["#7E8A6A", "#8E7AA0", "#9AA47E"]]] } },
+  g_wall: { f: "hz_wall.jpg", kb: { box: [-128, -28, 1856, 1160] }, fx: { motes: [12, [0, 300, 1600, 650]], grass: [[-40, 1660, 1055, 44, GRASS]] } },
+  g_dead: { f: "hz_dead.jpg", fx: { motes: [14, [0, 300, 1600, 650], "#FFFFFF", [2, 4]], tint: T_FOG, vig: ["#4A4450", .34] } },
+  g_hall: { f: "hz_hall.jpg", fx: { tint: T_DIM, vig: ["#05040E", .36] } },
+  g_colin: { f: "hz_colin.jpg", fx: { motes: [14, [0, 400, 1200, 500], "#FFCF8A", [2, 4]], tint: "0.96 .02 0 0 0  0 .90 0 0 0  0 0 .92 0 .01  0 0 0 1 0", vig: ["#120A1C", .45] } },
+  g_bloom: { f: "hz_bloom.jpg", fx: { beams: [300, -40, [[.85, .07, 1400], [1.05, .06, 1400]], "#FFF8D0", .3], petals: 14, motes: [26, [0, 260, 1600, 700]] } },
+  g_lake: { f: "hz_lake.jpg", fx: { glints: [-40, 1660, 540, 780, 22], tint: TINT_EVE, vig: ["#2E1E44", .34] } },
+};
+PAINT2.s_sea = { ...PAINT2.s_ship, f0: 1 }; // s_sea は s_ship を よぶので 二重に ぬらない（さきよみ用）
+const PAINT2_MORE = { p_sky: ["pp_isle2.jpg", "pp_sky.jpg"], p_ship: ["t_deck.jpg"], p_lagoon: ["t_stone.jpg"], s_circus: ["t_deck.jpg"], s_bridge: ["t_rock.jpg"], eg_climb: ["t_grass.jpg"], g_wall: ["t_deck.jpg", "hz_bloom.jpg", "hz_ivy.webp"], s_hk: ["s_hk2.jpg"], s_temple: ["s_bush.webp"], g_colin: ["t_deck.jpg"], g_lake: ["hz_bloom.jpg"] };
+function paint2Files(scene) { const c = PAINT2[scene]; return c ? [c.f, ...(PAINT2_MORE[scene] || [])].filter(Boolean) : []; }
+function dressScene(name, g0, st) {
+  const cfg = PAINT2[name], fx = cfg.fx || {}, g = g0.firstElementChild; const base = el("g"); g.insertBefore(base, g.firstChild);
+  if (cfg.f) paintBg(base, cfg.f, cfg.kb || {});
+  const pups = []; const scan = v => { if (!v || v instanceof Element) return; if (Array.isArray(v)) v.forEach(scan); else if (typeof v === "object" && v.root instanceof Element && v.sp && !pups.includes(v)) pups.push(v); }; Object.values(st).forEach(scan);
+  const under = el("g", {}, base), sh = el("g", {}, base);
+  if (fx.clouds) softClouds(under, fx.clouds); if (fx.beams) sunBeams(under, ...fx.beams); if (fx.glints) waterGlints(under, ...fx.glints);
+  if (cfg.shadow !== false) pups.forEach(p => { if (p.root.parentNode !== g) return; const e = groundShadow(sh, p, 78, .3); TICK.add(() => { if (p.flying || Math.abs(p.sp.lean.v) > 55) e.setAttribute("opacity", 0); }); });
+  if (fx.tint) pups.forEach(p => { if (!p.root.getAttribute("style") && !p.noTint && !p.lamp) p.root.setAttribute("filter", tintFilter("t" + fx.tint.replace(/[^0-9]/g, "").slice(0, 16), fx.tint)); });
+  const over = el("g", { "pointer-events": "none" }, g);
+  if (fx.leaves) fallLeaves(over, fx.leaves); if (fx.petals) fallLeaves(over, fx.petals, ["#FFC2CF", "#FF9EB3", "#FFE0E8"]);
+  (fx.grass || []).forEach(a => swayGrass(over, ...a)); if (fx.motes) motes(over, ...fx.motes);
+  const v = el("g", { "pointer-events": "none" }); g.after(v); vignette(v, ...(fx.vig || ["#3B2A1A", .26])); if (st) { st.vgn = v; st.pups2 = pups; } // 画面に はりつく まわりの かげ（字や きらきらより した）
+  return st; }
+[SCENES11, SCENES12, SCENES13, SCENES14, SCENES15].forEach(S => Object.keys(S).forEach(n => { const c = PAINT2[n]; if (!c || c.f0) return; const f = S[n]; S[n] = g0 => dressScene(n, g0, f(g0)); }));
 
 /* ================= 劇画カットイン =================
    人形劇の 人物の うしろに、ekaki で 描いた 劇画調の 顔アップの コマを ななめに さしこむ。
@@ -6079,6 +6130,21 @@ Object.assign(COVERS, { // あたらしい 2さつ
   hana3(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#9FD8F0" }, g); el("rect", { x: 0, y: 180, width: 400, height: 120, fill: "#8CC266" }, g); for (let i = 0; i < 14; i++) rose(g, (i * 31) % 400, 190 + (i * 17) % 90, .8, ["#E5607A", "#FFFFFF", "#F2C64E"][i % 3]);
     [[makeMary, 120, .45], [makeColin, 200, .44], [makeDickon, 280, .45]].forEach(([mk, x, sc]) => { const p = pup(g, mk, x, 300, sc, 1); p.happy = 1; p.update(0); }); },
   sekai3(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#5E3A2E" }, g); const c = wallClock(g, 200, 120, .9); c.hh = 8; c.mm = 45; },
+});
+const cvBg = (g, n) => el("image", { href: `img/cv_${n}.jpg`, x: 0, y: 0, width: 400, height: 300, preserveAspectRatio: "xMidYMid slice" }, g);
+const cvP = (g, mk, x, y, s, f = 1, fn) => { const p = pup(g, mk, x, y, s, f); if (fn) fn(p); p.update(0); return p; };
+Object.assign(COVERS, { // 描いた 背景の ひょうし（2026-12-24）
+  engine(g) { cvBg(g, "engine"); const t = el("g", { transform: "translate(200 220) rotate(-18)" }, g); el("path", { d: "M-320 200 V8 H320 V200 Z", fill: "#6E9A4E", ...SK(4) }, t); rails(t, -320, 320, 0); const e = makeEngine({ col: "#4E86C9" }); t.appendChild(e.root); e.s = .55; e.mood = "effort"; e.v = .5; e.update && e.update(0); },
+  sekai1(g) { cvBg(g, "sekai1"); const s = el("g", { transform: "translate(265 190) scale(.42)" }, g); steamer(s, 0, 0, 1); cvP(g, makeFogg, 95, 320, .8, 1, p => { p.sp.armR.v = p.sp.armR.t = -100; }); },
+  sekai2(g) { cvBg(g, "sekai2"); cvP(g, () => makePass("tengu"), 200, 300, .8, 1, p => { tenguMask(p); p.sp.armL.v = p.sp.armL.t = 140; p.sp.armR.v = p.sp.armR.t = -140; }); },
+  sekai3(g) { cvBg(g, "sekai3"); cvP(g, makePass, 90, 310, .68, 1); cvP(g, makeFogg, 200, 310, .74, 1); cvP(g, makeAouda, 305, 310, .68, -1); },
+  noppera(g) { cvBg(g, "noppera"); cvP(g, makeUra, 110, 300, .75, 1, p => { p.sp.eye.v = p.sp.eye.t = 1.4; }); const w = cvP(g, makeHaha, 260, 305, .9, -1, p => { noFace(p, -206); p.nf.v = 1; p.head.g.lastElementChild.setAttribute("opacity", 1); }); },
+  peter1(g) { cvBg(g, "peter1"); [[makePeter, 235, 175, .42], [makeWendy, 150, 205, .38], [makeJohn, 80, 235, .34]].forEach(([mk, x, y, s]) => cvP(g, mk, x, y, s, 1, p => { p.sp.lean.v = p.sp.lean.t = 26; })); },
+  peter2(g) { cvBg(g, "peter2"); el("circle", { cx: 265, cy: 110, r: 80, fill: gradR("cvTk2", [[0, "#FFF6B0", .95], [1, "#FFE27A", 0]]) }, g); el("circle", { cx: 265, cy: 110, r: 11, fill: "#FFFBE0", ...SK(3) }, g); cvP(g, makePeter, 150, 300, .62, 1, p => { p.sp.armR.v = p.sp.armR.t = -150; }); },
+  peter3(g) { cvBg(g, "peter3"); pirateShip(g, 130, 215, .2); cvP(g, makeHook, 290, 310, .72, -1); },
+  hana1(g) { cvBg(g, "hana1"); const k = el("g", { transform: "translate(30 -40) scale(.36)" }, g); gardenDoor(k, 860, 620).lift = .9; cvP(g, makeMary, 130, 300, .5, 1); robin(g, 330, 285, 1); },
+  hana2(g) { cvBg(g, "hana2"); [70, 250, 330].forEach((x, i) => sprout(g, x, 262 + (i % 2) * 14, 1.2)); cvP(g, makeMary, 165, 300, .56, 1, p => { p.happy = 1; }); },
+  hana3(g) { cvBg(g, "hana3"); [[makeMary, 110, .52], [makeColin, 200, .5], [makeDickon, 290, .52]].forEach(([mk, x, s]) => cvP(g, mk, x, 300, s, 1, p => { p.happy = 1; })); },
 });
 Object.assign(COVERS, { // ちていりょこう
   chitei1(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#C9A27A" }, g); const p = makeProf(); g.appendChild(p.root); place2(p, 140, 300, .8, 1); p.sp.armR.t = -80; parchment(g, 280, 150, 1.4); },
@@ -6475,7 +6541,7 @@ async function readPage(i) {
 }
 async function begin(n) {
   setBook(n); document.getElementById("start").style.display = "none"; micAlwaysOn(); audio();
-  preloadPaint([...new Set([...(PAINTED[BOOK.id] || []), ...PAGES.map(p => PAINT_CFG[p.scene] && PAINT_CFG[p.scene].f).filter(Boolean), ...(BOOK.id === "momotaro" ? CUT_FILES : [])])]);
+  preloadPaint([...new Set([...(PAINTED[BOOK.id] || []), ...PAGES.map(p => PAINT_CFG[p.scene] && PAINT_CFG[p.scene].f).filter(Boolean), ...PAGES.flatMap(p => paint2Files(p.scene)), ...(BOOK.id === "momotaro" ? CUT_FILES : [])])]);
   Object.keys(SCRIPT.pony).forEach(loadAudio); PAGES.forEach((_, i) => loadAudio(PK(i, "m")));
   const from = Q.has("page") ? +Q.get("page") : 0;
   starred = new Set(); newAbort(); reading = true; curPage = from - 1; let i0 = from; // あいさつの あいだは「0ページめ の まえ」：ひだりへ はらうと 1ページめへ

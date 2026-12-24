@@ -114,6 +114,21 @@ Object.assign(COVERS, { // あたらしい 2さつ
     [[makeMary, 120, .45], [makeColin, 200, .44], [makeDickon, 280, .45]].forEach(([mk, x, sc]) => { const p = pup(g, mk, x, 300, sc, 1); p.happy = 1; p.update(0); }); },
   sekai3(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#5E3A2E" }, g); const c = wallClock(g, 200, 120, .9); c.hh = 8; c.mm = 45; },
 });
+const cvBg = (g, n) => el("image", { href: `img/cv_${n}.jpg`, x: 0, y: 0, width: 400, height: 300, preserveAspectRatio: "xMidYMid slice" }, g);
+const cvP = (g, mk, x, y, s, f = 1, fn) => { const p = pup(g, mk, x, y, s, f); if (fn) fn(p); p.update(0); return p; };
+Object.assign(COVERS, { // 描いた 背景の ひょうし（2026-12-24）
+  engine(g) { cvBg(g, "engine"); const t = el("g", { transform: "translate(200 220) rotate(-18)" }, g); el("path", { d: "M-320 200 V8 H320 V200 Z", fill: "#6E9A4E", ...SK(4) }, t); rails(t, -320, 320, 0); const e = makeEngine({ col: "#4E86C9" }); t.appendChild(e.root); e.s = .55; e.mood = "effort"; e.v = .5; e.update && e.update(0); },
+  sekai1(g) { cvBg(g, "sekai1"); const s = el("g", { transform: "translate(265 190) scale(.42)" }, g); steamer(s, 0, 0, 1); cvP(g, makeFogg, 95, 320, .8, 1, p => { p.sp.armR.v = p.sp.armR.t = -100; }); },
+  sekai2(g) { cvBg(g, "sekai2"); cvP(g, () => makePass("tengu"), 200, 300, .8, 1, p => { tenguMask(p); p.sp.armL.v = p.sp.armL.t = 140; p.sp.armR.v = p.sp.armR.t = -140; }); },
+  sekai3(g) { cvBg(g, "sekai3"); cvP(g, makePass, 90, 310, .68, 1); cvP(g, makeFogg, 200, 310, .74, 1); cvP(g, makeAouda, 305, 310, .68, -1); },
+  noppera(g) { cvBg(g, "noppera"); cvP(g, makeUra, 110, 300, .75, 1, p => { p.sp.eye.v = p.sp.eye.t = 1.4; }); const w = cvP(g, makeHaha, 260, 305, .9, -1, p => { noFace(p, -206); p.nf.v = 1; p.head.g.lastElementChild.setAttribute("opacity", 1); }); },
+  peter1(g) { cvBg(g, "peter1"); [[makePeter, 235, 175, .42], [makeWendy, 150, 205, .38], [makeJohn, 80, 235, .34]].forEach(([mk, x, y, s]) => cvP(g, mk, x, y, s, 1, p => { p.sp.lean.v = p.sp.lean.t = 26; })); },
+  peter2(g) { cvBg(g, "peter2"); el("circle", { cx: 265, cy: 110, r: 80, fill: gradR("cvTk2", [[0, "#FFF6B0", .95], [1, "#FFE27A", 0]]) }, g); el("circle", { cx: 265, cy: 110, r: 11, fill: "#FFFBE0", ...SK(3) }, g); cvP(g, makePeter, 150, 300, .62, 1, p => { p.sp.armR.v = p.sp.armR.t = -150; }); },
+  peter3(g) { cvBg(g, "peter3"); pirateShip(g, 130, 215, .2); cvP(g, makeHook, 290, 310, .72, -1); },
+  hana1(g) { cvBg(g, "hana1"); const k = el("g", { transform: "translate(30 -40) scale(.36)" }, g); gardenDoor(k, 860, 620).lift = .9; cvP(g, makeMary, 130, 300, .5, 1); robin(g, 330, 285, 1); },
+  hana2(g) { cvBg(g, "hana2"); [70, 250, 330].forEach((x, i) => sprout(g, x, 262 + (i % 2) * 14, 1.2)); cvP(g, makeMary, 165, 300, .56, 1, p => { p.happy = 1; }); },
+  hana3(g) { cvBg(g, "hana3"); [[makeMary, 110, .52], [makeColin, 200, .5], [makeDickon, 290, .52]].forEach(([mk, x, s]) => cvP(g, mk, x, 300, s, 1, p => { p.happy = 1; })); },
+});
 Object.assign(COVERS, { // ちていりょこう
   chitei1(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#C9A27A" }, g); const p = makeProf(); g.appendChild(p.root); place2(p, 140, 300, .8, 1); p.sp.armR.t = -80; parchment(g, 280, 150, 1.4); },
   chitei2(g) { el("rect", { x: 0, y: 0, width: 400, height: 300, fill: "#C9D9E6" }, g); volcano(g, 230, 240, .4, "#7A6E80", 1); el("rect", { x: 0, y: 230, width: 400, height: 70, fill: "#7E9A6A" }, g); const p = pony(g, 160, 295, .8); const r = makeHans("hansG"); p.appendChild(r.root); place2(r, -10, -100, .8, 1); r.sp.legL.t = -70; r.sp.legR.t = -60; },

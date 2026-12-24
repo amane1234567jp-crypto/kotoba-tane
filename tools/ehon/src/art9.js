@@ -123,7 +123,7 @@ function pirateShip(g, x, y, s = 1) { const S = { x, y, s, rock: 1, k: el("g", {
 function neverIsland(g, x, y, s = 1) { const k = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g); el("path", { d: "M-520 40 Q-420 -120 -260 -150 Q-160 -330 0 -360 Q140 -300 220 -180 Q400 -170 520 40 Z", fill: "#5E9A4E", ...SK(6) }, k);
   el("path", { d: "M-160 -150 Q0 -330 80 -260 Q20 -200 -40 -150 Z", fill: "#7AB25E" }, k); [[-320, -120], [-200, -170], [260, -150], [380, -90], [120, -230]].forEach(([tx, ty]) => roundTree(k, tx, ty, .5));
   el("path", { d: "M-80 30 Q0 -30 100 20", fill: "#7EC4E8", ...SK(4) }, k); return k; }
-function burstRays(g, x, y, n = 16, col = "#FFF1A8", op = .5, hold = 1.8) { const r = rays(g, x, y, n, col); tw(r, "op", op, .5).then(() => wait(hold)).then(() => tw(r, "op", 0, 1)); return r; }
+function burstRays(g, x, y, n = 16, col = "#FFF1A8", op = .5, hold = 1.8) { const r = rays(g, x, y, n, col); fadeRays(g, col); tw(r, "op", op * .8, .5).then(() => wait(hold)).then(() => tw(r, "op", 0, 1)); return r; }
 function swordFlash(g, x, y) { sparkleBurst(g, x, y, 8, ["#FFFFFF", "#DDE6F0", "#FFE27A"]); blip(1800, 2600, .08, "square", .06); }
 
 /* ---- ひみつの はなぞの ---- */
