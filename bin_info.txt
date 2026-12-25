@@ -1,0 +1,2 @@
+-rw-r--r-- 1 runner runner 268847396 Dec 25 15:32 /tmp/out/kotoba-tane.aab
+kt files: 58  packs: 57
