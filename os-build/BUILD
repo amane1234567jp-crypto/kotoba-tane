@@ -1,1 +1,1 @@
-submit-ios production no   # iOS build 2 を TestFlight へ
+ios production no   # あれ教えて：iOS build 3（新アイコン・下のタブ・ホーム名「あれ教えて」）
