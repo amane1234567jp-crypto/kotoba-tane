@@ -1,1 +1,1 @@
-ios production no   # あれの作り方おしえて：iOS build 2（LINE が無いときの共有つき）
+submit-ios production no   # iOS build 2 を TestFlight へ
