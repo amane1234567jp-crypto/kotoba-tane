@@ -1,0 +1,51 @@
+# 2026-12-26 包囲戦カンネー：TestFlight の 内部テスト（グループと テスター）を 整える。uni-testflight.yml の 写し（スクリプトは 共通）
+# cannae-build/TESTFLIGHT の 1語目に setup / check / fix を 書いて push すると 動く
+name: cannae-testflight
+on:
+  push:
+    branches: [main]
+    paths: ["cannae-build/TESTFLIGHT"]
+permissions:
+  contents: write
+jobs:
+  tf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: pub }
+      - name: mode
+        id: m
+        run: |
+          read M REST < pub/cannae-build/TESTFLIGHT || true
+          case "$M" in setup|check|fix) ;; *) M=check;; esac
+          echo "mode=$M" >> $GITHUB_OUTPUT
+      - name: key
+        # 非公開 tv-reversi を 読む 鍵（貼りつけで 改行が くずれても 直す。ログには 出さない）
+        id: k
+        working-directory: ${{ github.workspace }}
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ssh-key: "${{ steps.k.outputs.key }}" }
+      - name: run
+        env:
+          ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          ASC_KEY_ID: MKX36V742D
+          ASC_ISSUER_ID: 2fa8da34-49c0-4c52-aae7-77f748a041f7
+          ASC_APP_ID: "6852346375"
+        run: |
+          mkdir -p /tmp/out
+          printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > /tmp/asc.p8
+          if ! head -1 /tmp/asc.p8 | grep -q BEGIN; then B=$(tr -d ' \n' < /tmp/asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$B" | fold -w 64)" > /tmp/asc.p8; fi
+          pip install -q pyjwt cryptography
+          if [ "${{ steps.m.outputs.mode }}" = "setup" ]; then ASC_P8_PATH=/tmp/asc.p8 python3 reversi/app/scripts/testflight.py; else FIX=$([ "${{ steps.m.outputs.mode }}" = "fix" ] && echo 1) ASC_P8_PATH=/tmp/asc.p8 python3 uni/app/scripts/tf_check.py; fi
+      - name: publish
+        if: always()
+        run: |
+          git config user.name "app-bot"; git config user.email "app-bot@users.noreply.github.com"
+          git checkout -q --orphan tf-tmp; git rm -rf -q . ; rm -rf ./* ./.github
+          cp /tmp/out/* . 2>/dev/null || true; git add -A; git commit -q -m "testflight ${GITHUB_SHA}" || true; git push -f -q origin HEAD:cannae-testflight-out
