@@ -86,7 +86,7 @@ jobs:
         run: |
           rm -f src/oshiete/app/asc.p8
           cd src
-          git config user.name "app-bot"; git config user.email "app-bot@users.noreply.github.com"
+          git config --global user.name "app-bot"; git config --global user.email "app-bot@users.noreply.github.com"
           if ! git diff --quiet oshiete/app/app.json; then git add oshiete/app/app.json; git commit -q -m "おしえて アプリ：EAS の プロジェクト ID"; git push -q origin HEAD:oshiete-app; fi
           cd ../pub
           cp -r /tmp/out /tmp/res; git checkout -q --orphan os-eas-tmp; git rm -rf -q . ; rm -rf ./* ./.github

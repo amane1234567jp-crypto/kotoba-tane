@@ -1,1 +1,1 @@
-init production no   # あれの作り方おしえて：EAS のプロジェクトを作る
+ios production no   # あれの作り方おしえて：iOS の証明書・プロファイルを作ってビルド
