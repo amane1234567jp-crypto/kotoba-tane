@@ -36,8 +36,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ inputs.mode }}"; B="";
           else read M B REST < <(sed 's/#.*//' pub/os-build/ASC) || true; fi
+          case "$B" in skip-price) SKIP_PRICE=1; B="";; esac
           printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > /tmp/asc.p8
           if ! head -1 /tmp/asc.p8 | grep -q BEGIN; then Q=$(tr -d ' \n' < /tmp/asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$Q" | fold -w 64)" > /tmp/asc.p8; fi
           pip install -q pyjwt cryptography
-          MODE="${M:-inspect}" BUILD="$B" ASC_P8_PATH=/tmp/asc.p8 python3 src/oshiete/app/scripts/os_asc.py
+          MODE="${M:-inspect}" BUILD="$B" SKIP_PRICE="${SKIP_PRICE:-}" ASC_P8_PATH=/tmp/asc.p8 python3 src/oshiete/app/scripts/os_asc.py
           rm -f /tmp/asc.p8
