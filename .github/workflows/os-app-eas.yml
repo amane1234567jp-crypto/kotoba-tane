@@ -87,6 +87,15 @@ jobs:
         run: |
           npx eas-cli submit -p ios --profile production --latest --non-interactive 2>&1 | tee /tmp/out/submit.txt | tail -40
           sed -i 's/\x1b\[[0-9;?]*[A-Za-z]//g' /tmp/out/submit.txt || true
+      - name: submit-android（os-aab-out の AAB を Play の内部テストへ。下書き）
+        if: steps.s.outputs.platform == 'submit-android'
+        working-directory: src/oshiete/app
+        run: |
+          git -C ../.. fetch -q origin os-aab-out
+          git -C ../.. show FETCH_HEAD:oshiete.aab > /tmp/oshiete.aab
+          ls -la /tmp/oshiete.aab
+          npx eas-cli submit -p android --profile production --path /tmp/oshiete.aab --non-interactive 2>&1 | tee /tmp/out/submit.txt | tail -40
+          sed -i 's/\x1b\[[0-9;?]*[A-Za-z]//g' /tmp/out/submit.txt || true
       - name: publish
         if: always()
         run: |
