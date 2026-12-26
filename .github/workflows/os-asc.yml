@@ -1,0 +1,43 @@
+# 2026-12-26 あれの作り方おしえて：App Store の 掲載情報・スクショ・ビルドの付けかえ・提出を API で。手順は 非公開 tv-reversi の oshiete-app ブランチ oshiete/app/scripts/os_asc.py
+# os-build/ASC に「inspect」「prep」「attach」「submit」を書いて push すると動く（2つめの語は ビルド番号・省略可）。
+name: os-asc
+on:
+  push:
+    branches: [main]
+    paths: ["os-build/ASC"]
+  workflow_dispatch:
+    inputs:
+      mode: { description: "inspect / prep / attach / submit", default: "inspect" }
+permissions:
+  contents: read
+concurrency:
+  group: os-asc
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: pub }
+      - name: key
+        id: k
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ref: oshiete-app, ssh-key: "${{ steps.k.outputs.key }}", path: src }
+      - name: run
+        env:
+          ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          ASC_KEY_ID: MKX36V742D
+          ASC_ISSUER_ID: 2fa8da34-49c0-4c52-aae7-77f748a041f7
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ inputs.mode }}"; B="";
+          else read M B REST < <(sed 's/#.*//' pub/os-build/ASC) || true; fi
+          printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > /tmp/asc.p8
+          if ! head -1 /tmp/asc.p8 | grep -q BEGIN; then Q=$(tr -d ' \n' < /tmp/asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$Q" | fold -w 64)" > /tmp/asc.p8; fi
+          pip install -q pyjwt cryptography
+          MODE="${M:-inspect}" BUILD="$B" ASC_P8_PATH=/tmp/asc.p8 python3 src/oshiete/app/scripts/os_asc.py
+          rm -f /tmp/asc.p8
