@@ -1,0 +1,32 @@
+# 2026-12-26 あれの作り方おしえて：Google Play の 掲載情報・画像を API で。手順は 非公開 tv-reversi の oshiete-app ブランチ oshiete/app/scripts/os_play.py
+# os-build/PLAY を書きかえて push すると動く。鍵は PLAY_SA_JSON。
+name: os-play
+on:
+  push:
+    branches: [main]
+    paths: ["os-build/PLAY"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: os-play
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    steps:
+      - name: key
+        id: k
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ref: oshiete-app, ssh-key: "${{ steps.k.outputs.key }}", path: src }
+      - name: run
+        env:
+          PLAY_SA_JSON: ${{ secrets.PLAY_SA_JSON }}
+        run: |
+          pip install -q pyjwt cryptography
+          python3 src/oshiete/app/scripts/os_play.py
