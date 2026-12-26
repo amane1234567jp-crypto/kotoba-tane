@@ -1,6 +1,6 @@
 # 2026-12-26 あれの作り方おしえて（おしえて）アプリのストア向けビルド。uni-app-eas.yml の 写し。
 # 中身は 非公開 tv-reversi の oshiete-app ブランチ（oshiete/app）。正は 非公開リポジトリ oshiete の app/。
-# os-build/BUILD に「init」「android production no」「ios production no」などを書いて push すると動く。結果は os-eas-out ブランチへ。
+# os-build/BUILD に「init」「android production no」「ios production no」「submit-ios」などを書いて push すると動く。結果は os-eas-out ブランチへ。
 name: os-app-eas
 on:
   push:
@@ -81,6 +81,12 @@ jobs:
           fi
           cat /tmp/out/build.json || true
           sed -i 's/\x1b\[[0-9;?]*[A-Za-z]//g' /tmp/out/log.txt || true
+      - name: submit-ios（いちばん新しい iOS ビルドを TestFlight へ）
+        if: steps.s.outputs.platform == 'submit-ios'
+        working-directory: src/oshiete/app
+        run: |
+          npx eas-cli submit -p ios --profile production --latest --non-interactive 2>&1 | tee /tmp/out/submit.txt | tail -40
+          sed -i 's/\x1b\[[0-9;?]*[A-Za-z]//g' /tmp/out/submit.txt || true
       - name: publish
         if: always()
         run: |
