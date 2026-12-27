@@ -1,1 +1,1 @@
-inspect   # 審査の状況を見る
+cancel   # 審査待ちの 1.0.0（build 3）を取り下げ、build 4 で出し直す
