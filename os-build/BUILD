@@ -1,1 +1,1 @@
-ios production no   # 更新：iOS build 5（ブロック）
+submit-ios production no   # build 5 を TestFlight へ
