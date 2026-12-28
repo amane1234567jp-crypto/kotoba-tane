@@ -1,0 +1,29 @@
+# 2026-12-29 うにょ（UNiO）：Google Play の 掲載情報・画像を API で。手順は 非公開 tv-reversi の main ブランチ uni/app/scripts/uni_play.py
+# 手動で動かす。鍵は PLAY_SA_JSON。
+name: uni-play
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: uni-play
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    steps:
+      - name: key
+        id: k
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ref: main, ssh-key: "${{ steps.k.outputs.key }}", path: src }
+      - name: run
+        env:
+          PLAY_SA_JSON: ${{ secrets.PLAY_SA_JSON }}
+        run: |
+          pip install -q pyjwt cryptography
+          python3 src/uni/app/scripts/uni_play.py
