@@ -1,0 +1,31 @@
+# ことばすごろく：Google Play の en-US 画像などを API で（2026-12-28）。手順は 非公開 kotoba-tane-app の app/scripts/kt_play.py
+name: kt-play
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "inspect / en_shots", default: "inspect" }
+permissions:
+  contents: read
+concurrency:
+  group: kt-play
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: key
+        id: k
+        env: { K: "${{ secrets.KT_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_KTKEY'; cat $T; echo 'EOF_KTKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/kotoba-tane-app, ssh-key: "${{ steps.k.outputs.key }}" }
+      - name: run
+        env:
+          PLAY_SA_JSON: ${{ secrets.PLAY_SA_JSON }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          pip install -q pyjwt cryptography
+          python3 app/scripts/kt_play.py
