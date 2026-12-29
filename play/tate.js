@@ -233,7 +233,7 @@ body.tate .stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; aspe
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box }
 body.tate .stage > svg { width: 100%; height: 100% }
 body.tate:not(.inmenu) .dice { width: 30vw; height: auto; right: auto; left: 50%; top: auto; bottom: calc(env(safe-area-inset-bottom) + 3vh); transform: translateX(-50%) }
-body.tate .arrow { width: 22vw; height: auto }
+body.tate .arrow { width: 14vw; height: auto; font-size: 3.7vw; white-space: nowrap; padding: 0 }
 body.tate #pauseBtn { left: calc(env(safe-area-inset-left) + 2%); top: calc(env(safe-area-inset-top) + 1%); width: 44px; height: 44px }
 body.tate.srfail .srfb { position: fixed; z-index: 40; left: 50%; bottom: 8px; transform: translateX(-50%); width: 94vw; padding: 6px 10px }
 body.tate .credit, body.tate .dev { display: none }
