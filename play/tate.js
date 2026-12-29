@@ -20,6 +20,7 @@ function ttFrame() {
   const a = TT.a || .5;
   if (view === "board" && boardLayer.style.display !== "none") {
     if (ttKousha()) { TT.H = 2450; TT.W = Math.max(1100, TT.H * a); TT.x0 = 800 - TT.W / 2; TT.y0 = -660; }
+    else if (TT.rot) { TT.H = 2300; TT.W = Math.max(1060, TT.H * a); TT.x0 = 800 - TT.W / 2; TT.y0 = -470; }
     else { TT.W = 1640; TT.x0 = -20; TT.H = TT.W / a; TT.y0 = 380 - TT.H / 2; }
   } else { // 場面
     TT.W = 1000; TT.x0 = 300; TT.H = TT.W / a; TT.y0 = -Math.round((TT.H - 1000) * .3);
@@ -135,8 +136,48 @@ function ttDrawKousha() {
     else if (k === "fork") el("path", { d: `M${x - 20} ${y + 18} L${x} ${y - 4} L${x + 20} ${y + 18} M${x} ${y - 4} V${y - 26} M${x - 10} ${y - 16} L${x} ${y - 26} L${x + 10} ${y - 16}`, fill: "none", ...S6(6) }, g);
     else el("circle", { cx: x, cy: y, r: 26, fill: z ? z.fill : "#FFF1C9", ...S6(4) }, g); });
 }
-{ const db = drawBoard; drawBoard = function () {
+/* ---------- ほかの コースの 盤：横の 盤を 90度 まわして たてに（2026-12-29） ----------
+   盤の 絵は もとの 座標の まま かいて、まとめて 左に 90度 まわす（左はし＝下、下はし＝左）。
+   文字だけは まっすぐに もどす。マス（NODES）も まわした 位置に して、コマ・ふきだし・やじるしは そこに 出る。 */
+const ttR = (x, y) => [300 + y, 1300 - x];
+TT.rot = false;
+function ttRotBoard(B) {
+  if (B.nodes) Object.entries(B.nodes).forEach(([id, v]) => { if (NODES[id]) { NODES[id][0] = v[0]; NODES[id][1] = v[1]; } });
+  const keep = B.labels; B.labels = [];
+  let r; try { r = TT.db(); } finally { B.labels = keep; }
+  const L = boardLayer, g = el("g", { transform: "matrix(0 -1 1 0 300 1300)" });
+  while (L.firstChild) g.appendChild(L.firstChild);
+  const bg = g.querySelector("rect"); el("rect", { x: -2000, y: -4000, width: 5600, height: 9000, fill: bg ? bg.getAttribute("fill") : "#BFE3A6" }, L); L.appendChild(g);
+  // マスの 上の 小さな しるし（わかれ道の やじるし・アイコン・旗）は マスの まんなかで まっすぐに もどす
+  const NP = Object.values(B.nodes || {}).map(v => [v[0], v[1]]);
+  const bbOf = e => { try { const b = e.getBBox(); return b; } catch (er) { return null; } };
+  const near = (cx, cy, d) => NP.find(([x, y]) => Math.hypot(x - cx, y - cy) < d);
+  const fix = (e, ox, oy) => e.setAttribute("transform", `rotate(90 ${ox} ${oy}) ${e.getAttribute("transform") || ""}`);
+  const goalTexts = [];
+  (function walk(n) { [...n.children].forEach(e => {
+      if (e.tagName === "text" && e.textContent.trim() === "ゴール") { goalTexts.push(e); return; }
+      const bb = bbOf(e); if (!bb) return;
+      const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, small = bb.width <= 130 && bb.height <= 130;
+      const p = small ? near(cx, cy, e.tagName === "text" ? 70 : 60) : null;
+      if (p) { fix(e, p[0], p[1]); return; }
+      if (e.tagName === "text") { fix(e, cx.toFixed(1), cy.toFixed(1)); return; }
+      if (e.tagName === "g") walk(e);
+    }); })(g);
+  goalTexts.forEach(t => t.remove());
+  // [data-top]（上の バーに おく もの）は まわさない
+  g.querySelectorAll("[data-top]").forEach(n => L.appendChild(n));
+  Object.entries(B.nodes || {}).forEach(([id, v]) => { if (NODES[id]) { const p = ttR(v[0], v[1]); NODES[id][0] = p[0]; NODES[id][1] = p[1]; } });
+  if (B.nodes && B.nodes["15"]) { const [X, Y] = ttR(B.nodes["15"][0], B.nodes["15"][1]); txt(L, X, Y - 112, "ゴール", 40, { "text-anchor": "middle", stroke: "#FFFFFF", "stroke-width": 9, "paint-order": "stroke" }); }
+  (keep || []).forEach(([t, x, y]) => { const [X, Y] = ttR(x, y), w = t.length * 30 + 34; el("rect", { x: X - w / 2, y: Y - 34, width: w, height: 46, rx: 23, fill: "#FFFFFF", ...S6(4) }, L); txt(L, X, Y - 2, t, 28, { "text-anchor": "middle" }); });
+  if (typeof bwTopMove === "function") bwTopMove();
+  return r;
+}
+{ const sa = sleeperAway; sleeperAway = function () { const p = sa(); return TT.rot ? ttR(p[0], p[1]) : p; }; }
+{ const db = drawBoard; TT.db = db; drawBoard = function () {
     const k = TT.on && ttKousha(); if (TT.saved || k) ttApplyKousha(false);
+    const B = typeof BOARD !== "undefined" ? BOARD[curStage] : null;
+    TT.rot = !!(TT.on && !k && B && B.nodes);
+    if (TT.rot) { const r = ttRotBoard(B); BOARD_PIECES.forEach(pc => { if (pc && pc.node != null && NODES[pc.node]) setPiece(pc, pc.node); }); if (typeof C !== "undefined" && C.pony && view === "board") ttPony(); return r; }
     if (!k) { const r = db(); if (TT.on) { const e = el("rect", { x: -2000, y: -4000, width: 5600, height: 9000, fill: (boardLayer.querySelector("rect") || { getAttribute: () => "#BFE3A6" }).getAttribute("fill") }); boardLayer.insertBefore(e, boardLayer.firstChild); } return r; }
     ttApplyKousha(true); ttDrawKousha();
     BOARD_PIECES.forEach(pc => { if (pc && pc.node != null && NODES[pc.node]) setPiece(pc, pc.node); });
