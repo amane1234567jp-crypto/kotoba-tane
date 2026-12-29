@@ -14,7 +14,7 @@ function ttDecide() {
 addEventListener("resize", () => setTimeout(ttDecide, 80)); addEventListener("orientationchange", () => setTimeout(ttDecide, 300));
 ttDecide(); setTimeout(ttDecide, 600);
 
-const TT_WIDE = ["sansu", "tokei"];
+const TT_WIDE = ["sansu", "tokei", "denwa"]; // かぞえる・とけい・でんわの むこうの へや は 1600はば ぜんぶ
 const ttKousha = () => typeof curStage !== "undefined" && curStage === "kousha" && !BOARD[curStage];
 // 見る まどを きめる
 function ttFrame() {
@@ -23,9 +23,12 @@ function ttFrame() {
     if (ttKousha()) { TT.H = 2450; TT.W = Math.max(1100, TT.H * a); TT.x0 = 800 - TT.W / 2; TT.y0 = -660; }
     else if (TT.rot) { TT.H = 2300; TT.W = Math.max(1060, TT.H * a); TT.x0 = 800 - TT.W / 2; TT.y0 = -470; }
     else { TT.W = 1640; TT.x0 = -20; TT.H = TT.W / a; TT.y0 = 380 - TT.H / 2; }
+  } else if (view !== "scene") { // じゅんび中・パレード など：ぜんぶ 見せる
+    TT.W = 1600; TT.x0 = 0; TT.H = TT.W / a; TT.y0 = 500 - TT.H / 2;
   } else { // 場面：キャラや カードが まどから はみでる ときは、まどを ひろげる
     let x0 = 300, x1 = 1300; const e = TT.ext;
-    if (TT_WIDE.includes(curStage)) { x0 = 0; x1 = 1600; } // かぞえる・とけいを よむ 場面は ぜんぶ 見せる if (e) { x0 = Math.max(0, Math.min(x0, e.x0 - 30)); x1 = Math.min(1600, Math.max(x1, e.x1 + 30)); }
+    if (TT_WIDE.includes(curStage)) { x0 = 0; x1 = 1600; } // かぞえる・とけいを よむ 場面は ぜんぶ 見せる
+    if (e) { x0 = Math.max(-60, Math.min(x0, e.x0 - 30)); x1 = Math.min(1660, Math.max(x1, e.x1 + 30)); }
     TT.W = x1 - x0; TT.x0 = x0; TT.H = TT.W / a; TT.y0 = -Math.round((TT.H - 1000) * .3);
   }
 }
@@ -50,7 +53,7 @@ function ttExtendRoom() {
 }
 // キャラを まんなかへ よせる（場面だけ）。x は 絵の 左はし、あたまの まんなかは x+200*s
 { const pl = place; place = function (c, x, y, s, ...r) {
-    if (TT.on && view !== "board" && view !== "menu" && typeof x === "number" && typeof C !== "undefined") {
+    if (TT.on && view === "scene" && typeof x === "number" && typeof C !== "undefined") {
       if (c === C.pony && view === "scene") { ttFrame(); return pl(c, TT.x0 + 90, TT.y0 + TT.H - 30, .55, ...r); } // ナビの ぽにーは 左下に
       const s0 = s || 1, ss = s0 > 1.2 ? s0 * .75 : s0, cx = x + 200 * s0;
       let nx = 800 + (cx - 900) * .8; nx = Math.max(310 + 230 * ss, Math.min(1290 - 170 * ss, nx));
@@ -243,13 +246,15 @@ function ttPony() { ttFrame(); place(C.pony, TT.x0 + 90, TT.y0 + TT.H - 30, .5);
 /* ---------- 場面で 見えて いる もの（キャラ・カードなど）の はんい ---------- */
 function ttMeasure() {
   if (!TT.on || view === "board" || view === "menu") { TT.ext = null; return; }
-  let x0 = Infinity, x1 = -Infinity; const add = b => { if (!b || !b.width || b.width > 1500) return; x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); };
-  try { if (typeof chars !== "undefined") chars.forEach(c => { if (c && c.root && c.root.style.display !== "none" && c !== C.pony) add(c.root.getBBox && (() => { const b = c.root.getBBox(), m = c.root.transform && c.root.transform.baseVal.consolidate(); if (!m) return b; const M = m.matrix; return { x: M.a * b.x + M.e, width: M.a * b.width }; })()); }); } catch (e) { }
-  // タッチする カード（cursor:pointer）も はみださない ように
-  sceneLayer.querySelectorAll("[style*='cursor']").forEach(n => { try { add(n.getBBox()); } catch (e) { } });
+  let x0 = Infinity, x1 = -Infinity; const addX = (a, b) => { if (!(b > a) || b - a > 1500) return; x0 = Math.min(x0, a); x1 = Math.max(x1, b); };
+  // 画面上の 大きさ（client rect）を 盤の 座標に なおす
+  const sr = svg.getBoundingClientRect(), k = TT.W / (sr.width || 1), cl = n => { const r = n.getBoundingClientRect(); if (!r.width) return; addX(TT.x0 + (r.left - sr.left) * k, TT.x0 + (r.right - sr.left) * k); };
+  // キャラは うごいて いる とちゅう（はいって くる ところ）では なく、いる ばしょ（c.x）で はかる
+  try { if (typeof chars !== "undefined") chars.forEach(c => { if (c && c.root && c.root.style.display !== "none" && c !== C.pony && typeof c.x === "number") addX(c.x + 30 * c.s, c.x + 370 * c.s); }); } catch (e) { }
+  sceneLayer.querySelectorAll("[style*='cursor']").forEach(n => { try { cl(n); } catch (e) { } });
   if (!sceneLayer.querySelector("[data-tt]") && sceneLayer.firstChild) { try { ttExtendRoom(); } catch (e) { } }
   const skip = new Set([bub, ttTaskWrap, hud, banner, ear].filter(Boolean));
-  [...hudLayer.children].forEach(n => { if (skip.has(n) || n.__panel || n.getAttribute("opacity") === "0" || n.style.display === "none") return; try { add(n.getBBox()); } catch (e) { } });
+  [...hudLayer.children].forEach(n => { if (skip.has(n) || n.__panel || n.getAttribute("opacity") === "0" || n.style.display === "none") return; try { cl(n); } catch (e) { } });
   TT.ext = isFinite(x0) ? { x0, x1 } : null;
 }
 setInterval(ttMeasure, 250);
@@ -265,6 +270,7 @@ function ttPanels() {
 (function ttTick() {
   try { ttPanels(); } catch (e) { }
   if (TT.on && view !== "menu") {
+    try { phViewBox("tate"); } catch (e) { } // phTick が とまって いても 見る まどを あわせる
     ttFrame();
     hud.setAttribute("transform", view === "board" ? `translate(${TT.x0 + 200 - 320} ${(TT.y0 + 20 - 34).toFixed(1)})` : "");
     if (typeof bwTop !== "undefined") bwTop.setAttribute("transform", view === "board" ? `translate(0 ${(TT.y0 + 110).toFixed(1)})` : "");
@@ -288,4 +294,11 @@ body.tate .arrow { width: 14vw; height: auto; font-size: 3.7vw; white-space: now
 body.tate #pauseBtn { left: calc(env(safe-area-inset-left) + 2%); top: calc(env(safe-area-inset-top) + 1%); width: 44px; height: 44px }
 body.tate.srfail .srfb { position: fixed; z-index: 40; left: 50%; bottom: 8px; transform: translateX(-50%); width: 94vw; padding: 6px 10px }
 body.tate .credit, body.tate .dev { display: none }
+body.tate .start.loading { position: fixed; inset: 0; display: grid; place-items: center; padding: 0; margin: 0; transform: none; left: 0; top: 0; width: 100vw; height: 100dvh }
+body.tate .start.loading .mcard { margin: 0 auto !important; width: auto !important; min-width: 0 !important; max-width: 86vw !important; padding: 14px 26px !important; transform: none !important; box-sizing: border-box }
+body.tate .start.loading .mtitle { white-space: nowrap; font-size: 24px !important }
+/* たての メニュー：上の ならびが はみださない ように（おわる が 画面の そとに 出て いた） */
+body.tate .m3head { flex-wrap: wrap; row-gap: 6px }
+body.tate .m3right { flex-wrap: nowrap; margin-left: auto }
+body.tate .m3right .ktwebbtn { padding: 6px 10px !important; font-size: 13px !important; margin-right: 4px }
 `; document.head.appendChild(css); }
