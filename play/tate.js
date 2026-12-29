@@ -14,6 +14,7 @@ function ttDecide() {
 addEventListener("resize", () => setTimeout(ttDecide, 80)); addEventListener("orientationchange", () => setTimeout(ttDecide, 300));
 ttDecide(); setTimeout(ttDecide, 600);
 
+const TT_WIDE = ["sansu", "tokei"];
 const ttKousha = () => typeof curStage !== "undefined" && curStage === "kousha" && !BOARD[curStage];
 // 見る まどを きめる
 function ttFrame() {
@@ -22,8 +23,10 @@ function ttFrame() {
     if (ttKousha()) { TT.H = 2450; TT.W = Math.max(1100, TT.H * a); TT.x0 = 800 - TT.W / 2; TT.y0 = -660; }
     else if (TT.rot) { TT.H = 2300; TT.W = Math.max(1060, TT.H * a); TT.x0 = 800 - TT.W / 2; TT.y0 = -470; }
     else { TT.W = 1640; TT.x0 = -20; TT.H = TT.W / a; TT.y0 = 380 - TT.H / 2; }
-  } else { // 場面
-    TT.W = 1000; TT.x0 = 300; TT.H = TT.W / a; TT.y0 = -Math.round((TT.H - 1000) * .3);
+  } else { // 場面：キャラや カードが まどから はみでる ときは、まどを ひろげる
+    let x0 = 300, x1 = 1300; const e = TT.ext;
+    if (TT_WIDE.includes(curStage)) { x0 = 0; x1 = 1600; } // かぞえる・とけいを よむ 場面は ぜんぶ 見せる if (e) { x0 = Math.max(0, Math.min(x0, e.x0 - 30)); x1 = Math.min(1600, Math.max(x1, e.x1 + 30)); }
+    TT.W = x1 - x0; TT.x0 = x0; TT.H = TT.W / a; TT.y0 = -Math.round((TT.H - 1000) * .3);
   }
 }
 { const pv = phViewBox; phViewBox = function (mode) {
@@ -48,9 +51,9 @@ function ttExtendRoom() {
 // キャラを まんなかへ よせる（場面だけ）。x は 絵の 左はし、あたまの まんなかは x+200*s
 { const pl = place; place = function (c, x, y, s, ...r) {
     if (TT.on && view !== "board" && view !== "menu" && typeof x === "number" && typeof C !== "undefined") {
-      if (c === C.pony && view === "scene") { ttFrame(); return pl(c, TT.x0 + 50, TT.y0 + TT.H - 30, .55, ...r); } // ナビの ぽにーは 左下に
+      if (c === C.pony && view === "scene") { ttFrame(); return pl(c, TT.x0 + 90, TT.y0 + TT.H - 30, .55, ...r); } // ナビの ぽにーは 左下に
       const s0 = s || 1, ss = s0 > 1.2 ? s0 * .75 : s0, cx = x + 200 * s0;
-      let nx = 800 + (cx - 900) * .8; nx = Math.max(360 + 190 * ss, Math.min(1290 - 170 * ss, nx));
+      let nx = 800 + (cx - 900) * .8; nx = Math.max(310 + 230 * ss, Math.min(1290 - 170 * ss, nx));
       x = nx - 200 * ss; s = ss; }
     return pl(c, x, y, s, ...r); }; }
 
@@ -140,27 +143,53 @@ function ttDrawKousha() {
    盤の 絵は もとの 座標の まま かいて、まとめて 左に 90度 まわす（左はし＝下、下はし＝左）。
    文字だけは まっすぐに もどす。マス（NODES）も まわした 位置に して、コマ・ふきだし・やじるしは そこに 出る。 */
 const ttR = (x, y) => [300 + y, 1300 - x];
+/* たての 画面 専用の 盤の 背景（まわすと へんに なる 大きな 絵の ある コース）。座標は たての 画面の まま */
+const TT_SKYALL = ["odekake"]; // 空の 帯の 中の ものを ぜんぶ けす コース（山・おひさま）
+const TT_BG = {
+  gakkou2: { fill: "#CFEAFB", draw(L) {
+    el("rect", { x: -2000, y: 1000, width: 5600, height: 3000, fill: "#9CC58A" }, L);
+    [[420, -420, 1], [1060, -470, .8], [1250, -380, .6]].forEach(([x, y, k]) => cloud(L, x, y, k));
+    el("rect", { x: 500, y: -230, width: 800, height: 1230, fill: "#FFF4E0", ...S6(8) }, L);
+    el("path", { d: "M480 -230 L900 -380 L1320 -230 Z", fill: "#E8735A", ...S6(8) }, L);
+    el("circle", { cx: 900, cy: -280, r: 30, fill: "#FFFFFF", ...S6(5) }, L); el("path", { d: "M900 -280 V-300 M900 -280 L914 -270", ...S6(4) }, L);
+    for (let y = -170; y < 960; y += 150) [560, 1200].forEach(x => el("rect", { x, y, width: 70, height: 90, rx: 6, fill: "#CFEAFB", ...S6(4) }, L));
+    el("rect", { x: 820, y: 930, width: 160, height: 70, rx: 8, fill: "#B9824A", ...S6(5) }, L);
+    [[280, 1150], [1330, 1150], [300, 400]].forEach(([x, y]) => tree2(L, x, y, 46)); } },
+};
 TT.rot = false;
 function ttRotBoard(B) {
   if (B.nodes) Object.entries(B.nodes).forEach(([id, v]) => { if (NODES[id]) { NODES[id][0] = v[0]; NODES[id][1] = v[1]; } });
   const keep = B.labels; B.labels = [];
-  let r; try { r = TT.db(); } finally { B.labels = keep; }
+  const own = TT_BG[curStage], bgf = typeof BOARD_BG !== "undefined" ? BOARD_BG[curStage] : null;
+  if (own && bgf) BOARD_BG[curStage] = () => { }; // たて用の 背景を じぶんで かく
+  let r; try { r = TT.db(); } finally { B.labels = keep; if (own && bgf) BOARD_BG[curStage] = bgf; }
   const L = boardLayer, g = el("g", { transform: "matrix(0 -1 1 0 300 1300)" });
   while (L.firstChild) g.appendChild(L.firstChild);
-  const bg = g.querySelector("rect"); el("rect", { x: -2000, y: -4000, width: 5600, height: 9000, fill: bg ? bg.getAttribute("fill") : "#BFE3A6" }, L); L.appendChild(g);
+  const bg = g.querySelector("rect"); el("rect", { x: -2000, y: -4000, width: 5600, height: 9000, fill: own ? own.fill : bg ? bg.getAttribute("fill") : "#BFE3A6" }, L);
+  if (own) { [...g.querySelectorAll("rect")].forEach(r => { if (+r.getAttribute("width") >= 1500 && +r.getAttribute("height") >= 900) r.remove(); }); own.draw(L); }
+  L.appendChild(g);
   // マスの 上の 小さな しるし（わかれ道の やじるし・アイコン・旗）は マスの まんなかで まっすぐに もどす
   const NP = Object.values(B.nodes || {}).map(v => [v[0], v[1]]);
-  const bbOf = e => { try { const b = e.getBBox(); return b; } catch (er) { return null; } };
+  // 大きさ・位置は いつも「まわす前の 盤の 座標」（g の なか）で はかる（transform の ある もの も ただしく）
+  const Mg = (() => { try { return g.getCTM(); } catch (er) { return null; } })(), iMg = Mg ? Mg.inverse() : null;
+  const bbOf = e => { try { const b = e.getBBox(); const m = iMg && e.getCTM ? iMg.multiply(e.getCTM()) : null; if (!m) return b;
+      const P = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+      const xs = P.map(p => p[0]), ys = P.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys); return { x: x0, y: y0, width: Math.max(...xs) - x0, height: Math.max(...ys) - y0 }; } catch (er) { return null; } };
   const near = (cx, cy, d) => NP.find(([x, y]) => Math.hypot(x - cx, y - cy) < d);
   const isRoadPre = e => { if (e.tagName !== "path") return false; const n = (e.getAttribute("d") || "").match(/-?[\d.]+/g); return !!(n && n.length >= 4 && near(+n[0], +n[1], 8) && near(+n[n.length - 2], +n[n.length - 1], 8)); };
-  const fix = (e, ox, oy) => e.setAttribute("transform", `rotate(90 ${ox} ${oy}) ${e.getAttribute("transform") || ""}`);
+  const fix = (e, ox, oy) => { let x = +ox, y = +oy;
+    try { const pm = e.parentNode.getCTM(); if (pm && Mg) { const m = pm.inverse().multiply(Mg); const X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f; x = X; y = Y; } } catch (er) { }
+    e.setAttribute("transform", `rotate(90 ${x.toFixed(1)} ${y.toFixed(1)}) ${e.getAttribute("transform") || ""}`); };
   const goalTexts = [];
   // 上の はしの 空（よこ いっぱいの 帯）は、たてに すると 左はしの 細い 帯に なって へんなので、空と その 中の かざり（雲・旗）を けす
-  { const sky = [...g.querySelectorAll("rect")].find(r => +r.getAttribute("width") >= 1500 && +(r.getAttribute("y") || 0) <= 10 && +r.getAttribute("height") > 0 && +r.getAttribute("height") <= 260);
+  // 背景の もようの 線（よこ いっぱいの ほそい 線）は、たてでは たての 線に なって へんなので けす
+  [...g.querySelectorAll("path,line")].forEach(e => { const bb = bbOf(e); if (bb && ((bb.width >= 1500 && bb.height <= 4) || (bb.height >= 900 && bb.width <= 4)) && !isRoadPre(e)) e.remove(); });
+  { const allSky = TT_SKYALL.includes(curStage);
+    const sky = [...g.querySelectorAll("rect")].find(r => +r.getAttribute("width") >= 1500 && +(r.getAttribute("y") || 0) <= 10 && +r.getAttribute("height") > 0 && +r.getAttribute("height") <= (allSky ? 340 : 260));
     if (sky) { const H2 = +(sky.getAttribute("y") || 0) + +sky.getAttribute("height") + 12; sky.remove();
       [...g.querySelectorAll("*")].forEach(e => { if (!e.isConnected || e.tagName === "g" || isRoadPre(e)) return; const bb = bbOf(e); if (!bb || bb.y + bb.height > H2 || near(bb.x + bb.width / 2, bb.y + bb.height / 2, 90)) return;
         const cloud = e.tagName === "circle" && /^#fff(fff)?$/i.test(e.getAttribute("fill") || ""), flag = e.tagName === "path" && bb.width <= 50 && bb.height <= 40, line = bb.width >= 1500;
-        if (cloud || flag || line) e.remove(); }); } }
+        if (cloud || flag || line || allSky) e.remove(); }); } }
   // 道（マスと マスを むすぶ 線）は そのまま。はしが 2つとも マスに ある path を 道と みなす
   const isRoad = e => { if (e.tagName !== "path") return false; const n = (e.getAttribute("d") || "").match(/-?[\d.]+/g); if (!n || n.length < 4) return false;
     return !!(near(+n[0], +n[1], 8) && near(+n[n.length - 2], +n[n.length - 1], 8)); };
@@ -211,8 +240,30 @@ function ttPony() { ttFrame(); place(C.pony, TT.x0 + 90, TT.y0 + TT.H - 30, .5);
 { const bp = bwPony; bwPony = function () { if (TT.on && view === "board") return ttPony(); return bp(); }; }
 { const sv = setView; setView = function (v, ...a) { const r = sv(v, ...a); if (TT.on && v === "board" && typeof C !== "undefined" && C.pony) ttPony(); return r; }; }
 
+/* ---------- 場面で 見えて いる もの（キャラ・カードなど）の はんい ---------- */
+function ttMeasure() {
+  if (!TT.on || view === "board" || view === "menu") { TT.ext = null; return; }
+  let x0 = Infinity, x1 = -Infinity; const add = b => { if (!b || !b.width || b.width > 1500) return; x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); };
+  try { if (typeof chars !== "undefined") chars.forEach(c => { if (c && c.root && c.root.style.display !== "none" && c !== C.pony) add(c.root.getBBox && (() => { const b = c.root.getBBox(), m = c.root.transform && c.root.transform.baseVal.consolidate(); if (!m) return b; const M = m.matrix; return { x: M.a * b.x + M.e, width: M.a * b.width }; })()); }); } catch (e) { }
+  // タッチする カード（cursor:pointer）も はみださない ように
+  sceneLayer.querySelectorAll("[style*='cursor']").forEach(n => { try { add(n.getBBox()); } catch (e) { } });
+  if (!sceneLayer.querySelector("[data-tt]") && sceneLayer.firstChild) { try { ttExtendRoom(); } catch (e) { } }
+  const skip = new Set([bub, ttTaskWrap, hud, banner, ear].filter(Boolean));
+  [...hudLayer.children].forEach(n => { if (skip.has(n) || n.__panel || n.getAttribute("opacity") === "0" || n.style.display === "none") return; try { add(n.getBBox()); } catch (e) { } });
+  TT.ext = isFinite(x0) ? { x0, x1 } : null;
+}
+setInterval(ttMeasure, 250);
+/* ---------- まわりを くらく する パネル（ストップゲーム など）：まどに あわせて ちぢめる ---------- */
+function ttPanels() {
+  [...hudLayer.children].forEach(n => { if (!n.__panel) return;
+    if (!TT.on || view === "menu") { if (n.__tt) { n.removeAttribute("transform"); n.__tt = 0; } return; }
+    const s = Math.min(1, (TT.W - 30) / 1480), cx = TT.x0 + TT.W / 2, cy = TT.y0 + TT.H * .45;
+    n.setAttribute("transform", `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${s.toFixed(4)}) translate(-800 -500)`); n.__tt = 1;
+    if (!n.__big) { n.__big = 1; [...n.querySelectorAll("rect")].forEach(r => { if (+r.getAttribute("width") === 1600 && +r.getAttribute("height") === 1000) { r.setAttribute("x", -4000); r.setAttribute("y", -4000); r.setAttribute("width", 9600); r.setAttribute("height", 9000); } }); } });
+}
 /* ---------- まいフレーム：上の バーと わかれ道の やじるし ---------- */
 (function ttTick() {
+  try { ttPanels(); } catch (e) { }
   if (TT.on && view !== "menu") {
     ttFrame();
     hud.setAttribute("transform", view === "board" ? `translate(${TT.x0 + 200 - 320} ${(TT.y0 + 20 - 34).toFixed(1)})` : "");
