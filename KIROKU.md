@@ -28,3 +28,9 @@
 | まるシマの はしごと すべりだい | https://amane1234567jp-crypto.github.io/kotoba-tane/hashigo/ |
 | まるシマの なかまと かえろう | https://amane1234567jp-crypto.github.io/kotoba-tane/nakama/ |
 | 声の聞き比べ | https://amane1234567jp-crypto.github.io/kotoba-tane/listen/ |
+
+# ★2026-12-29 ことばすごろく の ウェブ版を ふたたび 公開（アプリへの 入り口）
+- あまねさんの 指示：「とにかく 知られないと 意味ない」。中身は「アプリと 同じ 全部」を えらんだ（まねされる おそれは 承知）。
+- 置き場：play/（https://amane1234567jp-crypto.github.io/kotoba-tane/play/）。中身は kotoba-tane-app の app-game ブランチの index.html と packs/ を コピー。
+- ちがい：ウェブでは ぜんぶの コースが ひらく（PAY.on は KT_APP が ない とき いつも true）。メニュー右上に「アプリ版」ボタン（App Store・Google Play の 案内）。noindex を はずし OGP を 付けた。Service Worker は つかわない。
+- 直下の index.html・game.html（おわりの 案内）に「ウェブで あそぶ」ボタンを 足した。
