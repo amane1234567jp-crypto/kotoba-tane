@@ -34,3 +34,6 @@
 - 置き場：play/（https://amane1234567jp-crypto.github.io/kotoba-tane/play/）。中身は kotoba-tane-app の app-game ブランチの index.html と packs/ を コピー。
 - ちがい：ウェブでは ぜんぶの コースが ひらく（PAY.on は KT_APP が ない とき いつも true）。メニュー右上に「アプリ版」ボタン（App Store・Google Play の 案内）。noindex を はずし OGP を 付けた。Service Worker は つかわない。
 - 直下の index.html・game.html（おわりの 案内）に「ウェブで あそぶ」ボタンを 足した。
+- 2026-12-29 たて画面の ためし版：play/tate.html（= play/index.html ＋ play/tate.js）。X の 中の ブラウザは 画面が 横に ならず「よこに してね」から すすめなかった ため。
+  こうしゃ は たての 盤に かきなおし（tate.js の TT_KZ・TT_KN）。場面は まんなか 1000はばを 見せ、キャラを まんなかへ よせ、おだいカードは 下。ほかの コースは 横の 盤を はばいっぱい（ためし）。
+  横バージョンの 保存：ブランチ web-yoko-2026-12-29。
