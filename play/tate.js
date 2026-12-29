@@ -152,17 +152,40 @@ function ttRotBoard(B) {
   const NP = Object.values(B.nodes || {}).map(v => [v[0], v[1]]);
   const bbOf = e => { try { const b = e.getBBox(); return b; } catch (er) { return null; } };
   const near = (cx, cy, d) => NP.find(([x, y]) => Math.hypot(x - cx, y - cy) < d);
+  const isRoadPre = e => { if (e.tagName !== "path") return false; const n = (e.getAttribute("d") || "").match(/-?[\d.]+/g); return !!(n && n.length >= 4 && near(+n[0], +n[1], 8) && near(+n[n.length - 2], +n[n.length - 1], 8)); };
   const fix = (e, ox, oy) => e.setAttribute("transform", `rotate(90 ${ox} ${oy}) ${e.getAttribute("transform") || ""}`);
   const goalTexts = [];
-  (function walk(n) { [...n.children].forEach(e => {
+  // 上の はしの 空（よこ いっぱいの 帯）は、たてに すると 左はしの 細い 帯に なって へんなので、空と その 中の かざり（雲・旗）を けす
+  { const sky = [...g.querySelectorAll("rect")].find(r => +r.getAttribute("width") >= 1500 && +(r.getAttribute("y") || 0) <= 10 && +r.getAttribute("height") > 0 && +r.getAttribute("height") <= 260);
+    if (sky) { const H2 = +(sky.getAttribute("y") || 0) + +sky.getAttribute("height") + 12; sky.remove();
+      [...g.querySelectorAll("*")].forEach(e => { if (!e.isConnected || e.tagName === "g" || isRoadPre(e)) return; const bb = bbOf(e); if (!bb || bb.y + bb.height > H2 || near(bb.x + bb.width / 2, bb.y + bb.height / 2, 90)) return;
+        const cloud = e.tagName === "circle" && /^#fff(fff)?$/i.test(e.getAttribute("fill") || ""), flag = e.tagName === "path" && bb.width <= 50 && bb.height <= 40, line = bb.width >= 1500;
+        if (cloud || flag || line) e.remove(); }); } }
+  // 道（マスと マスを むすぶ 線）は そのまま。はしが 2つとも マスに ある path を 道と みなす
+  const isRoad = e => { if (e.tagName !== "path") return false; const n = (e.getAttribute("d") || "").match(/-?[\d.]+/g); if (!n || n.length < 4) return false;
+    return !!(near(+n[0], +n[1], 8) && near(+n[n.length - 2], +n[n.length - 1], 8)); };
+  const CAP = 340;
+  (function walk(n) {
+    const items = [];
+    [...n.children].forEach(e => {
       if (e.tagName === "text" && e.textContent.trim() === "ゴール") { goalTexts.push(e); return; }
-      const bb = bbOf(e); if (!bb) return;
+      if (e.hasAttribute("data-top") || isRoad(e)) return;
+      const bb = bbOf(e); if (!bb || (!bb.width && !bb.height)) return;
       const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, small = bb.width <= 130 && bb.height <= 130;
       const p = small ? near(cx, cy, e.tagName === "text" ? 70 : 60) : null;
       if (p) { fix(e, p[0], p[1]); return; }
-      if (e.tagName === "text") { fix(e, cx.toFixed(1), cy.toFixed(1)); return; }
-      if (e.tagName === "g") walk(e);
-    }); })(g);
+      if (Math.max(bb.width, bb.height) > CAP) { if (e.tagName === "g") walk(e); return; }
+      items.push({ e, x0: bb.x, y0: bb.y, x1: bb.x + bb.width, y1: bb.y + bb.height });
+    });
+    // かざり：かさなって いる ものどうしを ひとまとまりに して、まとまりの まんなかで まっすぐに もどす（木の みきと 葉 など）
+    const par = items.map((_, i) => i), f = i => par[i] === i ? i : (par[i] = f(par[i])), G = 6;
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) { const A = items[i], B2 = items[j];
+      if (A.x0 - G <= B2.x1 && B2.x0 - G <= A.x1 && A.y0 - G <= B2.y1 && B2.y0 - G <= A.y1) par[f(i)] = f(j); }
+    const cl = {}; items.forEach((it, i) => (cl[f(i)] = cl[f(i)] || []).push(it));
+    Object.values(cl).forEach(list => { const x0 = Math.min(...list.map(t => t.x0)), y0 = Math.min(...list.map(t => t.y0)), x1 = Math.max(...list.map(t => t.x1)), y1 = Math.max(...list.map(t => t.y1));
+      if (Math.max(x1 - x0, y1 - y0) > CAP * 1.4) { list.forEach(t => { if (t.e.tagName === "text") fix(t.e, ((t.x0 + t.x1) / 2).toFixed(1), ((t.y0 + t.y1) / 2).toFixed(1)); }); return; }
+      const cx = ((x0 + x1) / 2).toFixed(1), cy = ((y0 + y1) / 2).toFixed(1); list.forEach(t => fix(t.e, cx, cy)); });
+  })(g);
   goalTexts.forEach(t => t.remove());
   // [data-top]（上の バーに おく もの）は まわさない
   g.querySelectorAll("[data-top]").forEach(n => L.appendChild(n));
