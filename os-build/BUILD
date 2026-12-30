@@ -1,1 +1,1 @@
-submit-ios production no   # 1.0.1 build 6 を TestFlight へ
+submit-android production no   # vc4 の AAB を Play へ（内部テスト・下書き）
