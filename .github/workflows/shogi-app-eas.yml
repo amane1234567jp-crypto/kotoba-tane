@@ -76,8 +76,11 @@ jobs:
           export EAS_BUILD_NO_EXPO_GO_WARNING=true
           if [ "${{ steps.s.outputs.platform }}" = "ios" ]; then
             # iOS は はじめてのとき 証明書・プロファイルを作る質問が出るので、画面つきで動かして すべて Enter で答える
-            (for i in $(seq 1 200); do echo; sleep 4; done) | timeout 150m env -u CI -u GITHUB_ACTIONS script -qefc "npx eas-cli build -p ios --profile ${{ steps.s.outputs.profile }} $EXTRA" /tmp/out/log.txt > /dev/null || echo "FAILED" >> /tmp/out/log.txt
+            (for i in $(seq 1 200); do echo; sleep 4; done) | timeout 150m env -u CI -u GITHUB_ACTIONS script -qefc "npx eas-cli build -p ios --profile ${{ steps.s.outputs.profile }} --no-wait $EXTRA" /tmp/out/log.txt > /dev/null || echo "FAILED" >> /tmp/out/log.txt
             timeout 5m npx eas-cli build:list -p ios --limit 1 --json --non-interactive > /tmp/out/build.json < /dev/null || true
+            # ここでは証明書とプロファイルを作るのが目的。組み立ては shogi-app-ios（GitHub の Mac）でするので、EAS のビルドは取り消す
+            B=$(python3 -c "import json;print(json.load(open('/tmp/out/build.json'))[0]['id'])" 2>/dev/null || true)
+            [ -n "$B" ] && npx eas-cli build:cancel "$B" --non-interactive 2>&1 | tail -3 | tee /tmp/out/cancel.txt || true
           else
             npx eas-cli build -p ${{ steps.s.outputs.platform }} --profile ${{ steps.s.outputs.profile }} --non-interactive --wait --json $EXTRA > /tmp/out/build.json 2> >(tee /tmp/out/log.txt >&2) || echo "FAILED" >> /tmp/out/log.txt
           fi
