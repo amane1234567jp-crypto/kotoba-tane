@@ -1,1 +1,1 @@
-submit-android production no   # vc3 の AAB を Play へ
+ios production no   # 1.0.1 build 6（長押しで消す）
