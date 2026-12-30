@@ -1,0 +1,44 @@
+# 2026-12-31 包囲戦カンネー：App Store の審査の状態を毎朝読むだけ（変更はしない）。結果は cannae-status-out 枝の status.json
+# 朝7時50分の報告（予約タスク）が読む。GitHub の時刻は遅れることがあるので 5:37 と 6:47（日本時間）の2回
+name: cannae-status
+on:
+  schedule:
+    - cron: "37 20 * * *"
+    - cron: "47 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/cannae-status.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: cannae-status
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: read
+        env:
+          ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > /tmp/asc.p8
+          if ! head -1 /tmp/asc.p8 | grep -q BEGIN; then Q=$(tr -d ' \n' < /tmp/asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$Q" | fold -w 64)" > /tmp/asc.p8; fi
+          pip install -q pyjwt cryptography
+          python3 - <<'PY'
+          import time, json, jwt, urllib.request, datetime
+          k = open("/tmp/asc.p8").read()
+          t = jwt.encode({"iss": "2fa8da34-49c0-4c52-aae7-77f748a041f7", "iat": int(time.time()), "exp": int(time.time()) + 600, "aud": "appstoreconnect-v1"}, k, algorithm="ES256", headers={"kid": "MKX36V742D", "typ": "JWT"})
+          r = urllib.request.Request("https://api.appstoreconnect.apple.com/v1/apps/6852346375/appStoreVersions?filter[platform]=IOS&limit=5", headers={"Authorization": "Bearer " + t})
+          vs = json.load(urllib.request.urlopen(r))["data"]
+          now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M JST")
+          json.dump({"checked_at": now, "app": "CANNAE", "versions": [{"version": v["attributes"]["versionString"], "state": v["attributes"]["appStoreState"]} for v in vs]}, open("/tmp/status.json", "w"), indent=1)
+          print(open("/tmp/status.json").read())
+          PY
+          rm -f /tmp/asc.p8
+      - name: publish
+        run: |
+          git config user.name "app-bot"; git config user.email "app-bot@users.noreply.github.com"
+          git checkout -q --orphan status-tmp; git rm -rf -q .
+          cp /tmp/status.json .; git add status.json; git commit -q -m "cannae status"; git push -f -q origin HEAD:cannae-status-out
