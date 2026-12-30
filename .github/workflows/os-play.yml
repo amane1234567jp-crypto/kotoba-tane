@@ -24,9 +24,12 @@ jobs:
           { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
       - uses: actions/checkout@v4
         with: { repository: amane1234567jp-crypto/tv-reversi, ref: oshiete-app, ssh-key: "${{ steps.k.outputs.key }}", path: src }
+      - uses: actions/checkout@v4
+        with: { path: pub }
       - name: run
         env:
           PLAY_SA_JSON: ${{ secrets.PLAY_SA_JSON }}
         run: |
           pip install -q pyjwt cryptography
-          python3 src/oshiete/app/scripts/os_play.py
+          read M V REST < <(sed 's/#.*//' pub/os-build/PLAY) || true
+          MODE="${M:-listing}" VC="$V" python3 src/oshiete/app/scripts/os_play.py
