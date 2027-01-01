@@ -57,4 +57,6 @@ jobs:
           echo "{\"sha\":\"${GITHUB_SHA}\",\"src\":\"$(git rev-parse --short HEAD)\",\"at\":\"$(date -u +%FT%TZ)\"}" > /tmp/out/latest.json
           git config --global user.name "app-bot"; git config --global user.email "app-bot@users.noreply.github.com"
           git checkout -q --orphan cannae-aab-tmp; git rm -rf -q . ; rm -rf ./* ./.github
+          # GitHub は 1ファイル100MBまで：90MBずつに分けて置く（cat cannae.aab.part* > cannae.aab で戻る）
+          ( cd /tmp/out; [ -s cannae.aab ] && sha256sum cannae.aab > cannae.aab.sha256 && split -b 90m cannae.aab cannae.aab.part && rm cannae.aab )
           cp -r /tmp/out/. .; git add -A; git commit -q -m "cannae aab ${GITHUB_SHA}"; git push -f -q origin HEAD:cannae-aab-out
