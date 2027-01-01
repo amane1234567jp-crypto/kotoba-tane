@@ -1,0 +1,105 @@
+# 2027-01-01 AI禁止つぶやき（非公開 tv-reversi の ai-kinshi 枝）の iPhone 版。shogi-app-eas・uni-app-ios の写し。
+# ak-build/IOS を書きかえて push すると動く。できた .ipa と記録は 非公開 tv-reversi の ai-kinshi-ios-out 枝へ（公開側には置かない）
+name: ak-app-ios
+on:
+  push:
+    branches: [main]
+    paths: ["ak-build/IOS"]
+permissions:
+  contents: read
+concurrency:
+  group: ak-app-ios
+env:
+  EAS_NO_VCS: "1"
+  EAS_BUILD_NO_EXPO_GO_WARNING: "true"
+jobs:
+  sign:
+    # 配布用の証明書とプロファイルを EAS に用意する。クラウドの組み立ては使わず取り消す
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: key
+        id: k
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ref: ai-kinshi, ssh-key: "${{ steps.k.outputs.key }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund 2>&1 | tail -2
+      - name: p8
+        env: { ASC_P8: "${{ secrets.ASC_API_KEY_P8 }}" }
+        run: |
+          printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > asc.p8
+          if ! head -1 asc.p8 | grep -q BEGIN; then B=$(tr -d ' \n' < asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$B" | fold -w 64)" > asc.p8; fi
+          echo "p8 lines: $(wc -l < asc.p8)"
+      - name: credentials
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/asc.p8
+          EXPO_ASC_KEY_ID: MKX36V742D
+          EXPO_ASC_ISSUER_ID: 2fa8da34-49c0-4c52-aae7-77f748a041f7
+          EXPO_APPLE_TEAM_ID: ZGYPGQ9WPN
+          EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION
+        run: |
+          (for i in $(seq 1 150); do echo; sleep 4; done) | timeout 15m env -u CI -u GITHUB_ACTIONS script -qefc "npx --yes eas-cli build -p ios --profile production --no-wait" /tmp/log.txt > /dev/null && OK=1 || OK=0
+          npx eas-cli build:list -p ios --limit 1 --json --non-interactive > /tmp/b.json < /dev/null || true
+          B=$(python3 -c "import json;print(json.load(open('/tmp/b.json'))[0]['id'])" 2>/dev/null || true)
+          [ -n "$B" ] && npx eas-cli build:cancel "$B" --non-interactive 2>&1 | tail -2 || true
+          sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' /tmp/log.txt | tr '\r' '\n' | grep -iE "error|fail|✔|bundle identifier|provisioning|credentials" | uniq | tail -25
+          [ "$OK" = 1 ]
+  ipa:
+    needs: sign
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - name: key
+        id: k
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ref: ai-kinshi, ssh-key: "${{ steps.k.outputs.key }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund 2>&1 | tail -2
+      - name: xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version
+          brew install fastlane 2>&1 | tail -1 || true
+          pod --version
+      - name: p8
+        env: { ASC_P8: "${{ secrets.ASC_API_KEY_P8 }}" }
+        run: |
+          printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > asc.p8
+          if ! head -1 asc.p8 | grep -q BEGIN; then B=$(tr -d ' \n' < asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$B" | fold -w 64)" > asc.p8; fi
+          echo "p8 lines: $(wc -l < asc.p8)"
+      - name: build (local)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/asc.p8
+          EXPO_ASC_KEY_ID: MKX36V742D
+          EXPO_ASC_ISSUER_ID: 2fa8da34-49c0-4c52-aae7-77f748a041f7
+          EXPO_APPLE_TEAM_ID: ZGYPGQ9WPN
+          EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION
+        run: |
+          set -o pipefail; mkdir -p /tmp/out
+          npx --yes eas-cli build -p ios --profile production --local --non-interactive --output /tmp/out/ai-kinshi.ipa > /tmp/out/log.txt 2>&1 || { grep -iE "error|❌|failed" /tmp/out/log.txt | tail -30; exit 1; }
+          ls -la /tmp/out
+      - name: publish
+        if: always()
+        run: |
+          SHA=$(git rev-parse HEAD); mkdir -p /tmp/out
+          echo "{\"src\":\"$SHA\",\"at\":\"$(date -u +%FT%TZ)\"}" > /tmp/out/latest.json
+          git config user.name "app-bot"; git config user.email "app-bot@users.noreply.github.com"
+          git checkout -q --orphan ak-tmp; git rm -rf -q --cached .; git clean -fdxq
+          cp /tmp/out/* .; git add -A; git commit -q -m "ai-kinshi ios $SHA"
+          git push -q -f origin HEAD:ai-kinshi-ios-out
