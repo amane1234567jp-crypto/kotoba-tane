@@ -71769,10 +71769,11 @@ b.innerHTML='<div class="c"><div class="h">アプリ版が おすすめです</d
 document.body.appendChild(b);b.querySelectorAll("a").forEach(function(x){x.addEventListener("click",function(){CNT("webapp");});});b.querySelector(".k").onclick=function(){b.remove();};};
 var today=new Date().toISOString().slice(0,10),n=0,t=setInterval(function(){n++;if(n>300){clearInterval(t);return;}var sb=document.getElementById("startBox");if(!sb||!document.body.classList.contains("inmenu")||document.getElementById("pauseBox"))return;clearInterval(t);
 try{if(localStorage.getItem("kt-web-ask")!==today){localStorage.setItem("kt-web-ask",today);show();}}catch(e){show();}},500);
-/* 誘導ボタン：ホーム（メニュー）では 上の真ん中、すごろく画面では サイコロの 左どなり */
-setInterval(function(){var p=document.getElementById("ktAppPill"),d=document.getElementById("dice"),menu=document.body.classList.contains("inmenu"),board=false,r=null;
-if(!menu&&d){var cs=getComputedStyle(d);r=d.getBoundingClientRect();board=cs.display!=="none"&&cs.visibility!=="hidden"&&r.width>0;}
-if((menu||board)&&!document.getElementById("pauseBox")&&!document.getElementById("ktApp")){if(!p){p=document.createElement("button");p.type="button";p.id="ktAppPill";p.onclick=show;document.body.appendChild(p);}
-if(menu){p.textContent="📱 アプリ版がおすすめ";p.style.cssText="left:50%;right:auto;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top))";}
-else{p.textContent="📱 アプリ版";p.style.cssText="left:auto;transform:none;top:"+Math.round(r.top+4)+"px;right:"+Math.round(innerWidth-r.left+10)+"px";}}else if(p)p.remove();},600);
+/* 誘導ボタン：ホーム（メニュー）では「おわる」の 場所に（ブラウザでは とじられないので おわるは 出さない）、すごろく画面では サイコロの 左どなり */
+var sx=document.createElement("style");sx.textContent=".start.menu.m3 .m3exit{display:none!important}.start.menu.m3 .m3app{height:min(10vh,48px);padding:0 .8em;border-radius:999px;border:3px solid #2B2A33;background:#FFE27A;box-shadow:0 3px 0 #2B2A33;font:inherit;font-weight:900;font-size:min(4.2vh,20px,4.4vw);color:#2B2A33;margin-left:.4em;white-space:nowrap;flex:none;cursor:pointer}@media (max-aspect-ratio:1/1){.start.menu.m3 .m3head{flex-wrap:wrap;row-gap:2px;margin-bottom:8px}.start.menu.m3 .m3right{margin-left:auto}}";document.head.appendChild(sx);
+setInterval(function(){var r=document.querySelector("#startBox .m3right");if(r&&!r.querySelector(".m3app")){var m=document.createElement("button");m.type="button";m.className="m3app";m.textContent="📱 アプリ版";m.onclick=show;r.append(m);}
+var p=document.getElementById("ktAppPill"),d=document.getElementById("dice"),menu=document.body.classList.contains("inmenu"),board=false,q=null;
+if(!menu&&d){var cs=getComputedStyle(d);q=d.getBoundingClientRect();board=cs.display!=="none"&&cs.visibility!=="hidden"&&q.width>0;}
+if(board&&!document.getElementById("pauseBox")&&!document.getElementById("ktApp")){if(!p){p=document.createElement("button");p.type="button";p.id="ktAppPill";p.textContent="📱 アプリ版";p.onclick=show;document.body.appendChild(p);}
+p.style.cssText="top:"+Math.round(q.top+4)+"px;right:"+Math.round(innerWidth-q.left+10)+"px";}else if(p)p.remove();},500);
 })();</script></body></html>
