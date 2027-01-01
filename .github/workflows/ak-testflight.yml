@@ -1,0 +1,66 @@
+# 2027-01-02 AI禁止つぶやき：できている .ipa（非公開 tv-reversi の ai-kinshi-ios-out 枝）を TestFlight へ送り、持ち主だけをテスターにする
+# ak-build/TESTFLIGHT の1語目に send（送って整える）か check（整えるだけ）、2語目に ビルド番号 を書いて push すると動く
+name: ak-testflight
+on:
+  push:
+    branches: [main]
+    paths: ["ak-build/TESTFLIGHT"]
+permissions:
+  contents: read
+concurrency:
+  group: ak-testflight
+env:
+  EAS_NO_VCS: "1"
+jobs:
+  tf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: pub }
+      - name: mode
+        id: m
+        run: |
+          read M N REST < pub/ak-build/TESTFLIGHT || true
+          case "$M" in send|check) ;; *) exit 1;; esac
+          case "$N" in ''|*[!0-9]*) exit 1;; esac
+          echo "mode=$M" >> $GITHUB_OUTPUT; echo "no=$N" >> $GITHUB_OUTPUT
+      - name: key
+        id: k
+        env: { K: "${{ secrets.RV_SRC_KEY }}" }
+        run: |
+          B=$(printf '%s' "$K" | tr -d '\r' | sed 's/-----[A-Z ]*-----//g' | tr -d ' \n\t')
+          T=$(mktemp); { echo '-----BEGIN OPENSSH PRIVATE KEY-----'; echo "$B" | fold -w 70; echo '-----END OPENSSH PRIVATE KEY-----'; } > $T
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < $T
+          { echo 'key<<EOF_RVKEY'; cat $T; echo 'EOF_RVKEY'; } >> $GITHUB_OUTPUT; rm -f $T
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ref: ai-kinshi, ssh-key: "${{ steps.k.outputs.key }}", path: app }
+      - uses: actions/checkout@v4
+        with: { repository: amane1234567jp-crypto/tv-reversi, ref: ai-kinshi-ios-out, ssh-key: "${{ steps.k.outputs.key }}", path: ipa }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: p8
+        working-directory: app
+        env: { ASC_P8: "${{ secrets.ASC_API_KEY_P8 }}" }
+        run: |
+          printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > asc.p8
+          if ! head -1 asc.p8 | grep -q BEGIN; then B=$(tr -d ' \n' < asc.p8); printf -- '-----BEGIN PRIVATE KEY-----\n%s\n-----END PRIVATE KEY-----\n' "$(echo "$B" | fold -w 64)" > asc.p8; fi
+          echo "p8 lines: $(wc -l < asc.p8)"
+      - name: submit
+        if: steps.m.outputs.mode == 'send'
+        working-directory: app
+        env: { EXPO_TOKEN: "${{ secrets.EXPO_TOKEN }}" }
+        run: |
+          set -o pipefail
+          npm ci --no-audit --no-fund 2>&1 | tail -2
+          npx --yes eas-cli submit -p ios --profile production --path ../ipa/ai-kinshi.ipa --non-interactive 2>&1 | tail -30
+      - name: testers
+        env:
+          ASC_P8_PATH: app/asc.p8
+          ASC_KEY_ID: MKX36V742D
+          ASC_ISSUER_ID: 2fa8da34-49c0-4c52-aae7-77f748a041f7
+          ASC_APP_ID: "6855138121"
+          BUILD_NO: ${{ steps.m.outputs.no }}
+        run: |
+          pip install -q pyjwt cryptography
+          python3 -u app/scripts/testflight.py
