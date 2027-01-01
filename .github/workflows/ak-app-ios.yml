@@ -54,7 +54,7 @@ jobs:
           [ "$OK" = 1 ]
   ipa:
     needs: sign
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 120
     steps:
       - name: key
