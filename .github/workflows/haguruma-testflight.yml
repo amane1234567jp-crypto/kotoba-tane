@@ -36,7 +36,7 @@ jobs:
           ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
           ASC_KEY_ID: MKX36V742D
           ASC_ISSUER_ID: 2fa8da34-49c0-4c52-aae7-77f748a041f7
-          ASC_APP_ID: ""
+          ASC_APP_ID: "6855132257"
         run: |
           mkdir -p /tmp/out
           printf '%s\n' "$ASC_P8" | tr -d '\r' | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > /tmp/asc.p8
