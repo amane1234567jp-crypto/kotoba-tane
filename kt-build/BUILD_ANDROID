@@ -1,1 +1,1 @@
-production yes # vc11（1.0.7）：英語版 Talk & Roll（アメリカ向け）
+production no # vc12（1.0.8）：Android の 聞きとりが service-not-allowed の とき ほかの サービスで やりなおす・おとな用の 案内
