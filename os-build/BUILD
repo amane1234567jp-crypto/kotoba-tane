@@ -1,1 +1,1 @@
-submit-android production no   # vc4 の AAB を Play へ（内部テスト・下書き）
+ios production no   # 1.0.2 build 7（5言語）
