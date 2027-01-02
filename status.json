@@ -1,0 +1,22 @@
+{
+ "checked_at": "2027-01-03 01:56 JST",
+ "app": "CANNAE",
+ "versions": [
+  {
+   "version": "1.0.3",
+   "state": "WAITING_FOR_REVIEW"
+  },
+  {
+   "version": "1.0.2",
+   "state": "READY_FOR_SALE"
+  },
+  {
+   "version": "1.0.1",
+   "state": "READY_FOR_SALE"
+  },
+  {
+   "version": "1.0.0",
+   "state": "READY_FOR_SALE"
+  }
+ ]
+}
